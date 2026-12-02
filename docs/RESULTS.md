@@ -74,7 +74,7 @@ W/Z bosons fall near the QCD prototype; JetNet tops land near neither prototype 
 
 ## 7. Discussion
 
-The embedding is continuously ordered by prototype distance; no discrete-substructure claim is made. Clustering / Dense–Dilute and PySR symbolic distillation were removed from the paper because they did not add to this claim. Their scripts and outputs remain in the git-ignored `archive/` for provenance. Limits: simulation-only Pythia 8, binary task, narrow pT window, exploratory p-values, collapse depends on joint margin training.
+The embedding is continuously ordered by prototype distance; no discrete-substructure claim is made. Clustering / Dense–Dilute and PySR symbolic distillation were removed from this report because they did not add to this claim. Their scripts and outputs remain in the git-ignored `archive/` for provenance. Limits: simulation-only Pythia 8, binary task, narrow pT window, exploratory p-values, collapse depends on joint margin training.
 
 ## Reproduce
 
