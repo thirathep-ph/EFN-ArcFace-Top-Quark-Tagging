@@ -6,8 +6,6 @@ This GitHub research report documents an IRC-safe Energy Flow Network (59,072 pa
 
 This is a GitHub research report, not submitted for journal publication. Please cite the GitHub repository if you use this work.
 
-An IRC-safe Energy Flow Network (59,072 parameters) with an ArcFace head learns one prototype per class (Top vs QCD) on the unit hypersphere S^63. The decision rule is exactly nearest prototype, so `arccos` distance to the chosen prototype is an interpretable coordinate. Physics observables and DGLAP exponents vary continuously along it; joint margin training collapses the embedding to an effectively 2-D manifold.
-
 ![Architecture](figures/architecture_schematic.png)
 
 ## 1. Method
