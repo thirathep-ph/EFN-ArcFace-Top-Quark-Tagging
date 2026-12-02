@@ -2,240 +2,83 @@
 
 ## Abstract
 
-Top-quark vs QCD jet classification with a geometrically readable decision rule: an IRC-safe Energy Flow Network backbone (59,072 params) plus an ArcFace head that learns one prototype per class, so classifying = nearest class-prototype on the unit hypersphere S⁶³. Tested on 404k jets: **91.84% accuracy [91.76, 91.92], AUC 0.974, 124× rejection**. Diagnostic partition structure (4 groups: Dense/Dilute × Top/QCD) was a secondary finding en route — uncovered by unsupervised clustering on the manifold, all 4 validated against QCD predictions using bounded DGLAP fits (splitting functions, angular scaling, Lund topology). A feature-based random forest still leads (92.37%) — stated openly, not hidden.
-
-<details>
-<summary>Pipeline figure</summary>
+An IRC-safe Energy Flow Network (59,072 parameters) with an ArcFace head learns one prototype per class (Top vs QCD) on the unit hypersphere S^63. The decision rule is exactly nearest prototype, so `arccos` distance to the chosen prototype is an interpretable coordinate. Physics observables and DGLAP exponents vary continuously along it; joint margin training collapses the embedding to an effectively 2-D manifold.
 
 ![Architecture](figures/architecture_schematic.png)
-EFN ([2→128→128→128] Φ, energy-weighted sum pool, [128→128→64] ρ) → L2-normalized 64-D embedding on S⁶³ → ArcFace prototypes (m=0.5, s=16, seed 42). Trained on 1.2M jets.
 
-</details>
+## 1. Method
 
-## 1. Methodology (paper §2)
+Constituents → angular coordinates (Δη, Δφ, z) → per-particle Φ MLP → energy-weighted sum → ρ MLP → 64-D embedding, L²-normalised to S^63. ArcFace head: s=16, m=0.5, seed 42. Training: 1.2M jets; test: 404k (Top Tagging Reference Dataset). Baselines: EFN+Linear, EFN+CosLinear (3 seeds each).
 
-Jets → centered (Δη, Δφ) + energy weights → EFN → 64-D embedding → nearest of 2 learned class prototypes (primary goal). Subclass structure found en route by spectral clustering per predicted class (eigengap picks k=2).
+## 2. Classification performance (404k test)
 
-<details>
-<summary>Method figures</summary>
-
-![Class QCD](figures/deta_dphi_class_qcd_rep.png)
-Representative QCD energy-flow map (single deposit).
-
-![Class Top](figures/deta_dphi_class_top_rep.png)
-Representative Top energy-flow map (3 deposits: b + W→qq̄).
-
-</details>
-
-## 2. Classification performance (paper §3.1)
-
-**Takeaway:** competitive with plain EFN baselines; RF on hand-crafted features leads — the contribution is the readable representation, not accuracy.
-
-<details>
-<summary>Table + figures</summary>
-
-| Model | Accuracy (404k test) | ROC AUC | Rejection@50%TPR |
-|:------|:--------------------:|:-------:|:----------------:|
-| EFN + ArcFace (s=16, m=0.5) | **91.84% [91.76, 91.92]** | 0.974 | **124×** |
+| Model | Accuracy | ROC AUC | Rejection@50%TPR |
+|:------|:--------:|:-------:|:----------------:|
+| EFN + ArcFace | **91.84% [91.76, 91.92]** | 0.974 | **124×** |
 | EFN + Linear (3-seed mean) | 91.94% ±0.01 | 0.974 | 122× |
 | EFN + CosLinear (3-seed mean) | 92.00% ±0.03 | 0.975 | 132× |
-| RF (10 substructure features) | 92.37% | 0.977 | 150× |
-
-Scale check (3 seeds): s=22 → 91.81% mean (91.82/91.80/91.82) vs s=16 91.84% — within noise; s=16 kept for stability. McNemar ArcFace-vs-CosLinear: χ²=32.3, p=1.3e-8 (same test set, so the gap is model, not data luck).
+| Random forest (10 observables) | 92.37% | 0.977 | 150× |
 
 ![ROC](figures/final_roc_curves.png)
-ROC curves: EFN+ArcFace AUC 0.974; RF leads at 92.37% accuracy.
-
 ![Rejection](figures/final_rejection_rates.png)
-Rejection at 50% signal efficiency: ArcFace 124×, RF 150×, symbolic c=6 distillate 33×.
 
-![POC](figures/poc_combined.png)
-Proof-of-concept: score calibration and injection-scan stability.
+The random forest is slightly more accurate; the contribution is the readable prototype rule, not SOTA.
 
-![Mass vs score](figures/mass_vs_score_scatter.png)
-Model score vs jet mass — gradual transition, not a sharp mass cutoff; misclassified events sit in the mass-overlap region (physical ambiguity, not just model error).
+## 3. Model-view distance coordinate
 
-</details>
+All 404k test events are binned by `arccos` distance to the prototype the **model chose**, within each predicted class arm, 10 equal-frequency bins (correct and incorrect events alike). This replaces the earlier ground-truth-conditioned binning.
 
-## 3. Secondary finding: diagnostic partition structure & physics check (paper §3.2)
+**Physics evolution (Top arm):** τ32 rises 0.374 → 0.701 (ρ=+1.00), mass peaks at 184.6 GeV in bin 7 (ρ=+0.78).
+**QCD arm:** mass rises 57 → 166 GeV (ρ=+0.88), multiplicity ρ=+0.96.
+Purity of the predicted class falls to 0.615 (Top) / 0.606 (QCD) in the outermost bin.
 
-**Takeaway:** secondary finding en route — 4 diagnostic partitions found, all 4 validated against QCD with bounded DGLAP fits. Predicted-vs-truth partitions agree (ARI 0.79). Top-Dense exponent physical under bounded fit (α=−0.41).
-
-<details>
-<summary>Table + figures</summary>
-
-| Subclass | Mass | τ32 | Reading |
-|:---------|:----:|:---:|:--------|
-| QCD-Dense | ~62 GeV | — | ordinary single-prong |
-| QCD-Dilute | ~134 GeV | — | hard gluon mimicking top (holds 99% of false negatives) |
-| Top-Dilute | ~181 GeV | ~0.63 | boundary mixture (absorbs 93% of false positives) |
-| Top-Dense | ~174 GeV | ~0.46 | diffuse tail, bounded fit physical (α=−0.41) |
-
-Bounded DGLAP power-law fits A·z^α(1−z)^β (α∈[−2,0]): QCD-Dense α=−0.453, QCD-Dilute −0.511, Top-Dilute −0.424, Top-Dense −0.413 (ordering matches soft-gluon hierarchy; quark jets share the same 1/zg tail modulo color factor). Without bound, Top-Dense α≃+1.1 (non-physical). Angular: partition means follow θg ≈ 2m/pT (narrow-pT readout, stated limitation). One mass-matched bin keeps the Dense–Dilute gap (suggestive, not fully clean).
-
-**Cluster-depth checks:** Leiden clustering (k-NN graph k=30, γ∈[0.1,10]) finds 27–164 communities per class — no resolution yields k=2, confirming the manifold lacks discrete sub-clusters. Recursive spectral clustering (eigengap heuristic) yields k=2 at all recursive depths (max depth 6) — a binary tree on a continuous manifold, not discrete clusters. Dense/Dilute is a diagnostic partition cut along a continuum, not a discovery of discrete substructure.
-
-![Eigengap](figures/eigengap_spectrum.png)
-Eigenvalue spectra + eigengaps: largest gap at k=2 for both QCD and Top partitions.
-
-![Dendrogram](figures/hc_dendrogram.png)
-Ward hierarchical clustering dendrogram supporting the 2-way split.
-
-![Composition](figures/subclass_composition_heatmap.png)
-Subclass composition across prediction categories (TP/FP/FN/TN).
-
-![Subclass physics](figures/subclass_physics_distributions.png)
-Mass / τ32 / zg distributions per diagnostic partition: the four groups separate physically.
-
-![DGLAP fits](figures/dglap_fit.png)
-Power-law fits: QCD-Dense α=−1.242, QCD-Dilute −1.022, Top-Dilute −0.493, Top-Dense +1.105 (excluded).
-
-![Angular](figures/angular_collimation.png)
-Subclass means follow θg ≈ 2m/pT scaling (narrow pT window: readout of mass, stated as limitation).
+**Classifier metrics on the same bins:** accuracy 1.000 → 0.610, precision 1.000 → 0.623, recall 0.877 → 0.668, F1 0.934 → 0.645, ROC AUC 0.957 → 0.642, PR AUC 0.878 → 0.646. Full table, bootstrap CIs and confusion counts: `experiments/robustness_s16_m05/ds_metrics_by_bin.json`.
 
 ![Lund TP](figures/lund_status_tp.png)
-True-Top Lund plane: clear 3-prong structure.
-
-![Lund TN](figures/lund_status_tn.png)
-True-QCD Lund plane: single-prong radiation pattern.
-
-![Lund FP](figures/lund_status_fp.png)
-False positives: top-like QCD (high-mass tail).
-
 ![Lund FN](figures/lund_status_fn.png)
-False negatives: QCD-like tops in the overlap region.
 
-![Lund QCD-Dense](figures/lund_subclass_qcd_dense.png)
-QCD-Dense Lund plane.
+## 4. Geometry and controls
 
-![Lund QCD-Dilute TN](figures/lund_subclass_qcd_dilute_tn.png)
-QCD-Dilute (true-negative slice) Lund plane.
-
-![Lund QCD-Dilute FP](figures/lund_subclass_qcd_dilute_fp.png)
-QCD-Dilute (false-positive slice) Lund plane.
-
-![Lund Top-Dilute TP](figures/lund_subclass_top_dilute_tp.png)
-Top-Dilute (true-positive slice) Lund plane.
-
-![Lund Top-Dilute FN](figures/lund_subclass_top_dilute_fn.png)
-Top-Dilute (false-negative slice) Lund plane.
-
-![Lund Top-Dense](figures/lund_subclass_top_dense.png)
-Top-Dense Lund plane (diffuse tail, excluded from physics reading).
-
-![QCD-Dense avg](figures/deta_dphi_subclass_qcd_dense_avg.png)
-QCD-Dense average energy-flow map.
-
-![QCD-Dense rep](figures/deta_dphi_subclass_qcd_dense_rep.png)
-QCD-Dense representative map.
-
-![QCD-Dilute avg](figures/deta_dphi_subclass_qcd_dilute_avg.png)
-QCD-Dilute average map.
-
-![QCD-Dilute rep](figures/deta_dphi_subclass_qcd_dilute_rep.png)
-QCD-Dilute representative map.
-
-![Top-Dilute avg](figures/deta_dphi_subclass_top_dilute_avg.png)
-Top-Dilute average map.
-
-![Top-Dilute rep](figures/deta_dphi_subclass_top_dilute_rep.png)
-Top-Dilute representative map.
-
-![Top-Dense avg](figures/deta_dphi_subclass_top_dense_avg.png)
-Top-Dense average map.
-
-![Top-Dense rep](figures/deta_dphi_subclass_top_dense_rep.png)
-Top-Dense representative map.
-
-</details>
-
-## 4. Geometry & supporting evidence (paper §3.3)
-
-**Takeaway:** embeddings collapse to 2-D (TwoNN 2.21, PCA 83.6+16.4); prototypes 43.6° apart; hypersphere alone (CosLinear) keeps balanced partitions, margin m=0.5 resolves Top Dilute vs Dense. Null controls (noise, untrained) also give k*=2 — so k*=2 alone proves nothing; the physics case rests on §3. Leiden clustering (k-NN graph, γ∈[0.1,10]) finds 27–164 communities with no γ yielding k=2 — confirming the manifold is continuous and the Dense/Dilute cut is a diagnostic partition, not discrete sub-clusters.
-
-<details>
-<summary>Figures</summary>
-
-![Hypersphere](figures/hypersphere_3d.png)
-Embeddings collapse onto a 2-D disk spanned by the two prototypes.
-
-![PCA](figures/pca_scatter_3way.png)
-PCA scatter: PC1 83.6% + PC2 16.4% ≈ 100% (2-D collapse).
-
-![Embedding geometry](figures/embedding_geometry_3way.png)
-Embedding geometry across ArcFace / CosLinear / Linear heads.
-
-![Head geometry](figures/head_geometry_3way.png)
-Head comparison: hypersphere alone (CosLinear) keeps balanced partitions; margin m=0.5 specifically resolves Top Dilute vs Dense.
+Two PCA components carry 83.7% + 16.3% of the variance (≈100% together); TwoNN 2.21, participation ratio 1.38; prototypes 43.6° apart. Off-plane residual relative to the 2-D manifold is ≈0.0013 (unit sphere).
 
 ![Dimensionality](figures/dimensionality_3way.png)
-TwoNN + participation ratio per head: ArcFace TwoNN 2.21 vs 4.98/5.19 controls.
+![PCA scatter](figures/pca_scatter_3way.png)
 
-</details>
+The 2-D collapse needs the margin gradient to reach the backbone:
 
-## 5. Symbolic distillation (paper §3.4)
+| Setup | Accuracy | 2-PC variance |
+|:------|:--------:|:-------------:|
+| EFN + ArcFace, joint | 0.9184 | 1.000 |
+| Frozen EFN-CE + head | 0.9182 | 0.9005 |
+| Frozen JetClass-ParT + head | 0.8664 | 0.8337 |
+| CE → ArcFace fine-tune (lr 1e-4) | 0.8755 | 0.9642 |
+| CE → ArcFace fine-tune (lr 1e-3) | 0.5158 | — |
 
-**Takeaway:** PySR recovers `tanh(m/pT) − 0.348·τ32` — the model rediscovers mass+3-prongness from raw inputs. Leading-physics distillate only (rejection 33× vs 124×), not a replacement.
+## 5. Physics checks and robustness
 
-<details>
-<summary>Figure</summary>
+DGLAP exponent α of bounded z_g fits follows the prototype-distance coordinate (QCD ≈0 → −1.8 → 0; Top ≈0 → −0.6). Angular collimation tracks θg ≈ 2M/pT. Injection scan shows fixed prototypes (margins +0.416 / −0.516 across signal fractions); mass-window AUC shows the model uses substructure beyond mass. Robustness: rescaling/rotation 91.84% at all tested values, 20% constituent dropout 89.0%, FGSM/PGD drops ≤0.74%, conformal coverage 90.1% at 90% target.
 
-![Pareto](figures/pareto_front_sr.png)
-Pareto front: compact c=6 form (leading-physics distillate, not a replacement — rejection 33× vs 124× full model).
+![Angular](figures/angular_collimation.png)
+![Injection scan](figures/poc_combined.png)
+![Mass vs score](figures/mass_vs_score_scatter.png)
 
-</details>
+## 6. Out-of-distribution (JetNet30, hypothesis-generating)
 
-**Selected equation (c=6):** `tanh(m/pT) − 0.348·τ32` — 89.44% accuracy, AUC 0.950, rejection 33× at 50% signal efficiency.
-
-**Pareto-optimal limit (c=21):** nested form with 3 variables — 90.07% accuracy, AUC 0.964, rejection 74×.
-
-**Ablation:** dropping τ32 leaves `tanh(m/pT)` (88.2%, AUC 0.906); τ32 alone is anti-correlated (AUC 0.147); the sign flip is meaningful only alongside a mass-scale variable. τ32 is worth +1.2 pp over the collimation-only baseline.
-
-**Caveats:** (i) symbolic taggers weaker at high purity (rejection 33–74 vs 124); they distill leading physics, not replace the tagger. (ii) refined constants of c=21 form not individually identifiable (tanh-saturation collinearity). (iii) narrow pT window — m/pT and m mildly independent. (iv) search non-deterministic; compact form recurs across runs with k = 0.34–0.35.
-
-## 6. Discussion (paper §4)
-
-- **What the class prototypes learned (primary):** high-mass/low-τ32 (Top) vs low-mass/high-τ32 (QCD) — checked, not assumed.
-- **Why the hypersphere matters:** 3-head comparison isolates it — CosLinear keeps balanced partitions without any margin; Linear collapses.
-- **Limitations (stated openly):** simulation-only (Pythia 8), binary task, no detector effects, Top-Dense excluded, single-seed label-shuffle residual, QCD mass-confounding stated, narrow pT window, OOD scan is hypothesis-generating only.
-- **Future work:** cross-generator check, multi-seed shuffle, full mass-matched table, multi-class.
-
-## 7. Conclusion (paper §5)
-
-A 59k-parameter tagger whose binary rule is nearest-class-prototype on S⁶³ (primary contribution) reaches 91.84% with a 2-D, QCD-checked latent geometry; diagnostic partition structure is a secondary finding en route: 4 found, all 4 validated with bounded DGLAP fits, controls run, limits stated. The RF still wins on accuracy — and says so in the abstract.
-
-## Appendix A — dataset EDA
-
-<details>
-<summary>Figures</summary>
-
-![EDA overview](figures/eda_figA1_dataset_overview.png)
-Dataset overview: class balance, kinematics ranges.
-
-![EDA kinematics](figures/eda_figA2_kinematics.png)
-Kinematic distributions (pT, mass, multiplicity).
-
-![EDA substructure](figures/eda_figA3_substructure.png)
-Substructure observables (τ21, τ32, zg, θg, nSD).
-
-![EDA correlation](figures/eda_figA4_correlation.png)
-Observable correlation matrix (mass confounding visible here first).
-
-</details>
-
-## Appendix B — out-of-distribution (JetNet30, hypothesis-generating)
-
-<details>
-<summary>Figure</summary>
+W/Z bosons fall near the QCD prototype; JetNet tops land near neither prototype (cos ≈ −0.26 / −0.68), an honest low-confidence response.
 
 ![OOD](figures/poc_ood_similarity.png)
-Cosine similarity to prototypes per JetNet class: W/Z near QCD prototype; JetNet top maps to neither (30 vs ≤200 constituents shift — expected, honest low confidence).
 
-</details>
+## 7. Discussion
+
+The embedding is continuously ordered by prototype distance; no discrete-substructure claim is made. Clustering / Dense–Dilute and PySR symbolic distillation were removed from the paper because they did not add to this claim. Their scripts and outputs remain in the git-ignored `archive/` for provenance. Limits: simulation-only Pythia 8, binary task, narrow pT window, exploratory p-values, collapse depends on joint margin training.
 
 ## Reproduce
 
 ```bash
-pip install -e . && python scripts/download_data.py   # 3.4 GB dataset
-python scripts/train_arcface.py --scale 16 --seed 42  # 50 epochs
+python scripts/download_data.py
+pip install -e .
+python scripts/train_arcface.py --scale 16 --seed 42 --quick
+.\.venv\Scripts\python.exe scripts/analysis/verify_ssot.py   # 123/123 numbers
 ```
+
+Paper gate: `D:\research\ArcEFN-paper\.venv\Scripts\python.exe scripts/paper_checks/run_all.py`.
