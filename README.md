@@ -74,18 +74,6 @@ python scripts/train_arcface.py --scale 16 --seed 42 --quick   # sanity run
 
 Layout: `arcefn/` (models, data, utils), `scripts/` (training, evaluation, `analysis/`, `figures/`), `experiments/*.json` (tracked results backing the paper), `configs/`, `data/` (gitignored), `archive/` (gitignored scratch: removed PySR/clustering diagnostics), `docs/` (overview figure + results gallery). Live producers stay in `scripts/`; `archive/` is intentionally unversioned.
 
-## Citation
-
-```bibtex
-@misc{phiankham2026efnarcface,
-  author = {Thirathep N. Phiankham},
-  title = {EFN--ArcFace Top Quark Tagging and Jet Substructure via Hyperspherical Prototypes},
-  year = {2026},
-  howpublished = {\url{https://github.com/thirathep-ph/EFN-ArcFace-Top-Quark-Tagging}},
-  note = {GitHub research project}
-}
-```
-
 ## License
 
 MIT
