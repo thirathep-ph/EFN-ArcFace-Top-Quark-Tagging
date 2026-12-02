@@ -1,6 +1,10 @@
-# EFN–ArcFace Top Tagging — Results
+# EFN–ArcFace Top Tagging — Research Report
 
 ## Abstract
+
+This GitHub research report documents an IRC-safe Energy Flow Network (59,072 parameters) with an ArcFace head that learns one prototype per class (Top vs QCD) on the unit hypersphere S^63. The decision rule is exactly nearest prototype, so `arccos` distance to the chosen prototype is an interpretable coordinate. Physics observables and DGLAP exponents vary continuously along it; joint margin training collapses the embedding to an effectively 2-D manifold.
+
+This is a GitHub research report, not submitted for journal publication. Please cite the GitHub repository if you use this work.
 
 An IRC-safe Energy Flow Network (59,072 parameters) with an ArcFace head learns one prototype per class (Top vs QCD) on the unit hypersphere S^63. The decision rule is exactly nearest prototype, so `arccos` distance to the chosen prototype is an interpretable coordinate. Physics observables and DGLAP exponents vary continuously along it; joint margin training collapses the embedding to an effectively 2-D manifold.
 
@@ -81,4 +85,4 @@ python scripts/train_arcface.py --scale 16 --seed 42 --quick
 .\.venv\Scripts\python.exe scripts/analysis/verify_ssot.py   # 123/123 numbers
 ```
 
-Paper gate: `D:\research\ArcEFN-paper\.venv\Scripts\python.exe scripts/paper_checks/run_all.py`.
+All numbers are traceable to `experiments/ssot_paper_numbers.json`; run `.\.venv\Scripts\python.exe scripts/analysis/verify_ssot.py` to verify.

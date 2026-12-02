@@ -1,4 +1,4 @@
-# EFN–ArcFace Top Quark Tagging and Jet Substructure via Hyperspherical Prototypes
+# EFN–ArcFace Top Quark Tagging — GitHub Research Report
 
 [![CI](https://github.com/thirathep-ph/EFN-ArcFace-Top-Quark-Tagging/actions/workflows/ci.yml/badge.svg)](https://github.com/thirathep-ph/EFN-ArcFace-Top-Quark-Tagging/actions/workflows/ci.yml)
 [![Python 3.10–3.12](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)](https://www.python.org)
@@ -6,7 +6,21 @@
 
 ![Architecture](docs/figures/architecture_schematic.png)
 
-**[🖼️ Results Gallery — experiment figures with one-line captions](docs/RESULTS.md)**
+**[🖼️ Results Gallery — experiment figures with captions](docs/RESULTS.md)**
+
+## Citation
+
+If you use this work, please cite the GitHub repository:
+
+```bibtex
+@misc{phiankham2026efnarcface,
+  author       = {Thirathep N. Phiankham},
+  title        = {EFN–ArcFace Top Quark Tagging and Jet Substructure via Hyperspherical Prototypes},
+  year         = {2026},
+  howpublished = {\url{https://github.com/thirathep-ph/EFN-ArcFace-Top-Quark-Tagging}},
+  note         = {GitHub research report, not submitted for journal publication}
+}
+```
 
 ## Intro
 
