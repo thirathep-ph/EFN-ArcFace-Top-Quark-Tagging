@@ -1313,6 +1313,114 @@
       "tol": 0.0005,
       "expect": 0.731382,
       "paper_text": null
+    },
+    {
+      "name": "causal_sweep_gamma_deg",
+      "artifact": "experiments/robustness_s16_m05/causal_test_explore.json",
+      "pointer": "gamma_deg",
+      "scale": 1,
+      "tol": 0.005,
+      "expect": 43.610482,
+      "paper_text": null
+    },
+    {
+      "name": "causal_sweep_base_acc",
+      "artifact": "experiments/robustness_s16_m05/causal_test_explore.json",
+      "pointer": "baseline.acc",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.918403,
+      "paper_text": null
+    },
+    {
+      "name": "causal_sweep_acc_minus90",
+      "artifact": "experiments/robustness_s16_m05/causal_test_explore.json",
+      "pointer": "sweep.0.acc",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.301312,
+      "paper_text": null
+    },
+    {
+      "name": "causal_sweep_rho_mass_minus90",
+      "artifact": "experiments/robustness_s16_m05/causal_test_explore.json",
+      "pointer": "sweep.0.rho_mass",
+      "scale": 1,
+      "tol": 0.0015,
+      "expect": 0.939394,
+      "paper_text": null
+    },
+    {
+      "name": "causal_sweep_rho_tau32_minus90",
+      "artifact": "experiments/robustness_s16_m05/causal_test_explore.json",
+      "pointer": "sweep.0.rho_tau32",
+      "scale": 1,
+      "tol": 0.0015,
+      "expect": -0.866667,
+      "paper_text": null
+    },
+    {
+      "name": "causal_sweep_acc_plus90",
+      "artifact": "experiments/robustness_s16_m05/causal_test_explore.json",
+      "pointer": "sweep.10.acc",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.832535,
+      "paper_text": null
+    },
+    {
+      "name": "causal_sweep_rho_mass_plus90",
+      "artifact": "experiments/robustness_s16_m05/causal_test_explore.json",
+      "pointer": "sweep.10.rho_mass",
+      "scale": 1,
+      "tol": 0.0015,
+      "expect": -0.115152,
+      "paper_text": null
+    },
+    {
+      "name": "causal_sweep_rho_tau32_plus90",
+      "artifact": "experiments/robustness_s16_m05/causal_test_explore.json",
+      "pointer": "sweep.10.rho_tau32",
+      "scale": 1,
+      "tol": 0.0015,
+      "expect": 1.0,
+      "paper_text": null
+    },
+    {
+      "name": "causal_null2_n_matched",
+      "artifact": "experiments/robustness_s16_m05/causal_null_2param.json",
+      "pointer": "n_matched",
+      "scale": 1,
+      "tol": 0.5,
+      "expect": 372.0,
+      "paper_text": null
+    },
+    {
+      "name": "causal_null2_p_acc",
+      "artifact": "experiments/robustness_s16_m05/causal_null_2param.json",
+      "pointer": "p_acc",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.077957,
+      "paper_text": null
+    },
+    {
+      "name": "causal_null2_p_abs_rt",
+      "artifact": "experiments/robustness_s16_m05/causal_null_2param.json",
+      "pointer": "p_abs_rt",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.454301,
+      "paper_text": null
+    },
+    {
+      "name": "causal_null2_p_sel",
+      "artifact": "experiments/robustness_s16_m05/causal_null_2param.json",
+      "pointer": "p_sel",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.422043,
+      "paper_text": null
     }
   ]
 }

@@ -1,0 +1,34 @@
+{
+  "protocol": "2-parameter fair null: gamma fixed at learned 43.61 deg, orientation of (w_q,w_t) sampled freely in R^64, accept if |fracTop - 0.5221| <= 0.01. n_target=4000.",
+  "learned": {
+    "acc": 0.9184034653465346,
+    "frac_top": 0.5220668316831684,
+    "gamma_deg": 43.61048235310326,
+    "abs_rt": 0.9999999999999999,
+    "abs_rm": 0.7818181818181817,
+    "sel": 0.21818181818181814
+  },
+  "attempts": 20000,
+  "n_matched": 372,
+  "identifiable": true,
+  "null": {
+    "acc_mean": 0.5400249188225273,
+    "acc_max": 0.9185049504950495,
+    "acc_min": 0.08706683168316831,
+    "frac_top_mean": 0.5222178417438517,
+    "frac_top_max": 0.5320049504950495,
+    "frac_top_min": 0.5120767326732674,
+    "abs_rt_mean": 0.7534050179211469,
+    "abs_rt_max": 0.9999999999999999,
+    "abs_rt_min": 0.006060606060606061,
+    "abs_rm_mean": 0.772238514173998,
+    "abs_rm_max": 0.9999999999999999,
+    "abs_rm_min": 0.05454545454545454,
+    "sel_mean": -0.018833496252851106,
+    "sel_max": 0.9333333333333332,
+    "sel_min": -0.8727272727272727
+  },
+  "p_acc": 0.07795698924731183,
+  "p_abs_rt": 0.4543010752688172,
+  "p_sel": 0.4220430107526882
+}

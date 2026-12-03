@@ -365,6 +365,49 @@ ENTRIES = [
      "scores.massonly.risk.cov50.error_rate", 1, 0.0005, None),
     ("rc_capture_distance", "experiments/robustness_s16_m05/risk_coverage.json",
      "scores.distance.err_capture_lowconf20", 1, 0.0005, None),
+    # --- prototype-swap / angular-sweep causality test ----------------------
+    # Rotating the Top prototype in the (w_QCD, w_Top) plane at fixed gamma:
+    # accuracy is maximal at the learned orientation (dphi=0) and the mass
+    # ordering flips sign between the two extremes.
+    ("causal_sweep_gamma_deg",
+     "experiments/robustness_s16_m05/causal_test_explore.json",
+     "gamma_deg", 1, 0.005, None),
+    ("causal_sweep_base_acc",
+     "experiments/robustness_s16_m05/causal_test_explore.json",
+     "baseline.acc", 1, 0.0005, None),
+    ("causal_sweep_acc_minus90",
+     "experiments/robustness_s16_m05/causal_test_explore.json",
+     "sweep.0.acc", 1, 0.0005, None),
+    ("causal_sweep_rho_mass_minus90",
+     "experiments/robustness_s16_m05/causal_test_explore.json",
+     "sweep.0.rho_mass", 1, 0.0015, None),
+    ("causal_sweep_rho_tau32_minus90",
+     "experiments/robustness_s16_m05/causal_test_explore.json",
+     "sweep.0.rho_tau32", 1, 0.0015, None),
+    ("causal_sweep_acc_plus90",
+     "experiments/robustness_s16_m05/causal_test_explore.json",
+     "sweep.10.acc", 1, 0.0005, None),
+    ("causal_sweep_rho_mass_plus90",
+     "experiments/robustness_s16_m05/causal_test_explore.json",
+     "sweep.10.rho_mass", 1, 0.0015, None),
+    ("causal_sweep_rho_tau32_plus90",
+     "experiments/robustness_s16_m05/causal_test_explore.json",
+     "sweep.10.rho_tau32", 1, 0.0015, None),
+    # --- 2-parameter fair null: RECORDS THE FALSIFICATION --------------------
+    # Matched fracTop makes accuracy and selectivity non-significant. These
+    # entries exist so the retracted claim cannot be reintroduced silently.
+    ("causal_null2_n_matched",
+     "experiments/robustness_s16_m05/causal_null_2param.json",
+     "n_matched", 1, 0.5, None),
+    ("causal_null2_p_acc",
+     "experiments/robustness_s16_m05/causal_null_2param.json",
+     "p_acc", 1, 0.0005, None),
+    ("causal_null2_p_abs_rt",
+     "experiments/robustness_s16_m05/causal_null_2param.json",
+     "p_abs_rt", 1, 0.0005, None),
+    ("causal_null2_p_sel",
+     "experiments/robustness_s16_m05/causal_null_2param.json",
+     "p_sel", 1, 0.0005, None),
 ]
 
 
