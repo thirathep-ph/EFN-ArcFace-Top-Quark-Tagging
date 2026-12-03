@@ -408,6 +408,18 @@ ENTRIES = [
     ("causal_null2_p_sel",
      "experiments/robustness_s16_m05/causal_null_2param.json",
      "p_sel", 1, 0.0005, None),
+    # --- gamma stability across ArcFace seeds ---------------------------------
+    # Supports 'the axis held fixed by the sweep is a data property, not one run'.
+    ("gamma_seed_mean_deg", "experiments/robustness_s16_m05/gamma_seed_sweep.json",
+     "mean_deg", 1, 0.005, None),
+    ("gamma_seed_std_deg", "experiments/robustness_s16_m05/gamma_seed_sweep.json",
+     "std_deg", 1, 0.005, None),
+    ("gamma_seed_min_deg", "experiments/robustness_s16_m05/gamma_seed_sweep.json",
+     "min_deg", 1, 0.005, None),
+    ("gamma_seed_max_deg", "experiments/robustness_s16_m05/gamma_seed_sweep.json",
+     "max_deg", 1, 0.005, None),
+    ("gamma_seed_n", "experiments/robustness_s16_m05/gamma_seed_sweep.json",
+     "n_seeds", 1, 0.5, None),
 ]
 
 

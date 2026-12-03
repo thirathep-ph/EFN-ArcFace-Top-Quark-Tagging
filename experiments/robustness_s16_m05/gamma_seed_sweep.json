@@ -1,0 +1,15 @@
+{
+  "protocol": "angle between the two learned ArcFace class centers per seed; checkpoint class_centers only, no embeddings needed",
+  "gamma_deg": {
+    "42": 43.61048235310326,
+    "7": 43.40073312735576,
+    "67": 43.57457199129917,
+    "123": 43.2666976468184,
+    "404": 43.40110419986449
+  },
+  "mean_deg": 43.45071786368821,
+  "std_deg": 0.14114528572128554,
+  "min_deg": 43.2666976468184,
+  "max_deg": 43.61048235310326,
+  "n_seeds": 5
+}

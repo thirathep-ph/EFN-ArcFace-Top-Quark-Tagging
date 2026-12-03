@@ -1421,6 +1421,51 @@
       "tol": 0.0005,
       "expect": 0.422043,
       "paper_text": null
+    },
+    {
+      "name": "gamma_seed_mean_deg",
+      "artifact": "experiments/robustness_s16_m05/gamma_seed_sweep.json",
+      "pointer": "mean_deg",
+      "scale": 1,
+      "tol": 0.005,
+      "expect": 43.450718,
+      "paper_text": null
+    },
+    {
+      "name": "gamma_seed_std_deg",
+      "artifact": "experiments/robustness_s16_m05/gamma_seed_sweep.json",
+      "pointer": "std_deg",
+      "scale": 1,
+      "tol": 0.005,
+      "expect": 0.141145,
+      "paper_text": null
+    },
+    {
+      "name": "gamma_seed_min_deg",
+      "artifact": "experiments/robustness_s16_m05/gamma_seed_sweep.json",
+      "pointer": "min_deg",
+      "scale": 1,
+      "tol": 0.005,
+      "expect": 43.266698,
+      "paper_text": null
+    },
+    {
+      "name": "gamma_seed_max_deg",
+      "artifact": "experiments/robustness_s16_m05/gamma_seed_sweep.json",
+      "pointer": "max_deg",
+      "scale": 1,
+      "tol": 0.005,
+      "expect": 43.610482,
+      "paper_text": null
+    },
+    {
+      "name": "gamma_seed_n",
+      "artifact": "experiments/robustness_s16_m05/gamma_seed_sweep.json",
+      "pointer": "n_seeds",
+      "scale": 1,
+      "tol": 0.5,
+      "expect": 5.0,
+      "paper_text": null
     }
   ]
 }
