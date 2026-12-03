@@ -1,0 +1,6 @@
+{
+  "accuracy": 0.8664,
+  "pca_cum2": 0.8337,
+  "source_log": "../ParT-latent-geometry/outputs/part_arcface_full.log",
+  "n_test": 404000
+}

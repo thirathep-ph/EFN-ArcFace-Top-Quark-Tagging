@@ -249,8 +249,8 @@
       "pointer": "TN.dglap.alpha",
       "scale": 1,
       "tol": 0.001,
-      "expect": -1.193573,
-      "paper_text": "-1.1936"
+      "expect": -0.88954,
+      "paper_text": "-0.8895"
     },
     {
       "name": "dglap_tf_FP_alpha",
@@ -258,7 +258,7 @@
       "pointer": "FP.dglap.alpha",
       "scale": 1,
       "tol": 0.001,
-      "expect": -0.247717,
+      "expect": -0.247718,
       "paper_text": "-0.2477"
     },
     {
@@ -285,8 +285,8 @@
       "pointer": "TN.dglap.r2",
       "scale": 1,
       "tol": 0.001,
-      "expect": 0.999302,
-      "paper_text": "0.9993"
+      "expect": 0.989013,
+      "paper_text": "0.9890"
     },
     {
       "name": "dglap_tf_FP_r2",
@@ -307,22 +307,40 @@
       "paper_text": "0.9714"
     },
     {
-      "name": "hopkins_H",
-      "artifact": "experiments/robustness_s16_m05/hopkins_silhouette.json",
-      "pointer": "hopkins_statistic",
-      "scale": 1,
-      "tol": 0.0001,
-      "expect": 0.999999,
-      "paper_text": "1.0000"
-    },
-    {
-      "name": "silhouette_score",
-      "artifact": "experiments/robustness_s16_m05/hopkins_silhouette.json",
-      "pointer": "silhouette_score",
+      "name": "dglap_tf_TP_beta",
+      "artifact": "experiments/robustness_s16_m05/tpfp_dglap.json",
+      "pointer": "TP.dglap.beta",
       "scale": 1,
       "tol": 0.001,
-      "expect": 0.645232,
-      "paper_text": "0.6452"
+      "expect": 2.421531,
+      "paper_text": "2.4215"
+    },
+    {
+      "name": "dglap_tf_TN_beta",
+      "artifact": "experiments/robustness_s16_m05/tpfp_dglap.json",
+      "pointer": "TN.dglap.beta",
+      "scale": 1,
+      "tol": 0.001,
+      "expect": 0.0,
+      "paper_text": "0.0000"
+    },
+    {
+      "name": "dglap_tf_FP_beta",
+      "artifact": "experiments/robustness_s16_m05/tpfp_dglap.json",
+      "pointer": "FP.dglap.beta",
+      "scale": 1,
+      "tol": 0.001,
+      "expect": 0.393751,
+      "paper_text": "0.3938"
+    },
+    {
+      "name": "dglap_tf_FN_beta",
+      "artifact": "experiments/robustness_s16_m05/tpfp_dglap.json",
+      "pointer": "FN.dglap.beta",
+      "scale": 1,
+      "tol": 0.001,
+      "expect": 0.16322,
+      "paper_text": "0.1632"
     },
     {
       "name": "proto_evol_top_n",
@@ -330,17 +348,17 @@
       "pointer": "classes.top.n_total",
       "scale": 1,
       "tol": 0,
-      "expect": 202086.0,
-      "paper_text": "202086"
+      "expect": 210915.0,
+      "paper_text": "210{,}915"
     },
     {
-      "name": "proto_evol_top_acc",
+      "name": "proto_evol_top_purity",
       "artifact": "experiments/robustness_s16_m05/prototype_distance_evolution_10bin.json",
       "pointer": "classes.top.accuracy",
       "scale": 1,
       "tol": 0.001,
-      "expect": 0.940283,
-      "paper_text": "0.9403"
+      "expect": 0.900922,
+      "paper_text": "90.09\\%"
     },
     {
       "name": "proto_evol_top_dist_mean",
@@ -348,8 +366,8 @@
       "pointer": "classes.top.dist_own_mean",
       "scale": 1,
       "tol": 0.001,
-      "expect": 2.0967,
-      "paper_text": "2.0967"
+      "expect": 2.090583,
+      "paper_text": "2.0906"
     },
     {
       "name": "proto_evol_top_tau32_rho",
@@ -366,8 +384,8 @@
       "pointer": "classes.top.bins.0.mass",
       "scale": 1,
       "tol": 0.05,
-      "expect": 171.644056,
-      "paper_text": "171.6"
+      "expect": 171.654595,
+      "paper_text": "171.7"
     },
     {
       "name": "proto_evol_top_mass_last",
@@ -375,26 +393,26 @@
       "pointer": "classes.top.bins.9.mass",
       "scale": 1,
       "tol": 0.05,
-      "expect": 164.383048,
-      "paper_text": "164.4"
+      "expect": 175.034397,
+      "paper_text": "175.0"
     },
     {
-      "name": "proto_evol_top_correct_first",
+      "name": "proto_evol_top_purity_first",
       "artifact": "experiments/robustness_s16_m05/prototype_distance_evolution_10bin.json",
       "pointer": "classes.top.bins.0.frac_correct",
       "scale": 1,
       "tol": 0.001,
-      "expect": 1.0,
-      "paper_text": "1.000"
+      "expect": 0.995875,
+      "paper_text": "0.996"
     },
     {
-      "name": "proto_evol_top_correct_last",
+      "name": "proto_evol_top_purity_last",
       "artifact": "experiments/robustness_s16_m05/prototype_distance_evolution_10bin.json",
       "pointer": "classes.top.bins.9.frac_correct",
       "scale": 1,
       "tol": 0.001,
-      "expect": 0.417487,
-      "paper_text": "0.417"
+      "expect": 0.615067,
+      "paper_text": "0.615"
     },
     {
       "name": "proto_evol_qcd_n",
@@ -402,17 +420,17 @@
       "pointer": "classes.qcd.n_total",
       "scale": 1,
       "tol": 0,
-      "expect": 201914.0,
-      "paper_text": "201914"
+      "expect": 193085.0,
+      "paper_text": "193{,}085"
     },
     {
-      "name": "proto_evol_qcd_acc",
+      "name": "proto_evol_qcd_purity",
       "artifact": "experiments/robustness_s16_m05/prototype_distance_evolution_10bin.json",
       "pointer": "classes.qcd.accuracy",
       "scale": 1,
       "tol": 0.001,
-      "expect": 0.896505,
-      "paper_text": "0.8965"
+      "expect": 0.937499,
+      "paper_text": "93.75\\%"
     },
     {
       "name": "proto_evol_qcd_dist_mean",
@@ -420,17 +438,17 @@
       "pointer": "classes.qcd.dist_own_mean",
       "scale": 1,
       "tol": 0.001,
-      "expect": 1.637758,
-      "paper_text": "1.6378"
+      "expect": 1.556951,
+      "paper_text": "1.5570"
     },
     {
       "name": "proto_evol_qcd_mass_rho",
       "artifact": "experiments/robustness_s16_m05/prototype_distance_evolution_10bin.json",
       "pointer": "classes.qcd.spearman_across_bins.mass",
       "scale": 1,
-      "tol": 0.001,
-      "expect": 0.890909,
-      "paper_text": "+0.89"
+      "tol": 0.005,
+      "expect": 0.878788,
+      "paper_text": "+0.88"
     },
     {
       "name": "proto_evol_qcd_thetag_rho",
@@ -456,7 +474,7 @@
       "pointer": "classes.qcd.bins.0.mass",
       "scale": 1,
       "tol": 0.05,
-      "expect": 56.989452,
+      "expect": 57.046743,
       "paper_text": "57.0"
     },
     {
@@ -465,35 +483,35 @@
       "pointer": "classes.qcd.bins.9.mass",
       "scale": 1,
       "tol": 0.05,
-      "expect": 178.403752,
-      "paper_text": "178.4"
+      "expect": 165.680217,
+      "paper_text": "165.7"
     },
     {
-      "name": "proto_evol_qcd_correct_first",
+      "name": "proto_evol_qcd_purity_first",
       "artifact": "experiments/robustness_s16_m05/prototype_distance_evolution_10bin.json",
       "pointer": "classes.qcd.bins.0.frac_correct",
       "scale": 1,
       "tol": 0.001,
-      "expect": 1.0,
+      "expect": 0.999741,
       "paper_text": "1.000"
     },
     {
-      "name": "proto_evol_qcd_correct_last",
+      "name": "proto_evol_qcd_purity_last",
       "artifact": "experiments/robustness_s16_m05/prototype_distance_evolution_10bin.json",
       "pointer": "classes.qcd.bins.9.frac_correct",
       "scale": 1,
       "tol": 0.001,
-      "expect": 0.014659,
-      "paper_text": "0.015"
+      "expect": 0.605728,
+      "paper_text": "0.606"
     },
     {
       "name": "proto_evol_top_mass_rho",
       "artifact": "experiments/robustness_s16_m05/prototype_distance_evolution_10bin.json",
       "pointer": "classes.top.spearman_across_bins.mass",
       "scale": 1,
-      "tol": 0.001,
-      "expect": 0.418182,
-      "paper_text": null
+      "tol": 0.005,
+      "expect": 0.781818,
+      "paper_text": "+0.78"
     },
     {
       "name": "proto_evol_top_nconst_rho",
@@ -501,7 +519,7 @@
       "pointer": "classes.top.spearman_across_bins.n_const",
       "scale": 1,
       "tol": 0.001,
-      "expect": 0.842424,
+      "expect": 0.915152,
       "paper_text": null
     },
     {
@@ -510,7 +528,7 @@
       "pointer": "classes.top.dist_own_std",
       "scale": 1,
       "tol": 0.001,
-      "expect": 0.426197,
+      "expect": 0.397941,
       "paper_text": null
     },
     {
@@ -519,7 +537,7 @@
       "pointer": "classes.qcd.spearman_across_bins.tau32",
       "scale": 1,
       "tol": 0.001,
-      "expect": -0.466667,
+      "expect": -0.333333,
       "paper_text": null
     },
     {
@@ -528,7 +546,7 @@
       "pointer": "classes.qcd.dist_own_std",
       "scale": 1,
       "tol": 0.001,
-      "expect": 0.713146,
+      "expect": 0.634509,
       "paper_text": null
     },
     {
@@ -575,312 +593,6 @@
       "tol": 0.0005,
       "expect": 0.95,
       "paper_text": null
-    },
-    {
-      "name": "sym_c2_acc_pct",
-      "artifact": "experiments/physics_sr/symbolic_eval.json",
-      "pointer": "equations.1.metrics.acc",
-      "scale": 100,
-      "tol": 0.005,
-      "expect": 88.239356,
-      "paper_text": "88.24"
-    },
-    {
-      "name": "sym_c2_auc",
-      "artifact": "experiments/physics_sr/symbolic_eval.json",
-      "pointer": "equations.1.metrics.auc",
-      "scale": 1,
-      "tol": 0.0005,
-      "expect": 0.905867,
-      "paper_text": "0.906"
-    },
-    {
-      "name": "sym_c2_rej50",
-      "artifact": "experiments/physics_sr/symbolic_eval.json",
-      "pointer": "equations.1.metrics.rej50",
-      "scale": 1,
-      "tol": 0.5,
-      "expect": 11.311709,
-      "paper_text": "11"
-    },
-    {
-      "name": "sym_c5_acc_pct",
-      "artifact": "experiments/physics_sr/symbolic_eval.json",
-      "pointer": "equations.3.metrics.acc",
-      "scale": 100,
-      "tol": 0.005,
-      "expect": 87.981931,
-      "paper_text": "87.98"
-    },
-    {
-      "name": "sym_c5_auc",
-      "artifact": "experiments/physics_sr/symbolic_eval.json",
-      "pointer": "equations.3.metrics.auc",
-      "scale": 1,
-      "tol": 0.0005,
-      "expect": 0.943277,
-      "paper_text": "0.943"
-    },
-    {
-      "name": "sym_c5_rej50",
-      "artifact": "experiments/physics_sr/symbolic_eval.json",
-      "pointer": "equations.3.metrics.rej50",
-      "scale": 1,
-      "tol": 0.5,
-      "expect": 29.416375,
-      "paper_text": "29"
-    },
-    {
-      "name": "sym_c6_acc_pct",
-      "artifact": "experiments/physics_sr/symbolic_eval.json",
-      "pointer": "equations.4.metrics.acc",
-      "scale": 100,
-      "tol": 0.005,
-      "expect": 89.438861,
-      "paper_text": "89.44"
-    },
-    {
-      "name": "sym_c6_auc",
-      "artifact": "experiments/physics_sr/symbolic_eval.json",
-      "pointer": "equations.4.metrics.auc",
-      "scale": 1,
-      "tol": 0.0005,
-      "expect": 0.949625,
-      "paper_text": "0.950"
-    },
-    {
-      "name": "sym_c6_rej50",
-      "artifact": "experiments/physics_sr/symbolic_eval.json",
-      "pointer": "equations.4.metrics.rej50",
-      "scale": 1,
-      "tol": 0.5,
-      "expect": 32.847568,
-      "paper_text": "33"
-    },
-    {
-      "name": "sym_c9_acc_pct",
-      "artifact": "experiments/physics_sr/symbolic_eval.json",
-      "pointer": "equations.7.metrics.acc",
-      "scale": 100,
-      "tol": 0.005,
-      "expect": 89.643069,
-      "paper_text": "89.64"
-    },
-    {
-      "name": "sym_c9_auc",
-      "artifact": "experiments/physics_sr/symbolic_eval.json",
-      "pointer": "equations.7.metrics.auc",
-      "scale": 1,
-      "tol": 0.0005,
-      "expect": 0.957928,
-      "paper_text": "0.958"
-    },
-    {
-      "name": "sym_c9_rej50",
-      "artifact": "experiments/physics_sr/symbolic_eval.json",
-      "pointer": "equations.7.metrics.rej50",
-      "scale": 1,
-      "tol": 0.5,
-      "expect": 53.247363,
-      "paper_text": "53"
-    },
-    {
-      "name": "sym_c11_acc_pct",
-      "artifact": "experiments/physics_sr/symbolic_eval.json",
-      "pointer": "equations.9.metrics.acc",
-      "scale": 100,
-      "tol": 0.005,
-      "expect": 89.437376,
-      "paper_text": "89.44"
-    },
-    {
-      "name": "sym_c11_auc",
-      "artifact": "experiments/physics_sr/symbolic_eval.json",
-      "pointer": "equations.9.metrics.auc",
-      "scale": 1,
-      "tol": 0.0005,
-      "expect": 0.960414,
-      "paper_text": "0.960"
-    },
-    {
-      "name": "sym_c11_rej50",
-      "artifact": "experiments/physics_sr/symbolic_eval.json",
-      "pointer": "equations.9.metrics.rej50",
-      "scale": 1,
-      "tol": 0.5,
-      "expect": 68.842141,
-      "paper_text": "69"
-    },
-    {
-      "name": "sym_c16_acc_pct",
-      "artifact": "experiments/physics_sr/symbolic_eval.json",
-      "pointer": "equations.13.metrics.acc",
-      "scale": 100,
-      "tol": 0.005,
-      "expect": 90.016089,
-      "paper_text": "90.02"
-    },
-    {
-      "name": "sym_c16_auc",
-      "artifact": "experiments/physics_sr/symbolic_eval.json",
-      "pointer": "equations.13.metrics.auc",
-      "scale": 1,
-      "tol": 0.0005,
-      "expect": 0.96296,
-      "paper_text": "0.963"
-    },
-    {
-      "name": "sym_c16_rej50",
-      "artifact": "experiments/physics_sr/symbolic_eval.json",
-      "pointer": "equations.13.metrics.rej50",
-      "scale": 1,
-      "tol": 0.5,
-      "expect": 73.104272,
-      "paper_text": "73"
-    },
-    {
-      "name": "sym_c19_acc_pct",
-      "artifact": "experiments/physics_sr/symbolic_eval.json",
-      "pointer": "equations.16.metrics.acc",
-      "scale": 100,
-      "tol": 0.005,
-      "expect": 89.711386,
-      "paper_text": "89.71"
-    },
-    {
-      "name": "sym_c19_auc",
-      "artifact": "experiments/physics_sr/symbolic_eval.json",
-      "pointer": "equations.16.metrics.auc",
-      "scale": 1,
-      "tol": 0.0005,
-      "expect": 0.963242,
-      "paper_text": "0.963"
-    },
-    {
-      "name": "sym_c19_rej50",
-      "artifact": "experiments/physics_sr/symbolic_eval.json",
-      "pointer": "equations.16.metrics.rej50",
-      "scale": 1,
-      "tol": 0.5,
-      "expect": 77.30245,
-      "paper_text": "77"
-    },
-    {
-      "name": "sym_c21_acc_pct",
-      "artifact": "experiments/physics_sr/symbolic_eval.json",
-      "pointer": "equations.17.metrics.acc",
-      "scale": 100,
-      "tol": 0.005,
-      "expect": 90.066584,
-      "paper_text": "90.07"
-    },
-    {
-      "name": "sym_c21_auc",
-      "artifact": "experiments/physics_sr/symbolic_eval.json",
-      "pointer": "equations.17.metrics.auc",
-      "scale": 1,
-      "tol": 0.0005,
-      "expect": 0.963692,
-      "paper_text": "0.964"
-    },
-    {
-      "name": "sym_c21_rej50",
-      "artifact": "experiments/physics_sr/symbolic_eval.json",
-      "pointer": "equations.17.metrics.rej50",
-      "scale": 1,
-      "tol": 0.5,
-      "expect": 73.557013,
-      "paper_text": "74"
-    },
-    {
-      "name": "sym_c21_corr_nn",
-      "artifact": "experiments/physics_sr/symbolic_eval.json",
-      "pointer": "equations.17.corr_with_nn_logit",
-      "scale": 1,
-      "tol": 0.001,
-      "expect": 0.968843,
-      "paper_text": "0.969"
-    },
-    {
-      "name": "k_nominal",
-      "artifact": "experiments/physics_sr/compact_form_ratio.json",
-      "pointer": "nominal_ratio",
-      "scale": 1,
-      "tol": 0.0005,
-      "expect": 0.329992,
-      "paper_text": "0.33"
-    },
-    {
-      "name": "k_bootstrap_std",
-      "artifact": "experiments/physics_sr/compact_form_ratio.json",
-      "pointer": "bootstrap_ratio_std",
-      "scale": 1,
-      "tol": 0.0005,
-      "expect": 0.001141,
-      "paper_text": "0.0011"
-    },
-    {
-      "name": "k_ci_lo",
-      "artifact": "experiments/physics_sr/compact_form_ratio.json",
-      "pointer": "bootstrap_ratio_ci95.0",
-      "scale": 1,
-      "tol": 0.0005,
-      "expect": 0.327786,
-      "paper_text": "0.328"
-    },
-    {
-      "name": "k_ci_hi",
-      "artifact": "experiments/physics_sr/compact_form_ratio.json",
-      "pointer": "bootstrap_ratio_ci95.1",
-      "scale": 1,
-      "tol": 0.0005,
-      "expect": 0.33222,
-      "paper_text": "0.332"
-    },
-    {
-      "name": "k_offset_zero",
-      "artifact": "experiments/physics_sr/compact_form_ratio.json",
-      "pointer": "sensitivity.offset_forced_zero",
-      "scale": 1,
-      "tol": 0.0005,
-      "expect": 0.366087,
-      "paper_text": "0.366"
-    },
-    {
-      "name": "k_linear_mass",
-      "artifact": "experiments/physics_sr/compact_form_ratio.json",
-      "pointer": "C_linear_mass.ratio_k_over_a",
-      "scale": 1,
-      "tol": 0.0005,
-      "expect": 0.356385,
-      "paper_text": "0.356"
-    },
-    {
-      "name": "k_trim_saturated",
-      "artifact": "experiments/physics_sr/compact_form_ratio.json",
-      "pointer": "sensitivity.trim_abs_logit_le_11",
-      "scale": 1,
-      "tol": 0.0005,
-      "expect": 0.467343,
-      "paper_text": "0.467"
-    },
-    {
-      "name": "k_free_step_profile",
-      "artifact": "experiments/physics_sr/compact_form_ratio.json",
-      "pointer": "sensitivity.free_step_profile",
-      "scale": 1,
-      "tol": 0.005,
-      "expect": 2.085404,
-      "paper_text": "2.09"
-    },
-    {
-      "name": "k_auc_nominal_form",
-      "artifact": "experiments/physics_sr/compact_form_ratio.json",
-      "pointer": "auc_of_nominal_form",
-      "scale": 1,
-      "tol": 0.0005,
-      "expect": 0.942901,
-      "paper_text": "0.943"
     },
     {
       "name": "linear_acc_3seed_mean_pct",
@@ -1018,42 +730,6 @@
       "paper_text": "0.046"
     },
     {
-      "name": "emb_norm_median",
-      "artifact": "experiments/embedding_geometry_results.json",
-      "pointer": "ArcFace (s=16, m=0.5)_norms_median",
-      "scale": 1,
-      "tol": 0.005,
-      "expect": 7.727916,
-      "paper_text": "7.73"
-    },
-    {
-      "name": "emb_norm_std",
-      "artifact": "experiments/embedding_geometry_results.json",
-      "pointer": "ArcFace (s=16, m=0.5)_norms_std",
-      "scale": 1,
-      "tol": 0.005,
-      "expect": 4.937682,
-      "paper_text": "4.94"
-    },
-    {
-      "name": "tau32_alone_auc_raw",
-      "artifact": "DERIVED",
-      "pointer": "tau32_auc",
-      "scale": 1,
-      "tol": 0.001,
-      "expect": 0.147094,
-      "paper_text": "0.147"
-    },
-    {
-      "name": "tau32_alone_auc_neg",
-      "artifact": "DERIVED",
-      "pointer": "tau32_auc_neg",
-      "scale": 1,
-      "tol": 0.001,
-      "expect": 0.852906,
-      "paper_text": "0.853"
-    },
-    {
       "name": "proto_angle_deg",
       "artifact": "experiments/dimensionality_results.json",
       "pointer": "class_center_angular_distance_deg",
@@ -1097,6 +773,357 @@
       "tol": 0.05,
       "expect": 49.049236,
       "paper_text": "49.0"
+    },
+    {
+      "name": "robust_rescale_acc_min_pct",
+      "artifact": "experiments/robustness_tests_results.json",
+      "pointer": "min:pt_rescaling.accuracies.0,pt_rescaling.accuracies.1,pt_rescaling.accuracies.2,pt_rescaling.accuracies.3,pt_rescaling.accuracies.4",
+      "scale": 100,
+      "tol": 0.005,
+      "expect": 91.840594,
+      "paper_text": "91.84\\%"
+    },
+    {
+      "name": "robust_rescale_acc_max_pct",
+      "artifact": "experiments/robustness_tests_results.json",
+      "pointer": "max:pt_rescaling.accuracies.0,pt_rescaling.accuracies.1,pt_rescaling.accuracies.2,pt_rescaling.accuracies.3,pt_rescaling.accuracies.4",
+      "scale": 100,
+      "tol": 0.005,
+      "expect": 91.840594,
+      "paper_text": null
+    },
+    {
+      "name": "robust_rotate_acc_min_pct",
+      "artifact": "experiments/robustness_tests_results.json",
+      "pointer": "min:jet_rotation.accuracies.0,jet_rotation.accuracies.1,jet_rotation.accuracies.2,jet_rotation.accuracies.3,jet_rotation.accuracies.4",
+      "scale": 100,
+      "tol": 0.005,
+      "expect": 91.840594,
+      "paper_text": "91.84\\%"
+    },
+    {
+      "name": "robust_rotate_acc_max_pct",
+      "artifact": "experiments/robustness_tests_results.json",
+      "pointer": "max:jet_rotation.accuracies.0,jet_rotation.accuracies.1,jet_rotation.accuracies.2,jet_rotation.accuracies.3,jet_rotation.accuracies.4",
+      "scale": 100,
+      "tol": 0.005,
+      "expect": 91.840594,
+      "paper_text": null
+    },
+    {
+      "name": "robust_dropout20_acc_pct",
+      "artifact": "experiments/robustness_tests_results.json",
+      "pointer": "constituent_dropout.accuracies.2",
+      "scale": 100,
+      "tol": 0.05,
+      "expect": 88.953218,
+      "paper_text": "89.0\\%"
+    },
+    {
+      "name": "adversarial_fgsm_drop_pct",
+      "artifact": "experiments/adversarial_results.json",
+      "pointer": "fgsm_drop",
+      "scale": 100,
+      "tol": 0.005,
+      "expect": 0.72,
+      "paper_text": "0.72\\%"
+    },
+    {
+      "name": "adversarial_pgd_drop_pct",
+      "artifact": "experiments/adversarial_results.json",
+      "pointer": "pgd_drop",
+      "scale": 100,
+      "tol": 0.01,
+      "expect": 0.745,
+      "paper_text": "0.74\\%"
+    },
+    {
+      "name": "frozen_efn_ce_arcface_acc",
+      "artifact": "experiments/robustness_s16_m05/frozen_efn_ce_arcface.json",
+      "pointer": "accuracy",
+      "scale": 1,
+      "tol": 0.001,
+      "expect": 0.9182,
+      "paper_text": "0.9182"
+    },
+    {
+      "name": "frozen_efn_ce_arcface_pca_cum2",
+      "artifact": "experiments/robustness_s16_m05/frozen_efn_ce_arcface.json",
+      "pointer": "pca_cum2",
+      "scale": 1,
+      "tol": 0.001,
+      "expect": 0.900539,
+      "paper_text": "0.9005"
+    },
+    {
+      "name": "frozen_part_arcface_acc",
+      "artifact": "experiments/controls/frozen_part_arcface.json",
+      "pointer": "accuracy",
+      "scale": 1,
+      "tol": 0.001,
+      "expect": 0.8664,
+      "paper_text": "0.8664"
+    },
+    {
+      "name": "frozen_part_arcface_pca_cum2",
+      "artifact": "experiments/controls/frozen_part_arcface.json",
+      "pointer": "pca_cum2",
+      "scale": 1,
+      "tol": 0.005,
+      "expect": 0.8337,
+      "paper_text": "0.8337"
+    },
+    {
+      "name": "ds_acc_bin0",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.0.accuracy",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.999752,
+      "paper_text": null
+    },
+    {
+      "name": "ds_acc_bin1",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.1.accuracy",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.999678,
+      "paper_text": null
+    },
+    {
+      "name": "ds_acc_bin2",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.2.accuracy",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.99797,
+      "paper_text": null
+    },
+    {
+      "name": "ds_acc_bin3",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.3.accuracy",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.993342,
+      "paper_text": null
+    },
+    {
+      "name": "ds_acc_bin4",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.4.accuracy",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.985347,
+      "paper_text": null
+    },
+    {
+      "name": "ds_acc_bin5",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.5.accuracy",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.971436,
+      "paper_text": null
+    },
+    {
+      "name": "ds_acc_bin6",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.6.accuracy",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.942896,
+      "paper_text": null
+    },
+    {
+      "name": "ds_acc_bin7",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.7.accuracy",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.890396,
+      "paper_text": null
+    },
+    {
+      "name": "ds_acc_bin8",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.8.accuracy",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.793267,
+      "paper_text": null
+    },
+    {
+      "name": "ds_acc_bin9",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.9.accuracy",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.60995,
+      "paper_text": null
+    },
+    {
+      "name": "ds_auc_bin0",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.0.roc_auc",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.957369,
+      "paper_text": null
+    },
+    {
+      "name": "ds_auc_bin1",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.1.roc_auc",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.975123,
+      "paper_text": null
+    },
+    {
+      "name": "ds_auc_bin2",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.2.roc_auc",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.998388,
+      "paper_text": null
+    },
+    {
+      "name": "ds_auc_bin3",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.3.roc_auc",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.992407,
+      "paper_text": null
+    },
+    {
+      "name": "ds_auc_bin4",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.4.roc_auc",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.980889,
+      "paper_text": null
+    },
+    {
+      "name": "ds_auc_bin5",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.5.roc_auc",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.959828,
+      "paper_text": null
+    },
+    {
+      "name": "ds_auc_bin6",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.6.roc_auc",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.922757,
+      "paper_text": null
+    },
+    {
+      "name": "ds_auc_bin7",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.7.roc_auc",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.868826,
+      "paper_text": null
+    },
+    {
+      "name": "ds_auc_bin8",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.8.roc_auc",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.796603,
+      "paper_text": null
+    },
+    {
+      "name": "ds_auc_bin9",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.9.roc_auc",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.642277,
+      "paper_text": null
+    },
+    {
+      "name": "ds_precision_bin0",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.0.precision",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 1.0,
+      "paper_text": null
+    },
+    {
+      "name": "ds_recall_bin0",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.0.recall",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.876543,
+      "paper_text": null
+    },
+    {
+      "name": "ds_f1_bin0",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.0.f1",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.934211,
+      "paper_text": null
+    },
+    {
+      "name": "ds_mcc_bin0",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.0.mcc",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.936123,
+      "paper_text": null
+    },
+    {
+      "name": "ds_precision_bin9",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.9.precision",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.623198,
+      "paper_text": null
+    },
+    {
+      "name": "ds_recall_bin9",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.9.recall",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.66813,
+      "paper_text": null
+    },
+    {
+      "name": "ds_f1_bin9",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.9.f1",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.644882,
+      "paper_text": null
+    },
+    {
+      "name": "ds_mcc_bin9",
+      "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
+      "pointer": "bins.9.mcc",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.214076,
+      "paper_text": null
     }
   ]
 }

@@ -63,7 +63,7 @@ def ap_power_law(zg, A, alpha, beta):
 
 
 def fit_bounded(zg_values, z_cut=ZG_CUT, z_max=ZG_MAX, n_bins=N_BINS):
-    """Fit AP power law P(z_g) = A * z_g^alpha * (1-z_g)^beta, alpha in [-2, 0]."""
+    """Fit AP power law P(z_g) = A * z_g^alpha * (1-z_g)^beta, alpha in [-2, 0], beta >= 0."""
     valid = zg_values[(zg_values > z_cut) & (zg_values < z_max)]
     if len(valid) < 50:
         return {"A": None, "alpha": None, "beta": None, "r2": None, "n": int(len(valid))}
@@ -77,7 +77,7 @@ def fit_bounded(zg_values, z_cut=ZG_CUT, z_max=ZG_MAX, n_bins=N_BINS):
     popt, _ = curve_fit(
         ap_power_law, bc[mask], hist[mask],
         p0=[1.0, -1.0, 0.0],
-        bounds=([0.0, -2.0, -5.0], [100.0, 0.0, 10.0]),
+        bounds=([0.0, -2.0, 0.0], [100.0, 0.0, 10.0]),
         maxfev=10000,
     )
     A, alpha, beta = popt

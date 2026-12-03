@@ -102,6 +102,10 @@ outputs/
 # training run error logs
 experiments/*.log.err
 
+# large per-event data caches (regenerable from data/)
+experiments/**/*.parquet
+experiments/**/test_features.parquet
+
 # ===== AGENTS / SKILLS (local) =====
 .agents/
 skills-lock.json

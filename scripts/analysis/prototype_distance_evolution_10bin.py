@@ -1,12 +1,14 @@
-"""Regenerate prototype-distance evolution with 10 bins, PER TRUE CLASS.
+"""Regenerate prototype-distance evolution with 10 bins, PER PREDICTED CLASS.
 
-The paper's Table tab:phys-evol claims 5 bins and per-class paragraphs whose
-numbers (2.0773 +- 0.3988, 20086 Top / 201914 QCD, rho=+0.7209/+0.8658) have no
-reproducible artifact. bins shows those came from a 100-event smoke run.
-This script computes the real thing and writes a fresh artifact.
+Binning follows what the model believes, not ground truth: the prototype is
+whichever class the model assigned, and the distance coordinate is arccos
+similarity to that predicted prototype. `frac_correct` is therefore the PURITY
+of the predicted arm (labels == predicted class within the bin), not the
+accuracy, which is trivially 1.0 under predicted-class conditioning.
 
-Binning is by distance to own prototype, within each true class, 10
-equal-frequency bins (user's requested protocol).
+This matches the manuscript's Table tab:phys-evol / Fig. fig:dglap-distance
+(model-view binning, full 404k test set) and the frozen artifacts under
+experiments_frozen/.
 """
 import json
 
@@ -15,15 +17,14 @@ from scipy.stats import spearmanr
 
 D = "experiments/robustness_s16_m05"
 z = np.load(f"{D}/prototype_distance_evolution.npz")
-d_own = z["dist_to_own"].astype(float)
 labels = z["labels"].astype(int)
+preds = z["preds"].astype(int)
 d_top = z["dist_to_top"].astype(float)
 d_qcd = z["dist_to_qcd"].astype(float)
 
 import pandas as pd
 
 feat = pd.read_parquet(f"{D}/test_features.parquet")
-mpt = feat["Mass"].to_numpy() / np.maximum(feat["mSD"].to_numpy(), 1e-6)
 
 VARS = {
     "mass": feat["Mass"].to_numpy(float),
@@ -36,17 +37,16 @@ VARS = {
 
 N_BINS = 10
 out = {"protocol": {"n_bins": N_BINS, "binning": "equal-frequency of "
-                    "distance to own prototype, computed within each true "
-                    "class", "n_events": int(len(labels))},
+                    "distance to the predicted class prototype, computed "
+                    "within each predicted class over all events",
+                    "n_events": int(len(labels))},
        "classes": {}}
 
 for cname, cval in (("top", 1), ("qcd", 0)):
-    sel = labels == cval
-    d = d_own[sel]
-    # own prototype distance for this class = dist_to_top for top etc.
+    sel = preds == cval
     own = d_top[sel] if cval == 1 else d_qcd[sel]
     other = d_qcd[sel] if cval == 1 else d_top[sel]
-    correct = z["preds"][sel] == cval
+    purity = labels[sel] == cval
     edges = np.quantile(own, np.linspace(0, 1, N_BINS + 1))
     edges[-1] += 1e-9
     idx = np.clip(np.digitize(own, edges) - 1, 0, N_BINS - 1)
@@ -59,7 +59,7 @@ for cname, cval in (("top", 1), ("qcd", 0)):
         row = {"bin": b, "n": int(m.sum()),
                "dist_own": float(own[m].mean()),
                "margin": float((own[m] - other[m]).mean()),
-               "frac_correct": float(correct[m].mean())}
+               "frac_correct": float(purity[m].mean())}
         for k, v in VARS.items():
             row[k] = float(v[sel][m].mean())
         rows.append(row)
@@ -73,7 +73,7 @@ for cname, cval in (("top", 1), ("qcd", 0)):
 
     out["classes"][cname] = {
         "n_total": int(sel.sum()),
-        "accuracy": float(correct.mean()),
+        "accuracy": float(purity.mean()),
         "dist_own_mean": float(own.mean()),
         "dist_own_std": float(own.std()),
         "bin_edges": [float(e) for e in edges],
@@ -86,10 +86,10 @@ with open(f"{D}/prototype_distance_evolution_10bin.json", "w",
     json.dump(out, f, indent=2)
 
 for cname, c in out["classes"].items():
-    print(f"== {cname}: n={c['n_total']} acc={c['accuracy']:.4f} "
+    print(f"== {cname}: n={c['n_total']} purity={c['accuracy']:.4f} "
           f"<d>={c['dist_own_mean']:.4f}+-{c['dist_own_std']:.4f}")
     print("  bin      n   <d>     mass   mSD   tau32   zg    thg   nC  "
-          "correct")
+          "purity")
     for r in c["bins"]:
         print(f"  {r['bin']:>3} {r['n']:>7} {r['dist_own']:6.3f} "
               f"{r['mass']:7.1f} {r['mSD']:6.1f} {r['tau32']:6.3f} "
