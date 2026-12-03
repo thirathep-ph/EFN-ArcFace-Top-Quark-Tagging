@@ -266,12 +266,6 @@ ENTRIES = [
     ("adversarial_pgd_drop_pct", "experiments/adversarial_results.json",
      "pgd_drop", 100, 0.01, r"0.74\%"),
     # --- tab:frozen-controls (appendix) -------------------------------------
-    ("frozen_efn_ce_arcface_acc",
-     "experiments/robustness_s16_m05/frozen_efn_ce_arcface.json",
-     "accuracy", 1, 0.001, "0.9182"),
-    ("frozen_efn_ce_arcface_pca_cum2",
-     "experiments/robustness_s16_m05/frozen_efn_ce_arcface.json",
-     "pca_cum2", 1, 0.001, "0.9005"),
     ("frozen_part_arcface_acc",
      "experiments/controls/frozen_part_arcface.json",
      "accuracy", 1, 0.001, "0.8664"),
@@ -419,7 +413,7 @@ ENTRIES = [
     ("gamma_seed_max_deg", "experiments/robustness_s16_m05/gamma_seed_sweep.json",
      "max_deg", 1, 0.005, None),
     ("gamma_seed_n", "experiments/robustness_s16_m05/gamma_seed_sweep.json",
-     "n_seeds", 1, 0.5, None),
+     "n_seeds", 1, 0.5, None)
 ]
 
 

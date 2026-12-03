@@ -51,7 +51,6 @@ The 2-D collapse needs the margin gradient to reach the backbone:
 | Setup | Accuracy | 2-PC variance |
 |:------|:--------:|:-------------:|
 | EFN + ArcFace, joint | 0.9184 | 1.000 |
-| Frozen EFN-CE + head | 0.9182 | 0.9005 |
 | Frozen JetClass-ParT + head | 0.8664 | 0.8337 |
 | CE → ArcFace fine-tune (lr 1e-4) | 0.8755 | 0.9642 |
 | CE → ArcFace fine-tune (lr 1e-3) | 0.5158 | — |

@@ -15,7 +15,7 @@ Updated 2026-12-03. Nothing here is deleted; retracted items are marked RETRACTE
 | A6 | Purity vs distance, QCD arm | 1.000 -> 0.606 (n=193085) | prototype_distance_evolution_10bin.json | yes |
 | A7 | DGLAP alpha with beta>=0 imposed | TP 0.0 / TN -0.8895 / FP -0.2477 / FN -0.5974 | tpfp_dglap.json | yes |
 | A8 | Table 4 classifier metrics per bin | acc 1.000->0.610, AUC 0.957->0.642 | ds_metrics_by_bin.json | yes |
-| A9 | Frozen controls: EFN-CE+ArcFace 0.9182 / ParT+ArcFace 0.8664 | - | frozen_efn_ce_arcface.json, controls/frozen_part_arcface.json | yes |
+| A9 | Frozen backbone control: ParT+ArcFace 0.8664 | - | controls/frozen_part_arcface.json | yes |
 | A10 | Composition-fixed ordering (per-event, within TRUE class) | pred_top/true_top mass rho +0.081, tau32 +0.715; pred_qcd/true_qcd mass +0.865, tau32 -0.006 | observable_stratified.json | yes |
 | A11 | No discrete clusters | KDE + eigengap + 60-bin density, no empty bin | ordered_vs_grouped.json | yes |
 

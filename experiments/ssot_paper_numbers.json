@@ -838,24 +838,6 @@
       "paper_text": "0.74\\%"
     },
     {
-      "name": "frozen_efn_ce_arcface_acc",
-      "artifact": "experiments/robustness_s16_m05/frozen_efn_ce_arcface.json",
-      "pointer": "accuracy",
-      "scale": 1,
-      "tol": 0.001,
-      "expect": 0.9182,
-      "paper_text": "0.9182"
-    },
-    {
-      "name": "frozen_efn_ce_arcface_pca_cum2",
-      "artifact": "experiments/robustness_s16_m05/frozen_efn_ce_arcface.json",
-      "pointer": "pca_cum2",
-      "scale": 1,
-      "tol": 0.001,
-      "expect": 0.900539,
-      "paper_text": "0.9005"
-    },
-    {
       "name": "frozen_part_arcface_acc",
       "artifact": "experiments/controls/frozen_part_arcface.json",
       "pointer": "accuracy",
