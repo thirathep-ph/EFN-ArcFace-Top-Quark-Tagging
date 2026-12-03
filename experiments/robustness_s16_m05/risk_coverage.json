@@ -1,0 +1,111 @@
+{
+  "protocol": "rank test events by confidence score, retain top-c fraction, report error rate; cached arrays only, no retraining; n=404000",
+  "n_events": 404000,
+  "baseline_error": 0.08159653465346535,
+  "scores": {
+    "distance": {
+      "rc_auc": 0.014497466027138646,
+      "risk": {
+        "cov20": {
+          "error_rate": 0.00028465346534653464,
+          "n_kept": 80800
+        },
+        "cov50": {
+          "error_rate": 0.004782178217821782,
+          "n_kept": 202000
+        },
+        "cov80": {
+          "error_rate": 0.02739789603960396,
+          "n_kept": 323200
+        },
+        "cov90": {
+          "error_rate": 0.047323982398239824,
+          "n_kept": 363600
+        },
+        "cov100": {
+          "error_rate": 0.08159653465346535,
+          "n_kept": 404000
+        }
+      },
+      "err_capture_lowconf20": 0.7313817685423935
+    },
+    "margin": {
+      "rc_auc": 0.014677239171359718,
+      "risk": {
+        "cov20": {
+          "error_rate": 0.0007797029702970297,
+          "n_kept": 80800
+        },
+        "cov50": {
+          "error_rate": 0.004782178217821782,
+          "n_kept": 202000
+        },
+        "cov80": {
+          "error_rate": 0.02739789603960396,
+          "n_kept": 323200
+        },
+        "cov90": {
+          "error_rate": 0.047323982398239824,
+          "n_kept": 363600
+        },
+        "cov100": {
+          "error_rate": 0.08159653465346535,
+          "n_kept": 404000
+        }
+      },
+      "err_capture_lowconf20": 0.7313817685423935
+    },
+    "massonly": {
+      "rc_auc": 0.04686966629039505,
+      "risk": {
+        "cov20": {
+          "error_rate": 0.005321782178217822,
+          "n_kept": 80800
+        },
+        "cov50": {
+          "error_rate": 0.05503960396039604,
+          "n_kept": 202000
+        },
+        "cov80": {
+          "error_rate": 0.08406868811881188,
+          "n_kept": 323200
+        },
+        "cov90": {
+          "error_rate": 0.08305830583058306,
+          "n_kept": 363600
+        },
+        "cov100": {
+          "error_rate": 0.08159653465346535,
+          "n_kept": 404000
+        }
+      },
+      "err_capture_lowconf20": 0.1757621720006067
+    },
+    "random": {
+      "rc_auc": 0.08126284608592935,
+      "risk": {
+        "cov20": {
+          "error_rate": 0.08158415841584159,
+          "n_kept": 80800
+        },
+        "cov50": {
+          "error_rate": 0.08164851485148515,
+          "n_kept": 202000
+        },
+        "cov80": {
+          "error_rate": 0.08147277227722773,
+          "n_kept": 323200
+        },
+        "cov90": {
+          "error_rate": 0.08148514851485149,
+          "n_kept": 363600
+        },
+        "cov100": {
+          "error_rate": 0.08159653465346535,
+          "n_kept": 404000
+        }
+      },
+      "err_capture_lowconf20": 0.2012134081601699
+    }
+  }
+}

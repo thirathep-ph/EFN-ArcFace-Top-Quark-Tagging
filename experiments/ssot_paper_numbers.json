@@ -969,7 +969,7 @@
       "pointer": "bins.0.roc_auc",
       "scale": 1,
       "tol": 0.0005,
-      "expect": 0.957369,
+      "expect": 0.95737,
       "paper_text": null
     },
     {
@@ -1123,6 +1123,195 @@
       "scale": 1,
       "tol": 0.0005,
       "expect": 0.214076,
+      "paper_text": null
+    },
+    {
+      "name": "stratif_pred_top_true_top_n",
+      "artifact": "experiments/robustness_s16_m05/observable_stratified.json",
+      "pointer": "arms.pred_top.strata.true_top.n",
+      "scale": 1,
+      "tol": 0.5,
+      "expect": 190018.0,
+      "paper_text": null
+    },
+    {
+      "name": "stratif_pred_top_true_top_mass_rho",
+      "artifact": "experiments/robustness_s16_m05/observable_stratified.json",
+      "pointer": "arms.pred_top.strata.true_top.rho.Mass",
+      "scale": 1,
+      "tol": 0.0015,
+      "expect": 0.080855,
+      "paper_text": null
+    },
+    {
+      "name": "stratif_pred_top_true_top_tau32_rho",
+      "artifact": "experiments/robustness_s16_m05/observable_stratified.json",
+      "pointer": "arms.pred_top.strata.true_top.rho.tau32",
+      "scale": 1,
+      "tol": 0.0015,
+      "expect": 0.714535,
+      "paper_text": null
+    },
+    {
+      "name": "stratif_pred_qcd_true_qcd_n",
+      "artifact": "experiments/robustness_s16_m05/observable_stratified.json",
+      "pointer": "arms.pred_qcd.strata.true_qcd.n",
+      "scale": 1,
+      "tol": 0.5,
+      "expect": 181017.0,
+      "paper_text": null
+    },
+    {
+      "name": "stratif_pred_qcd_true_qcd_mass_rho",
+      "artifact": "experiments/robustness_s16_m05/observable_stratified.json",
+      "pointer": "arms.pred_qcd.strata.true_qcd.rho.Mass",
+      "scale": 1,
+      "tol": 0.0015,
+      "expect": 0.864814,
+      "paper_text": null
+    },
+    {
+      "name": "stratif_pred_qcd_true_qcd_tau32_rho",
+      "artifact": "experiments/robustness_s16_m05/observable_stratified.json",
+      "pointer": "arms.pred_qcd.strata.true_qcd.rho.tau32",
+      "scale": 1,
+      "tol": 0.0015,
+      "expect": -0.005667,
+      "paper_text": null
+    },
+    {
+      "name": "causal_null_n_matched",
+      "artifact": "experiments/robustness_s16_m05/causal_null_fracmatched.json",
+      "pointer": "n_null",
+      "scale": 1,
+      "tol": 0.5,
+      "expect": 200.0,
+      "paper_text": null
+    },
+    {
+      "name": "causal_null_null_acc_mean",
+      "artifact": "experiments/robustness_s16_m05/causal_null_fracmatched.json",
+      "pointer": "null.acc_mean",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.613675,
+      "paper_text": null
+    },
+    {
+      "name": "causal_null_p_acc",
+      "artifact": "experiments/robustness_s16_m05/causal_null_fracmatched.json",
+      "pointer": "p_acc",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.03,
+      "paper_text": null
+    },
+    {
+      "name": "causal_null_p_abs_rt",
+      "artifact": "experiments/robustness_s16_m05/causal_null_fracmatched.json",
+      "pointer": "p_abs_rt",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.015,
+      "paper_text": null
+    },
+    {
+      "name": "causal_null_p_sel",
+      "artifact": "experiments/robustness_s16_m05/causal_null_fracmatched.json",
+      "pointer": "p_sel",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.0,
+      "paper_text": null
+    },
+    {
+      "name": "rc_auc_distance",
+      "artifact": "experiments/robustness_s16_m05/risk_coverage.json",
+      "pointer": "scores.distance.rc_auc",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.014497,
+      "paper_text": null
+    },
+    {
+      "name": "rc_auc_margin",
+      "artifact": "experiments/robustness_s16_m05/risk_coverage.json",
+      "pointer": "scores.margin.rc_auc",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.014677,
+      "paper_text": null
+    },
+    {
+      "name": "rc_auc_massonly",
+      "artifact": "experiments/robustness_s16_m05/risk_coverage.json",
+      "pointer": "scores.massonly.rc_auc",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.04687,
+      "paper_text": null
+    },
+    {
+      "name": "rc_auc_random",
+      "artifact": "experiments/robustness_s16_m05/risk_coverage.json",
+      "pointer": "scores.random.rc_auc",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.081263,
+      "paper_text": null
+    },
+    {
+      "name": "rc_err_distance_20",
+      "artifact": "experiments/robustness_s16_m05/risk_coverage.json",
+      "pointer": "scores.distance.risk.cov20.error_rate",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.000285,
+      "paper_text": null
+    },
+    {
+      "name": "rc_err_distance_50",
+      "artifact": "experiments/robustness_s16_m05/risk_coverage.json",
+      "pointer": "scores.distance.risk.cov50.error_rate",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.004782,
+      "paper_text": null
+    },
+    {
+      "name": "rc_err_distance_80",
+      "artifact": "experiments/robustness_s16_m05/risk_coverage.json",
+      "pointer": "scores.distance.risk.cov80.error_rate",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.027398,
+      "paper_text": null
+    },
+    {
+      "name": "rc_err_distance_90",
+      "artifact": "experiments/robustness_s16_m05/risk_coverage.json",
+      "pointer": "scores.distance.risk.cov90.error_rate",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.047324,
+      "paper_text": null
+    },
+    {
+      "name": "rc_err_massonly_50",
+      "artifact": "experiments/robustness_s16_m05/risk_coverage.json",
+      "pointer": "scores.massonly.risk.cov50.error_rate",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.05504,
+      "paper_text": null
+    },
+    {
+      "name": "rc_capture_distance",
+      "artifact": "experiments/robustness_s16_m05/risk_coverage.json",
+      "pointer": "scores.distance.err_capture_lowconf20",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.731382,
       "paper_text": null
     }
   ]

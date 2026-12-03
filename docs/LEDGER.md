@@ -1,0 +1,67 @@
+# ArcEFN research ledger
+
+Living record of claims, commitments, and their verification status.
+Updated 2026-12-03. Nothing here is deleted; retracted items are marked RETRACTED with the reason.
+
+## A. Verified results (gated, reproducible)
+
+| # | Claim | Value | Artifact | Gate |
+|---|---|---|---|---|
+| A1 | ArcFace accuracy (s=16, m=0.5) | 91.84% | arcface_seed_metrics.json | yes |
+| A2 | Baselines: RF 92.37 / CosLinear 92.00 / Linear 91.94 | - | tab:clf | yes |
+| A3 | Effective dimension ~2 (cum2 1.000, TwoNN 2.17, PR 1.38) | - | dimensionality_results.json, dim_3way_50k.json | yes |
+| A4 | Prototype-prototype angle | 43.61 deg | dimensionality_results.json | yes |
+| A5 | Purity vs distance, top arm | 0.996 -> 0.615 (n=210915) | prototype_distance_evolution_10bin.json | yes |
+| A6 | Purity vs distance, QCD arm | 1.000 -> 0.606 (n=193085) | prototype_distance_evolution_10bin.json | yes |
+| A7 | DGLAP alpha with beta>=0 imposed | TP 0.0 / TN -0.8895 / FP -0.2477 / FN -0.5974 | tpfp_dglap.json | yes |
+| A8 | Table 4 classifier metrics per bin | acc 1.000->0.610, AUC 0.957->0.642 | ds_metrics_by_bin.json | yes |
+| A9 | Frozen controls: EFN-CE+ArcFace 0.9182 / ParT+ArcFace 0.8664 | - | frozen_efn_ce_arcface.json, controls/frozen_part_arcface.json | yes |
+| A10 | Composition-fixed ordering (per-event, within TRUE class) | pred_top/true_top mass rho +0.081, tau32 +0.715; pred_qcd/true_qcd mass +0.865, tau32 -0.006 | observable_stratified.json | yes |
+| A11 | No discrete clusters | KDE + eigengap + 60-bin density, no empty bin | ordered_vs_grouped.json | yes |
+
+## B. RETRACTED / FALSIFIED claims (with reasons)
+
+| # | Claim | Status | Reason |
+|---|---|---|---|
+| B1 | Discrete subclasses exist / clustering finds 2 clusters | RETRACTED | assumed existence, then searched for it. Clustering artifact. Removed from paper. |
+| B2 | tau32 monotonicity is the learned signature | RETRACTED | 10-bin rho is degenerate (rank-identical to bin index); per-event rho percentile 43.5. Correct reading: mass-decoupling is the signature. |
+| B3 | Checkpoint centers do not reproduce preds (98.5% mismatch) | RETRACTED | that was the different frozen-control head; checkpoint centers reproduce preds 100%. |
+| B4 | Margin mislabelled in distance_dilute.json | RETRACTED | signed margin matches abstract (+0.48/+0.15/-0.09/-0.72); Table 3 <d> correctly labelled. |
+| B5 | No fraction-matched null can be constructed | RETRACTED | 0/1500 came from holding gamma fixed; solving gamma per draw matches 200/200. |
+| B6 | Fraction-matched null SUCCEEDS -> selectivity is causal (p<0.005) | RETRACTED | artifact's own flag: degenerate=True, matched gamma median 2.5 deg vs learned 43.61 deg. Null is a collapsed prototype, not a rotated head. Selectivity causal claim UNRESOLVED and unconstructible by gamma solving. |
+| B7 | JetNet tops map to neither prototype because of 30-constituent multiplicity | FALSIFIED 2026-12-03 | in-distribution jets mean 48.9 constituents (min 2, max 140); truncating to 30 hardest-pT changes accuracy -0.23 pp and frac_top -0.8 pp, while JetNet top frac_top is 0.109 vs in-distribution true-top 0.943. Multiplicity is NOT the cause. |
+
+## C. Commitment ledger (promised vs delivered)
+
+| # | Promised | Delivered | Status |
+|---|---|---|---|
+| C1 | Prototype-swap / angular-sweep causality test | causal_null_200, causal_confound, causal_null_fracmatched | delivered, null design degenerate -> claim withdrawn |
+| C2 | Failure triage (near-boundary vs far-from-both) | numbers exist | not yet written into paper |
+| C3 | Cost table (RF vs ArcFace vs CosLinear vs Linear) | tab:clf | partially in paper |
+| C4 | Konar et al. positioning paragraph | refs.bib entry exists | NOT written into text |
+| C5 | Purge subclass/clustering/PySR | done, 0 occurrences | delivered |
+| C6 | SSOT unification | 136 entries both repos | delivered |
+| C7 | CITATION.cff | present | delivered |
+| C8 | JetNet cross-generator validation | multiplicity explanation falsified 2026-12-03 | genuine OOD control STILL MISSING |
+| C9 | K>2 retraining | not done | out of scope, state as future work |
+| C10 | Seed sweep for cached-embedding null tests | not done | open |
+
+## D. Open defects
+
+| # | Defect | Severity |
+|---|---|---|
+| D1 | main.tex:599 JetNet OOD explanation falsified by measurement | HIGH - factual error in manuscript |
+| D2 | main.tex:246/333 tau32-as-signature framing | HIGH - contradicted by A10 |
+| D3 | selective causal claim unconstructible with 1-parameter null | MEDIUM - needs 2-parameter null or exact fracTop resampling |
+| D4 | no seed sweep; p_acc=0.03 marginal | MEDIUM |
+| D5 | compute_dglap_fit.py legacy loose bounds (alpha>0.5 in 4/16 fits) | LOW - not SSOT source |
+| D6 | paper repo default branch still feat/py-input | LOW - web UI only |
+
+## E. Venue assessment (evidence-based)
+
+| Venue | Verdict | Basis |
+|---|---|---|
+| GitHub research report | feasible now | A1-A11 gated |
+| ML4Jets / workshop proceedings | feasible | honest diagnostic + negative controls |
+| SciPost Physics Core | 35-45% | needs mass-first reframe + D1/D2 fixed + D3 addressed |
+| Main Q1 journal | not currently | no K>2, no genuine cross-generator validation, marginal nulls |

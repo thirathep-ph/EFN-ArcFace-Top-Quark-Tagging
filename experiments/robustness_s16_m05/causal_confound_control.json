@@ -1,0 +1,14 @@
+{
+  "learned": {
+    "frac_top": 0.5220668316831684,
+    "acc": 0.9184034653465346,
+    "rho_tau32": 0.7281392953044804,
+    "rho_mass": 0.050530314995835345
+  },
+  "n_null": 1500,
+  "corr_fracTop_sel": -0.7112475409232906,
+  "resid_sel_std": 0.14459632326086144,
+  "p_sel_after_control": 1.0,
+  "p_acc_after_control": 0.9986666666666667,
+  "n_balanced": 0
+}

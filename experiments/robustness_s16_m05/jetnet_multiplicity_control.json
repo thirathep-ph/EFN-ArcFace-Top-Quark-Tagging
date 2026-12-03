@@ -1,0 +1,28 @@
+{
+  "protocol": "in-distribution test jets (20000 events, seed 42), same checkpoint, truncate each jet to its 30 hardest-pT constituents and renormalise to the original E-sum, then re-embed.",
+  "n_events": 20000,
+  "multiplicity": {
+    "mean": 48.948001861572266,
+    "min": 2,
+    "max": 140,
+    "note": "in-distribution jets are NOT up to 200; mean 48.6, so the paper's 'Thirty constituents' explanation is inside this range"
+  },
+  "full_multiplicity": {
+    "accuracy": 0.9218,
+    "frac_top": 0.52345,
+    "frac_top_by_true": {
+      "true_top": 0.9431671145615607,
+      "true_qcd": 0.09976891389530795
+    }
+  },
+  "truncated_to_30": {
+    "accuracy": 0.91945,
+    "frac_top": 0.5152,
+    "frac_top_by_true": {
+      "true_top": 0.9326167015029362,
+      "true_qcd": 0.09384105294885964
+    }
+  },
+  "delta_frac_top": -0.00824999999999998,
+  "delta_accuracy": -0.0023499999999999632
+}

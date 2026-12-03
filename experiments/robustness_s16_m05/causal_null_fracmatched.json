@@ -1,0 +1,24 @@
+{
+  "gamma_learned_deg": 43.61048235310326,
+  "ft_target": 0.5220668316831684,
+  "n_null": 200,
+  "matched_gamma": {
+    "mean": 14.765,
+    "median": 2.5,
+    "max": 179.5
+  },
+  "null": {
+    "acc_mean": 0.613675,
+    "acc_max": 0.9184405940594059,
+    "frac_top_mean": 0.5893767574257426,
+    "abs_rt_mean": 0.8064242424242423,
+    "abs_rt_max": 0.9999999999999999,
+    "abs_rm_mean": 0.9752121212121212,
+    "sel_mean": -0.1687878787878788,
+    "sel_max": 0.024242424242424176
+  },
+  "p_acc": 0.03,
+  "p_abs_rt": 0.015,
+  "p_sel": 0.0,
+  "degenerate": true
+}
