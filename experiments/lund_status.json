@@ -1,0 +1,42 @@
+{
+  "n_events_total": 404000,
+  "n_physics_sample": 8000,
+  "panels": {
+    "tp": {
+      "status": "tp",
+      "n_total": 190018,
+      "n_plotted": 2000,
+      "ln_inv_delta_mean": 2.2643561444371447,
+      "ln_kt_mean": 0.4188629560762129,
+      "mass_mean": 177.37921142578125,
+      "tau32_mean": 0.5332003235816956
+    },
+    "fp": {
+      "status": "fp",
+      "n_total": 20897,
+      "n_plotted": 2000,
+      "ln_inv_delta_mean": 2.2568320926143497,
+      "ln_kt_mean": 0.4073052263237443,
+      "mass_mean": 177.68148803710938,
+      "tau32_mean": 0.6714218258857727
+    },
+    "tn": {
+      "status": "tn",
+      "n_total": 181017,
+      "n_plotted": 2000,
+      "ln_inv_delta_mean": 2.3418839078016855,
+      "ln_kt_mean": 0.04803692789842304,
+      "mass_mean": 85.86111450195312,
+      "tau32_mean": 0.7401244640350342
+    },
+    "fn": {
+      "status": "fn",
+      "n_total": 12068,
+      "n_plotted": 2000,
+      "ln_inv_delta_mean": 2.267827087056504,
+      "ln_kt_mean": 0.32463662545128574,
+      "mass_mean": 156.4900360107422,
+      "tau32_mean": 0.705268919467926
+    }
+  }
+}

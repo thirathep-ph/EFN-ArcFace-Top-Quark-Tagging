@@ -40,6 +40,7 @@ apply_style()
 
 N_PAD = 200
 JETS_PER_CLASS = 50000
+BATCH = 2000
 SEED = 42
 
 JETNET_DIR = get_project_root() / 'data' / 'jetnet'
@@ -101,13 +102,16 @@ for jtype, cname in class_config:
     n_parts = parts_sel[:, :, 3].sum(axis=1)
     print(f"  {jtype} ({cname}): {len(indices)} jets, avg particles={n_parts.mean():.0f}")
 
-    x_t = torch.from_numpy(x_np).to(device)
-    mask_t = torch.from_numpy(mask_np).to(device)
-
-    with torch.no_grad():
-        logits, similarities, emb = model(x_t, mask=mask_t)
-
-    cs = similarities.cpu().numpy()
+    # Chunked forward: a single 404k-event batch exhausts the DirectML allocator
+    # (observed as RuntimeError "The parameter is incorrect" inside F.linear).
+    chunks = []
+    for i0 in range(0, len(x_np), BATCH):
+        x_t = torch.from_numpy(x_np[i0:i0 + BATCH]).to(device)
+        mask_t = torch.from_numpy(mask_np[i0:i0 + BATCH]).to(device)
+        with torch.no_grad():
+            logits, similarities, emb = model(x_t, mask=mask_t)
+        chunks.append(similarities.cpu().numpy())
+    cs = np.concatenate(chunks, axis=0)
     all_cos_qcd[cname] = cs[:, 0]
     all_cos_top[cname] = cs[:, 1]
     all_margin[cname] = cs[:, 1] - cs[:, 0]
