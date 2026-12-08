@@ -1,0 +1,429 @@
+{
+  "protocol": {
+    "score": "s = cos(dist_to_top) - cos(dist_to_qcd)  [arccos radians]",
+    "margin_note": "npz 'margin' is unsigned and saturated; not used",
+    "identity_checked": "(s > 0) == preds on all 404000 events (asserted)",
+    "windows": [
+      [
+        140.0,
+        160.0
+      ],
+      [
+        160.0,
+        175.0
+      ],
+      [
+        175.0,
+        190.0
+      ],
+      [
+        190.0,
+        220.0
+      ]
+    ],
+    "mass_bin_edges": [
+      100.0,
+      140.0,
+      160.0,
+      175.0,
+      190.0,
+      220.0,
+      400.0
+    ],
+    "target_signal_eff_for_s50": 0.5,
+    "narrow_slab": [
+      172.0,
+      177.0
+    ],
+    "n_events": 404000,
+    "retraining": false,
+    "new_data": false,
+    "source": "experiments/robustness_s16_m05/prototype_distance_evolution.npz"
+  },
+  "verdict_rule": {
+    "decorrelated": "spread_pp < 5.0 and |slope_pp_per_gev| < 0.2",
+    "partially_decorrelated": "spread_pp < 10.0 and |slope_pp_per_gev| < 0.4",
+    "not_decorrelated": "otherwise"
+  },
+  "verdict_key": "not_decorrelated",
+  "global": {
+    "n_events": 404000,
+    "n_top": 202086,
+    "n_qcd": 201914,
+    "auc_s": 0.9738673849187134,
+    "auc_abs_mass_minus_172": 0.07349931788797556,
+    "auc_mass_only": 0.9265006821120244,
+    "auc_mass_only_note": "auc_abs_mass_minus_172 uses score |Mass-172| directly, so a top ranks LOW and the number sits below 0.5; auc_mass_only negates the score so it reads as a tagger",
+    "accuracy": 0.9184034653465346
+  },
+  "windows": [
+    {
+      "mass_lo": 140.0,
+      "mass_hi": 160.0,
+      "n_top": 32169,
+      "n_qcd": 11478,
+      "auc_s": 0.8735406404897129,
+      "auc_mass": 0.3639408896724966
+    },
+    {
+      "mass_lo": 160.0,
+      "mass_hi": 175.0,
+      "n_top": 65540,
+      "n_qcd": 6380,
+      "auc_s": 0.8879387100461753,
+      "auc_mass": 0.4267267351149792
+    },
+    {
+      "mass_lo": 175.0,
+      "mass_hi": 190.0,
+      "n_top": 57712,
+      "n_qcd": 5073,
+      "auc_s": 0.8723815923502447,
+      "auc_mass": 0.4439170710892388
+    },
+    {
+      "mass_lo": 190.0,
+      "mass_hi": 220.0,
+      "n_top": 26657,
+      "n_qcd": 7023,
+      "auc_s": 0.8477443320961215,
+      "auc_mass": 0.3998859133637994
+    }
+  ],
+  "decorrelation": {
+    "s50": 0.45537346865697703,
+    "global_signal_eff_at_s50": 0.49999505161169006,
+    "global_background_eff_at_s50": 0.008087601652188555,
+    "mass_bin_edges": [
+      100.0,
+      140.0,
+      160.0,
+      175.0,
+      190.0,
+      220.0,
+      400.0
+    ],
+    "mass_bin_centres": [
+      120.0,
+      150.0,
+      167.5,
+      182.5,
+      205.0,
+      310.0
+    ],
+    "n_top": [
+      9019,
+      32169,
+      65540,
+      57712,
+      26657,
+      10623
+    ],
+    "n_qcd": [
+      38354,
+      11478,
+      6380,
+      5073,
+      7023,
+      5477
+    ],
+    "signal_eff": [
+      0.10976826699190598,
+      0.4252852124716342,
+      0.6170582850167836,
+      0.6201656501247574,
+      0.3612559552837904,
+      0.04782076626188459
+    ],
+    "background_eff": [
+      0.001121134692600511,
+      0.027530928733228786,
+      0.06191222570532915,
+      0.08693081017149616,
+      0.055104656129859035,
+      0.00931166697096951
+    ],
+    "slope_signal_eff_per_gev": -0.0013953165833806372,
+    "slope_signal_eff_pp_per_gev": -0.13953165833806372,
+    "spread_pp": 57.23448838628728,
+    "bins_used_in_fit": [
+      100.0,
+      140.0,
+      160.0,
+      175.0,
+      190.0,
+      220.0
+    ],
+    "within_rule": "not_decorrelated",
+    "shape_caveat": "the dependence is peaked, not linear: efficiency is maximal where the two mass distributions overlap and collapses in the extreme bins where one class is nearly absent, so the linear slope understates the true violation"
+  },
+  "mass_dependence_shape": {
+    "auc_s_per_mass_bin": [
+      0.87634340840407,
+      0.8735406404897129,
+      0.8879387100461753,
+      0.8723815923502447,
+      0.8477443320961215,
+      0.8388578006138685
+    ],
+    "auc_mass_only_per_mass_bin": [
+      0.22189352239372429,
+      0.3639408896724966,
+      0.4267267351149792,
+      0.4439170710892388,
+      0.3998859133637994,
+      0.49336411836540095
+    ],
+    "auc_mass_only_per_bin_note": "inside the requested windows this is NOT ~0.5 (0.36-0.44), because the top and QCD mass distributions only partially overlap; the windows are therefore NOT mass-matched, and the in-window AUC(s) is a mixed quantity that still contains mass information",
+    "overlap_region": [
+      140.0,
+      220.0
+    ],
+    "overlap_signal_eff": 0.5467107503377673,
+    "overlap_background_eff": 0.051378780797222405,
+    "overlap_slope_pp_per_gev": -0.14104844711654002,
+    "overlap_spread_pp": 25.890969484096704,
+    "dependence_shape": "peaked, not linear",
+    "slab_sweep": [
+      {
+        "mass_lo": 140.0,
+        "mass_hi": 145.0,
+        "n_top": 4379,
+        "n_qcd": 3221,
+        "auc_s": 0.8507484601473871,
+        "auc_mass_only": 0.45875590642846154
+      },
+      {
+        "mass_lo": 145.0,
+        "mass_hi": 150.0,
+        "n_top": 6417,
+        "n_qcd": 2899,
+        "auc_s": 0.8552385132992559,
+        "auc_mass_only": 0.4718177822222501
+      },
+      {
+        "mass_lo": 150.0,
+        "mass_hi": 155.0,
+        "n_top": 8802,
+        "n_qcd": 2843,
+        "auc_s": 0.867722361567971,
+        "auc_mass_only": 0.4766476186183184
+      },
+      {
+        "mass_lo": 155.0,
+        "mass_hi": 160.0,
+        "n_top": 12571,
+        "n_qcd": 2515,
+        "auc_s": 0.8755603836214279,
+        "auc_mass_only": 0.45950678871643263
+      },
+      {
+        "mass_lo": 160.0,
+        "mass_hi": 165.0,
+        "n_top": 17079,
+        "n_qcd": 2326,
+        "auc_s": 0.8824941749374977,
+        "auc_mass_only": 0.46005474181811623
+      },
+      {
+        "mass_lo": 165.0,
+        "mass_hi": 170.0,
+        "n_top": 22249,
+        "n_qcd": 2111,
+        "auc_s": 0.8895105734397253,
+        "auc_mass_only": 0.463516805688274
+      },
+      {
+        "mass_lo": 170.0,
+        "mass_hi": 175.0,
+        "n_top": 26212,
+        "n_qcd": 1943,
+        "auc_s": 0.8853937241914949,
+        "auc_mass_only": 0.5069686056423105
+      },
+      {
+        "mass_lo": 175.0,
+        "mass_hi": 180.0,
+        "n_top": 25143,
+        "n_qcd": 1829,
+        "auc_s": 0.8756450011347884,
+        "auc_mass_only": 0.48838574463962253
+      },
+      {
+        "mass_lo": 180.0,
+        "mass_hi": 185.0,
+        "n_top": 19504,
+        "n_qcd": 1718,
+        "auc_s": 0.8742797214935045,
+        "auc_mass_only": 0.4834243875588399
+      },
+      {
+        "mass_lo": 185.0,
+        "mass_hi": 190.0,
+        "n_top": 13065,
+        "n_qcd": 1526,
+        "auc_s": 0.860643250127024,
+        "auc_mass_only": 0.46620684760490316
+      },
+      {
+        "mass_lo": 190.0,
+        "mass_hi": 195.0,
+        "n_top": 8588,
+        "n_qcd": 1442,
+        "auc_s": 0.8518833652995793,
+        "auc_mass_only": 0.4713526744733644
+      },
+      {
+        "mass_lo": 195.0,
+        "mass_hi": 200.0,
+        "n_top": 5984,
+        "n_qcd": 1290,
+        "auc_s": 0.8282462535754258,
+        "auc_mass_only": 0.4934448581229532
+      },
+      {
+        "mass_lo": 200.0,
+        "mass_hi": 205.0,
+        "n_top": 4199,
+        "n_qcd": 1223,
+        "auc_s": 0.8382021417317561,
+        "auc_mass_only": 0.4965842819329525
+      },
+      {
+        "mass_lo": 205.0,
+        "mass_hi": 210.0,
+        "n_top": 3227,
+        "n_qcd": 1112,
+        "auc_s": 0.8360051654988372,
+        "auc_mass_only": 0.4846403323576032
+      },
+      {
+        "mass_lo": 210.0,
+        "mass_hi": 215.0,
+        "n_top": 2585,
+        "n_qcd": 1046,
+        "auc_s": 0.8481576679697178,
+        "auc_mass_only": 0.5003555961551975
+      },
+      {
+        "mass_lo": 215.0,
+        "mass_hi": 220.0,
+        "n_top": 2074,
+        "n_qcd": 910,
+        "auc_s": 0.8515863596384329,
+        "auc_mass_only": 0.49547405342969475
+      }
+    ],
+    "slab_auc_s_min": 0.8282462535754258,
+    "slab_auc_s_median": 0.85794088171314
+  },
+  "narrow_slab": {
+    "mass_lo": 172.0,
+    "mass_hi": 177.0,
+    "n_top": 26508,
+    "n_qcd": 1889,
+    "auc_s": 0.8874691723856469,
+    "auc_mass_within_slab": 0.5038449692824236
+  },
+  "mass_cut_comparison": {
+    "target_signal_eff": 0.5,
+    "mass_cut_gev": 11.114364624023438,
+    "s50": 0.45537346865697703,
+    "proto_rejection_overall": 123.64605021432946,
+    "proto_signal_eff_overall": 0.49999505161169006,
+    "proto_background_eff_overall": 0.008087601652188555,
+    "mass_cut_signal_eff_overall": 0.49999505161169006,
+    "mass_cut_background_eff_overall": 0.04381073130144517,
+    "mass_cut_rejection_overall": 22.825457834049285,
+    "proto_rejection_high_mass_window": 18.147286821705425,
+    "proto_signal_eff_high_mass_window": 0.3612559552837904,
+    "proto_background_eff_high_mass_window": 0.055104656129859035,
+    "mass_cut_signal_eff_high_mass_window": 0.0,
+    "mass_cut_background_eff_high_mass_window": 0.0,
+    "mass_cut_rejection_high_mass_window": null,
+    "high_mass_window_note": "a pure mass cut has zero acceptance in this window, so its rejection there is undefined; only the prototype score is defined",
+    "high_mass_window": [
+      190.0,
+      220.0
+    ]
+  },
+  "pred_class_split": {
+    "pred_top": {
+      "windows": [
+        {
+          "mass_lo": 140.0,
+          "mass_hi": 160.0,
+          "n_top": 29101,
+          "n_qcd": 4763,
+          "auc_s": 0.8190516629613387
+        },
+        {
+          "mass_lo": 160.0,
+          "mass_hi": 175.0,
+          "n_top": 64005,
+          "n_qcd": 4374,
+          "auc_s": 0.8607827688501846
+        },
+        {
+          "mass_lo": 175.0,
+          "mass_hi": 190.0,
+          "n_top": 56607,
+          "n_qcd": 3746,
+          "auc_s": 0.8459783663482632
+        },
+        {
+          "mass_lo": 190.0,
+          "mass_hi": 220.0,
+          "n_top": 25803,
+          "n_qcd": 4006,
+          "auc_s": 0.7647719696663198
+        }
+      ],
+      "narrow_slab": {
+        "n_top": 26057,
+        "n_qcd": 1389,
+        "auc_s": 0.8639233979292171
+      },
+      "signal_eff_at_s50_in_slab": 0.6613577925317573
+    },
+    "pred_qcd": {
+      "windows": [
+        {
+          "mass_lo": 140.0,
+          "mass_hi": 160.0,
+          "n_top": 3068,
+          "n_qcd": 6715,
+          "auc_s": 0.6602433206708986
+        },
+        {
+          "mass_lo": 160.0,
+          "mass_hi": 175.0,
+          "n_top": 1535,
+          "n_qcd": 2006,
+          "auc_s": 0.6204088061548254
+        },
+        {
+          "mass_lo": 175.0,
+          "mass_hi": 190.0,
+          "n_top": 1105,
+          "n_qcd": 1327,
+          "auc_s": 0.615619213890414
+        },
+        {
+          "mass_lo": 190.0,
+          "mass_hi": 220.0,
+          "n_top": 854,
+          "n_qcd": 3017,
+          "auc_s": 0.701842564266968
+        }
+      ],
+      "narrow_slab": {
+        "n_top": 451,
+        "n_qcd": 500,
+        "auc_s": 0.6304124168514413
+      },
+      "signal_eff_at_s50_in_slab": 0.0
+    }
+  },
+  "verdict": "Prototype-angle score is NOT mass-independent: signal efficiency at the 50%-eff cut varies 57.23 pp across mass (slope -0.140 pp/GeV), outside the pre-registered tolerances. The coordinate inherits mass dependence and cannot be advertised as a decorrelated observable."
+}

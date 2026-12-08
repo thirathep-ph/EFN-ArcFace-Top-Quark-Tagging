@@ -225,7 +225,7 @@ ENTRIES = [
     ("inject_margin_top", "experiments/poc_injection_scan_results.json",
      "inject:margin_top", 1, 0.005, "0.416"),
     ("inject_margin_qcd", "experiments/poc_injection_scan_results.json",
-     "inject:margin_qcd", 1, 0.005, "-0.516"),
+     "inject:margin_qcd", 1, 0.005, "-0.520"),
     ("inject_calib_err", "experiments/poc_injection_scan_results.json",
      "inject:calib", 1, 0.005, "0.046"),
     # --- embedding geometry extras -----------------------------------------
@@ -464,6 +464,59 @@ ENTRIES = [
     ("oodmap_gluon_massonly_fractop", "experiments/robustness_s16_m05/ood_mechanism.json", "predicted_vs_measured.gluon.mass_only_predicted_frac_top", 1, 0.002, "0.062"),
     ("oodmap_gluon_meas_fractop", "experiments/robustness_s16_m05/ood_mechanism.json", "predicted_vs_measured.gluon.measured_frac_top", 1, 0.001, "0.004"),
     ("oodmap_gluon_mass_hi", "experiments/robustness_s16_m05/ood_mechanism.json", "ood_observables.gluon.Mass.p84", 1, 0.5, "103"),
+    # --- mass decorrelation (paper: 'separate substructure from mass') ------
+    # [160,190) spans two artifact bins, so the printed 62% is their max.
+    ("massdec_sig_eff_global_pct",
+     "experiments/robustness_s16_m05/mass_decorrelation.json",
+     "decorrelation.global_signal_eff_at_s50", 100, 0.05, r"50\%"),
+    ("massdec_sig_eff_100_140_pct",
+     "experiments/robustness_s16_m05/mass_decorrelation.json",
+     "decorrelation.signal_eff.0", 100, 0.05, r"11\%"),
+    ("massdec_sig_eff_160_190_max_pct",
+     "experiments/robustness_s16_m05/mass_decorrelation.json",
+     "max:decorrelation.signal_eff.2,decorrelation.signal_eff.3",
+     100, 0.05, r"62\%"),
+    ("massdec_spread_pp",
+     "experiments/robustness_s16_m05/mass_decorrelation.json",
+     "decorrelation.spread_pp", 1, 0.5, "57"),
+    ("massdec_slab172_auc_s",
+     "experiments/robustness_s16_m05/mass_decorrelation.json",
+     "narrow_slab.auc_s", 1, 0.001, "0.888"),
+    ("massdec_slab172_n_top",
+     "experiments/robustness_s16_m05/mass_decorrelation.json",
+     "narrow_slab.n_top", 1, 0, "26{,}508"),
+    ("massdec_slab172_n_qcd",
+     "experiments/robustness_s16_m05/mass_decorrelation.json",
+     "narrow_slab.n_qcd", 1, 0, "1{,}889"),
+    ("massdec_slab5gev_auc_min",
+     "experiments/robustness_s16_m05/mass_decorrelation.json",
+     "mass_dependence_shape.slab_auc_s_min", 1, 0.001, "0.828"),
+    ("massdec_slab5gev_auc_max",
+     "experiments/robustness_s16_m05/mass_decorrelation.json",
+     "max:mass_dependence_shape.slab_sweep.0.auc_s,"
+     "mass_dependence_shape.slab_sweep.1.auc_s,"
+     "mass_dependence_shape.slab_sweep.2.auc_s,"
+     "mass_dependence_shape.slab_sweep.3.auc_s,"
+     "mass_dependence_shape.slab_sweep.4.auc_s,"
+     "mass_dependence_shape.slab_sweep.5.auc_s,"
+     "mass_dependence_shape.slab_sweep.6.auc_s,"
+     "mass_dependence_shape.slab_sweep.7.auc_s,"
+     "mass_dependence_shape.slab_sweep.8.auc_s,"
+     "mass_dependence_shape.slab_sweep.9.auc_s,"
+     "mass_dependence_shape.slab_sweep.10.auc_s,"
+     "mass_dependence_shape.slab_sweep.11.auc_s,"
+     "mass_dependence_shape.slab_sweep.12.auc_s,"
+     "mass_dependence_shape.slab_sweep.13.auc_s,"
+     "mass_dependence_shape.slab_sweep.14.auc_s,"
+     "mass_dependence_shape.slab_sweep.15.auc_s", 1, 0.001, "0.890"),
+    ("massdec_slab5gev_auc_median",
+     "experiments/robustness_s16_m05/mass_decorrelation.json",
+     "mass_dependence_shape.slab_auc_s_median", 1, 0.001, "0.858"),
+    ('sph_off_plane_mean', 'experiments/robustness_s16_m05/status_hypersphere_3d.json', 'off_plane_abs_mean', 1, 5e-05, '0.0029'),
+    ('sph_off_plane_max', 'experiments/robustness_s16_m05/status_hypersphere_3d.json', 'off_plane_abs_max', 1, 0.0005, '0.0187'),
+    ('sph_boundary_deg', 'experiments/robustness_s16_m05/status_hypersphere_3d.json', 'boundary_phi_deg', 1, 0.5, '-158'),
+    ('sph_fp_phi_median', 'experiments/robustness_s16_m05/status_hypersphere_3d.json', 'phi_median_deg.FP', 1, 0.5, '-147'),
+    ('sph_fn_phi_median', 'experiments/robustness_s16_m05/status_hypersphere_3d.json', 'phi_median_deg.FN', 1, 0.5, '-163'),
     ("gamma_seed_n", "experiments/robustness_s16_m05/gamma_seed_sweep.json",
      "n_seeds", 1, 0.5, None),
     # --- why symbolic distillation has no unique form ------------------------

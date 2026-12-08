@@ -736,7 +736,7 @@
       "scale": 1,
       "tol": 0.005,
       "expect": -0.519716,
-      "paper_text": "-0.516"
+      "paper_text": "-0.520"
     },
     {
       "name": "inject_calib_err",
@@ -1907,6 +1907,141 @@
       "tol": 0.5,
       "expect": 102.857636,
       "paper_text": "103"
+    },
+    {
+      "name": "massdec_sig_eff_global_pct",
+      "artifact": "experiments/robustness_s16_m05/mass_decorrelation.json",
+      "pointer": "decorrelation.global_signal_eff_at_s50",
+      "scale": 100,
+      "tol": 0.05,
+      "expect": 49.999505,
+      "paper_text": "50\\%"
+    },
+    {
+      "name": "massdec_sig_eff_100_140_pct",
+      "artifact": "experiments/robustness_s16_m05/mass_decorrelation.json",
+      "pointer": "decorrelation.signal_eff.0",
+      "scale": 100,
+      "tol": 0.05,
+      "expect": 10.976827,
+      "paper_text": "11\\%"
+    },
+    {
+      "name": "massdec_sig_eff_160_190_max_pct",
+      "artifact": "experiments/robustness_s16_m05/mass_decorrelation.json",
+      "pointer": "max:decorrelation.signal_eff.2,decorrelation.signal_eff.3",
+      "scale": 100,
+      "tol": 0.05,
+      "expect": 62.016565,
+      "paper_text": "62\\%"
+    },
+    {
+      "name": "massdec_spread_pp",
+      "artifact": "experiments/robustness_s16_m05/mass_decorrelation.json",
+      "pointer": "decorrelation.spread_pp",
+      "scale": 1,
+      "tol": 0.5,
+      "expect": 57.234488,
+      "paper_text": "57"
+    },
+    {
+      "name": "massdec_slab172_auc_s",
+      "artifact": "experiments/robustness_s16_m05/mass_decorrelation.json",
+      "pointer": "narrow_slab.auc_s",
+      "scale": 1,
+      "tol": 0.001,
+      "expect": 0.887469,
+      "paper_text": "0.888"
+    },
+    {
+      "name": "massdec_slab172_n_top",
+      "artifact": "experiments/robustness_s16_m05/mass_decorrelation.json",
+      "pointer": "narrow_slab.n_top",
+      "scale": 1,
+      "tol": 0,
+      "expect": 26508.0,
+      "paper_text": "26{,}508"
+    },
+    {
+      "name": "massdec_slab172_n_qcd",
+      "artifact": "experiments/robustness_s16_m05/mass_decorrelation.json",
+      "pointer": "narrow_slab.n_qcd",
+      "scale": 1,
+      "tol": 0,
+      "expect": 1889.0,
+      "paper_text": "1{,}889"
+    },
+    {
+      "name": "massdec_slab5gev_auc_min",
+      "artifact": "experiments/robustness_s16_m05/mass_decorrelation.json",
+      "pointer": "mass_dependence_shape.slab_auc_s_min",
+      "scale": 1,
+      "tol": 0.001,
+      "expect": 0.828246,
+      "paper_text": "0.828"
+    },
+    {
+      "name": "massdec_slab5gev_auc_max",
+      "artifact": "experiments/robustness_s16_m05/mass_decorrelation.json",
+      "pointer": "max:mass_dependence_shape.slab_sweep.0.auc_s,mass_dependence_shape.slab_sweep.1.auc_s,mass_dependence_shape.slab_sweep.2.auc_s,mass_dependence_shape.slab_sweep.3.auc_s,mass_dependence_shape.slab_sweep.4.auc_s,mass_dependence_shape.slab_sweep.5.auc_s,mass_dependence_shape.slab_sweep.6.auc_s,mass_dependence_shape.slab_sweep.7.auc_s,mass_dependence_shape.slab_sweep.8.auc_s,mass_dependence_shape.slab_sweep.9.auc_s,mass_dependence_shape.slab_sweep.10.auc_s,mass_dependence_shape.slab_sweep.11.auc_s,mass_dependence_shape.slab_sweep.12.auc_s,mass_dependence_shape.slab_sweep.13.auc_s,mass_dependence_shape.slab_sweep.14.auc_s,mass_dependence_shape.slab_sweep.15.auc_s",
+      "scale": 1,
+      "tol": 0.001,
+      "expect": 0.889511,
+      "paper_text": "0.890"
+    },
+    {
+      "name": "massdec_slab5gev_auc_median",
+      "artifact": "experiments/robustness_s16_m05/mass_decorrelation.json",
+      "pointer": "mass_dependence_shape.slab_auc_s_median",
+      "scale": 1,
+      "tol": 0.001,
+      "expect": 0.857941,
+      "paper_text": "0.858"
+    },
+    {
+      "name": "sph_off_plane_mean",
+      "artifact": "experiments/robustness_s16_m05/status_hypersphere_3d.json",
+      "pointer": "off_plane_abs_mean",
+      "scale": 1,
+      "tol": 5e-05,
+      "expect": 0.002899,
+      "paper_text": "0.0029"
+    },
+    {
+      "name": "sph_off_plane_max",
+      "artifact": "experiments/robustness_s16_m05/status_hypersphere_3d.json",
+      "pointer": "off_plane_abs_max",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.0187,
+      "paper_text": "0.0187"
+    },
+    {
+      "name": "sph_boundary_deg",
+      "artifact": "experiments/robustness_s16_m05/status_hypersphere_3d.json",
+      "pointer": "boundary_phi_deg",
+      "scale": 1,
+      "tol": 0.5,
+      "expect": -158.194759,
+      "paper_text": "-158"
+    },
+    {
+      "name": "sph_fp_phi_median",
+      "artifact": "experiments/robustness_s16_m05/status_hypersphere_3d.json",
+      "pointer": "phi_median_deg.FP",
+      "scale": 1,
+      "tol": 0.5,
+      "expect": -146.552706,
+      "paper_text": "-147"
+    },
+    {
+      "name": "sph_fn_phi_median",
+      "artifact": "experiments/robustness_s16_m05/status_hypersphere_3d.json",
+      "pointer": "phi_median_deg.FN",
+      "scale": 1,
+      "tol": 0.5,
+      "expect": -162.699297,
+      "paper_text": "-163"
     },
     {
       "name": "gamma_seed_n",
