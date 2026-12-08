@@ -37,23 +37,23 @@ Updated 2026-12-03. Nothing here is deleted; retracted items are marked RETRACTE
 |---|---|---|---|
 | C1 | Prototype-swap / angular-sweep causality test | causal_null_200, causal_confound, causal_null_fracmatched | delivered, null design degenerate -> claim withdrawn |
 | C2 | Failure triage (near-boundary vs far-from-both) | numbers exist | not yet written into paper |
-| C3 | Cost table (RF vs ArcFace vs CosLinear vs Linear) | tab:clf | partially in paper |
-| C4 | Konar et al. positioning paragraph | refs.bib entry exists | NOT written into text |
+| C3 | Cost table (RF vs ArcFace vs CosLinear vs Linear) | tab:clf | delivered |
+| C4 | Konar et al. positioning paragraph | refs.bib entry exists | delivered (l.206) |
 | C5 | Purge subclass/clustering/PySR | done, 0 occurrences | delivered |
-| C6 | SSOT unification | 136 entries both repos | delivered |
+| C6 | SSOT unification | 236 entries both repos, 0 drift | delivered |
 | C7 | CITATION.cff | present | delivered |
-| C8 | JetNet cross-generator validation | multiplicity explanation falsified 2026-12-03 | genuine OOD control STILL MISSING |
-| C9 | K>2 retraining | not done | out of scope, state as future work |
-| C10 | Seed sweep for cached-embedding null tests | not done | open |
+| C8 | JetNet cross-generator validation | multiplicity falsified; kinematics + observable map measured | partly delivered, residual open |
+| C9 | K>2 retraining | not done | out of scope, stated as future work |
+| C10 | Seed sweep | 5 seeds for accuracy; gamma seed sweep (43.45±0.14°) | delivered for accuracy + geometry |
 
 ## D. Open defects
 
 | # | Defect | Severity |
 |---|---|---|
-| D1 | main.tex:599 JetNet OOD explanation falsified by measurement | HIGH - factual error in manuscript |
-| D2 | main.tex:246/333 tau32-as-signature framing | HIGH - contradicted by A10 |
-| D3 | selective causal claim unconstructible with 1-parameter null | MEDIUM - needs 2-parameter null or exact fracTop resampling |
-| D4 | no seed sweep; p_acc=0.03 marginal | MEDIUM |
+| D1 | JetNet OOD explanation | FIXED 2026-12-08 - rewritten around measured kinematics + observable map |
+| D2 | tau32-as-signature framing | FIXED - mass-first reframe (A10) |
+| D3 | selective causal claim unconstructible with 1-parameter null | MEDIUM - stated as a null result in the text, no p-value quoted |
+| D4 | p_acc=0.078 non-significant | RESOLVED - reported as no significant advantage |
 | D5 | compute_dglap_fit.py legacy loose bounds (alpha>0.5 in 4/16 fits) | LOW - not SSOT source |
 | D6 | paper repo default branch still feat/py-input | LOW - web UI only |
 
@@ -61,7 +61,7 @@ Updated 2026-12-03. Nothing here is deleted; retracted items are marked RETRACTE
 
 | Venue | Verdict | Basis |
 |---|---|---|
-| GitHub research report | feasible now | A1-A11 gated |
+| GitHub research report | feasible now | A1-A11 gated, 236 SSOT entries green |
 | ML4Jets / workshop proceedings | feasible | honest diagnostic + negative controls |
-| SciPost Physics Core | 35-45% | needs mass-first reframe + D1/D2 fixed + D3 addressed |
-| Main Q1 journal | not currently | no K>2, no genuine cross-generator validation, marginal nulls |
+| SciPost Physics Core | 50-60% | mass-first reframe + D1/D2 fixed + fail/pass results reported |
+| Main Q1 journal | not currently | no K>2, no genuine cross-generator validation |

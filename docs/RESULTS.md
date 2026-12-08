@@ -16,10 +16,17 @@ Constituents → angular coordinates (Δη, Δφ, z) → per-particle Φ MLP →
 
 | Model | Accuracy | ROC AUC | Rejection@50%TPR |
 |:------|:--------:|:-------:|:----------------:|
-| EFN + ArcFace | **91.84% [91.76, 91.92]** | 0.974 | **124×** |
+| EFN + ArcFace (5-seed mean) | **91.85% ± 0.02** | 0.974 | **124×** |
 | EFN + Linear (3-seed mean) | 91.94% ±0.01 | 0.974 | 122× |
 | EFN + CosLinear (3-seed mean) | 92.00% ±0.03 | 0.975 | 132× |
 | Random forest (10 observables) | 92.37% | 0.977 | 150× |
+
+Seed-to-seed spread for ArcFace is 0.05 pp (91.83–91.88% over five seeds), below the
+binomial half-width ±0.08 pp at this n, so all geometry analyses use the seed-42
+checkpoint (91.84%). The embedding norm is *not* inflated by plain cross-entropy:
+the coefficient of variation of ‖z‖ is 0.588 (Linear), 0.600 (CosLinear) and 0.550
+(ArcFace). What differs is the norm–confidence correlation, +0.714 (Linear, whose
+logits scale with ‖z‖) versus −0.285 and −0.180 for the hyperspherical heads.
 
 ![ROC](figures/final_roc_curves.png)
 ![Rejection](figures/final_rejection_rates.png)
@@ -65,7 +72,21 @@ DGLAP exponent α of bounded z_g fits follows the prototype-distance coordinate 
 
 ## 6. Out-of-distribution (JetNet30, hypothesis-generating)
 
-W/Z bosons fall near the QCD prototype; JetNet tops land near neither prototype (cos ≈ −0.26 / −0.68), an honest low-confidence response.
+W/Z bosons fall deeper toward the QCD prototype than gluons, and that placement is
+mass-driven: fitting an in-distribution map from five observables to the signed margin
+and applying it to each JetNet class reproduces the per-jet margin inside every class
+(within-class Spearman +0.21 to +0.81) and the class ordering (ρ = 0.70 on margin;
+ρ = 0.90, p = 0.037 on the top-assignment fraction). W/Z sit at 77–87 GeV, a narrow
+spike inside the QCD mass bulk, while the gluon sample has a wide mass tail.
+
+JetNet tops land near neither prototype (cos ≈ −0.26 QCD / −0.68 Top). The sample is
+1.67× more boosted than training tops (median 991 GeV vs 594 GeV), and the predicted
+angular shrinkage 0.60 matches the measured 0.50 (girth) and 0.54 (subjet ΔR).
+Truncation to 30 constituents is refuted as the cause: in-distribution it costs only
+0.011 of the true-top fraction against the 0.834 collapse (79× short). The residual
+runs the *other* way from a simple "cannot cope" reading — the observable map predicts
+a margin of −0.03 and a 51% top-assignment, while the model measures −0.43 and 10%, so
+something the five observables do not capture pulls these jets QCD-ward.
 
 ![OOD](figures/poc_ood_similarity.png)
 
