@@ -461,6 +461,9 @@ ENTRIES = [
     ("oodmap_top_meas_margin", "experiments/robustness_s16_m05/ood_mechanism.json", "predicted_vs_measured.top.measured_margin", 1, 0.006, "-0.43"),
     ("oodmap_top_meas_fractop", "experiments/robustness_s16_m05/ood_mechanism.json", "predicted_vs_measured.top.measured_frac_top", 1, 0.004, "10"),
     ("oodmap_top_pred_fractop", "experiments/robustness_s16_m05/ood_mechanism.json", "predicted_vs_measured.top.predicted_frac_top", 1, 0.006, "51"),
+    ("oodmap_gluon_massonly_fractop", "experiments/robustness_s16_m05/ood_mechanism.json", "predicted_vs_measured.gluon.mass_only_predicted_frac_top", 1, 0.002, "0.062"),
+    ("oodmap_gluon_meas_fractop", "experiments/robustness_s16_m05/ood_mechanism.json", "predicted_vs_measured.gluon.measured_frac_top", 1, 0.001, "0.004"),
+    ("oodmap_gluon_mass_hi", "experiments/robustness_s16_m05/ood_mechanism.json", "ood_observables.gluon.Mass.p84", 1, 0.5, "103"),
     ("gamma_seed_n", "experiments/robustness_s16_m05/gamma_seed_sweep.json",
      "n_seeds", 1, 0.5, None),
     # --- why symbolic distillation has no unique form ------------------------

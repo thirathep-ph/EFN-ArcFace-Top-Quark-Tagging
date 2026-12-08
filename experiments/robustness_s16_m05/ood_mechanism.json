@@ -37,6 +37,36 @@
         "median": -0.733110137283802,
         "p84": -0.7054762136936188
       },
+      "plane_alpha_qcd": {
+        "p16": 1.3240188202861736,
+        "median": 1.4100287054898089,
+        "p84": 1.4280709888417453
+      },
+      "plane_beta_top": {
+        "p16": -1.29473740905315,
+        "median": -1.248912478781389,
+        "p84": -1.182716880504948
+      },
+      "plane_proj_norm": {
+        "p16": 0.9999846865988369,
+        "median": 0.9999910687923186,
+        "p84": 0.9999917522148688
+      },
+      "plane_residual": {
+        "p16": 0.00406146552815489,
+        "median": 0.004226385641645132,
+        "p84": 0.0055341275226637445
+      },
+      "cos_qcd": {
+        "p16": 0.3360150480270386,
+        "median": 0.5026150941848755,
+        "p84": 0.5558946418762207
+      },
+      "cos_top": {
+        "p16": -0.4063482165336609,
+        "median": -0.23237299174070358,
+        "p84": -0.17085603713989259
+      },
       "n_used": 5000
     },
     "light_quark": {
@@ -74,6 +104,36 @@
         "p16": -0.7376274108886719,
         "median": -0.7357779145240784,
         "p84": -0.7255375361442566
+      },
+      "plane_alpha_qcd": {
+        "p16": 1.394135143613368,
+        "median": 1.4061102060300659,
+        "p84": 1.4208120044113974
+      },
+      "plane_beta_top": {
+        "p16": -1.2774857028957398,
+        "median": -1.2606252811870968,
+        "p84": -1.2189530827875084
+      },
+      "plane_proj_norm": {
+        "p16": 0.9999888542288144,
+        "median": 0.9999910706329824,
+        "p84": 0.9999915507616972
+      },
+      "plane_residual": {
+        "p16": 0.004110766984130953,
+        "median": 0.00422595010637072,
+        "p84": 0.004721378833263862
+      },
+      "cos_qcd": {
+        "p16": 0.46510615468025207,
+        "median": 0.4926469326019287,
+        "p84": 0.5325684928894043
+      },
+      "cos_top": {
+        "p16": -0.2738085436820984,
+        "median": -0.24353300780057907,
+        "p84": -0.19810644924640655
       },
       "n_used": 5000
     },
@@ -113,6 +173,36 @@
         "median": -0.7230173945426941,
         "p84": -0.6699096891283989
       },
+      "plane_alpha_qcd": {
+        "p16": 1.396325983338911,
+        "median": 1.4286472124510243,
+        "p84": 1.4473032886209396
+      },
+      "plane_beta_top": {
+        "p16": -1.2770864457590245,
+        "median": -1.187375861624178,
+        "p84": -0.9817850635758948
+      },
+      "plane_proj_norm": {
+        "p16": 0.9999808858778769,
+        "median": 0.9999867311828979,
+        "p84": 0.9999904790897216
+      },
+      "plane_residual": {
+        "p16": 0.004363683066442458,
+        "median": 0.005151452042145348,
+        "p84": 0.006182869794181783
+      },
+      "cos_qcd": {
+        "p16": 0.4729481744766235,
+        "median": 0.5735943913459778,
+        "p84": 0.7355309724807739
+      },
+      "cos_top": {
+        "p16": -0.26528332233428953,
+        "median": -0.14968615770339966,
+        "p84": 0.06527356386184689
+      },
       "n_used": 5000
     },
     "Z_boson": {
@@ -151,6 +241,36 @@
         "median": -0.7255837097764015,
         "p84": -0.6559355643391609
       },
+      "plane_alpha_qcd": {
+        "p16": 1.3731701670024163,
+        "median": 1.420104324625851,
+        "p84": 1.4459041551458804
+      },
+      "plane_beta_top": {
+        "p16": -1.301928184400514,
+        "median": -1.2010223610489215,
+        "p84": -0.936576735235411
+      },
+      "plane_proj_norm": {
+        "p16": 0.9999706511526727,
+        "median": 0.9999818126817694,
+        "p84": 0.9999895232483703
+      },
+      "plane_residual": {
+        "p16": 0.0045774875676600725,
+        "median": 0.0060311114796618,
+        "p84": 0.007661385855986539
+      },
+      "cos_qcd": {
+        "p16": 0.439312504529953,
+        "median": 0.5599520802497864,
+        "p84": 0.7629135346412659
+      },
+      "cos_top": {
+        "p16": -0.301534184217453,
+        "median": -0.1660311594605446,
+        "p84": 0.10648236274719235
+      },
       "n_used": 5000
     },
     "top": {
@@ -188,6 +308,36 @@
         "p16": -0.7287782669067383,
         "median": -0.4927246868610382,
         "p84": -0.1376754617691041
+      },
+      "plane_alpha_qcd": {
+        "p16": -0.2797411468546163,
+        "median": 0.4897343055515439,
+        "p84": 1.4129451874268197
+      },
+      "plane_beta_top": {
+        "p16": -1.388182346632636,
+        "median": -1.174102328325035,
+        "p84": -0.7590925705406915
+      },
+      "plane_proj_norm": {
+        "p16": 0.9999669759617382,
+        "median": 0.9999855683491536,
+        "p84": 0.9999943790802609
+      },
+      "plane_residual": {
+        "p16": 0.0033528805124974567,
+        "median": 0.005372438199694428,
+        "p84": 0.008126929556902448
+      },
+      "cos_qcd": {
+        "p16": -0.8375709104537964,
+        "median": -0.44723348319530487,
+        "p84": 0.5172159767150878
+      },
+      "cos_top": {
+        "p16": -0.9916548991203308,
+        "median": -0.8657310009002686,
+        "p84": -0.2095866179466248
       },
       "n_used": 5000
     }
@@ -386,6 +536,23 @@
       }
     }
   },
+  "in_dist_mass_composition": {
+    "mass_95_to_400": {
+      "n": 282597,
+      "frac_top_label": 0.7142892528936967,
+      "margin_mean": 0.23699987809921788
+    },
+    "mass_130_to_400": {
+      "n": 240595,
+      "frac_top_label": 0.8226272366424905,
+      "margin_mean": 0.3514153742581104
+    },
+    "mass_150_to_400": {
+      "n": 211216,
+      "frac_top_label": 0.8612273691387016,
+      "margin_mean": 0.38898232717901915
+    }
+  },
   "in_dist_fit": {
     "n_events": 404000,
     "features": [
@@ -431,7 +598,8 @@
       "measured_margin": -0.6967969009573571,
       "measured_margin_std": 0.11702636443456786,
       "measured_frac_top": 0.0038,
-      "published_margin_check": -0.6943181753158569,
+      "published_margin": -0.6943181753158569,
+      "margin_abs_diff_vs_published": 0.0024787256415002012,
       "predicted_margin": -0.6286245347858039,
       "predicted_margin_linear": -0.6612153430365655,
       "predicted_frac_top": 0.0582,
@@ -443,7 +611,8 @@
       "measured_margin": -0.7155093354483135,
       "measured_margin_std": 0.08610141679970726,
       "measured_frac_top": 0.002,
-      "published_margin_check": -0.7178534269332886,
+      "published_margin": -0.7178534269332886,
+      "margin_abs_diff_vs_published": 0.0023440914849750527,
       "predicted_margin": -0.6842911490673635,
       "predicted_margin_linear": -0.7810040448946501,
       "predicted_frac_top": 0.024,
@@ -455,7 +624,8 @@
       "measured_margin": -0.7081770274966955,
       "measured_margin_std": 0.03813258688121364,
       "measured_frac_top": 0.0,
-      "published_margin_check": -0.707638680934906,
+      "published_margin": -0.707638680934906,
+      "margin_abs_diff_vs_published": 0.0005383465617895267,
       "predicted_margin": -0.7266467977653303,
       "predicted_margin_linear": -0.5996628711973062,
       "predicted_frac_top": 0.0022,
@@ -467,7 +637,8 @@
       "measured_margin": -0.7030485014574602,
       "measured_margin_std": 0.050614270933274745,
       "measured_frac_top": 0.0002,
-      "published_margin_check": -0.7031398415565491,
+      "published_margin": -0.7031398415565491,
+      "margin_abs_diff_vs_published": 9.134009908884355e-05,
       "predicted_margin": -0.7200953510341486,
       "predicted_margin_linear": -0.5490195551143295,
       "predicted_frac_top": 0.0016,
@@ -479,7 +650,8 @@
       "measured_margin": -0.428440412618313,
       "measured_margin_std": 0.31418933119441794,
       "measured_frac_top": 0.1034,
-      "published_margin_check": -0.42320433259010315,
+      "published_margin": -0.42320433259010315,
+      "margin_abs_diff_vs_published": 0.005236080028209855,
       "predicted_margin": -0.025893923839882257,
       "predicted_margin_linear": -0.0748725122981893,
       "predicted_frac_top": 0.5118,
@@ -654,5 +826,5 @@
       "top"
     ]
   },
-  "verdict": "In-distribution the margin is a smooth, almost one-dimensional function of the tracked observables (GBM R2 0.96, linear 0.82), and mass alone already explains 0.86 of the variance; mass is also the top GBM driver (permutation importance 0.46 vs girth 0.23, tau32 0.16, theta_g 0.04, mult 0.02). Applied to the measured OOD observables, that same map reproduces the per-jet measured margin inside every OOD class (within-class Spearman gluon=+0.54, light_quark=+0.55, W_boson=+0.41, Z_boson=+0.21, top=+0.81), so the model is reading the same observables on OOD jets; it reproduces the class ordering on the margin with Spearman rho=0.70 (p=0.188) and on fracTop with rho=0.90 (p=0.037). W/Z land deeper in QCD territory than gluons because the gluon sample has a hard mass tail: 19% of JetNet gluons sit above 95 GeV and are placed at M=-0.56, pulling the gluon class mean up to -0.70; W/Z are a narrow spike at 77-87 GeV inside the in-distribution QCD mass bulk and are placed at -0.70/-0.70. This is a population effect of the mass spectrum, not a shape difference: at fixed mass (70-95 GeV) W/Z are HIGHER than gluons (-0.70/-0.70 vs -0.72), so their residual depth is shape-driven, and shape alone is what makes them QCD-like where their mass already is. JetNet top sits far from our top prototype for the same reason inverted: its observables are only marginally top-like (mass 131 GeV, girth 0.125, tau32 0.53 vs in-distribution top 174 GeV, 0.248, 0.55) and fall near the QCD bulk, so the fitted map predicts M=-0.03 against a measured -0.43 - the model puts JetNet top +0.40 higher, i.e. much closer to the top prototype, than its measured observables justify. That gap is the one place the tracked observables do not explain the placement: on top jets the network still reads top-likeness that mass/tau32/girth/theta_g do not carry, most plausibly the 3-prong substructure the 64-D embedding resolves but these five scalars average away."
+  "verdict": "In-distribution the margin is a smooth, almost one-dimensional function of the tracked observables (GBM R2 0.96, linear 0.82; mass alone already gives R2 0.86) and mass is its strongest driver (permutation importance 0.46 vs girth 0.23, tau32 0.16, theta_g 0.04, mult 0.02). Applied to the measured OOD observables, that same map keeps a positive per-jet rank correlation with the network's own margin inside every OOD class (within-class Spearman gluon=+0.54, light_quark=+0.55, W_boson=+0.41, Z_boson=+0.21, top=+0.81), so the model is reading the same observables on OOD jets as in-distribution. The embedding is effectively 1-D for every class: the median off-plane residual about the QCD-top axis is at most 0.006 for all five OOD classes, so OOD behaviour is a single coordinate along that axis, not a new direction. WHY W/Z LAND DEEPER THAN GLUONS: at 77-87 GeV W/Z are a narrow spike inside the in-distribution QCD mass bulk - 80% and 87% of them sit in 70-95 GeV and are placed at M=-0.70/-0.70, the QCD end of the axis. The JetNet gluon sample has a hard mass tail: 19% of gluons exceed 95 GeV and are placed at M=-0.56 rather than at the QCD value, which lifts the gluon class mean. That ordering is mass physics, and mass alone reproduces its sign. WHAT MASS DOES NOT EXPLAIN: it over-states the size. The map stretches the gluon-vs-W gap to +0.10 where the network's own gap is +0.01, and it puts the high-mass gluon tail at M=-0.21 where the network leaves it at -0.56; predicted fracTop for gluons is 0.058 against a measured 0.0038. The reason is in-distribution: above 130 GeV the sample is 82% top jets at M=+0.35, so any mass-dominated map must call high-mass jets top-like - yet high-mass JetNet gluons provably stay QCD-like. Mass explains why W/Z are QCD-like; shape is what keeps high-mass gluons from becoming top-like, and the five scalars only partly capture it. WHY JETNET TOP IS FAR FROM OUR TOP PROTOTYPE: its tracked observables are only marginally top-like (mass 131 GeV, girth 0.125, tau32 0.53 vs in-distribution top 174 GeV, 0.248, 0.55). The map places it at M=-0.03 - near the decision boundary and +0.40 above the network's measured -0.43. Here the network is MORE QCD-like than the measured observables justify, the mirror image of the gluon-tail discrepancy: JetNet top's observable vector sits in a region the in-distribution fit does not cover, so its position is an extrapolation rather than a physics quantity the trackers certify. Bottom line: the W/Z placement is physics - mass, plus the compact QCD-like shape that pins them to the QCD end of a 1-D axis - while the magnitude of the gluon-vs-W gap and JetNet top's distance from our top prototype are only partly explained, with the model reading less top-likeness and more QCD-likeness on high-mass jets than these five observables can account for."
 }

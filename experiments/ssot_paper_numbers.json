@@ -1882,6 +1882,33 @@
       "paper_text": "51"
     },
     {
+      "name": "oodmap_gluon_massonly_fractop",
+      "artifact": "experiments/robustness_s16_m05/ood_mechanism.json",
+      "pointer": "predicted_vs_measured.gluon.mass_only_predicted_frac_top",
+      "scale": 1,
+      "tol": 0.002,
+      "expect": 0.0622,
+      "paper_text": "0.062"
+    },
+    {
+      "name": "oodmap_gluon_meas_fractop",
+      "artifact": "experiments/robustness_s16_m05/ood_mechanism.json",
+      "pointer": "predicted_vs_measured.gluon.measured_frac_top",
+      "scale": 1,
+      "tol": 0.001,
+      "expect": 0.0038,
+      "paper_text": "0.004"
+    },
+    {
+      "name": "oodmap_gluon_mass_hi",
+      "artifact": "experiments/robustness_s16_m05/ood_mechanism.json",
+      "pointer": "ood_observables.gluon.Mass.p84",
+      "scale": 1,
+      "tol": 0.5,
+      "expect": 102.857636,
+      "paper_text": "103"
+    },
+    {
       "name": "gamma_seed_n",
       "artifact": "experiments/robustness_s16_m05/gamma_seed_sweep.json",
       "pointer": "n_seeds",

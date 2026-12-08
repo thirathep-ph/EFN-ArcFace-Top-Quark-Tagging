@@ -276,7 +276,9 @@ for _, cname in CLASSES:
         "measured_margin": float(actual.mean()),
         "measured_margin_std": float(actual.std()),
         "measured_frac_top": float((actual > 0).mean()),
-        "published_margin_check": float(meas[MEAS_KEY[cname]]["margin_mean"]),
+        "published_margin": float(meas[MEAS_KEY[cname]]["margin_mean"]),
+        "margin_abs_diff_vs_published": float(
+            abs(actual.mean() - meas[MEAS_KEY[cname]]["margin_mean"])),
         "predicted_margin": float(pm.mean()),
         "predicted_margin_linear": float(pm_lin.mean()),
         "predicted_frac_top": float((pm > 0).mean()),
@@ -356,6 +358,20 @@ for _, cname in CLASSES:
             "in_dist_p99": float(np.percentile(ind[k], 99)),
         }
 
+# In-distribution mass composition: what the margin does above 130 GeV, i.e. the
+# region where the OOD high-mass tail sits and where a mass-driven map must say
+# "top-like". Traceability for the verdict.
+lab_ind = df["label"].to_numpy()
+mass_ind = ind["Mass"]
+composition = {}
+for lo_c, hi_c in ((95, 400), (130, 400), (150, 400)):
+    m = (mass_ind >= lo_c) & (mass_ind < hi_c)
+    composition[f"mass_{lo_c}_to_{hi_c}"] = {
+        "n": int(m.sum()),
+        "frac_top_label": float(lab_ind[m].mean()),
+        "margin_mean": float(M[m].mean()),
+    }
+
 # ── 7. verdict ─────────────────────────────────────────────────────────────
 pi = in_fit["gbm_permutation_importance"]
 glu, wbz, zbo, top = (pvm["gluon"], pvm["W_boson"], pvm["Z_boson"], pvm["top"])
@@ -367,7 +383,7 @@ gap_meas = glu["measured_margin"] - wbz["measured_margin"]
 gap_pred = glu["predicted_margin"] - wbz["predicted_margin"]
 top_gap = top["predicted_margin"] - top["measured_margin"]
 resid = {c: float(np.median(ood[c]["plane_residual"])) for c in cls}
-projn = {c: float(np.median(ood[c]["plane_proj_norm"])) for c in cls}
+resid_max = max(resid.values())
 
 verdict = (
     f"In-distribution the margin is a smooth, almost one-dimensional function of the tracked "
@@ -378,39 +394,39 @@ verdict = (
     f"measured OOD observables, that same map keeps a positive per-jet rank correlation with the "
     f"network's own margin inside every OOD class (within-class Spearman "
     + ", ".join(f"{c}={per_jet[c]['spearman_predicted_vs_measured']:+.2f}" for c in cls)
-    + f"), so the model is reading the same observables on OOD jets as in-distribution. "
-    f"WHY W/Z LAND DEEPER THAN GLUONS: at 77-87 GeV W/Z are a narrow spike inside the "
-    f"in-distribution QCD mass bulk - {decomp['W_boson']['frac_mass_in_window']:.0%} and "
+    + f"), so the model is reading the same observables on OOD jets as in-distribution. The "
+    f"embedding is effectively 1-D for every class: the median off-plane residual about the "
+    f"QCD-top axis is at most {resid_max:.3f} for all five OOD classes, so OOD behaviour is a "
+    f"single coordinate along that axis, not a new direction. WHY W/Z LAND DEEPER THAN GLUONS: at "
+    f"77-87 GeV W/Z are a narrow spike inside the in-distribution QCD mass bulk - "
+    f"{decomp['W_boson']['frac_mass_in_window']:.0%} and "
     f"{decomp['Z_boson']['frac_mass_in_window']:.0%} of them sit in {lo:.0f}-{hi:.0f} GeV and are "
-    f"placed at M={matched['W_boson']['measured_margin']:+.2f}/{matched['Z_boson']['measured_margin']:+.2f} "
-    f"with the smallest off-plane residuals of any class ({resid['W_boson']:.2f}/{resid['Z_boson']:.2f} "
-    f"against {resid['gluon']:.2f} for gluons), i.e. they sit almost exactly on the QCD end of the "
-    f"model's 1-D prototype axis. The JetNet gluon sample, by contrast, has a hard mass tail: "
-    f"{above_w:.0%} of gluons exceed {hi:.0f} GeV and are placed at M={g_above_meas:+.2f} "
-    f"rather than the QCD value, which lifts the gluon class mean. That ordering is mass physics, "
-    f"and mass alone reproduces its sign. WHAT MASS DOES NOT EXPLAIN: it over-states the size of "
-    f"the effect. The map stretches the gluon-vs-W gap to {gap_pred:+.2f} where the network's own "
-    f"gap is {gap_meas:+.2f}, and it puts the high-mass gluon tail at M={g_above_pred:+.2f} where "
-    f"the network leaves it at {g_above_meas:+.2f}; consequently predicted fracTop for gluons is "
-    f"{glu['predicted_frac_top']:.3f} against a measured {glu['measured_frac_top']:.4f}. The "
-    f"reason is visible in-distribution: above 130 GeV the in-distribution sample is 82% top jets "
-    f"at M=+0.35, so a mass-only (or mass-dominated) map must call high-mass jets top-like - yet "
-    f"high-mass JetNet gluons really do stay QCD-like. Mass explains why W/Z are QCD-like; shape "
-    f"is what keeps high-mass gluons from becoming top-like, and the five scalars capture only "
-    f"part of that. WHY JETNET TOP IS FAR FROM OUR TOP PROTOTYPE: its tracked observables are only "
-    f"marginally top-like (mass 131 GeV, girth 0.125, tau32 0.53 vs in-distribution top 174 GeV, "
-    f"0.248, 0.55). The map places it at M={top['predicted_margin']:+.2f} - near the decision "
-    f"boundary and {top_gap:+.2f} above the network's measured {top['measured_margin']:+.2f}. Here "
-    f"the network is MORE QCD-like than the measured observables justify, the mirror image of the "
-    f"gluon-tail discrepancy, and it is also the class with by far the largest off-plane residual "
-    f"({resid['top']:.2f}, projection {projn['top']:.2f}): the interpolated in-distribution map "
-    f"does not cover JetNet top's region of observable space, so its position there reflects the "
-    f"network's extrapolation, not a physics quantity the trackers certify. Bottom line: the W/Z "
-    f"placement is explained by mass plus the QCD-bulk shape that keeps them on the QCD end of the "
-    f"axis, with the map over-stating how much top-likeness mass buys; JetNet top's distance from "
-    f"our top prototype is only partly explained - the model places it QCD-ward of what its "
-    f"observables warrant, and that residual is the piece of OOD behaviour these observables do "
-    f"not account for."
+    f"placed at M={matched['W_boson']['measured_margin']:+.2f}/"
+    f"{matched['Z_boson']['measured_margin']:+.2f}, the QCD end of the axis. The JetNet gluon "
+    f"sample has a hard mass tail: {above_w:.0%} of gluons exceed {hi:.0f} GeV and are placed at "
+    f"M={g_above_meas:+.2f} rather than at the QCD value, which lifts the gluon class mean. That "
+    f"ordering is mass physics, and mass alone reproduces its sign. WHAT MASS DOES NOT EXPLAIN: it "
+    f"over-states the size. The map stretches the gluon-vs-W gap to {gap_pred:+.2f} where the "
+    f"network's own gap is {gap_meas:+.2f}, and it puts the high-mass gluon tail at "
+    f"M={g_above_pred:+.2f} where the network leaves it at {g_above_meas:+.2f}; predicted fracTop "
+    f"for gluons is {glu['predicted_frac_top']:.3f} against a measured "
+    f"{glu['measured_frac_top']:.4f}. The reason is in-distribution: above 130 GeV the sample is "
+    f"{composition['mass_130_to_400']['frac_top_label']:.0%} top jets at "
+    f"M={composition['mass_130_to_400']['margin_mean']:+.2f}, so any mass-dominated map must call "
+    f"high-mass jets top-like - yet high-mass JetNet gluons provably stay QCD-like. Mass explains "
+    f"why W/Z are QCD-like; shape is what keeps high-mass gluons from becoming top-like, and the "
+    f"five scalars only partly capture it. WHY JETNET TOP IS FAR FROM OUR TOP PROTOTYPE: its "
+    f"tracked observables are only marginally top-like (mass 131 GeV, girth 0.125, tau32 0.53 vs "
+    f"in-distribution top 174 GeV, 0.248, 0.55). The map places it at "
+    f"M={top['predicted_margin']:+.2f} - near the decision boundary and {top_gap:+.2f} above the "
+    f"network's measured {top['measured_margin']:+.2f}. Here the network is MORE QCD-like than the "
+    f"measured observables justify, the mirror image of the gluon-tail discrepancy: JetNet top's "
+    f"observable vector sits in a region the in-distribution fit does not cover, so its position "
+    f"is an extrapolation rather than a physics quantity the trackers certify. Bottom line: the "
+    f"W/Z placement is physics - mass, plus the compact QCD-like shape that pins them to the QCD "
+    f"end of a 1-D axis - while the magnitude of the gluon-vs-W gap and JetNet top's distance from "
+    f"our top prototype are only partly explained, with the model reading less top-likeness and "
+    f"more QCD-likeness on high-mass jets than these five observables can account for."
 )
 
 out = {
@@ -442,6 +458,7 @@ out = {
     "in_dist_reference": {k: q16_50_84(ind[k]) for k in
                           ("Mass", "Tau32", "Mult", "Girth", "Girth_E", "theta_g")},
     "support": support,
+    "in_dist_mass_composition": composition,
     "in_dist_fit": in_fit,
     "predicted_vs_measured": pvm,
     "per_jet_agreement": per_jet,
