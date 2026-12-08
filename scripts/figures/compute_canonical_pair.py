@@ -1,0 +1,139 @@
+﻿"""Fig 8: most-confident correct QCD / most-confident wrong / most-confident correct Top, AFTER alignment to leading kt subjet.
+
+Both constituents and the three subjet circles use the SAME rotation
+(previous version plotted unrotated constituents with rotated circles -> mismatch).
+QCD: single core. Top: three prongs.
+
+Output: experiments/robustness_s16_m05/canonical_pair.png
+"""
+import sys
+from pathlib import Path
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import awkward as ak
+import fastjet
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts/figures"))
+from compute_bin_representatives import load_prototypes  # noqa: E402
+from arcefn.data.loader import load_events_by_indices  # noqa: E402
+from arcefn.utils.paths import EXPERIMENTS  # noqa: E402
+
+OUT = EXPERIMENTS / "robustness_s16_m05"
+
+
+def best_correct(cls, proto, labels, Xn):
+    """Most confidently correct event of a true class (largest decision margin)."""
+    cos = np.clip(Xn @ np.asarray(proto).T, -1, 1)
+    preds = np.argmax(cos, axis=1)
+    sel = (preds == cls) & (labels == cls)
+    margin = cos[sel, cls] - cos[sel, 1 - cls]
+    idx = np.where(sel)[0]
+    return int(idx[np.argmax(margin)])
+
+
+def worst_wrong(proto, labels, Xn):
+    """Most confidently wrong event over the whole test set, any class."""
+    cos = np.clip(Xn @ np.asarray(proto).T, -1, 1)
+    preds = np.argmax(cos, axis=1)
+    sel = preds != labels
+    idx = np.where(sel)[0]
+    wrong_margin = cos[idx, preds[idx]] - cos[idx, labels[idx]]
+    return int(idx[np.argmax(wrong_margin)])
+
+
+def aligned_parts(ev):
+    """Return (aligned deta, dphi, pt, z, aligned subjet axes mx, my)."""
+    px, py, pz, E = (np.asarray(ev.px, float), np.asarray(ev.py, float),
+                     np.asarray(ev.pz, float), np.asarray(ev.E, float))
+    ok = E > 1e-8
+    px, py, pz, E = px[ok], py[ok], pz[ok], E[ok]
+    pt = np.hypot(px, py)
+    eta = np.arcsinh(pz/(pt+1e-10)); phi = np.arctan2(py, px)
+    jeta = np.arcsinh(pz.sum()/(np.hypot(px.sum(), py.sum())+1e-10))
+    jphi = np.arctan2(py.sum(), px.sum())
+    de = eta - jeta; dp = (phi - jphi + np.pi) % (2*np.pi) - np.pi
+
+    cons = ak.zip({"px": px, "py": py, "pz": pz, "E": E})
+    cs = fastjet.ClusterSequence(cons, fastjet.JetDefinition(fastjet.kt_algorithm, 1.0))
+    subs = sorted(cs.exclusive_jets(n_jets=3), key=lambda j: float(j.pt), reverse=True)
+    se = np.array([float(j.eta)-jeta for j in subs])
+    sp = np.array([(float(j.phi)-jphi+np.pi)%(2*np.pi)-np.pi for j in subs])
+    theta = np.arctan2(sp[0], se[0])
+    if sp[1]*np.cos(theta) - se[1]*np.sin(theta) < 0:
+        theta += np.pi
+    c, s = np.cos(theta), np.sin(theta)
+    de_a = de*c + dp*s
+    dp_a = -de*s + dp*c
+    mx = se*c + sp*s
+    my = -se*s + sp*c
+    return de_a, dp_a, pt, E/(E.sum()+1e-10), mx, my
+
+
+def main():
+    emb = np.load(OUT / "embeddings.npz")
+    X = emb["embeddings"].astype(np.float32)
+    labels = emb["labels"].astype(int)
+    Xn = X / (np.linalg.norm(X, axis=1, keepdims=True) + 1e-10)
+    proto = load_prototypes(OUT / "checkpoint.pt")
+    ids = [best_correct(0, proto, labels, Xn), worst_wrong(proto, labels, Xn),
+           best_correct(1, proto, labels, Xn)]
+    evs = load_events_by_indices(str(EXPERIMENTS.parent/"data/top_tagging/test.h5"),
+                                ids, trim_padding=True)
+    parts = [aligned_parts(ev) for ev in evs]
+    import pandas as pd  # after arcefn/awkward: pyarrow-first crashes this venv
+    tau = pd.read_parquet(OUT / "test_features.parquet", columns=["Tau32"])["Tau32"].to_numpy()
+
+    # Only call something a three-prong jet if the subjets are genuinely
+    # resolved: tau32 < 0.5 and all pairwise subjet separations > 0.15.
+    marks, dR_min = [], []
+    for idx, p in zip(ids, parts):
+        mx, my = p[4], p[5]
+        dR = [float(np.hypot(mx[a]-mx[b], my[a]-my[b]))
+              for a in range(3) for b in range(a+1, 3)]
+        m = min(dR)
+        dR_min.append(m)
+        marks.append(bool(tau[idx] < 0.5 and m > 0.15))
+
+    fig, axes = plt.subplots(1, 3, figsize=(15, 5))
+    names = ["QCD: most confident correct", "MOST WRONG (any class)",
+             "Top: most confident correct"]
+    for j, (name, mark) in enumerate(zip(names, marks)):
+        de, dp, pt, z, mx, my = parts[j]
+        ax = axes[j]
+        sc = ax.scatter(de, dp, s=np.minimum(pt*8, 220), c=z, cmap="plasma", alpha=0.8,
+                        edgecolors="black", linewidth=0.4)
+        if mark:
+            fallback = [(-1.0, 0.4), (1.0, 0.6), (0.0, -1.0)]
+            for i, (u, v) in enumerate(zip(mx, my)):
+                ax.add_patch(plt.Circle((u, v), 0.14, fill=False, color="red", linewidth=2, zorder=5))
+                r = float(np.hypot(u, v))
+                dx, dy = (u/r, v/r) if r > 0.1 else fallback[i % 3]
+                tx = float(np.clip(u + 0.50*dx, -0.82, 0.82))
+                ty = float(np.clip(v + 0.50*dy, -0.82, 0.82))
+                ax.annotate(f"prong {i+1}",
+                            xy=(u + 0.15*dx, v + 0.15*dy), xytext=(tx, ty),
+                            color="red", fontsize=7.5, ha="center", va="center",
+                            bbox=dict(facecolor="white", edgecolor="none", alpha=0.9, pad=0.25),
+                            arrowprops=dict(arrowstyle="-|>", color="red", lw=1.0,
+                                            mutation_scale=8, shrinkA=2, shrinkB=1))
+        cb = fig.colorbar(sc, ax=ax, fraction=0.046, pad=0.02)
+        cb.set_label("energy fraction $z$", fontsize=8)
+        verdict = "3 prongs resolved" if mark else "no resolved prongs"
+        ax.set_title(f"{name}\n$\\tau_{{32}}={tau[ids[j]]:.2f}$, "
+                     f"min $\\Delta R={dR_min[j]:.2f}$ ({verdict})", fontsize=9)
+        ax.set_xlabel(r"$\Delta\eta$", fontsize=9); ax.set_ylabel(r"$\Delta\phi$", fontsize=9)
+        ax.set_xlim(-0.9, 0.9); ax.set_ylim(-0.9, 0.9); ax.set_aspect("equal")
+    fig.suptitle("Most-confident correct QCD  |  most-confident wrong  |  most-confident correct Top",
+                 fontsize=12)
+    fig.tight_layout(rect=[0, 0, 1, 0.94])
+    out = OUT / "canonical_pair.png"
+    fig.savefig(out, dpi=150)
+    print("saved", out)
+
+
+if __name__ == "__main__":
+    main()
