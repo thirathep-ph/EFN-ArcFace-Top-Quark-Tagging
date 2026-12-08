@@ -28,6 +28,24 @@
       "paper_text": null
     },
     {
+      "name": "arcface_seed_mean_pct",
+      "artifact": "DERIVED",
+      "pointer": "arcface_seed_mean",
+      "scale": 100,
+      "tol": 0.005,
+      "expect": 91.85468,
+      "paper_text": "91.85\\%"
+    },
+    {
+      "name": "arcface_seed_std_pct",
+      "artifact": "DERIVED",
+      "pointer": "arcface_seed_std",
+      "scale": 100,
+      "tol": 0.005,
+      "expect": 0.020119,
+      "paper_text": null
+    },
+    {
       "name": "cm_TN",
       "artifact": "experiments/arcface_seed_metrics.json",
       "pointer": "42.confusion_matrix.0.0",
@@ -1441,12 +1459,669 @@
       "paper_text": null
     },
     {
+      "name": "ood_train_pt_median",
+      "artifact": "experiments/robustness_s16_m05/ood_kinematics.json",
+      "pointer": "training.true_top.jet_pt.median",
+      "scale": 1,
+      "tol": 0.5,
+      "expect": 593.992553,
+      "paper_text": "593.6"
+    },
+    {
+      "name": "ood_jetnet_top_pt",
+      "artifact": "experiments/robustness_s16_m05/ood_kinematics.json",
+      "pointer": "links.A_boost_confirmed.jetnet_top_pt_median_GeV",
+      "scale": 1,
+      "tol": 0.5,
+      "expect": 990.947083,
+      "paper_text": "991"
+    },
+    {
+      "name": "ood_pt_ratio",
+      "artifact": "experiments/robustness_s16_m05/ood_kinematics.json",
+      "pointer": "links.A_boost_confirmed.pt_ratio_jetnet_over_training",
+      "scale": 1,
+      "tol": 0.005,
+      "expect": 1.669337,
+      "paper_text": "1.67"
+    },
+    {
+      "name": "ood_girth_in_dist",
+      "artifact": "experiments/robustness_s16_m05/ood_kinematics.json",
+      "pointer": "links.B_angle_shrinks_as_predicted.girth_in_distribution_top",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.24952,
+      "paper_text": "0.250"
+    },
+    {
+      "name": "ood_girth_jetnet",
+      "artifact": "experiments/robustness_s16_m05/ood_kinematics.json",
+      "pointer": "links.B_angle_shrinks_as_predicted.girth_jetnet_top",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.125567,
+      "paper_text": "0.126"
+    },
+    {
+      "name": "ood_girth_ratio",
+      "artifact": "experiments/robustness_s16_m05/ood_kinematics.json",
+      "pointer": "links.B_angle_shrinks_as_predicted.girth_ratio_observed",
+      "scale": 1,
+      "tol": 0.005,
+      "expect": 0.503234,
+      "paper_text": "0.50"
+    },
+    {
+      "name": "ood_subjet_dr_in_dist",
+      "artifact": "experiments/robustness_s16_m05/ood_kinematics.json",
+      "pointer": "links.B_angle_shrinks_as_predicted.subjet_dr_in_distribution_top",
+      "scale": 1,
+      "tol": 0.002,
+      "expect": 0.504475,
+      "paper_text": "0.505"
+    },
+    {
+      "name": "ood_subjet_dr_jetnet",
+      "artifact": "experiments/robustness_s16_m05/ood_kinematics.json",
+      "pointer": "links.B_angle_shrinks_as_predicted.subjet_dr_jetnet_top",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.27143,
+      "paper_text": "0.271"
+    },
+    {
+      "name": "ood_subjet_dr_ratio",
+      "artifact": "experiments/robustness_s16_m05/ood_kinematics.json",
+      "pointer": "links.B_angle_shrinks_as_predicted.subjet_dr_ratio_observed",
+      "scale": 1,
+      "tol": 0.005,
+      "expect": 0.538045,
+      "paper_text": "0.54"
+    },
+    {
+      "name": "ood_trunc_delta",
+      "artifact": "experiments/robustness_s16_m05/ood_kinematics.json",
+      "pointer": "links.C_truncation_insufficient.delta_frac_top_from_truncation",
+      "scale": 1,
+      "tol": 0.03,
+      "expect": -0.01055,
+      "paper_text": "0.011"
+    },
+    {
+      "name": "ood_trunc_shortfall",
+      "artifact": "experiments/robustness_s16_m05/ood_kinematics.json",
+      "pointer": "links.C_truncation_insufficient.shortfall_factor",
+      "scale": 1,
+      "tol": 0.5,
+      "expect": 79.070564,
+      "paper_text": "79"
+    },
+    {
+      "name": "ood_jetnet_top_mass",
+      "artifact": "experiments/robustness_s16_m05/ood_kinematics.json",
+      "pointer": "links.D_jetnet_top_is_toplike.jetnet_top_mass_median_GeV",
+      "scale": 1,
+      "tol": 0.5,
+      "expect": 130.885305,
+      "paper_text": "131"
+    },
+    {
+      "name": "ood_jetnet_top_mass_file",
+      "artifact": "experiments/robustness_s16_m05/ood_kinematics.json",
+      "pointer": "links.D_jetnet_top_is_toplike.jetnet_top_mass_file_median_GeV",
+      "scale": 1,
+      "tol": 0.5,
+      "expect": 159.367493,
+      "paper_text": "159"
+    },
+    {
+      "name": "ood_in_dist_top_mass",
+      "artifact": "experiments/robustness_s16_m05/ood_kinematics.json",
+      "pointer": "links.D_jetnet_top_is_toplike.in_distribution_top_mass_median_GeV",
+      "scale": 1,
+      "tol": 0.5,
+      "expect": 173.846766,
+      "paper_text": "173.8"
+    },
+    {
+      "name": "ood_in_dist_top_mass_30",
+      "artifact": "experiments/robustness_s16_m05/ood_kinematics.json",
+      "pointer": "links.D_jetnet_top_is_toplike.in_distribution_top_mass_median_30const_GeV",
+      "scale": 1,
+      "tol": 0.5,
+      "expect": 158.04835,
+      "paper_text": "158.0"
+    },
+    {
+      "name": "ood_jetnet_const_pt",
+      "artifact": "experiments/robustness_s16_m05/ood_kinematics.json",
+      "pointer": "links.D_jetnet_top_is_toplike.jetnet_top_const_pt_mean_GeV",
+      "scale": 1,
+      "tol": 0.5,
+      "expect": 907.814424,
+      "paper_text": "908"
+    },
+    {
+      "name": "ood_in_dist_const_pt",
+      "artifact": "experiments/robustness_s16_m05/ood_kinematics.json",
+      "pointer": "links.D_jetnet_top_is_toplike.in_distribution_top_const_pt_mean_GeV",
+      "scale": 1,
+      "tol": 0.5,
+      "expect": 604.666142,
+      "paper_text": "605"
+    },
+    {
+      "name": "embnorm_linear_mean",
+      "artifact": "experiments/robustness_s16_m05/embedding_norm_by_backbone.json",
+      "pointer": "backbones.linear.norm_mean",
+      "scale": 1,
+      "tol": 0.006,
+      "expect": 4.061706,
+      "paper_text": "4.06"
+    },
+    {
+      "name": "embnorm_linear_disp",
+      "artifact": "experiments/robustness_s16_m05/embedding_norm_by_backbone.json",
+      "pointer": "backbones.linear.frac_of_max_norm",
+      "scale": 1,
+      "tol": 0.0006,
+      "expect": 0.587596,
+      "paper_text": "0.588"
+    },
+    {
+      "name": "embnorm_linear_corr",
+      "artifact": "experiments/robustness_s16_m05/embedding_norm_by_backbone.json",
+      "pointer": "backbones.linear.corr_norm_confidence",
+      "scale": 1,
+      "tol": 0.0006,
+      "expect": 0.71418,
+      "paper_text": "+0.714"
+    },
+    {
+      "name": "embnorm_linear_acc",
+      "artifact": "experiments/robustness_s16_m05/embedding_norm_by_backbone.json",
+      "pointer": "backbones.linear.accuracy",
+      "scale": 1,
+      "tol": 0.0006,
+      "expect": 0.9168,
+      "paper_text": "0.9168"
+    },
+    {
+      "name": "embnorm_coslinear_mean",
+      "artifact": "experiments/robustness_s16_m05/embedding_norm_by_backbone.json",
+      "pointer": "backbones.coslinear.norm_mean",
+      "scale": 1,
+      "tol": 0.006,
+      "expect": 6.418329,
+      "paper_text": "6.42"
+    },
+    {
+      "name": "embnorm_coslinear_disp",
+      "artifact": "experiments/robustness_s16_m05/embedding_norm_by_backbone.json",
+      "pointer": "backbones.coslinear.frac_of_max_norm",
+      "scale": 1,
+      "tol": 0.0006,
+      "expect": 0.599864,
+      "paper_text": "0.600"
+    },
+    {
+      "name": "embnorm_coslinear_corr",
+      "artifact": "experiments/robustness_s16_m05/embedding_norm_by_backbone.json",
+      "pointer": "backbones.coslinear.corr_norm_confidence",
+      "scale": 1,
+      "tol": 0.0006,
+      "expect": -0.285205,
+      "paper_text": "-0.285"
+    },
+    {
+      "name": "embnorm_coslinear_acc",
+      "artifact": "experiments/robustness_s16_m05/embedding_norm_by_backbone.json",
+      "pointer": "backbones.coslinear.accuracy",
+      "scale": 1,
+      "tol": 0.0006,
+      "expect": 0.9171,
+      "paper_text": "0.9171"
+    },
+    {
+      "name": "embnorm_arcface_mean",
+      "artifact": "experiments/robustness_s16_m05/embedding_norm_by_backbone.json",
+      "pointer": "backbones.arcface.norm_mean",
+      "scale": 1,
+      "tol": 0.006,
+      "expect": 8.912161,
+      "paper_text": "8.91"
+    },
+    {
+      "name": "embnorm_arcface_disp",
+      "artifact": "experiments/robustness_s16_m05/embedding_norm_by_backbone.json",
+      "pointer": "backbones.arcface.frac_of_max_norm",
+      "scale": 1,
+      "tol": 0.0006,
+      "expect": 0.550296,
+      "paper_text": "0.550"
+    },
+    {
+      "name": "embnorm_arcface_corr",
+      "artifact": "experiments/robustness_s16_m05/embedding_norm_by_backbone.json",
+      "pointer": "backbones.arcface.corr_norm_confidence",
+      "scale": 1,
+      "tol": 0.0006,
+      "expect": -0.180076,
+      "paper_text": "-0.180"
+    },
+    {
+      "name": "embnorm_arcface_acc",
+      "artifact": "experiments/robustness_s16_m05/embedding_norm_by_backbone.json",
+      "pointer": "backbones.arcface.accuracy",
+      "scale": 1,
+      "tol": 0.0006,
+      "expect": 0.9162,
+      "paper_text": "0.9162"
+    },
+    {
+      "name": "oodmap_r2_gbm",
+      "artifact": "experiments/robustness_s16_m05/ood_mechanism.json",
+      "pointer": "in_dist_fit.r2_gbm_holdout",
+      "scale": 1,
+      "tol": 0.002,
+      "expect": 0.957105,
+      "paper_text": "0.957"
+    },
+    {
+      "name": "oodmap_r2_mass_only",
+      "artifact": "experiments/robustness_s16_m05/ood_mechanism.json",
+      "pointer": "in_dist_fit.r2_mass_only_isotonic",
+      "scale": 1,
+      "tol": 0.002,
+      "expect": 0.855372,
+      "paper_text": "0.855"
+    },
+    {
+      "name": "oodmap_rho_gluon",
+      "artifact": "experiments/robustness_s16_m05/ood_mechanism.json",
+      "pointer": "per_jet_agreement.gluon.spearman_predicted_vs_measured",
+      "scale": 1,
+      "tol": 0.02,
+      "expect": 0.537181,
+      "paper_text": "+0.54"
+    },
+    {
+      "name": "oodmap_rho_quark",
+      "artifact": "experiments/robustness_s16_m05/ood_mechanism.json",
+      "pointer": "per_jet_agreement.light_quark.spearman_predicted_vs_measured",
+      "scale": 1,
+      "tol": 0.02,
+      "expect": 0.552126,
+      "paper_text": "+0.55"
+    },
+    {
+      "name": "oodmap_rho_w",
+      "artifact": "experiments/robustness_s16_m05/ood_mechanism.json",
+      "pointer": "per_jet_agreement.W_boson.spearman_predicted_vs_measured",
+      "scale": 1,
+      "tol": 0.02,
+      "expect": 0.414416,
+      "paper_text": "+0.41"
+    },
+    {
+      "name": "oodmap_rho_z",
+      "artifact": "experiments/robustness_s16_m05/ood_mechanism.json",
+      "pointer": "per_jet_agreement.Z_boson.spearman_predicted_vs_measured",
+      "scale": 1,
+      "tol": 0.02,
+      "expect": 0.21248,
+      "paper_text": "+0.21"
+    },
+    {
+      "name": "oodmap_rho_top",
+      "artifact": "experiments/robustness_s16_m05/ood_mechanism.json",
+      "pointer": "per_jet_agreement.top.spearman_predicted_vs_measured",
+      "scale": 1,
+      "tol": 0.02,
+      "expect": 0.810919,
+      "paper_text": "+0.81"
+    },
+    {
+      "name": "oodmap_rho_margin",
+      "artifact": "experiments/robustness_s16_m05/ood_mechanism.json",
+      "pointer": "ordering_agreement.spearman_predicted_vs_measured_margin",
+      "scale": 1,
+      "tol": 0.02,
+      "expect": 0.7,
+      "paper_text": "0.70"
+    },
+    {
+      "name": "oodmap_rho_frac_top",
+      "artifact": "experiments/robustness_s16_m05/ood_mechanism.json",
+      "pointer": "ordering_agreement.spearman_predicted_vs_measured_frac_top",
+      "scale": 1,
+      "tol": 0.02,
+      "expect": 0.9,
+      "paper_text": "0.90"
+    },
+    {
+      "name": "oodmap_p_frac_top",
+      "artifact": "experiments/robustness_s16_m05/ood_mechanism.json",
+      "pointer": "ordering_agreement.spearman_predicted_vs_measured_frac_top_p",
+      "scale": 1,
+      "tol": 0.005,
+      "expect": 0.037386,
+      "paper_text": "0.037"
+    },
+    {
+      "name": "oodmap_w_mass_lo",
+      "artifact": "experiments/robustness_s16_m05/ood_mechanism.json",
+      "pointer": "ood_observables.W_boson.Mass.p16",
+      "scale": 1,
+      "tol": 0.5,
+      "expect": 68.118344,
+      "paper_text": "68"
+    },
+    {
+      "name": "oodmap_z_mass_hi",
+      "artifact": "experiments/robustness_s16_m05/ood_mechanism.json",
+      "pointer": "ood_observables.Z_boson.Mass.p84",
+      "scale": 1,
+      "tol": 0.5,
+      "expect": 91.106269,
+      "paper_text": "91"
+    },
+    {
+      "name": "oodmap_mm_gluon",
+      "artifact": "experiments/robustness_s16_m05/ood_mechanism.json",
+      "pointer": "mass_matched_control.classes.gluon.measured_margin",
+      "scale": 1,
+      "tol": 0.003,
+      "expect": -0.719387,
+      "paper_text": "-0.719"
+    },
+    {
+      "name": "oodmap_mm_w",
+      "artifact": "experiments/robustness_s16_m05/ood_mechanism.json",
+      "pointer": "mass_matched_control.classes.W_boson.measured_margin",
+      "scale": 1,
+      "tol": 0.003,
+      "expect": -0.704203,
+      "paper_text": "-0.704"
+    },
+    {
+      "name": "oodmap_top_pred_margin",
+      "artifact": "experiments/robustness_s16_m05/ood_mechanism.json",
+      "pointer": "predicted_vs_measured.top.predicted_margin",
+      "scale": 1,
+      "tol": 0.006,
+      "expect": -0.025894,
+      "paper_text": "-0.03"
+    },
+    {
+      "name": "oodmap_top_meas_margin",
+      "artifact": "experiments/robustness_s16_m05/ood_mechanism.json",
+      "pointer": "predicted_vs_measured.top.measured_margin",
+      "scale": 1,
+      "tol": 0.006,
+      "expect": -0.42844,
+      "paper_text": "-0.43"
+    },
+    {
+      "name": "oodmap_top_meas_fractop",
+      "artifact": "experiments/robustness_s16_m05/ood_mechanism.json",
+      "pointer": "predicted_vs_measured.top.measured_frac_top",
+      "scale": 1,
+      "tol": 0.004,
+      "expect": 0.1034,
+      "paper_text": "10"
+    },
+    {
+      "name": "oodmap_top_pred_fractop",
+      "artifact": "experiments/robustness_s16_m05/ood_mechanism.json",
+      "pointer": "predicted_vs_measured.top.predicted_frac_top",
+      "scale": 1,
+      "tol": 0.006,
+      "expect": 0.5118,
+      "paper_text": "51"
+    },
+    {
       "name": "gamma_seed_n",
       "artifact": "experiments/robustness_s16_m05/gamma_seed_sweep.json",
       "pointer": "n_seeds",
       "scale": 1,
       "tol": 0.5,
       "expect": 5.0,
+      "paper_text": null
+    },
+    {
+      "name": "pysr_ident_top_r2",
+      "artifact": "experiments/robustness_s16_m05/pysr_identifiability.json",
+      "pointer": "arms.top.r2",
+      "scale": 1,
+      "tol": 1e-09,
+      "expect": 1.0,
+      "paper_text": null
+    },
+    {
+      "name": "pysr_ident_top_degree",
+      "artifact": "experiments/robustness_s16_m05/pysr_identifiability.json",
+      "pointer": "arms.top.degree",
+      "scale": 1,
+      "tol": 0.5,
+      "expect": 9.0,
+      "paper_text": null
+    },
+    {
+      "name": "pysr_ident_top_slope",
+      "artifact": "experiments/robustness_s16_m05/pysr_identifiability.json",
+      "pointer": "arms.top.slope_family.mean_slope",
+      "scale": 1,
+      "tol": 1e-06,
+      "expect": 0.144018,
+      "paper_text": null
+    },
+    {
+      "name": "pysr_ident_qcd_r2",
+      "artifact": "experiments/robustness_s16_m05/pysr_identifiability.json",
+      "pointer": "arms.qcd.r2",
+      "scale": 1,
+      "tol": 1e-09,
+      "expect": 1.0,
+      "paper_text": null
+    },
+    {
+      "name": "pysr_ident_qcd_slope",
+      "artifact": "experiments/robustness_s16_m05/pysr_identifiability.json",
+      "pointer": "arms.qcd.slope_family.mean_slope",
+      "scale": 1,
+      "tol": 1e-06,
+      "expect": 0.199119,
+      "paper_text": null
+    },
+    {
+      "name": "wq_quad_mass1_sub0_n",
+      "artifact": "experiments/robustness_s16_m05/wrong_quadrants.json",
+      "pointer": "quadrants.mass_like_1_substructure_like_0.n",
+      "scale": 1,
+      "tol": 0.5,
+      "expect": 119732.0,
+      "paper_text": null
+    },
+    {
+      "name": "wq_quad_mass1_sub0_errfrac",
+      "artifact": "experiments/robustness_s16_m05/wrong_quadrants.json",
+      "pointer": "quadrants.mass_like_1_substructure_like_0.frac_of_all_errors",
+      "scale": 1,
+      "tol": 0.0001,
+      "expect": 0.525375,
+      "paper_text": null
+    },
+    {
+      "name": "wq_quad_mass1_sub0_testfrac",
+      "artifact": "experiments/robustness_s16_m05/wrong_quadrants.json",
+      "pointer": "quadrants.mass_like_1_substructure_like_0.frac_of_test",
+      "scale": 1,
+      "tol": 0.0001,
+      "expect": 0.296366,
+      "paper_text": null
+    },
+    {
+      "name": "wq_quad_mass1_sub0_predtop",
+      "artifact": "experiments/robustness_s16_m05/wrong_quadrants.json",
+      "pointer": "quadrants.mass_like_1_substructure_like_0.pred_top_frac",
+      "scale": 1,
+      "tol": 0.0001,
+      "expect": 0.886087,
+      "paper_text": null
+    },
+    {
+      "name": "wq_quad_mass1_sub0_truetop",
+      "artifact": "experiments/robustness_s16_m05/wrong_quadrants.json",
+      "pointer": "quadrants.mass_like_1_substructure_like_0.true_top_frac",
+      "scale": 1,
+      "tol": 0.0001,
+      "expect": 0.812331,
+      "paper_text": null
+    },
+    {
+      "name": "wq_fp_mass_median",
+      "artifact": "experiments/robustness_s16_m05/wrong_quadrants.json",
+      "pointer": "groups.FP.mass.median",
+      "scale": 1,
+      "tol": 0.005,
+      "expect": 173.240189,
+      "paper_text": null
+    },
+    {
+      "name": "wq_tp_mass_median",
+      "artifact": "experiments/robustness_s16_m05/wrong_quadrants.json",
+      "pointer": "groups.TP.mass.median",
+      "scale": 1,
+      "tol": 0.005,
+      "expect": 174.458519,
+      "paper_text": null
+    },
+    {
+      "name": "wq_fp_tau32_median",
+      "artifact": "experiments/robustness_s16_m05/wrong_quadrants.json",
+      "pointer": "groups.FP.tau32.median",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.68785,
+      "paper_text": null
+    },
+    {
+      "name": "wq_tp_tau32_median",
+      "artifact": "experiments/robustness_s16_m05/wrong_quadrants.json",
+      "pointer": "groups.TP.tau32.median",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.537437,
+      "paper_text": null
+    },
+    {
+      "name": "wq_fn_mass_median",
+      "artifact": "experiments/robustness_s16_m05/wrong_quadrants.json",
+      "pointer": "groups.FN.mass.median",
+      "scale": 1,
+      "tol": 0.005,
+      "expect": 148.466934,
+      "paper_text": null
+    },
+    {
+      "name": "wq_fn_tau32_median",
+      "artifact": "experiments/robustness_s16_m05/wrong_quadrants.json",
+      "pointer": "groups.FN.tau32.median",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.71157,
+      "paper_text": null
+    },
+    {
+      "name": "wq_fp_frac_near_boundary",
+      "artifact": "experiments/robustness_s16_m05/wrong_quadrants.json",
+      "pointer": "continuity.FP.frac_abs_s_lt_0p10",
+      "scale": 1,
+      "tol": 0.0001,
+      "expect": 0.35608,
+      "paper_text": null
+    },
+    {
+      "name": "wq_fp_frac_within_quarter",
+      "artifact": "experiments/robustness_s16_m05/wrong_quadrants.json",
+      "pointer": "continuity.FP.frac_abs_s_lt_0p25",
+      "scale": 1,
+      "tol": 0.0001,
+      "expect": 0.705173,
+      "paper_text": null
+    },
+    {
+      "name": "fe_most_top_mass",
+      "artifact": "experiments/robustness_s16_m05/four_extremes.json",
+      "pointer": "extremes.most_top.mass",
+      "scale": 1,
+      "tol": 0.05,
+      "expect": 177.6427,
+      "paper_text": null
+    },
+    {
+      "name": "fe_most_top_tau32",
+      "artifact": "experiments/robustness_s16_m05/four_extremes.json",
+      "pointer": "extremes.most_top.tau32",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.291323,
+      "paper_text": null
+    },
+    {
+      "name": "fe_least_qcd_mass",
+      "artifact": "experiments/robustness_s16_m05/four_extremes.json",
+      "pointer": "extremes.least_qcd.mass",
+      "scale": 1,
+      "tol": 0.05,
+      "expect": 189.050003,
+      "paper_text": null
+    },
+    {
+      "name": "fe_least_qcd_tau32",
+      "artifact": "experiments/robustness_s16_m05/four_extremes.json",
+      "pointer": "extremes.least_qcd.tau32",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.408939,
+      "paper_text": null
+    },
+    {
+      "name": "fe_least_top_mass",
+      "artifact": "experiments/robustness_s16_m05/four_extremes.json",
+      "pointer": "extremes.least_top.mass",
+      "scale": 1,
+      "tol": 0.05,
+      "expect": 76.171188,
+      "paper_text": null
+    },
+    {
+      "name": "fe_most_qcd_mass",
+      "artifact": "experiments/robustness_s16_m05/four_extremes.json",
+      "pointer": "extremes.most_qcd.mass",
+      "scale": 1,
+      "tol": 0.05,
+      "expect": 91.527687,
+      "paper_text": null
+    },
+    {
+      "name": "fe_margin_ceiling",
+      "artifact": "experiments/robustness_s16_m05/four_extremes.json",
+      "pointer": "margin_ceiling",
+      "scale": 1,
+      "tol": 1e-06,
+      "expect": 0.742906,
+      "paper_text": null
+    },
+    {
+      "name": "fe_max_abs_dev_from_ceiling",
+      "artifact": "experiments/robustness_s16_m05/four_extremes.json",
+      "pointer": "margin_degeneracy.max_abs_deviation_from_ceiling",
+      "scale": 100000.0,
+      "tol": 0.05,
+      "expect": 1.012279,
       "paper_text": null
     }
   ]

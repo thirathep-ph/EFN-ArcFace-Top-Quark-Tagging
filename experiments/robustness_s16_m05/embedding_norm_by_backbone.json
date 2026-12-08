@@ -1,0 +1,64 @@
+{
+  "protocol": "test.h5 first 20000 events, shuffle=False, batch_size=2048, device=cpu, eval mode, torch.no_grad. z = RAW pre-L2-normalisation jet embedding returned as the last forward-tuple element (F.normalize is applied only inside the cosine/ArcFace heads on a local variable, so out[-1] is unnormalised for all three). frac_of_max_norm = std(||z||)/mean(||z||). accuracy = argmax of head logits vs label, cross-checked against an independent argmax recomputed from the stored embedding and head weights. corr_norm_confidence / corr_norm_correct are supplementary diagnostics and do not enter the verdict rule.",
+  "verdict_rule": {
+    "metric": "D = std(norm)/mean(norm), ratio = D_linear / D_arcface",
+    "ratio_inflate_above": 2.0,
+    "ratio_opposite_below": 0.5,
+    "observed_ratio": 1.067782
+  },
+  "verdict": "no-difference",
+  "event_fingerprint_sha1": "39a55d48faa12fb21caadb674b2f037a6a681b50",
+  "backbones": {
+    "linear": {
+      "model_dir": "experiments/baselines_linear_seed_42",
+      "n_events": 20000,
+      "embedding_dim": 64,
+      "norm_mean": 4.061706,
+      "norm_std": 2.386644,
+      "norm_min": 0.423775,
+      "norm_max": 10.316697,
+      "norm_p01": 0.652794,
+      "norm_p99": 9.526278,
+      "frac_of_max_norm": 0.587596,
+      "accuracy": 0.9168,
+      "n_top": 10130,
+      "n_qcd": 9870,
+      "corr_norm_confidence": 0.71418,
+      "corr_norm_correct": 0.316574
+    },
+    "coslinear": {
+      "model_dir": "experiments/baselines_coslinear_seed_42",
+      "n_events": 20000,
+      "embedding_dim": 64,
+      "norm_mean": 6.418329,
+      "norm_std": 3.850122,
+      "norm_min": 2.020266,
+      "norm_max": 41.666302,
+      "norm_p01": 2.613958,
+      "norm_p99": 21.788609,
+      "frac_of_max_norm": 0.599864,
+      "accuracy": 0.9171,
+      "n_top": 10130,
+      "n_qcd": 9870,
+      "corr_norm_confidence": -0.285205,
+      "corr_norm_correct": -0.123813
+    },
+    "arcface": {
+      "model_dir": "experiments/robustness_s16_m05",
+      "n_events": 20000,
+      "embedding_dim": 64,
+      "norm_mean": 8.912161,
+      "norm_std": 4.904329,
+      "norm_min": 1.474919,
+      "norm_max": 56.183238,
+      "norm_p01": 3.425516,
+      "norm_p99": 29.367348,
+      "frac_of_max_norm": 0.550296,
+      "accuracy": 0.9162,
+      "n_top": 10130,
+      "n_qcd": 9870,
+      "corr_norm_confidence": -0.180076,
+      "corr_norm_correct": -0.124513
+    }
+  }
+}

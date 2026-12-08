@@ -51,10 +51,13 @@ for e in data:
     if not t:
         continue
     try:
-        pv = float(t.replace("\\%", ""))
+        pv = float(t.replace("\\%", "").replace("{", "").replace("}", "").replace(",", ""))
     except ValueError:
         continue
-    if abs(pv - float(e["expect"])) > float(e.get("tol", 1e-9)):
+    # paper_text may be printed as a fraction (0.9009) or a percentage (90.09\%):
+    # accept whichever of {pv, pv/100, pv*100} lands inside tol, as create_ssot does.
+    cands = (pv, pv / 100, pv * 100)
+    if min(abs(c - float(e["expect"])) for c in cands) > float(e.get("tol", 1e-9)):
         print(f"TEXT-STALE  {e['name']:32s} paper prints {t}  artifact "
               f"{e['expect']}")
         text_bad += 1

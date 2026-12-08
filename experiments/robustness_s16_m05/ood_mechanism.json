@@ -1,0 +1,658 @@
+{
+  "protocol": "Mechanism test for the OOD prototype placement. Signed margin defined as M = cos(z, w_Top) - cos(z, w_QCD) = cos(dist_to_top) - cos(dist_to_qcd) from prototype_distance_evolution.npz (dist_to_* are arccos values). In-distribution: all 404000 test events, features [Mass, Tau32, Mult, Girth, theta_g] from test_features.parquet plus girth recomputed from data/top_tagging/test_{px,py,pz,E}.npy (girth = sum_i pT_i dR_i / sum_i pT_i about the momentum-sum axis; the E-weighted variant is reported too). Models: linear regression on standardised features and HistGradientBoostingRegressor; R2 in-sample and on a 20% holdout (seed 42); mass-only ablation is an isotonic regression of M on Mass. OOD: 5000 jets per class subsampled with seed 42 from data/jetnet/<c>.hdf5, reconstructed with the poc_ood_generalization.py convention (no jet phi in the files -> axis at phi=0, a pure per-jet rotation), then fed to the same FastJet producer as arcefn.utils.physics (C/A R=2.0, njettiness, SoftDrop beta=0 z_cut=0.1) for Mass/Tau32/theta_g, with Mult = constituent count. The measured per-jet margin comes from the same checkpoint and padding/mask convention as poc_ood_results.json (reproduced within Monte-Carlo error). Predicted margins are per-jet model means; predicted_frac_top is the fraction of OOD jets whose predicted M exceeds 0. The mass-matched control restricts the four QCD-like/electroweak classes to 70-95 GeV. Nothing was trained on OOD data; no artifact was modified.",
+  "ood_observables": {
+    "gluon": {
+      "Mass": {
+        "p16": 31.595162748587533,
+        "median": 54.94271944875246,
+        "p84": 102.85763614512906
+      },
+      "Tau32": {
+        "p16": 0.6284579060785744,
+        "median": 0.7708727078960977,
+        "p84": 0.8597654441998529
+      },
+      "Mult": {
+        "p16": 30.0,
+        "median": 30.0,
+        "p84": 30.0
+      },
+      "theta_g": {
+        "p16": 0.012688291590045565,
+        "median": 0.06036689507659518,
+        "p84": 0.22363413948883157
+      },
+      "Girth": {
+        "p16": 0.016562438570176828,
+        "median": 0.03603836420281205,
+        "p84": 0.08495838482015329
+      },
+      "Girth_E": {
+        "p16": 0.005525743141770363,
+        "median": 0.01619109231978655,
+        "p84": 0.05754673779010772
+      },
+      "measured_margin": {
+        "p16": -0.7375180792808532,
+        "median": -0.733110137283802,
+        "p84": -0.7054762136936188
+      },
+      "n_used": 5000
+    },
+    "light_quark": {
+      "Mass": {
+        "p16": 24.49409609238907,
+        "median": 38.46085215642278,
+        "p84": 75.1871187056995
+      },
+      "Tau32": {
+        "p16": 0.6813106895100435,
+        "median": 0.79346225209541,
+        "p84": 0.8652131013995292
+      },
+      "Mult": {
+        "p16": 23.0,
+        "median": 30.0,
+        "p84": 30.0
+      },
+      "theta_g": {
+        "p16": 0.0064700618482387414,
+        "median": 0.01725259153935045,
+        "p84": 0.13693552133471726
+      },
+      "Girth": {
+        "p16": 0.00922218231857382,
+        "median": 0.019442717938416086,
+        "p84": 0.05800481307926947
+      },
+      "Girth_E": {
+        "p16": 0.0019748057518154385,
+        "median": 0.0052461165469139814,
+        "p84": 0.026481227651238438
+      },
+      "measured_margin": {
+        "p16": -0.7376274108886719,
+        "median": -0.7357779145240784,
+        "p84": -0.7255375361442566
+      },
+      "n_used": 5000
+    },
+    "W_boson": {
+      "Mass": {
+        "p16": 68.11834361030886,
+        "median": 77.16223570517482,
+        "p84": 80.63231104715122
+      },
+      "Tau32": {
+        "p16": 0.6034958439547581,
+        "median": 0.7634034983390268,
+        "p84": 0.8535694596252337
+      },
+      "Mult": {
+        "p16": 27.0,
+        "median": 30.0,
+        "p84": 30.0
+      },
+      "theta_g": {
+        "p16": 0.04229713128854013,
+        "median": 0.15335524424793526,
+        "p84": 0.18500493209298557
+      },
+      "Girth": {
+        "p16": 0.04224341760781732,
+        "median": 0.06354313620295995,
+        "p84": 0.07447457418796713
+      },
+      "Girth_E": {
+        "p16": 0.0071369498409330845,
+        "median": 0.03277049586176872,
+        "p84": 0.06880921304225922
+      },
+      "measured_margin": {
+        "p16": -0.7380222773551941,
+        "median": -0.7230173945426941,
+        "p84": -0.6699096891283989
+      },
+      "n_used": 5000
+    },
+    "Z_boson": {
+      "Mass": {
+        "p16": 75.68348424031254,
+        "median": 86.83461689276255,
+        "p84": 91.10626888161093
+      },
+      "Tau32": {
+        "p16": 0.588054271001958,
+        "median": 0.7583529100229428,
+        "p84": 0.8534231476988365
+      },
+      "Mult": {
+        "p16": 28.0,
+        "median": 30.0,
+        "p84": 30.0
+      },
+      "theta_g": {
+        "p16": 0.058441081011023514,
+        "median": 0.17463170977812204,
+        "p84": 0.20999596563742376
+      },
+      "Girth": {
+        "p16": 0.048388207536368924,
+        "median": 0.0722283760305264,
+        "p84": 0.0844585345747219
+      },
+      "Girth_E": {
+        "p16": 0.008342192508280279,
+        "median": 0.03761643171310425,
+        "p84": 0.07800807207822799
+      },
+      "measured_margin": {
+        "p16": -0.7396071350574493,
+        "median": -0.7255837097764015,
+        "p84": -0.6559355643391609
+      },
+      "n_used": 5000
+    },
+    "top": {
+      "Mass": {
+        "p16": 83.32340236547296,
+        "median": 130.73777588371698,
+        "p84": 155.2268341387615
+      },
+      "Tau32": {
+        "p16": 0.2828916580431347,
+        "median": 0.531626540627467,
+        "p84": 0.7887911045317709
+      },
+      "Mult": {
+        "p16": 30.0,
+        "median": 30.0,
+        "p84": 30.0
+      },
+      "theta_g": {
+        "p16": 0.174719249738136,
+        "median": 0.2840890286434151,
+        "p84": 0.3488180654116058
+      },
+      "Girth": {
+        "p16": 0.07619831219377245,
+        "median": 0.12518310589910572,
+        "p84": 0.1563297191950525
+      },
+      "Girth_E": {
+        "p16": 0.03542740285396576,
+        "median": 0.08906849473714828,
+        "p84": 0.14122192323207855
+      },
+      "measured_margin": {
+        "p16": -0.7287782669067383,
+        "median": -0.4927246868610382,
+        "p84": -0.1376754617691041
+      },
+      "n_used": 5000
+    }
+  },
+  "in_dist_reference": {
+    "Mass": {
+      "p16": 64.74728057861329,
+      "median": 154.07683563232422,
+      "p84": 184.9324365234375
+    },
+    "Tau32": {
+      "p16": 0.4679950273036957,
+      "median": 0.6602318286895752,
+      "p84": 0.8006832695007324
+    },
+    "Mult": {
+      "p16": 32.0,
+      "median": 48.0,
+      "p84": 66.0
+    },
+    "Girth": {
+      "p16": 0.0621787945768946,
+      "median": 0.2019279720068998,
+      "p84": 0.27417286290550985
+    },
+    "Girth_E": {
+      "p16": 0.021658325162514504,
+      "median": 0.09084316506853307,
+      "p84": 0.2195925884245044
+    },
+    "theta_g": {
+      "p16": 0.08264378726482391,
+      "median": 0.44591207802295685,
+      "p84": 0.6189102697372436
+    }
+  },
+  "support": {
+    "gluon": {
+      "Mass": {
+        "ood_median": 54.94271944875246,
+        "in_dist_percentile": 10.549999999999999,
+        "in_dist_p1": 30.151796970367432,
+        "in_dist_p99": 255.6866044616701
+      },
+      "Tau32": {
+        "ood_median": 0.7708727078960977,
+        "in_dist_percentile": 76.85891089108911,
+        "in_dist_p1": 0.2833305248618126,
+        "in_dist_p99": 0.9100908166170121
+      },
+      "Mult": {
+        "ood_median": 30.0,
+        "in_dist_percentile": 13.372277227722773,
+        "in_dist_p1": 14.0,
+        "in_dist_p99": 94.0
+      },
+      "Girth": {
+        "ood_median": 0.03603836420281205,
+        "in_dist_percentile": 5.348267326732673,
+        "in_dist_p1": 0.0194719262629789,
+        "in_dist_p99": 0.3819316683871979
+      },
+      "theta_g": {
+        "ood_median": 0.06036689507659518,
+        "in_dist_percentile": 11.225,
+        "in_dist_p1": 0.004755062451586127,
+        "in_dist_p99": 0.7711866241693497
+      }
+    },
+    "light_quark": {
+      "Mass": {
+        "ood_median": 38.46085215642278,
+        "in_dist_percentile": 3.018316831683168,
+        "in_dist_p1": 30.151796970367432,
+        "in_dist_p99": 255.6866044616701
+      },
+      "Tau32": {
+        "ood_median": 0.79346225209541,
+        "in_dist_percentile": 82.3470297029703,
+        "in_dist_p1": 0.2833305248618126,
+        "in_dist_p99": 0.9100908166170121
+      },
+      "Mult": {
+        "ood_median": 30.0,
+        "in_dist_percentile": 13.372277227722773,
+        "in_dist_p1": 14.0,
+        "in_dist_p99": 94.0
+      },
+      "Girth": {
+        "ood_median": 0.019442717938416086,
+        "in_dist_percentile": 0.994059405940594,
+        "in_dist_p1": 0.0194719262629789,
+        "in_dist_p99": 0.3819316683871979
+      },
+      "theta_g": {
+        "ood_median": 0.01725259153935045,
+        "in_dist_percentile": 3.415841584158416,
+        "in_dist_p1": 0.004755062451586127,
+        "in_dist_p99": 0.7711866241693497
+      }
+    },
+    "W_boson": {
+      "Mass": {
+        "ood_median": 77.16223570517482,
+        "in_dist_percentile": 22.60668316831683,
+        "in_dist_p1": 30.151796970367432,
+        "in_dist_p99": 255.6866044616701
+      },
+      "Tau32": {
+        "ood_median": 0.7634034983390268,
+        "in_dist_percentile": 74.95321782178218,
+        "in_dist_p1": 0.2833305248618126,
+        "in_dist_p99": 0.9100908166170121
+      },
+      "Mult": {
+        "ood_median": 30.0,
+        "in_dist_percentile": 13.372277227722773,
+        "in_dist_p1": 14.0,
+        "in_dist_p99": 94.0
+      },
+      "Girth": {
+        "ood_median": 0.06354313620295995,
+        "in_dist_percentile": 16.589356435643566,
+        "in_dist_p1": 0.0194719262629789,
+        "in_dist_p99": 0.3819316683871979
+      },
+      "theta_g": {
+        "ood_median": 0.15335524424793526,
+        "in_dist_percentile": 27.780940594059405,
+        "in_dist_p1": 0.004755062451586127,
+        "in_dist_p99": 0.7711866241693497
+      }
+    },
+    "Z_boson": {
+      "Mass": {
+        "ood_median": 86.83461689276255,
+        "in_dist_percentile": 26.942574257425743,
+        "in_dist_p1": 30.151796970367432,
+        "in_dist_p99": 255.6866044616701
+      },
+      "Tau32": {
+        "ood_median": 0.7583529100229428,
+        "in_dist_percentile": 73.68069306930694,
+        "in_dist_p1": 0.2833305248618126,
+        "in_dist_p99": 0.9100908166170121
+      },
+      "Mult": {
+        "ood_median": 30.0,
+        "in_dist_percentile": 13.372277227722773,
+        "in_dist_p1": 14.0,
+        "in_dist_p99": 94.0
+      },
+      "Girth": {
+        "ood_median": 0.0722283760305264,
+        "in_dist_percentile": 19.976237623762376,
+        "in_dist_p1": 0.0194719262629789,
+        "in_dist_p99": 0.3819316683871979
+      },
+      "theta_g": {
+        "ood_median": 0.17463170977812204,
+        "in_dist_percentile": 29.862623762376238,
+        "in_dist_p1": 0.004755062451586127,
+        "in_dist_p99": 0.7711866241693497
+      }
+    },
+    "top": {
+      "Mass": {
+        "ood_median": 130.73777588371698,
+        "in_dist_percentile": 40.66237623762376,
+        "in_dist_p1": 30.151796970367432,
+        "in_dist_p99": 255.6866044616701
+      },
+      "Tau32": {
+        "ood_median": 0.531626540627467,
+        "in_dist_percentile": 25.44727722772277,
+        "in_dist_p1": 0.2833305248618126,
+        "in_dist_p99": 0.9100908166170121
+      },
+      "Mult": {
+        "ood_median": 30.0,
+        "in_dist_percentile": 13.372277227722773,
+        "in_dist_p1": 14.0,
+        "in_dist_p99": 94.0
+      },
+      "Girth": {
+        "ood_median": 0.12518310589910572,
+        "in_dist_percentile": 34.068069306930695,
+        "in_dist_p1": 0.0194719262629789,
+        "in_dist_p99": 0.3819316683871979
+      },
+      "theta_g": {
+        "ood_median": 0.2840890286434151,
+        "in_dist_percentile": 36.92648514851486,
+        "in_dist_p1": 0.004755062451586127,
+        "in_dist_p99": 0.7711866241693497
+      }
+    }
+  },
+  "in_dist_fit": {
+    "n_events": 404000,
+    "features": [
+      "Mass",
+      "Tau32",
+      "Mult",
+      "Girth",
+      "theta_g"
+    ],
+    "r2_linear": 0.8199521000188527,
+    "r2_gbm": 0.9585047672447911,
+    "r2_linear_holdout": 0.8206373846213234,
+    "r2_gbm_holdout": 0.9571054970337827,
+    "r2_mass_only_isotonic": 0.8553719162006702,
+    "linear_coefficients_standardised": {
+      "Mass": 0.15972431591266315,
+      "Tau32": -0.19315780613398853,
+      "Mult": -0.008001473318116847,
+      "Girth": 0.15959299229090376,
+      "theta_g": 0.06517121813702587
+    },
+    "gbm_permutation_importance": {
+      "Mass": 0.4562325405102886,
+      "Tau32": 0.1596387011328685,
+      "Mult": 0.018675413304364973,
+      "Girth": 0.23126384688757023,
+      "theta_g": 0.04342154470309836
+    },
+    "pearson_margin_vs_feature": {
+      "Mass": 0.8335502767997187,
+      "Tau32": -0.6863682268079141,
+      "Mult": 0.44334664135555657,
+      "Girth": 0.8390276779122301,
+      "theta_g": 0.779822739583419
+    },
+    "note_collinearity": "Mass and Girth are correlated at r=0.97 and Mass/theta_g at r=0.86, so the standardised linear coefficients split one shared direction between them. Read the permutation importances, not the individual linear coefficients, as driver strengths.",
+    "margin_mean": -0.049996523473040975,
+    "margin_std": 0.5447211648055469
+  },
+  "predicted_vs_measured": {
+    "gluon": {
+      "n_ood_jets": 5000,
+      "measured_margin": -0.6967969009573571,
+      "measured_margin_std": 0.11702636443456786,
+      "measured_frac_top": 0.0038,
+      "published_margin_check": -0.6943181753158569,
+      "predicted_margin": -0.6286245347858039,
+      "predicted_margin_linear": -0.6612153430365655,
+      "predicted_frac_top": 0.0582,
+      "mass_only_predicted_margin": -0.6185068059713315,
+      "mass_only_predicted_frac_top": 0.0622
+    },
+    "light_quark": {
+      "n_ood_jets": 5000,
+      "measured_margin": -0.7155093354483135,
+      "measured_margin_std": 0.08610141679970726,
+      "measured_frac_top": 0.002,
+      "published_margin_check": -0.7178534269332886,
+      "predicted_margin": -0.6842911490673635,
+      "predicted_margin_linear": -0.7810040448946501,
+      "predicted_frac_top": 0.024,
+      "mass_only_predicted_margin": -0.6793250829103082,
+      "mass_only_predicted_frac_top": 0.027
+    },
+    "W_boson": {
+      "n_ood_jets": 5000,
+      "measured_margin": -0.7081770274966955,
+      "measured_margin_std": 0.03813258688121364,
+      "measured_frac_top": 0.0,
+      "published_margin_check": -0.707638680934906,
+      "predicted_margin": -0.7266467977653303,
+      "predicted_margin_linear": -0.5996628711973062,
+      "predicted_frac_top": 0.0022,
+      "mass_only_predicted_margin": -0.719926872738654,
+      "mass_only_predicted_frac_top": 0.002
+    },
+    "Z_boson": {
+      "n_ood_jets": 5000,
+      "measured_margin": -0.7030485014574602,
+      "measured_margin_std": 0.050614270933274745,
+      "measured_frac_top": 0.0002,
+      "published_margin_check": -0.7031398415565491,
+      "predicted_margin": -0.7200953510341486,
+      "predicted_margin_linear": -0.5490195551143295,
+      "predicted_frac_top": 0.0016,
+      "mass_only_predicted_margin": -0.6867373163690644,
+      "mass_only_predicted_frac_top": 0.0016
+    },
+    "top": {
+      "n_ood_jets": 5000,
+      "measured_margin": -0.428440412618313,
+      "measured_margin_std": 0.31418933119441794,
+      "measured_frac_top": 0.1034,
+      "published_margin_check": -0.42320433259010315,
+      "predicted_margin": -0.025893923839882257,
+      "predicted_margin_linear": -0.0748725122981893,
+      "predicted_frac_top": 0.5118,
+      "mass_only_predicted_margin": -0.15940342812354957,
+      "mass_only_predicted_frac_top": 0.4212
+    }
+  },
+  "per_jet_agreement": {
+    "gluon": {
+      "n": 5000,
+      "spearman_predicted_vs_measured": 0.5371814077610194,
+      "p_value": 0.0
+    },
+    "light_quark": {
+      "n": 5000,
+      "spearman_predicted_vs_measured": 0.5521260429768431,
+      "p_value": 0.0
+    },
+    "W_boson": {
+      "n": 5000,
+      "spearman_predicted_vs_measured": 0.41441632210844176,
+      "p_value": 8.55175524939716e-207
+    },
+    "Z_boson": {
+      "n": 5000,
+      "spearman_predicted_vs_measured": 0.21248024011844055,
+      "p_value": 3.835045815590486e-52
+    },
+    "top": {
+      "n": 5000,
+      "spearman_predicted_vs_measured": 0.8109185021563967,
+      "p_value": 0.0
+    }
+  },
+  "mass_matched_control": {
+    "window_GeV": [
+      70.0,
+      95.0
+    ],
+    "classes": {
+      "gluon": {
+        "n": 790,
+        "measured_margin": -0.7193865550428488,
+        "predicted_margin": -0.7215203252386972,
+        "tau32": 0.7280158282762428,
+        "girth": 0.06205867370783199,
+        "theta_g": 0.14598220305400794,
+        "mult": 30.0
+      },
+      "light_quark": {
+        "n": 476,
+        "measured_margin": -0.7180417253354079,
+        "predicted_margin": -0.7214785448073973,
+        "tau32": 0.7393072902497949,
+        "girth": 0.06040314791709563,
+        "theta_g": 0.15157966640014503,
+        "mult": 30.0
+      },
+      "W_boson": {
+        "n": 3991,
+        "measured_margin": -0.704202633735541,
+        "predicted_margin": -0.7298986265042283,
+        "tau32": 0.7681906414261768,
+        "girth": 0.06680237942722776,
+        "theta_g": 0.15682573730717425,
+        "mult": 30.0
+      },
+      "Z_boson": {
+        "n": 4334,
+        "measured_margin": -0.6999677183299081,
+        "predicted_margin": -0.7222378101955821,
+        "tau32": 0.7552554322265984,
+        "girth": 0.0748806099877606,
+        "theta_g": 0.17690776267737518,
+        "mult": 30.0
+      }
+    }
+  },
+  "mass_decomposition": {
+    "gluon": {
+      "frac_mass_below_window": 0.648,
+      "frac_mass_in_window": 0.158,
+      "frac_mass_above_window": 0.194,
+      "measured_margin_below": -0.731552835600738,
+      "measured_margin_in": -0.7193865550428488,
+      "measured_margin_above": -0.5623071535634472,
+      "predicted_margin_below": -0.7308982110101544,
+      "predicted_margin_in": -0.7215203252386972,
+      "predicted_margin_above": -0.21135197249231816
+    },
+    "light_quark": {
+      "frac_mass_below_window": 0.8116,
+      "frac_mass_in_window": 0.0952,
+      "frac_mass_above_window": 0.0932,
+      "measured_margin_below": -0.7338536558717539,
+      "measured_margin_in": -0.7180417253354079,
+      "measured_margin_above": -0.553177425867674,
+      "predicted_margin_below": -0.7324413797542483,
+      "predicted_margin_in": -0.7214785448073973,
+      "predicted_margin_above": -0.22700609220119564
+    },
+    "W_boson": {
+      "frac_mass_below_window": 0.1954,
+      "frac_mass_in_window": 0.7982,
+      "frac_mass_above_window": 0.0064,
+      "measured_margin_below": -0.7267616682441881,
+      "measured_margin_in": -0.704202633735541,
+      "measured_margin_above": -0.6364461365737952,
+      "predicted_margin_below": -0.7298522934066595,
+      "predicted_margin_in": -0.7298986265042283,
+      "predicted_margin_above": -0.2232149934365561
+    },
+    "Z_boson": {
+      "frac_mass_below_window": 0.108,
+      "frac_mass_in_window": 0.8668,
+      "frac_mass_above_window": 0.0252,
+      "measured_margin_below": -0.7319381650416525,
+      "measured_margin_in": -0.6999677183299081,
+      "measured_margin_above": -0.685204816849104,
+      "predicted_margin_below": -0.731413281649652,
+      "predicted_margin_in": -0.7222378101955821,
+      "predicted_margin_above": -0.5978961404149025
+    }
+  },
+  "ordering_agreement": {
+    "classes": [
+      "gluon",
+      "light_quark",
+      "W_boson",
+      "Z_boson",
+      "top"
+    ],
+    "spearman_predicted_vs_measured_margin": 0.7,
+    "spearman_p_value": 0.1881204043741873,
+    "spearman_mass_only_vs_measured_margin": 0.7,
+    "spearman_mass_only_p_value": 0.1881204043741873,
+    "spearman_predicted_vs_measured_frac_top": 0.8999999999999998,
+    "spearman_predicted_vs_measured_frac_top_p": 0.03738607346849874,
+    "measured_margin_order": [
+      "light_quark",
+      "W_boson",
+      "Z_boson",
+      "gluon",
+      "top"
+    ],
+    "predicted_margin_order": [
+      "W_boson",
+      "Z_boson",
+      "light_quark",
+      "gluon",
+      "top"
+    ],
+    "mass_only_margin_order": [
+      "W_boson",
+      "Z_boson",
+      "light_quark",
+      "gluon",
+      "top"
+    ],
+    "measured_frac_top_order": [
+      "W_boson",
+      "Z_boson",
+      "light_quark",
+      "gluon",
+      "top"
+    ],
+    "predicted_frac_top_order": [
+      "Z_boson",
+      "W_boson",
+      "light_quark",
+      "gluon",
+      "top"
+    ]
+  },
+  "verdict": "In-distribution the margin is a smooth, almost one-dimensional function of the tracked observables (GBM R2 0.96, linear 0.82), and mass alone already explains 0.86 of the variance; mass is also the top GBM driver (permutation importance 0.46 vs girth 0.23, tau32 0.16, theta_g 0.04, mult 0.02). Applied to the measured OOD observables, that same map reproduces the per-jet measured margin inside every OOD class (within-class Spearman gluon=+0.54, light_quark=+0.55, W_boson=+0.41, Z_boson=+0.21, top=+0.81), so the model is reading the same observables on OOD jets; it reproduces the class ordering on the margin with Spearman rho=0.70 (p=0.188) and on fracTop with rho=0.90 (p=0.037). W/Z land deeper in QCD territory than gluons because the gluon sample has a hard mass tail: 19% of JetNet gluons sit above 95 GeV and are placed at M=-0.56, pulling the gluon class mean up to -0.70; W/Z are a narrow spike at 77-87 GeV inside the in-distribution QCD mass bulk and are placed at -0.70/-0.70. This is a population effect of the mass spectrum, not a shape difference: at fixed mass (70-95 GeV) W/Z are HIGHER than gluons (-0.70/-0.70 vs -0.72), so their residual depth is shape-driven, and shape alone is what makes them QCD-like where their mass already is. JetNet top sits far from our top prototype for the same reason inverted: its observables are only marginally top-like (mass 131 GeV, girth 0.125, tau32 0.53 vs in-distribution top 174 GeV, 0.248, 0.55) and fall near the QCD bulk, so the fitted map predicts M=-0.03 against a measured -0.43 - the model puts JetNet top +0.40 higher, i.e. much closer to the top prototype, than its measured observables justify. That gap is the one place the tracked observables do not explain the placement: on top jets the network still reads top-likeness that mass/tau32/girth/theta_g do not carry, most plausibly the 3-prong substructure the 64-D embedding resolves but these five scalars average away."
+}

@@ -83,3 +83,5 @@ python scripts/train_arcface.py --scale 16 --seed 42 --quick
 ```
 
 All numbers are traceable to `experiments/ssot_paper_numbers.json`; run `.\.venv\Scripts\python.exe scripts/analysis/verify_ssot.py` to verify.
+
+Provenance (what is authoritative, what is mirrored, run ledger): see [`docs/PROVENANCE.md`](PROVENANCE.md).

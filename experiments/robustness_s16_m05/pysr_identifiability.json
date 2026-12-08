@@ -1,0 +1,43 @@
+{
+  "question": "Is the arccos-distance trend identifiable as a closed form from the binned data?",
+  "protocol": "Cached artifacts only. The trend is observed as N equal-frequency bin means of arccos distance to the predicted-class prototype; a degree N-1 polynomial interpolates any N points exactly, so R^2 = 1 carries no discriminating information.",
+  "arms": {
+    "top": {
+      "degree": 9,
+      "r2": 1.0,
+      "max_abs_residual": 1.7763568394002505e-15,
+      "note": "N points are interpolated exactly by degree N-1 by construction",
+      "slope_family": {
+        "bin_mean_se": 0.0020693892653728015,
+        "mean_slope": 0.14401759058735616,
+        "slope_std": 0.00033261472321638523,
+        "slope_q05": 0.14348843231892913,
+        "slope_q95": 0.14456206047644932,
+        "n_draws": 2000,
+        "note": "spread of mean slope across exact interpolants of perturbed bin means"
+      },
+      "n_bins": 10,
+      "dist_first": 1.3875089355636858,
+      "dist_last": 2.683581308827508
+    },
+    "qcd": {
+      "degree": 9,
+      "r2": 1.0,
+      "max_abs_residual": 2.886579864025407e-15,
+      "note": "N points are interpolated exactly by degree N-1 by construction",
+      "slope_family": {
+        "bin_mean_se": 0.003308272395022703,
+        "mean_slope": 0.1991190482942245,
+        "slope_std": 0.0005317414782262874,
+        "slope_q05": 0.19827309837009563,
+        "slope_q95": 0.19998947646071177,
+        "n_draws": 2000,
+        "note": "spread of mean slope across exact interpolants of perturbed bin means"
+      },
+      "n_bins": 10,
+      "dist_first": 0.8836985686579288,
+      "dist_last": 2.675632610295856
+    }
+  },
+  "conclusion": "Both arms are interpolated exactly (R^2 = 1 to machine precision) by a degree-9 polynomial, so the 10 bin means are consistent with every member of that equivalence class. The reported trend is therefore a property of the binning, not an identified functional form; this is why the 10-bin and 100-bin PySR runs returned different equations with the same high R^2, and why no unique closed form exists to report."
+}

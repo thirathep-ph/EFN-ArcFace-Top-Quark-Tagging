@@ -1,0 +1,81 @@
+{
+  "protocol": "signed cosine margin s = cos(dist_to_top) - cos(dist_to_qcd) from the cached radian prototype distances; (s>0) reproduces `preds` on 100% of the 404000 test events. The unsigned `margin` field in prototype_distance_evolution.npz is not used: it saturates at 2 sin(gamma/2) (306k events tie at the ceiling). gamma is the angle between the two ArcFace class centres of checkpoint.pt.",
+  "gamma_deg": 43.610482353146,
+  "margin_ceiling": 0.7429055359377871,
+  "extremes": {
+    "most_top": {
+      "index": 125398,
+      "true_label": 1,
+      "pred_label": 1,
+      "signed_margin": 0.742905240929316,
+      "cos_qcd": -0.3714395454576004,
+      "cos_top": 0.37146569547171565,
+      "mass": 177.6427001953125,
+      "tau32": 0.2913225591182709,
+      "zg": 0.3411496579647064,
+      "theta_g": 0.47611895203590393,
+      "n_const": 42.0,
+      "flagged_mass_like": true,
+      "flagged_substructure_like": true,
+      "min_subjet_dR": 0.41276212158458286,
+      "prong_criterion": true
+    },
+    "most_qcd": {
+      "index": 318619,
+      "true_label": 0,
+      "pred_label": 0,
+      "signed_margin": -0.7429005894664791,
+      "cos_qcd": 0.3715333196419091,
+      "cos_top": -0.37136726982457,
+      "mass": 91.5276870727539,
+      "tau32": 0.63480544090271,
+      "zg": 0.10019547492265701,
+      "theta_g": 0.4259168207645416,
+      "n_const": 42.0,
+      "flagged_mass_like": false,
+      "flagged_substructure_like": false,
+      "min_subjet_dR": 0.5311970087438428,
+      "prong_criterion": false
+    },
+    "least_top": {
+      "index": 262903,
+      "true_label": 1,
+      "pred_label": 0,
+      "signed_margin": -0.7428954131522219,
+      "cos_qcd": 0.36908165643184104,
+      "cos_top": -0.37381375672038075,
+      "mass": 76.17118835449219,
+      "tau32": 0.6901528239250183,
+      "zg": 0.32708877325057983,
+      "theta_g": 0.09132189303636551,
+      "n_const": 37.0,
+      "flagged_mass_like": false,
+      "flagged_substructure_like": false,
+      "min_subjet_dR": 0.24200568438139347,
+      "prong_criterion": false
+    },
+    "least_qcd": {
+      "index": 226168,
+      "true_label": 0,
+      "pred_label": 1,
+      "signed_margin": 0.7428963985490671,
+      "cos_qcd": -0.3670041187494009,
+      "cos_top": 0.3758922797996661,
+      "mass": 189.0500030517578,
+      "tau32": 0.4089387059211731,
+      "zg": 0.136937215924263,
+      "theta_g": 0.599661648273468,
+      "n_const": 46.0,
+      "flagged_mass_like": true,
+      "flagged_substructure_like": true,
+      "min_subjet_dR": 0.15109401973206055,
+      "prong_criterion": true
+    }
+  },
+  "margin_degeneracy": {
+    "max_pairwise_abs_diff": 1.485805830395795,
+    "max_pairwise_absmag_diff": 9.827777094129075e-06,
+    "max_abs_deviation_from_ceiling": 1.0122785565225279e-05,
+    "note": "The two Top-most and two QCD-most representatives sit on opposite sides of the decision plane, so their signed margins differ by up to 1.4858; the degeneracy that matters is in |s|: all four lie within 1.0e-05 of the 0.742905536 ceiling (max pairwise |s| difference 9.8e-06). The four are therefore separated by physics content (mass, tau32, zg, theta_g), not by confidence."
+  }
+}

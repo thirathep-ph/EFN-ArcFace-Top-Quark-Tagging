@@ -16,6 +16,8 @@ ENTRIES = [
      "123.accuracy", 100, 0.005, None),
     ("arcface_acc_s7_pct", "experiments/arcface_seed_metrics.json",
      "7.accuracy", 100, 0.005, None),
+    ("arcface_seed_mean_pct", "DERIVED", "arcface_seed_mean", 100, 0.005, "91.85\\%"),
+    ("arcface_seed_std_pct", "DERIVED", "arcface_seed_std", 100, 0.005, None),
     ("cm_TN", "experiments/arcface_seed_metrics.json",
      "42.confusion_matrix.0.0", 1, 0, "181017"),
     ("cm_FP", "experiments/arcface_seed_metrics.json",
@@ -412,14 +414,129 @@ ENTRIES = [
      "min_deg", 1, 0.005, None),
     ("gamma_seed_max_deg", "experiments/robustness_s16_m05/gamma_seed_sweep.json",
      "max_deg", 1, 0.005, None),
+    ("ood_train_pt_median", "experiments/robustness_s16_m05/ood_kinematics.json", "training.true_top.jet_pt.median", 1, 0.5, "593.6"),
+    ("ood_jetnet_top_pt", "experiments/robustness_s16_m05/ood_kinematics.json", "links.A_boost_confirmed.jetnet_top_pt_median_GeV", 1, 0.5, "991"),
+    ("ood_pt_ratio", "experiments/robustness_s16_m05/ood_kinematics.json", "links.A_boost_confirmed.pt_ratio_jetnet_over_training", 1, 0.005, "1.67"),
+    ("ood_girth_in_dist", "experiments/robustness_s16_m05/ood_kinematics.json", "links.B_angle_shrinks_as_predicted.girth_in_distribution_top", 1, 0.0005, "0.250"),
+    ("ood_girth_jetnet", "experiments/robustness_s16_m05/ood_kinematics.json", "links.B_angle_shrinks_as_predicted.girth_jetnet_top", 1, 0.0005, "0.126"),
+    ("ood_girth_ratio", "experiments/robustness_s16_m05/ood_kinematics.json", "links.B_angle_shrinks_as_predicted.girth_ratio_observed", 1, 0.005, "0.50"),
+    ("ood_subjet_dr_in_dist", "experiments/robustness_s16_m05/ood_kinematics.json", "links.B_angle_shrinks_as_predicted.subjet_dr_in_distribution_top", 1, 0.002, "0.505"),
+    ("ood_subjet_dr_jetnet", "experiments/robustness_s16_m05/ood_kinematics.json", "links.B_angle_shrinks_as_predicted.subjet_dr_jetnet_top", 1, 0.0005, "0.271"),
+    ("ood_subjet_dr_ratio", "experiments/robustness_s16_m05/ood_kinematics.json", "links.B_angle_shrinks_as_predicted.subjet_dr_ratio_observed", 1, 0.005, "0.54"),
+    ("ood_trunc_delta", "experiments/robustness_s16_m05/ood_kinematics.json", "links.C_truncation_insufficient.delta_frac_top_from_truncation", 1, 0.03, "0.011"),
+    ("ood_trunc_shortfall", "experiments/robustness_s16_m05/ood_kinematics.json", "links.C_truncation_insufficient.shortfall_factor", 1, 0.5, "79"),
+    ("ood_jetnet_top_mass", "experiments/robustness_s16_m05/ood_kinematics.json", "links.D_jetnet_top_is_toplike.jetnet_top_mass_median_GeV", 1, 0.5, "131"),
+    ("ood_jetnet_top_mass_file", "experiments/robustness_s16_m05/ood_kinematics.json", "links.D_jetnet_top_is_toplike.jetnet_top_mass_file_median_GeV", 1, 0.5, "159"),
+    ("ood_in_dist_top_mass", "experiments/robustness_s16_m05/ood_kinematics.json", "links.D_jetnet_top_is_toplike.in_distribution_top_mass_median_GeV", 1, 0.5, "173.8"),
+    ("ood_in_dist_top_mass_30", "experiments/robustness_s16_m05/ood_kinematics.json", "links.D_jetnet_top_is_toplike.in_distribution_top_mass_median_30const_GeV", 1, 0.5, "158.0"),
+    ("ood_jetnet_const_pt", "experiments/robustness_s16_m05/ood_kinematics.json", "links.D_jetnet_top_is_toplike.jetnet_top_const_pt_mean_GeV", 1, 0.5, "908"),
+    ("ood_in_dist_const_pt", "experiments/robustness_s16_m05/ood_kinematics.json", "links.D_jetnet_top_is_toplike.in_distribution_top_const_pt_mean_GeV", 1, 0.5, "605"),
+    ("embnorm_linear_mean", "experiments/robustness_s16_m05/embedding_norm_by_backbone.json", "backbones.linear.norm_mean", 1, 0.006, "4.06"),
+    ("embnorm_linear_disp", "experiments/robustness_s16_m05/embedding_norm_by_backbone.json", "backbones.linear.frac_of_max_norm", 1, 0.0006, "0.588"),
+    ("embnorm_linear_corr", "experiments/robustness_s16_m05/embedding_norm_by_backbone.json", "backbones.linear.corr_norm_confidence", 1, 0.0006, "+0.714"),
+    ("embnorm_linear_acc", "experiments/robustness_s16_m05/embedding_norm_by_backbone.json", "backbones.linear.accuracy", 1, 0.0006, "0.9168"),
+    ("embnorm_coslinear_mean", "experiments/robustness_s16_m05/embedding_norm_by_backbone.json", "backbones.coslinear.norm_mean", 1, 0.006, "6.42"),
+    ("embnorm_coslinear_disp", "experiments/robustness_s16_m05/embedding_norm_by_backbone.json", "backbones.coslinear.frac_of_max_norm", 1, 0.0006, "0.600"),
+    ("embnorm_coslinear_corr", "experiments/robustness_s16_m05/embedding_norm_by_backbone.json", "backbones.coslinear.corr_norm_confidence", 1, 0.0006, "-0.285"),
+    ("embnorm_coslinear_acc", "experiments/robustness_s16_m05/embedding_norm_by_backbone.json", "backbones.coslinear.accuracy", 1, 0.0006, "0.9171"),
+    ("embnorm_arcface_mean", "experiments/robustness_s16_m05/embedding_norm_by_backbone.json", "backbones.arcface.norm_mean", 1, 0.006, "8.91"),
+    ("embnorm_arcface_disp", "experiments/robustness_s16_m05/embedding_norm_by_backbone.json", "backbones.arcface.frac_of_max_norm", 1, 0.0006, "0.550"),
+    ("embnorm_arcface_corr", "experiments/robustness_s16_m05/embedding_norm_by_backbone.json", "backbones.arcface.corr_norm_confidence", 1, 0.0006, "-0.180"),
+    ("embnorm_arcface_acc", "experiments/robustness_s16_m05/embedding_norm_by_backbone.json", "backbones.arcface.accuracy", 1, 0.0006, "0.9162"),
+    ("oodmap_r2_gbm", "experiments/robustness_s16_m05/ood_mechanism.json", "in_dist_fit.r2_gbm_holdout", 1, 0.002, "0.957"),
+    ("oodmap_r2_mass_only", "experiments/robustness_s16_m05/ood_mechanism.json", "in_dist_fit.r2_mass_only_isotonic", 1, 0.002, "0.855"),
+    ("oodmap_rho_gluon", "experiments/robustness_s16_m05/ood_mechanism.json", "per_jet_agreement.gluon.spearman_predicted_vs_measured", 1, 0.02, "+0.54"),
+    ("oodmap_rho_quark", "experiments/robustness_s16_m05/ood_mechanism.json", "per_jet_agreement.light_quark.spearman_predicted_vs_measured", 1, 0.02, "+0.55"),
+    ("oodmap_rho_w", "experiments/robustness_s16_m05/ood_mechanism.json", "per_jet_agreement.W_boson.spearman_predicted_vs_measured", 1, 0.02, "+0.41"),
+    ("oodmap_rho_z", "experiments/robustness_s16_m05/ood_mechanism.json", "per_jet_agreement.Z_boson.spearman_predicted_vs_measured", 1, 0.02, "+0.21"),
+    ("oodmap_rho_top", "experiments/robustness_s16_m05/ood_mechanism.json", "per_jet_agreement.top.spearman_predicted_vs_measured", 1, 0.02, "+0.81"),
+    ("oodmap_rho_margin", "experiments/robustness_s16_m05/ood_mechanism.json", "ordering_agreement.spearman_predicted_vs_measured_margin", 1, 0.02, "0.70"),
+    ("oodmap_rho_frac_top", "experiments/robustness_s16_m05/ood_mechanism.json", "ordering_agreement.spearman_predicted_vs_measured_frac_top", 1, 0.02, "0.90"),
+    ("oodmap_p_frac_top", "experiments/robustness_s16_m05/ood_mechanism.json", "ordering_agreement.spearman_predicted_vs_measured_frac_top_p", 1, 0.005, "0.037"),
+    ("oodmap_w_mass_lo", "experiments/robustness_s16_m05/ood_mechanism.json", "ood_observables.W_boson.Mass.p16", 1, 0.5, "68"),
+    ("oodmap_z_mass_hi", "experiments/robustness_s16_m05/ood_mechanism.json", "ood_observables.Z_boson.Mass.p84", 1, 0.5, "91"),
+    ("oodmap_mm_gluon", "experiments/robustness_s16_m05/ood_mechanism.json", "mass_matched_control.classes.gluon.measured_margin", 1, 0.003, "-0.719"),
+    ("oodmap_mm_w", "experiments/robustness_s16_m05/ood_mechanism.json", "mass_matched_control.classes.W_boson.measured_margin", 1, 0.003, "-0.704"),
+    ("oodmap_top_pred_margin", "experiments/robustness_s16_m05/ood_mechanism.json", "predicted_vs_measured.top.predicted_margin", 1, 0.006, "-0.03"),
+    ("oodmap_top_meas_margin", "experiments/robustness_s16_m05/ood_mechanism.json", "predicted_vs_measured.top.measured_margin", 1, 0.006, "-0.43"),
+    ("oodmap_top_meas_fractop", "experiments/robustness_s16_m05/ood_mechanism.json", "predicted_vs_measured.top.measured_frac_top", 1, 0.004, "10"),
+    ("oodmap_top_pred_fractop", "experiments/robustness_s16_m05/ood_mechanism.json", "predicted_vs_measured.top.predicted_frac_top", 1, 0.006, "51"),
     ("gamma_seed_n", "experiments/robustness_s16_m05/gamma_seed_sweep.json",
-     "n_seeds", 1, 0.5, None)
+     "n_seeds", 1, 0.5, None),
+    # --- why symbolic distillation has no unique form ------------------------
+    # Supports 'the data constrain the ordering, not a functional form'.
+    ("pysr_ident_top_r2", "experiments/robustness_s16_m05/pysr_identifiability.json",
+     "arms.top.r2", 1, 1e-9, None),
+    ("pysr_ident_top_degree", "experiments/robustness_s16_m05/pysr_identifiability.json",
+     "arms.top.degree", 1, 0.5, None),
+    ("pysr_ident_top_slope", "experiments/robustness_s16_m05/pysr_identifiability.json",
+     "arms.top.slope_family.mean_slope", 1, 1e-6, None),
+    ("pysr_ident_qcd_r2", "experiments/robustness_s16_m05/pysr_identifiability.json",
+     "arms.qcd.r2", 1, 1e-9, None),
+    ("pysr_ident_qcd_slope", "experiments/robustness_s16_m05/pysr_identifiability.json",
+     "arms.qcd.slope_family.mean_slope", 1, 1e-6, None),
+    # --- why the model errs: mass-like but not substructure-like --------------
+    # Supports the 'what the errors actually are' paragraph in Sec. dist.
+    ("wq_quad_mass1_sub0_n", "experiments/robustness_s16_m05/wrong_quadrants.json",
+     "quadrants.mass_like_1_substructure_like_0.n", 1, 0.5, None),
+    ("wq_quad_mass1_sub0_errfrac", "experiments/robustness_s16_m05/wrong_quadrants.json",
+     "quadrants.mass_like_1_substructure_like_0.frac_of_all_errors", 1, 1e-4, None),
+    ("wq_quad_mass1_sub0_testfrac", "experiments/robustness_s16_m05/wrong_quadrants.json",
+     "quadrants.mass_like_1_substructure_like_0.frac_of_test", 1, 1e-4, None),
+    ("wq_quad_mass1_sub0_predtop", "experiments/robustness_s16_m05/wrong_quadrants.json",
+     "quadrants.mass_like_1_substructure_like_0.pred_top_frac", 1, 1e-4, None),
+    ("wq_quad_mass1_sub0_truetop", "experiments/robustness_s16_m05/wrong_quadrants.json",
+     "quadrants.mass_like_1_substructure_like_0.true_top_frac", 1, 1e-4, None),
+    ("wq_fp_mass_median", "experiments/robustness_s16_m05/wrong_quadrants.json",
+     "groups.FP.mass.median", 1, 0.005, None),
+    ("wq_tp_mass_median", "experiments/robustness_s16_m05/wrong_quadrants.json",
+     "groups.TP.mass.median", 1, 0.005, None),
+    ("wq_fp_tau32_median", "experiments/robustness_s16_m05/wrong_quadrants.json",
+     "groups.FP.tau32.median", 1, 0.0005, None),
+    ("wq_tp_tau32_median", "experiments/robustness_s16_m05/wrong_quadrants.json",
+     "groups.TP.tau32.median", 1, 0.0005, None),
+    ("wq_fn_mass_median", "experiments/robustness_s16_m05/wrong_quadrants.json",
+     "groups.FN.mass.median", 1, 0.005, None),
+    ("wq_fn_tau32_median", "experiments/robustness_s16_m05/wrong_quadrants.json",
+     "groups.FN.tau32.median", 1, 0.0005, None),
+    ("wq_fp_frac_near_boundary", "experiments/robustness_s16_m05/wrong_quadrants.json",
+     "continuity.FP.frac_abs_s_lt_0p10", 1, 1e-4, None),
+    ("wq_fp_frac_within_quarter", "experiments/robustness_s16_m05/wrong_quadrants.json",
+     "continuity.FP.frac_abs_s_lt_0p25", 1, 1e-4, None),
+    # --- four extremes (most/least Top/QCD by signed margin); |margin| saturates.
+    ("fe_most_top_mass", "experiments/robustness_s16_m05/four_extremes.json",
+     "extremes.most_top.mass", 1, 0.05, None),
+    ("fe_most_top_tau32", "experiments/robustness_s16_m05/four_extremes.json",
+     "extremes.most_top.tau32", 1, 0.0005, None),
+    ("fe_least_qcd_mass", "experiments/robustness_s16_m05/four_extremes.json",
+     "extremes.least_qcd.mass", 1, 0.05, None),
+    ("fe_least_qcd_tau32", "experiments/robustness_s16_m05/four_extremes.json",
+     "extremes.least_qcd.tau32", 1, 0.0005, None),
+    ("fe_least_top_mass", "experiments/robustness_s16_m05/four_extremes.json",
+     "extremes.least_top.mass", 1, 0.05, None),
+    ("fe_most_qcd_mass", "experiments/robustness_s16_m05/four_extremes.json",
+     "extremes.most_qcd.mass", 1, 0.05, None),
+    ("fe_margin_ceiling", "experiments/robustness_s16_m05/four_extremes.json",
+     "margin_ceiling", 1, 1e-6, None),
+    ("fe_max_abs_dev_from_ceiling", "experiments/robustness_s16_m05/four_extremes.json",
+     "margin_degeneracy.max_abs_deviation_from_ceiling", 1e5, 0.05, None)
 ]
 
 
 def _derived(pointer):
     """Quantities computed from raw caches, not stored anywhere as a number."""
     import numpy as np
+
+    if pointer in ("arcface_seed_mean", "arcface_seed_std"):
+        import json as _json
+
+        with open("experiments/arcface_seed_metrics.json", encoding="utf-8") as fh:
+            mm = _json.load(fh)
+        vals = [v["accuracy"] for k, v in sorted(mm.items())
+                if isinstance(v, dict) and "accuracy" in v]
+        assert len(vals) == 5, f"expected 5 seeds, found {len(vals)}"
+        return {"arcface_seed_mean": float(np.mean(vals)),
+                "arcface_seed_std": float(np.std(vals, ddof=1))}[pointer]
 
     if pointer in ("binom_lower", "binom_upper", "binom_halfwidth"):
         acc, n = 0.9184034653465346, 404000
