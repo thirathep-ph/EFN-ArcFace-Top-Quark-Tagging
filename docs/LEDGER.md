@@ -41,7 +41,7 @@ Updated 2026-12-03. Nothing here is deleted; retracted items are marked RETRACTE
 | C3 | Cost table (RF vs ArcFace vs CosLinear vs Linear) | tab:clf | delivered |
 | C4 | Konar et al. positioning paragraph | refs.bib entry exists | delivered (l.206) |
 | C5 | Purge subclass/clustering/PySR | done, 0 occurrences | delivered |
-| C6 | SSOT unification | 236 entries both repos, 0 drift | delivered |
+| C6 | SSOT unification | 265 entries both repos, 0 drift | delivered |
 | C7 | CITATION.cff | present | delivered |
 | C8 | JetNet cross-generator validation | multiplicity falsified; kinematics + observable map measured | partly delivered, residual open |
 | C9 | K>2 retraining | not done | out of scope, stated as future work |
