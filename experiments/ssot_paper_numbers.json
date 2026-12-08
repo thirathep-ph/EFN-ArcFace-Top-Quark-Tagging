@@ -2044,6 +2044,60 @@
       "paper_text": "-163"
     },
     {
+      "name": "dens_n_bins",
+      "artifact": "experiments/ordered_vs_grouped.json",
+      "pointer": "density.n_bins",
+      "scale": 1,
+      "tol": 0,
+      "expect": 60.0,
+      "paper_text": null
+    },
+    {
+      "name": "dens_n_empty",
+      "artifact": "experiments/ordered_vs_grouped.json",
+      "pointer": "density.n_empty",
+      "scale": 1,
+      "tol": 0,
+      "expect": 0.0,
+      "paper_text": null
+    },
+    {
+      "name": "dens_min_count",
+      "artifact": "experiments/ordered_vs_grouped.json",
+      "pointer": "density.min_count",
+      "scale": 1,
+      "tol": 0.5,
+      "expect": 279.0,
+      "paper_text": null
+    },
+    {
+      "name": "lap_lambda2",
+      "artifact": "experiments/robustness_s16_m05/laplacian_eigenmaps.json",
+      "pointer": "n_components_4.eigenvalues.1",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.448945,
+      "paper_text": "0.449"
+    },
+    {
+      "name": "lap_lambda3",
+      "artifact": "experiments/robustness_s16_m05/laplacian_eigenmaps.json",
+      "pointer": "n_components_4.eigenvalues.2",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.919046,
+      "paper_text": "0.919"
+    },
+    {
+      "name": "lap_first_gap",
+      "artifact": "experiments/robustness_s16_m05/laplacian_eigenmaps.json",
+      "pointer": "n_components_4.first_gap",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.448945,
+      "paper_text": "0.449"
+    },
+    {
       "name": "gamma_seed_n",
       "artifact": "experiments/robustness_s16_m05/gamma_seed_sweep.json",
       "pointer": "n_seeds",

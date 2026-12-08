@@ -517,6 +517,12 @@ ENTRIES = [
     ('sph_boundary_deg', 'experiments/robustness_s16_m05/status_hypersphere_3d.json', 'boundary_phi_deg', 1, 0.5, '-158'),
     ('sph_fp_phi_median', 'experiments/robustness_s16_m05/status_hypersphere_3d.json', 'phi_median_deg.FP', 1, 0.5, '-147'),
     ('sph_fn_phi_median', 'experiments/robustness_s16_m05/status_hypersphere_3d.json', 'phi_median_deg.FN', 1, 0.5, '-163'),
+    ('dens_n_bins', 'experiments/ordered_vs_grouped.json', 'density.n_bins', 1, 0, None),
+    ('dens_n_empty', 'experiments/ordered_vs_grouped.json', 'density.n_empty', 1, 0, None),
+    ('dens_min_count', 'experiments/ordered_vs_grouped.json', 'density.min_count', 1, 0.5, None),
+    ('lap_lambda2', 'experiments/robustness_s16_m05/laplacian_eigenmaps.json', 'n_components_4.eigenvalues.1', 1, 0.0005, '0.449'),
+    ('lap_lambda3', 'experiments/robustness_s16_m05/laplacian_eigenmaps.json', 'n_components_4.eigenvalues.2', 1, 0.0005, '0.919'),
+    ('lap_first_gap', 'experiments/robustness_s16_m05/laplacian_eigenmaps.json', 'n_components_4.first_gap', 1, 0.0005, '0.449'),
     ("gamma_seed_n", "experiments/robustness_s16_m05/gamma_seed_sweep.json",
      "n_seeds", 1, 0.5, None),
     # --- why symbolic distillation has no unique form ------------------------
