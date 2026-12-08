@@ -1,0 +1,46 @@
+17:00:33 === START full ParT+ArcFace ===
+17:13:23 train: 100096/1211000  287s  saved partial
+17:18:13 train: 200064/1211000  577s  saved partial
+17:23:03 train: 300032/1211000  867s  saved partial
+17:28:00 train: 400000/1211000  1164s  saved partial
+17:33:02 train: 500096/1211000  1466s  saved partial
+17:37:54 train: 600064/1211000  1758s  saved partial
+17:42:38 train: 700032/1211000  2041s  saved partial
+17:47:23 train: 800000/1211000  2327s  saved partial
+17:52:09 train: 900096/1211000  2612s  saved partial
+17:56:49 train: 1000064/1211000  2893s  saved partial
+18:01:34 train: 1100032/1211000  3178s  saved partial
+18:06:23 train: 1200000/1211000  3466s  saved partial
+18:07:15 train: 1211008/1211000  3519s  saved partial
+18:07:37 train: DONE (1211000, 128) in 3541s
+18:12:49 test: 100096/404000  272s  saved partial
+18:17:16 test: 200064/404000  540s  saved partial
+18:21:43 test: 300032/404000  807s  saved partial
+18:26:10 test: 400000/404000  1074s  saved partial
+18:26:28 test: 404096/404000  1092s  saved partial
+18:26:35 test: DONE (404000, 128) in 1099s
+18:26:39 epoch 1/20 loss 3.1407 train acc 0.8453
+18:26:41 epoch 2/20 loss 0.9737 train acc 0.8638
+18:26:43 epoch 3/20 loss 0.9504 train acc 0.8662
+18:26:45 epoch 4/20 loss 0.9495 train acc 0.8663
+18:26:47 epoch 5/20 loss 0.9495 train acc 0.8663
+18:26:49 epoch 6/20 loss 0.9496 train acc 0.8663
+18:26:51 epoch 7/20 loss 0.9496 train acc 0.8663
+18:26:52 epoch 8/20 loss 0.9496 train acc 0.8663
+18:26:54 epoch 9/20 loss 0.9496 train acc 0.8663
+18:26:56 epoch 10/20 loss 0.9496 train acc 0.8663
+18:26:58 epoch 11/20 loss 0.9496 train acc 0.8663
+18:27:00 epoch 12/20 loss 0.9496 train acc 0.8663
+18:27:02 epoch 13/20 loss 0.9497 train acc 0.8663
+18:27:04 epoch 14/20 loss 0.9497 train acc 0.8663
+18:27:06 epoch 15/20 loss 0.9497 train acc 0.8663
+18:27:08 epoch 16/20 loss 0.9497 train acc 0.8663
+18:27:09 epoch 17/20 loss 0.9497 train acc 0.8663
+18:27:11 epoch 18/20 loss 0.9497 train acc 0.8663
+18:27:13 epoch 19/20 loss 0.9497 train acc 0.8663
+18:27:15 epoch 20/20 loss 0.9497 train acc 0.8663
+18:27:15 TEST acc FULL: 0.8664
+18:27:25 PCA cum2 0.8337
+18:27:27 class 0 dist [1.082 1.494 2.178 2.829 3.091] mass [39.6, 64.2, 118.6, 182.7] tau32 [0.739, 0.746, 0.729, 0.697]
+18:27:27 class 1 dist [1.724 2.348 2.493 2.66  3.026] mass [169.8, 179.4, 177.6, 161.1] tau32 [0.499, 0.534, 0.563, 0.596]
+18:27:27 === DONE ===

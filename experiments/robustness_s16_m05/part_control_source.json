@@ -1,0 +1,13 @@
+{
+  "source_repo": "D:/research/ParT-latent-geometry",
+  "source_log": "experiments/robustness_s16_m05/part_arcface_head_train_log.txt",
+  "source_log_sha256": "8c21dd7fd213b7f0709bbf1509997fce1fa0fa17da155df38c17a0e974aee0b6",
+  "n_train_jets": 1211000,
+  "loss_epoch4": 0.9495,
+  "loss_epoch20": 0.9497,
+  "note": "values quoted from the training log; the head-fitting code lives in the companion repo",
+  "source_script": "D:/research/ParT-latent-geometry/scripts/part_arcface_full.py",
+  "n_epochs": 20,
+  "head_scale": 16.0,
+  "head_margin": 0.5
+}

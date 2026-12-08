@@ -30,6 +30,7 @@ Updated 2026-12-03. Nothing here is deleted; retracted items are marked RETRACTE
 | B5 | No fraction-matched null can be constructed | RETRACTED | 0/1500 came from holding gamma fixed; solving gamma per draw matches 200/200. |
 | B6 | Fraction-matched null SUCCEEDS -> selectivity is causal (p<0.005) | RETRACTED | artifact's own flag: degenerate=True, matched gamma median 2.5 deg vs learned 43.61 deg. Null is a collapsed prototype, not a rotated head. Selectivity causal claim UNRESOLVED and unconstructible by gamma solving. |
 | B7 | JetNet tops map to neither prototype because of 30-constituent multiplicity | FALSIFIED 2026-12-03 | in-distribution jets mean 48.9 constituents (min 2, max 140); truncating to 30 hardest-pT changes accuracy -0.23 pp and frac_top -0.8 pp, while JetNet top frac_top is 0.109 vs in-distribution true-top 0.943. Multiplicity is NOT the cause. |
+| B8 | CosLinear/Linear DGLAP exponents and R² in the three-head comparison measure prediction status on the 404k set | RETRACTED 2026-12-09 | `head_geometry_params_3way.json` is a spectral-subgroup fit (~50k, keys QCD_Dense/QCD_Dilute/Top_Dense/Top_Dilute, renamed from Core/Edge in 7e781e3); no status-resolved three-head artifact exists. The R²=0.67 was also paired with the wrong fit (Top_Dense 0.667 vs Top_Dilute 0.984). Comparison removed from main.tex. |
 
 ## C. Commitment ledger (promised vs delivered)
 

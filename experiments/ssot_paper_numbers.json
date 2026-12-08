@@ -874,6 +874,33 @@
       "paper_text": "0.8337"
     },
     {
+      "name": "part_control_n_train",
+      "artifact": "experiments/robustness_s16_m05/part_control_source.json",
+      "pointer": "n_train_jets",
+      "scale": 1e-06,
+      "tol": 0.005,
+      "expect": 1.211,
+      "paper_text": "1.21"
+    },
+    {
+      "name": "part_control_loss_epoch4",
+      "artifact": "experiments/robustness_s16_m05/part_control_source.json",
+      "pointer": "loss_epoch4",
+      "scale": 1,
+      "tol": 5e-05,
+      "expect": 0.9495,
+      "paper_text": "0.9495"
+    },
+    {
+      "name": "part_control_loss_epoch20",
+      "artifact": "experiments/robustness_s16_m05/part_control_source.json",
+      "pointer": "loss_epoch20",
+      "scale": 1,
+      "tol": 5e-05,
+      "expect": 0.9497,
+      "paper_text": "0.9497"
+    },
+    {
       "name": "ds_acc_bin0",
       "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
       "pointer": "bins.0.accuracy",
@@ -1943,6 +1970,24 @@
       "tol": 0.5,
       "expect": 57.234488,
       "paper_text": "57"
+    },
+    {
+      "name": "massdec_spread30_pp",
+      "artifact": "experiments/robustness_s16_m05/mass_decorrelation_operating_points.json",
+      "pointer": "operating_points.0.spread_pp",
+      "scale": 1,
+      "tol": 0.5,
+      "expect": 40.608912,
+      "paper_text": "41\\%$ at $30\\%$"
+    },
+    {
+      "name": "massdec_spread70_pp",
+      "artifact": "experiments/robustness_s16_m05/mass_decorrelation_operating_points.json",
+      "pointer": "operating_points.2.spread_pp",
+      "scale": 1,
+      "tol": 0.5,
+      "expect": 57.734575,
+      "paper_text": "58\\%$ at $70\\%$"
     },
     {
       "name": "massdec_slab172_auc_s",
