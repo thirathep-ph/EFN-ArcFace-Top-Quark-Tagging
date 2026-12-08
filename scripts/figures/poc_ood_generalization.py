@@ -16,7 +16,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import torch
 
-from arcefn.utils.figure_style import apply_style, panel_label, add_grid, save_fig, LEGEND_KWARGS
+from arcefn.utils.figure_style import apply_style, panel_label, add_grid, save_fig, fig_size, LEGEND_KWARGS
 
 import io
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
@@ -123,7 +123,7 @@ for jtype, cname in class_config:
 print(f"\nTotal: {sum(len(v) for v in all_cos_qcd.values())} jets in {total_time:.0f}s")
 
 # ── Figure: 2-panel violin plot ──
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(5.11, 2.13))
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=fig_size(12.4, aspect=0.42))
 class_labels = ['gluon', 'light quark', 'W boson', 'Z boson', 'top quark']
 colors = ['#377eb8', '#ff7f0e', '#2ca02c', '#e41a1c', '#984ea3']
 
@@ -138,7 +138,7 @@ parts_qcd['cmeans'].set_color('black')
 ax1.set_xticks(range(len(class_labels)))
 ax1.set_xticklabels(class_labels, rotation=15, ha='right')
 ax1.set_ylabel('Cosine similarity to $W_{\\mathrm{QCD}}$')
-panel_label(ax1, '(a)')
+ax1.set_title('(a) QCD prototype')
 ax1.axhline(y=0, color='gray', linestyle='--', alpha=0.4, lw=0.8)
 add_grid(ax1)
 ax1.set_xlim(-0.6, len(class_labels) - 0.4)
@@ -154,11 +154,12 @@ parts_top['cmeans'].set_color('black')
 ax2.set_xticks(range(len(class_labels)))
 ax2.set_xticklabels(class_labels, rotation=15, ha='right')
 ax2.set_ylabel('Cosine similarity to $W_{\\mathrm{Top}}$')
-panel_label(ax2, '(b)')
+ax2.set_title('(b) Top prototype')
 ax2.axhline(y=0, color='gray', linestyle='--', alpha=0.4, lw=0.8)
 add_grid(ax2)
 ax2.set_xlim(-0.6, len(class_labels) - 0.4)
 
+fig.suptitle('Out-of-Distribution Generalization: ArcFace Cosine Similarity')
 fig.tight_layout()
 save_fig(fig, 'poc_ood_similarity.png')
 
