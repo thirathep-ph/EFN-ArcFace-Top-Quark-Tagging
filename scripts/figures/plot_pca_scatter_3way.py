@@ -8,7 +8,9 @@ from sklearn.decomposition import PCA
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from arcefn.utils.figure_style import apply_style, panel_label, add_grid, COLORS
+from arcefn.utils.figure_style import (apply_style, panel_label, add_grid, fig_size,
+                                      COLORS, TICK_SIZE, LABEL_SIZE, TITLE_SIZE,
+                                      LEGEND_SIZE)
 from matplotlib.lines import Line2D
 
 MAX_EVENTS = 5000
@@ -51,8 +53,9 @@ for name, mdir in MODEL_DIRS.items():
 lim = np.ceil(max(np.abs(p).max() for _, p, _ in panels) * 1.05 * 10) / 10
 
 apply_style()
-fig, axes = plt.subplots(1, 3, figsize=(7.1, 3.25), sharex=True, sharey=True)
-fig.subplots_adjust(wspace=0.42, left=0.075, right=0.99, top=0.90, bottom=0.19)
+# authored canvas = printed width * 4/3 (universal figure contract)
+fig, axes = plt.subplots(1, 3, figsize=fig_size(6.5, aspect=3.25 / 7.1), sharex=True, sharey=True)
+fig.subplots_adjust(wspace=0.42, left=0.09, right=0.985, top=0.89, bottom=0.22)
 
 for col, (name, proj, var2) in enumerate(panels):
     ax = axes[col]
@@ -60,20 +63,23 @@ for col, (name, proj, var2) in enumerate(panels):
     m_top = labels_np == 1
     ax.scatter(proj[m_qcd, 0], proj[m_qcd, 1], s=7, alpha=0.45, c=COLORS["qcd"], edgecolors="none", rasterized=True)
     ax.scatter(proj[m_top, 0], proj[m_top, 1], s=7, alpha=0.45, c=COLORS["top"], edgecolors="none", rasterized=True)
-    ax.set_xlabel("PC1", fontsize=12.0)
+    ax.set_xlabel("PC1", fontsize=LABEL_SIZE)
     if col == 0:
-        ax.set_ylabel("PC2", fontsize=12.0, labelpad=1)
+        ax.set_ylabel("PC2", fontsize=LABEL_SIZE, labelpad=1)
     add_grid(ax)
-    ax.tick_params(labelsize=11)
+    ax.tick_params(labelsize=TICK_SIZE)
     ax.set_xlim(-lim, lim)
     ax.set_ylim(-lim, lim)
     ax.set_aspect("equal", adjustable="box")
-    ax.set_title(f"({chr(97+col)}) {LABELS[col]}\n2-PC variance: {var2*100:.1f}%", fontsize=13.5, pad=4, linespacing=1.15)
+    ax.set_title(f"({chr(97+col)}) {LABELS[col]}\n2-PC variance: {var2*100:.1f}%",
+                 fontsize=TITLE_SIZE, pad=3, linespacing=1.1)
 
-# single legend outside
-handles = [Line2D([0], [0], marker='o', color='w', markerfacecolor=COLORS["qcd"], markersize=6, alpha=0.8),
-           Line2D([0], [0], marker='o', color='w', markerfacecolor=COLORS["top"], markersize=6, alpha=0.8)]
-fig.legend(handles, ["QCD", "Top"], loc="lower center", ncol=2, fontsize=11.0, frameon=True, bbox_to_anchor=(0.5, -0.115))
+# single compact legend outside
+handles = [Line2D([0], [0], marker='o', color='w', markerfacecolor=COLORS["qcd"], markersize=4, alpha=0.8),
+           Line2D([0], [0], marker='o', color='w', markerfacecolor=COLORS["top"], markersize=4, alpha=0.8)]
+fig.legend(handles, ["QCD", "Top"], loc="lower center", ncol=2, fontsize=LEGEND_SIZE,
+           frameon=True, handlelength=1.0, handletextpad=0.3, borderpad=0.25,
+           columnspacing=0.8, bbox_to_anchor=(0.5, 0.005))
 
 out = pathlib.Path(r"D:\research\ArcEFN-paper\paper\figures\pca_scatter_3way.png")
 out.parent.mkdir(parents=True, exist_ok=True)

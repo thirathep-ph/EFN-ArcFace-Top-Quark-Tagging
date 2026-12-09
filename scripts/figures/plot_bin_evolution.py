@@ -1,17 +1,21 @@
 """Fig 6/7: what the model sees as a jet moves away from its prototype.
 
-Rows (one distinct story per row, no duplicated quantity):
-  row 1  medoid jet of the bin  : that jet's m, tau32, min dR, plus the BIN-LEVEL
-         purity and prong fraction P(tau32<0.5) kept clearly separate
-  row 2  constituent cloud      : E-fraction-weighted girth about the momentum-sum
-         axis (the Table 3 definition) and <n_cons>; every jet is rotated so its
-         leading kT-exclusive (R=1) subjet sits at a fixed angle
-  row 3  C/A primary Lund plane : <ln kT>, <ln(1/Delta)>, <n_splits> computed from
-         the same ungroomed points that are drawn
+Restored 3x3 composition from c33389c (per-panel colour scales), with only the
+content corrections:
 
-Row 1's m, tau32 and min dR are measured on the ONE jet drawn in the panel; the
-purity and prong fraction are bin-level.  Girth and <n_cons> are bin means from
-bin_figure_stats.json, the same numbers Table 3 quotes.
+  row 1  medoid jet of the bin : its m, tau32, min dR, bin purity and the
+         prong density P(tau32<0.5)
+  row 2  constituent cloud     : girth (constituent-only, energy-fraction
+         weighted, about the momentum-sum axis) and <n_cons>; every jet is
+         rotated so its leading kT-exclusive (R=1) subjet lies at +dEta
+         (0 deg), proper rotation with handedness preserved
+  row 3  C/A primary Lund plane: <ln kT>, <ln(1/Delta)>, <n_splits> from the
+         same ungroomed points that are drawn
+
+Row 1's m, tau32 and min dR are measured on the ONE jet drawn in the panel;
+purity and prong density are bin-level.  Girth and <n_cons> are bin means from
+bin_figure_stats.json.  The loader exposes the 200 constituent slots only; the
+trailing truth-level record of test.h5 is never used.
 
 Typography is authored at 7.5 in wide and the paper prints the figure at 6.5 in
 (textwidth), so effective pt = authored pt * 6.5 / 7.5.
@@ -33,7 +37,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import gridspec
-from matplotlib.colors import LogNorm, Normalize
+from matplotlib.colors import LogNorm
+from matplotlib.text import Text
+from matplotlib.ticker import FixedLocator, MaxNLocator, NullLocator
+from matplotlib.transforms import Bbox
 
 from arcefn.utils.figure_style import apply_style
 from arcefn.data.loader import load_awkward
@@ -42,8 +49,6 @@ from arcefn.utils.paths import DATA_DIR, EXPERIMENTS
 EXP = EXPERIMENTS / "robustness_s16_m05"
 SHOWN_BINS = (0, 5, 9)
 R_VIEW = 1.0
-LUND_X = (-1.0, 9.0)
-LUND_Y = (-6.0, 6.0)
 N_SAMPLE = 1500
 
 # Alignment convention: proper rotation of the (dEta, dPhi) plane, leading
@@ -51,9 +56,10 @@ N_SAMPLE = 1500
 FIXED_ANGLE = 0.0
 
 # Authored at AUTHOR_W in, printed at PRINTED_W in.
-AUTHOR_W, PRINTED_W = 7.5, 6.5
-TICK_PT, LABEL_PT, TITLE_PT, ANNOT_PT = 9.0, 10.0, 11.0, 9.0
+AUTHOR_W, PRINTED_W, FIG_H = 7.5, 6.5, 8.0
+TICK_PT, LABEL_PT, TITLE_PT, ANNOT_PT, SUPTITLE_PT = 9.0, 10.0, 9.0, 9.0, 11.0
 DPI = 240
+CBARS: list = []
 
 
 def wrap(x):
@@ -68,35 +74,15 @@ def cluster(ev: ak.Array) -> fastjet.ClusterSequence:
     return fastjet.ClusterSequence(cons, fastjet.JetDefinition(fastjet.cambridge_algorithm, 1.0))
 
 
-def constituent_frame(ev: ak.Array) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """(deta, dphi, pt, z) of constituents about the pT-weighted jet axis, flattened."""
-    pt = np.sqrt(ev.px ** 2 + ev.py ** 2)
-    phi = np.arctan2(ev.py, ev.px)
-    eta = np.arcsinh(np.where(ev.E > 0, ev.pz / np.maximum(ev.E, 1e-12), 0.0))
-    ws = ak.sum(pt, axis=1)
-    pb = ak.sum(pt * phi, axis=1) / np.maximum(ws, 1e-12)
-    eb = ak.sum(pt * eta, axis=1) / np.maximum(ws, 1e-12)
-    deta = eta - ak.broadcast_arrays(eb[:, None], eta)[0]
-    dphi = phi - ak.broadcast_arrays(pb[:, None], phi)[0]
-    dphi = ak.where(dphi > np.pi, dphi - 2 * np.pi, dphi)
-    dphi = ak.where(dphi < -np.pi, dphi + 2 * np.pi, dphi)
-    etot = ak.sum(ev.E, axis=1)
-    z = ev.E / ak.broadcast_arrays(np.maximum(etot, 1e-12)[:, None], ev.E)[0]
-    return (ak.to_numpy(ak.flatten(deta, axis=None)),
-            ak.to_numpy(ak.flatten(dphi, axis=None)),
-            ak.to_numpy(ak.flatten(pt, axis=None)),
-            ak.to_numpy(ak.flatten(z, axis=None)))
-
-
 def aligned_constituent_frame(ev: ak.Array):
-    """Constituents about the momentum-sum axis, rotated to a fixed leading-subjet angle.
+    """Constituents about the momentum-sum axis, rotated to a fixed leading angle.
 
     Each jet is clustered with kT-exclusive R=1 subjets; the leading (highest-pT)
-    subjet direction (dEta, dPhi) is rotated onto FIXED_ANGLE (0 deg = +dEta) by a
-    proper rotation of the plane.  Returns the flattened coordinates plus the
-    leading-subjet angle per jet before and after the rotation.
+    subjet direction is rotated onto FIXED_ANGLE (0 deg = +dEta) by a proper
+    rotation of the plane (handedness preserved).  Returns the flattened
+    coordinates and the leading-subjet angle per jet before/after rotation.
     """
-    deta_out, dphi_out, pt_out, z_out = [], [], [], []
+    deta_out, dphi_out = [], []
     angle_before, angle_after = [], []
     for one in ev:
         px = np.asarray(one.px, dtype=float)
@@ -116,23 +102,18 @@ def aligned_constituent_frame(ev: ak.Array):
         cons = ak.Array({"px": px, "py": py, "pz": pz, "E": en})
         cs = fastjet.ClusterSequence(cons, fastjet.JetDefinition(fastjet.kt_algorithm, 1.0))
         subs = cs.exclusive_jets(3)
-        alpha = 0.0
-        if len(subs):
-            lead = max(subs, key=lambda j: float(j.pt))
-            se = float(lead.eta) - jeta
-            sp = wrap(float(lead.phi) - jphi)
-            theta = np.arctan2(sp, se)
-            angle_before.append(theta)
-            alpha = FIXED_ANGLE - theta
-            angle_after.append(wrap(theta + alpha))
+        assert len(subs), "sampled jet has no kT-exclusive subjet"
+        lead = max(subs, key=lambda j: float(j.pt))
+        theta = np.arctan2(wrap(float(lead.phi) - jphi), float(lead.eta) - jeta)
+        alpha = FIXED_ANGLE - theta
+        angle_before.append(theta)
+        angle_after.append(wrap(theta + alpha))
+
         c, s = np.cos(alpha), np.sin(alpha)
         deta_out.append(deta * c - dphi * s)
         dphi_out.append(deta * s + dphi * c)
-        pt_out.append(pt)
-        z_out.append(en / max(en.sum(), 1e-12))
 
     return (np.concatenate(deta_out), np.concatenate(dphi_out),
-            np.concatenate(pt_out), np.concatenate(z_out),
             np.asarray(angle_before), np.asarray(angle_after))
 
 
@@ -192,60 +173,140 @@ def rep_panel(ev: ak.Array):
     return deta, dphi, pt, z, ax, ay, (min(sep) if sep else 0.0)
 
 
-def note(ax, text: str, y: float = 0.02, color: str = "black", size: float = ANNOT_PT):
-    ax.text(0.02, y, text, transform=ax.transAxes, va="bottom", ha="left",
-            fontsize=size, color=color, zorder=6,
-            bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
-
-
 def draw_rep(ax, deta, dphi, pt, z, title, axes_xy=None):
     sc = ax.scatter(deta, dphi, c=z, s=np.minimum(pt * 8, 220), cmap="viridis",
-                    norm=Normalize(0, 1), edgecolors="k", linewidths=0.25)
+                    edgecolors="k", linewidths=0.25)
     if axes_xy is not None:
         mx, my = axes_xy
+        n = len(mx)
+        base = np.arctan2(my, mx)
+        order = np.argsort(base)
+        slots = 2 * np.pi * np.arange(n) / n
+        offset = np.angle(np.mean(np.exp(1j * (base[order] - slots))))
+        lab = np.empty(n)
+        for rank, i in enumerate(order):
+            lab[i] = slots[rank] + offset
         for i, (x, y) in enumerate(zip(mx, my)):
             ax.add_patch(plt.Circle((x, y), 0.15, fill=False, ec="red", lw=1.2))
-            ox = 0.50 * x / max(np.hypot(x, y), 1e-9)
-            oy = 0.50 * y / max(np.hypot(x, y), 1e-9)
+            ox, oy = 0.58 * np.cos(lab[i]), 0.58 * np.sin(lab[i])
             ax.annotate("prong %d" % (i + 1), (x, y),
                         xytext=(np.clip(ox, -0.82, 0.82), np.clip(oy, -0.82, 0.82)),
                         fontsize=ANNOT_PT, color="red", ha="center", va="center",
                         arrowprops=dict(arrowstyle="-|>", color="red", lw=0.9,
-                                        shrinkA=2, shrinkB=1, mutation_scale=10),
+                                        shrinkA=2, shrinkB=1, mutation_scale=8),
                         bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.9))
     ax.set_xlim(-1.2, 1.2)
     ax.set_ylim(-1.2, 1.2)
+    ax.set_xticks([-1, 0, 1])
+    ax.set_yticks([-1, 0, 1])
     ax.set_aspect("equal")
-    ax.set_xlabel(r"$\Delta\eta$")
-    ax.set_ylabel(r"$\Delta\phi$")
-    ax.set_title(title, fontsize=TITLE_PT, pad=4)
-    ax.tick_params(labelsize=TICK_PT)
-    return sc
+    ax.set_xlabel(r"$\Delta\eta$", labelpad=1)
+    ax.set_ylabel(r"$\Delta\phi$", labelpad=1)
+    ax.set_title(title, fontsize=TITLE_PT)
+    ax.tick_params(labelsize=TICK_PT, pad=1.5)
+    cb = plt.colorbar(sc, ax=ax, fraction=0.04, pad=0.02)
+    cb.set_label("energy fraction $z$", fontsize=ANNOT_PT, labelpad=1)
+    cb.ax.tick_params(labelsize=TICK_PT, pad=1.5)
+    CBARS.append(cb)
 
 
-def draw_density(ax, deta, dphi, title, norm):
+def draw_density(ax, deta, dphi, title):
     h = ax.hist2d(deta, dphi, bins=60, range=[[-R_VIEW, R_VIEW]] * 2,
-                  cmap="viridis", norm=norm)
+                  cmap="viridis", norm=LogNorm())
     ax.set_xlim(-R_VIEW, R_VIEW)
     ax.set_ylim(-R_VIEW, R_VIEW)
+    ax.set_xticks([-1, 0, 1])
+    ax.set_yticks([-1, 0, 1])
     ax.set_aspect("equal")
-    ax.set_xlabel(r"$\Delta\eta$")
-    ax.set_ylabel(r"$\Delta\phi$")
-    ax.set_title(title, fontsize=TITLE_PT, pad=4)
-    ax.tick_params(labelsize=TICK_PT)
-    return h[3]
+    ax.set_xlabel(r"$\Delta\eta$", labelpad=1)
+    ax.set_ylabel(r"$\Delta\phi$", labelpad=1)
+    ax.set_title(title, fontsize=TITLE_PT)
+    ax.tick_params(labelsize=TICK_PT, pad=1.5)
+    ax.tick_params(axis="y", pad=4.5)  # clears the x/y corner tick labels
+    cb = plt.colorbar(h[3], ax=ax, fraction=0.04, pad=0.02)
+    cb.set_label("constituents / cell", fontsize=ANNOT_PT, labelpad=1)
+    cb.ax.tick_params(labelsize=TICK_PT, pad=1.5)
+    CBARS.append(cb)
 
 
-def draw_lund(ax, x, y, title, norm):
-    h = ax.hist2d(x, y, bins=60, range=[LUND_X, LUND_Y], cmap="viridis", norm=norm)
-    ax.set_xlabel(r"$\ln(1/\Delta)$")
-    ax.set_ylabel(r"$\ln(k_T)$")
-    ax.set_title(title, fontsize=TITLE_PT, pad=4)
-    ax.tick_params(labelsize=TICK_PT)
-    return h[3]
+def draw_lund(ax, x, y, title):
+    h = ax.hist2d(x, y, bins=60, cmap="viridis", norm=LogNorm())
+    ax.xaxis.set_major_locator(MaxNLocator(nbins=5, prune="both"))
+    ax.yaxis.set_major_locator(MaxNLocator(nbins=5, prune="both"))
+    ax.set_xlabel(r"$\ln(1/\Delta)$", labelpad=1)
+    ax.set_ylabel(r"$\ln(k_T)$", labelpad=1)
+    ax.set_title(title, fontsize=TITLE_PT)
+    ax.tick_params(labelsize=TICK_PT, pad=1.5)
+    cb = plt.colorbar(h[3], ax=ax, fraction=0.04, pad=0.02)
+    cb.set_label("splittings / cell", fontsize=ANNOT_PT, labelpad=1)
+    cb.ax.tick_params(labelsize=TICK_PT, pad=1.5)
+    CBARS.append(cb)
+
+
+def fix_colorbars(fig, max_ticks: int = 4) -> None:
+    """Keep at most max_ticks colourbar labels, all inside the norm range.
+
+    Matplotlib draws tick labels outside the axes view interval too, which at
+    7.5 in collides with the neighbouring panel; filtering fixes that.
+    """
+    fig.canvas.draw()
+    for cb in CBARS:
+        ax = cb.ax
+        lo, hi = ax.get_ylim()
+        ticks = [t for t in ax.get_yticks() if lo - 1e-9 <= t <= hi + 1e-9]
+        if not ticks:
+            ticks = [lo, hi]
+        if len(ticks) > max_ticks:
+            idx = np.unique(np.linspace(0, len(ticks) - 1, max_ticks).round().astype(int))
+            ticks = [ticks[i] for i in idx]
+        ax.yaxis.set_major_locator(FixedLocator(ticks))
+        ax.yaxis.set_minor_locator(NullLocator())
+    fig.canvas.draw()
+
+
+def clear_colorbars() -> None:
+    CBARS.clear()
+
+
+def audit_text_layout(fig, tag: str) -> None:
+    """Numerically check text-text and text-axes overlaps on the real artists."""
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    texts = [t for t in fig.findobj(Text) if t.get_visible() and t.get_text().strip()]
+    extents = [t.get_window_extent(renderer) for t in texts]
+
+    def where(t):
+        return "fig" if t.axes is None else (t.axes.get_title() or t.axes.get_label() or "ax")
+
+    problems = []
+    for i in range(len(texts)):
+        for j in range(i + 1, len(texts)):
+            hit = Bbox.intersection(extents[i], extents[j])
+            if hit is not None and hit.width > 0.5 and hit.height > 0.5:
+                problems.append(f"text-text: {texts[i].get_text()!r} [{where(texts[i])}] "
+                                f"{tuple(extents[i].extents)} <-> "
+                                f"{texts[j].get_text()!r} [{where(texts[j])}] "
+                                f"{tuple(extents[j].extents)}")
+    axes_extents = {ax: ax.get_window_extent(renderer) for ax in fig.axes}
+    for t, bb in zip(texts, extents):
+        for ax, ab in axes_extents.items():
+            if ax is t.axes:
+                continue
+            hit = Bbox.intersection(bb, ab)
+            if hit is not None and hit.width > 0.5 and hit.height > 0.5:
+                problems.append(f"text-axes: {t.get_text()!r} [{where(t)}] "
+                                f"{tuple(bb.extents)} <-> axes "
+                                f"{(ax.get_title() or ax.get_label())!r} "
+                                f"{tuple(ab.extents)}")
+    if problems:
+        for p in problems:
+            print("  ", p)
+        raise RuntimeError(f"{tag}: {len(problems)} layout overlaps")
+    print(f"{tag}: overlap check clean ({len(texts)} texts, {len(fig.axes)} axes)")
 
 
 def plot_arm(arm: str) -> None:
+    clear_colorbars()
     stats = json.loads((EXP / "bin_figure_stats.json").read_text())
     rows = {b["bin"]: b for b in stats["classes"][arm]["bins"]}
 
@@ -258,96 +319,63 @@ def plot_arm(arm: str) -> None:
     bin_of = np.clip(np.digitize(own, edges) - 1, 0, 9)
 
     events = load_awkward(DATA_DIR / "test.h5", max_events=None, lazy=False)[0]
+    assert ak.max(ak.num(events, axis=1)) <= 200, "loader exposed a record past slot 199"
     rng = np.random.RandomState(42)
 
-    cols = []
-    for b in SHOWN_BINS:
+    fig = plt.figure(figsize=(AUTHOR_W, FIG_H))
+    # Old 3x3 composition, opened up so the nine per-panel colourbars fit at 7.5 in.
+    gs = gridspec.GridSpec(3, 3, figure=fig, hspace=0.8, wspace=0.9,
+                           top=0.88, bottom=0.05, left=0.06, right=0.95)
+
+    for col, b in enumerate(SHOWN_BINS):
         r = rows[b]
         idx = arm_idx[bin_of == b]
         sample = np.sort(rng.choice(idx, size=min(N_SAMPLE, len(idx)), replace=False))
         evs = events[sample]
 
-        d1e, d1p, p1, z1 = constituent_frame(evs)
-        d2e, d2p, p2, z2, ang_b, ang_a = aligned_constituent_frame(evs)
+        d2e, d2p, ang_b, ang_a = aligned_constituent_frame(evs)
         lx, ly = lund_points(evs)
 
         rep = r["rep"]
-        r_deta, r_dphi, r_pt, r_z, mx, my, min_dr = rep_panel(events[np.array([rep["index"]])])
+        r_deta, r_dphi, r_pt, r_z, mx, my, min_dr = rep_panel(
+            events[np.array([rep["index"]])])
         marks = (rep["tau32"] < 0.5) and (min_dr > 0.15)
 
         dev = np.abs(wrap(ang_a - FIXED_ANGLE))
-        assert len(dev) == 0 or dev.max() < 1e-6, dev.max()
+        assert len(dev) == 0 or dev.max() < 1e-9, dev.max()
         print(f"{arm} bin{b}: leading-subjet angle "
               f"{np.degrees(np.median(ang_b)):+7.2f} -> "
               f"{np.degrees(np.median(ang_a)):+7.2f} deg (median), "
               f"|after-0deg| max {np.degrees(dev).max():.2e} deg, n={len(ang_a)}")
 
-        cols.append(dict(b=b, r=r, n_jets=len(evs), d1e=d1e, d1p=d1p, p1=p1, z1=z1,
-                         d2e=d2e, d2p=d2p, p2=p2, z2=z2, lx=lx, ly=ly,
-                         r_deta=r_deta, r_dphi=r_dphi, r_pt=r_pt, r_z=r_z,
-                         mx=mx, my=my, min_dr=min_dr, marks=marks))
-
-    # one shared norm per row, across the three columns
-    h2 = [np.histogram2d(c["d2e"], c["d2p"], bins=60, range=[[-R_VIEW, R_VIEW]] * 2)[0]
-          for c in cols]
-    h3 = [np.histogram2d(c["lx"], c["ly"], bins=60, range=[LUND_X, LUND_Y])[0] for c in cols]
-    norm2 = LogNorm(vmin=1, vmax=max(h.max() for h in h2))
-    norm3 = LogNorm(vmin=1, vmax=max(h.max() for h in h3))
-    for c, h in zip(cols, h2):
-        i, j = np.unravel_index(h.argmax(), h.shape)
-        x0 = -R_VIEW + (i + 0.5) * (2 * R_VIEW) / h.shape[0]
-        y0 = -R_VIEW + (j + 0.5) * (2 * R_VIEW) / h.shape[1]
-        print(f"{arm} bin{c['b']}: aligned density mode at "
-              f"(dEta, dPhi)=({x0:+.3f}, {y0:+.3f}), peak {int(h.max())}")
-
-    fig = plt.figure(figsize=(AUTHOR_W, 8.4))
-    gs = gridspec.GridSpec(3, 4, figure=fig, width_ratios=[1, 1, 1, 0.045],
-                          hspace=0.50, wspace=0.10, top=0.93, bottom=0.055,
-                          left=0.075, right=0.945)
-
-    mappable = {}
-    for col, c in enumerate(cols):
-        r, b = c["r"], c["b"]
-
         ax1 = fig.add_subplot(gs[0, col])
-        mappable[1] = draw_rep(
-            ax1, c["r_deta"], c["r_dphi"], c["r_pt"], c["r_z"],
-            "bin %d  $\\langle d\\rangle$=%.2f" % (b, r["dist_own"]),
-            axes_xy=(c["mx"], c["my"]) if c["marks"] else None)
-        note(ax1, "medoid jet (one jet):\n$m$=%.0f GeV, $\\tau_{32}$=%.2f\n"
-                  "min$\\Delta R$=%.2f%s"
-             % (r["rep"]["mass"], r["rep"]["tau32"], c["min_dr"],
-                " (3 prongs)" if c["marks"] else " (no prongs)"), y=0.02)
-        ax1.text(0.98, 0.98, "bin-level:\npurity=%.2f\nP($\\tau_{32}$<0.5)=%.1f%%"
-                 % (r["purity"], 100 * r["frac_tau32_lt_half"]),
-                 transform=ax1.transAxes, ha="right", va="top", fontsize=ANNOT_PT,
-                 color="0.25", zorder=6,
-                 bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
+        draw_rep(ax1, r_deta, r_dphi, r_pt, r_z,
+                 "m=%.0f GeV, $\\tau_{32}$=%.2f\n"
+                 "purity=%.2f, P($\\tau_{32}$<.5)=%.0f%%\n"
+                 "min$\\Delta R$=%.2f%s"
+                 % (rep["mass"], rep["tau32"], r["purity"],
+                    100 * r["frac_tau32_lt_half"], min_dr,
+                    " (3 prongs)" if marks else " (no prongs)"),
+                 axes_xy=(mx, my) if marks else None)
 
         ax2 = fig.add_subplot(gs[1, col])
-        mappable[2] = draw_density(ax2, c["d2e"], c["d2p"],
-                                  "girth=%.3f, $\\langle n_{cons}\\rangle$=%.0f"
-                                  % (r["girth"], r["n_const"]), norm2)
-        note(ax2, "E-weighted $\\Delta R$, constituents\n"
-                  "frame: momentum-sum axis\n"
-                  "aligned: lead $k_T$ $\\to 0^\\circ$")
+        t2 = "girth=%.3f, $n_{cons}$=%.0f" % (r["girth"], r["n_const"])
+        if col == 0:
+            t2 += "\nlead $k_T$ subjet $\\to 0^\\circ$"
+        draw_density(ax2, d2e, d2p, t2)
 
         ax3 = fig.add_subplot(gs[2, col])
-        mappable[3] = draw_lund(ax3, c["lx"], c["ly"], "C/A primary (ungroomed)", norm3)
-        note(ax3, "$\\langle\\ln k_T\\rangle$=%.2f, $\\langle\\ln(1/\\Delta)\\rangle$=%.2f\n"
+        draw_lund(ax3, lx, ly,
+                  "$\\langle\\ln k_T\\rangle$=%.2f, $\\langle\\ln(1/\\Delta)\\rangle$=%.2f\n"
                   "$\\langle n_{splits}\\rangle$=%.1f per jet"
-             % (c["ly"].mean(), c["lx"].mean(), len(c["lx"]) / c["n_jets"]))
+                  % (ly.mean(), lx.mean(), len(lx) / len(evs)))
 
-    labels = {1: "energy fraction $z$\n(shared norm across row)",
-              2: "constituents / cell\n(shared norm across row)",
-              3: "splittings / cell\n(shared norm across row)"}
-    for row in (1, 2, 3):
-        cax = fig.add_subplot(gs[row - 1, 3])
-        cb = fig.colorbar(mappable[row], cax=cax)
-        cb.set_label(labels[row], fontsize=LABEL_PT)
-        cb.ax.tick_params(labelsize=TICK_PT)
+    fig.suptitle(f"{arm.upper()} arm -- medoid jet / constituent density / "
+                 f"C/A primary Lund plane by prototype-distance bin",
+                 fontsize=SUPTITLE_PT)
+    fix_colorbars(fig)
+    audit_text_layout(fig, arm)
 
-    fig.suptitle(f"{arm.upper()} arm -- prototype-distance bins 0, 5, 9", fontsize=13)
     out = EXP / f"bin_evol_{arm}.png"
     fig.savefig(out, dpi=DPI, bbox_inches="tight", pad_inches=0.02)
     plt.close(fig)

@@ -28,21 +28,10 @@ from matplotlib.colors import LogNorm
 from arcefn.data.loader import load_events_by_indices
 from arcefn.utils.physics import get_lund_coordinates
 from arcefn.utils.paths import EXPERIMENTS
+from arcefn.utils.figure_style import (apply_style, TICK_SIZE, LABEL_SIZE,
+                                      TITLE_SIZE)
 
-_mpl = matplotlib
-_mpl.rcParams.update({
-    "font.family": "DejaVu Serif",
-    "mathtext.fontset": "dejavuserif",
-    "font.size": 8,
-    "axes.labelsize": 9,
-    "axes.titlesize": 9.5,
-    "xtick.labelsize": 8,
-    "ytick.labelsize": 8,
-    "legend.fontsize": 8,
-    "axes.linewidth": 0.5,
-    "lines.linewidth": 1.2,
-    "lines.markersize": 4,
-})
+apply_style()
 
 STATUS = [
     ("tp", "TP"),
@@ -51,11 +40,12 @@ STATUS = [
     ("fn", "FN"),
 ]
 
-# Authored at the panel's final print width (3.12 in = 0.48\textwidth); 460 dpi
-# keeps 1518x1265 px, above the previous 1488x1240 px, never shrinking resolution.
-FIG_W, FIG_H, DPI = 3.3, 2.75, 460
+# Universal figure contract: authored = printed (3.12 in = 0.48\textwidth) * 4/3,
+# native 11/12/13.5 pt fonts print at 8.25/9.0/10.1 pt. 400 dpi keeps
+# 1664x1387 px, above the previous 1518x1265 px -- resolution never shrinks.
 PRINT_W = 3.12
-TICK_PT, LABEL_PT, TITLE_PT = 8, 9, 9.5
+FIG_W, FIG_H, DPI = PRINT_W * 4 / 3, 2.75 * 4 / 3, 400
+TICK_PT, LABEL_PT, TITLE_PT = TICK_SIZE, LABEL_SIZE, TITLE_SIZE
 
 # Shared across the four panels; splittings outside are clipped and counted.
 X_LIM = (-1.0, 9.0)
@@ -96,11 +86,11 @@ def render_panel(H, xe, ye, norm, title: str, save_path: str) -> None:
     ax.set_ylabel(r"$\ln(k_T/\mathrm{GeV})$")
     ax.set_title(title)
     ax.tick_params(labelsize=TICK_PT)
-    ax.grid(True, alpha=0.1)
+    ax.grid(True, alpha=0.15, linestyle="--", linewidth=0.4)
     cb = fig.colorbar(mesh, ax=ax)
     cb.set_label("Splittings", fontsize=LABEL_PT)
     cb.ax.tick_params(labelsize=TICK_PT)
-    fig.savefig(save_path, dpi=DPI)
+    fig.savefig(save_path, dpi=DPI)  # tight bbox: colorbar tick labels are never clipped
     plt.close(fig)
 
 
@@ -111,7 +101,7 @@ def verify_png(path: str) -> str:
         w, h = im.size
         dpi = float(im.info.get("dpi", (0, 0))[0])
     assert (w, h) >= (1488, 1240), f"{path}: {w}x{h} below 1488x1240"
-    scale = PRINT_W / FIG_W
+    scale = PRINT_W / (w / dpi)  # actual saved content width, not the canvas
     return (f"{w}x{h} px @ {dpi:.0f} dpi; at {PRINT_W} in: ticks "
             f"{TICK_PT * scale:.2f} pt, labels {LABEL_PT * scale:.2f} pt, "
             f"title {TITLE_PT * scale:.2f} pt")

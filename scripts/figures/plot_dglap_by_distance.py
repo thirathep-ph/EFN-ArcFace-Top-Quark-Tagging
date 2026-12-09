@@ -58,9 +58,9 @@ for arm, label in ARMS:
         vals = np.array([r[key] for r in rows])
         pins = pinned(vals, key)
         ax.plot(bins, vals, "-", color=color, lw=1.2, label=label, zorder=2)
-        ax.scatter(bins, vals, s=28, zorder=3,
+        ax.scatter(bins, vals, s=20, zorder=3,
                    facecolors=["white" if p else color for p in pins],
-                   edgecolors=color, linewidths=1.1)
+                   edgecolors=color, linewidths=0.9)
 
 a1.axhline(-0.8895, color="0.35", ls="--", lw=0.9, label="QCD reference (TN)")
 a2.axhline(0.0, color="0.35", ls="--", lw=0.9, label=r"bound ($\beta=0$)")

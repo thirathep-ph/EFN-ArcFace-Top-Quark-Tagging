@@ -26,6 +26,10 @@ OUT = ROOT / "experiments" / "robustness_s16_m05" / "frozen_controls_pca.png"
 PAR = ROOT.parent / "ParT-latent-geometry" / "outputs"
 EFN = OUT.parent
 N = 6000
+# Square panels trim the tight canvas to ~8.0 in at print width 6.5 in, so the
+# contract sizes are scaled down to keep the effective print sizes on target
+# (ticks ~7.9, labels ~8.2, titles ~8.6 pt).
+FONT_SCALE = 0.92
 
 
 def load(path: Path, key: str = "emb", normalize: bool = True) -> tuple[np.ndarray, np.ndarray]:
@@ -43,24 +47,21 @@ def subsample(e: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 
 
 def panel(ax, pts: np.ndarray, y: np.ndarray, label: str, title: str,
-          annot: str, show_legend: bool, cosine: bool = False) -> None:
+          annot: str, cosine: bool = False) -> None:
     for cls, name in ((0, "QCD"), (1, "Top")):
         m = y == cls
         ax.scatter(pts[m, 0], pts[m, 1], s=1.6, c=CLASS_COLORS[name],
                    alpha=0.30, linewidths=0, label=name)
-    if show_legend:
-        ax.legend(loc="upper left", fontsize=LEGEND_SIZE, frameon=False,
-                  handletextpad=0.2, borderpad=0.2)
-    ax.set_title(f"{label} {title}", fontsize=TITLE_SIZE, loc="left", pad=14)
-    ax.text(0.0, 1.015, annot, transform=ax.transAxes,
-            fontsize=FONT_SIZE, ha="left", va="bottom")
+    # annotation folded into the title: two short lines, never overlapping
+    ax.set_title(f"{label} {title}\n{annot}", fontsize=TITLE_SIZE * FONT_SCALE,
+                 loc="left", pad=3, linespacing=1.15)
     if cosine:
-        ax.set_xlabel(r"$\cos\theta_{\mathrm{QCD}}$", fontsize=LABEL_SIZE)
-        ax.set_ylabel(r"$\cos\theta_{\mathrm{Top}}$", fontsize=LABEL_SIZE)
+        ax.set_xlabel(r"$\cos\theta_{\mathrm{QCD}}$", fontsize=LABEL_SIZE * FONT_SCALE)
+        ax.set_ylabel(r"$\cos\theta_{\mathrm{Top}}$", fontsize=LABEL_SIZE * FONT_SCALE)
     else:
-        ax.set_xlabel("PC1", fontsize=LABEL_SIZE)
-        ax.set_ylabel("PC2", fontsize=LABEL_SIZE)
-    ax.tick_params(labelsize=TICK_SIZE)
+        ax.set_xlabel("PC1", fontsize=LABEL_SIZE * FONT_SCALE)
+        ax.set_ylabel("PC2", fontsize=LABEL_SIZE * FONT_SCALE)
+    ax.tick_params(labelsize=TICK_SIZE * FONT_SCALE)
     ax.set_xlim(-1.25, 1.25)
     ax.set_ylim(-1.25, 1.25)
     ax.set_aspect("equal", adjustable="box")
@@ -71,7 +72,8 @@ def panel(ax, pts: np.ndarray, y: np.ndarray, label: str, title: str,
 
 def main() -> None:
     apply_style()
-    fig, axes = plt.subplots(2, 2, figsize=fig_size(4.8, aspect=1.0))
+    # authored canvas = printed width * 4/3 (universal figure contract)
+    fig, axes = plt.subplots(2, 2, figsize=fig_size(6.5, aspect=1.0))
     e_efn, y_efn = load(EFN / "efn_ce_plus_arcface.npz")
     e_par, y_par = load(PAR / "part_arcface_full_test_emb.npz")
     cos_efn, y_ce = load(EFN / "frozen_efn_head_cos.npz", key="cos", normalize=False)
@@ -90,11 +92,20 @@ def main() -> None:
         (p_par, y_par, "(c)", f"Frozen ParT (N = {N:,})", f"2-PC cum2 = {cum_par:.4f}", False),
         (cos_par, y_cp, "(d)", "Frozen ParT + ArcFace", "head cosines (2 prototypes)", True),
     ]
-    for i, (ax, (pts, y, label, title, annot, cosine)) in enumerate(zip(axes.flat, specs)):
-        panel(ax, pts, y, label, title, annot, show_legend=(i == 0), cosine=cosine)
+    for ax, (pts, y, label, title, annot, cosine) in zip(axes.flat, specs):
+        panel(ax, pts, y, label, title, annot, cosine=cosine)
+    # One shared legend below the panels: a legend inside the dense scatter
+    # would cover data in every corner.
+    from matplotlib.lines import Line2D
+    handles = [Line2D([0], [0], marker="o", ls="none", markersize=4,
+                      markerfacecolor=CLASS_COLORS[c], markeredgecolor="none",
+                      label=c) for c in ("QCD", "Top")]
+    fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False,
+               fontsize=LEGEND_SIZE * FONT_SCALE, bbox_to_anchor=(0.5, 0.0),
+               handletextpad=0.3, columnspacing=1.2)
     fig.suptitle("Frozen backbones: embedding geometry and post-hoc head decisions",
-                 fontsize=TITLE_SIZE)
-    fig.tight_layout(rect=[0, 0, 1, 0.95], pad=0.7)
+                 fontsize=TITLE_SIZE * FONT_SCALE)
+    fig.tight_layout(rect=[0, 0.03, 1, 0.94], pad=0.5)
     save_fig(fig, OUT, dpi=200)
     print("wrote", OUT)
 

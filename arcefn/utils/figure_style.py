@@ -11,7 +11,10 @@ the SAME physical size, whatever width the paper gives it:
 
     effective_pt = native_pt * printed_in / authored_in
                 = native_pt * 3/4
-    ->  labels/annotations 9.0pt, ticks/legend 8.25pt, titles 10.1pt
+    ->  ticks 7.9pt, labels 8.25pt, titles 8.6pt, legend 7.5pt
+
+Deliberately small, crisp text: the paper prefers compact typography over
+slide-sized labels.  Nothing that must be read goes below 7pt.
 
 So a figure printed at 0.48\\textwidth and one printed at 1.0\\textwidth
 are typographically identical, and re-sizing a figure in LaTeX can
@@ -23,18 +26,21 @@ The gate script scripts/paper_checks/check_figures.py enforces this
 for every \\includegraphics in the paper (effective font in band, spec
 entry present, printed width matching the registry).
 
-Every figure generator MUST call apply_style() (DejaVu Serif) --
-plots rendered without it fall back to DejaVu Sans and break the
-paper's single-font rule. Display-only refonts never touch JSON.
+Every figure generator MUST call apply_style() -- plots rendered without
+it fall back to a different font and break the paper's single-font rule.
+Display-only refonts never touch JSON.
 """
 import matplotlib as mpl
 
 # ── Fonts ─────────────────────────────────────────────────────────────────
-FONT_FAMILY = "Arial"
-FONT_SIZE = 11
-LABEL_SIZE = 12
-TITLE_SIZE = 13.5
-TICK_SIZE = 11
+# One sans family for the whole paper: Arial when installed, DejaVu Sans
+# otherwise (matplotlib ships it, so the fallback is always deterministic).
+FONT_FAMILY = "sans-serif"
+FONT_SANS_SERIF = ["Arial", "DejaVu Sans"]
+FONT_SIZE = 10.5
+LABEL_SIZE = 11
+TITLE_SIZE = 11.5
+TICK_SIZE = 10.5
 LEGEND_SIZE = 10
 AUTHOR_FACTOR = 4.0 / 3.0
 
@@ -47,13 +53,25 @@ COLORS = {
     "top":       "#c8171f",   # CERN red (background/Top)
     "qcd_dilute":  "#7aa6d9", # light CERN blue
     "top_dense":   "#e88a8f", # light CERN red
-    "green":     "#009e73",   # colorblind-safe green (Okabe-Ito)
-    "purple":    "#cc79a7",   # colorblind-safe purple (Okabe-Ito)
-    "orange":    "#e69f00",   # colorblind-safe orange (Okabe-Ito)
-    "brown":     "#a65628",   # colorblind-safe brown
+    # Okabe-Ito, colourblind safe -- categorical / status encoding
+    "orange":    "#E69F00",
+    "sky":       "#56B4E9",
+    "green":     "#009E73",
+    "yellow":    "#F0E442",
+    "blue":      "#0072B2",
+    "vermillion": "#D55E00",
+    "purple":    "#CC79A7",
+    "brown":     "#a65628",   # not Okabe-Ito; retained for legacy callers
     "gray":      "#cccccc",   # grid/axes gray
 }
 CLASS_COLORS = {"QCD": COLORS["qcd"], "Top": COLORS["top"]}
+# TP/TN/FP/FN: Okabe-Ito, double-coded by marker in the status figures.
+STATUS_COLORS = {
+    "TP": COLORS["vermillion"],
+    "TN": COLORS["blue"],
+    "FP": COLORS["purple"],
+    "FN": COLORS["green"],
+}
 SUBCLASS_COLORS = {
     "QCD dense":  COLORS["qcd"],
     "QCD dilute":  COLORS["qcd_dilute"],
@@ -62,8 +80,8 @@ SUBCLASS_COLORS = {
 }
 
 # ── Line / Marker Defaults ───────────────────────────────────────────────
-LINEWIDTH = 1.2
-MARKERSIZE = 4
+LINEWIDTH = 0.9
+MARKERSIZE = 3
 ALPHA = 0.7
 
 # ── Legend ─────────────────────────────────────────────────────────────────
@@ -71,12 +89,18 @@ PAPER_FIGURES = {}
 
 LEGEND_KWARGS = dict(
     frameon=True,
-    fancybox=True,
-    framealpha=0.92,
+    fancybox=False,
+    framealpha=0.95,
     edgecolor="0.45",
     facecolor="white",
     fontsize=LEGEND_SIZE,
     ncol=1,
+    # compact: small handles, tight padding -- never a bulky legend
+    handlelength=1.4,
+    handletextpad=0.4,
+    borderpad=0.3,
+    labelspacing=0.25,
+    columnspacing=0.8,
 )
 
 # ── Grid ───────────────────────────────────────────────────────────────────
@@ -94,22 +118,25 @@ def apply_style():
     """Call once at top of script to set global rcParams."""
     mpl.rcParams.update({
         "font.family":      FONT_FAMILY,
+        "font.sans-serif":  FONT_SANS_SERIF,
+        "mathtext.fontset": "dejavusans",
         "font.size":        FONT_SIZE,
         "axes.labelsize":   LABEL_SIZE,
         "axes.titlesize":   TITLE_SIZE,
+        "axes.titleweight": "normal",
         "xtick.labelsize":  TICK_SIZE,
         "ytick.labelsize":  TICK_SIZE,
         "legend.fontsize":  LEGEND_SIZE,
         "figure.dpi":       DPI,
         "savefig.dpi":      DPI,
         "savefig.bbox":     "tight",
-        "axes.linewidth":   0.6,
+        "axes.linewidth":   0.5,
         "lines.linewidth":  LINEWIDTH,
         "lines.markersize": MARKERSIZE,
         "axes.grid":        True,
         "grid.alpha":       0.3,
         "grid.linestyle":   "--",
-        "grid.linewidth":   0.5,
+        "grid.linewidth":   0.4,
         "grid.color":       "#c5c5c5",
         "figure.facecolor": "white",
         "axes.facecolor":   "white",
@@ -132,12 +159,11 @@ def save_fig(fig, path, dpi=None, to_paper=False, **kwargs):
 
 
 def panel_label(ax, label, fontsize=TITLE_SIZE, loc="left", pad=6):
-    """Add a bold panel label like $\\mathbf{(a)}$ to an axes."""
-    title = f"$\\mathbf{{{label}}}$"
+    """Add a plain panel label like (a) to an axes (no bold titles)."""
     if loc == "left":
-        ax.set_title(title, fontsize=fontsize, loc="left", fontweight="bold", pad=pad)
+        ax.set_title(label, fontsize=fontsize, loc="left", pad=pad)
     else:
-        ax.set_title(title, fontsize=fontsize, loc=loc, pad=pad)
+        ax.set_title(label, fontsize=fontsize, loc=loc, pad=pad)
 
 
 def style_legend(ax, **kwargs):

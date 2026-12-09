@@ -30,7 +30,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from arcefn.utils.figure_style import apply_style, fig_size, save_fig
+from arcefn.utils.figure_style import apply_style, fig_size, save_fig, STATUS_COLORS
 from arcefn.utils.paths import EXPERIMENTS
 from arcefn.utils.pred_labels import arcface_preds_from_centers, check_cm, normalize
 
@@ -41,13 +41,7 @@ PAPER_FIG_DIR = Path(r"D:\research\ArcEFN-paper\paper\figures")
 FIG_NAME = "distance_dilute.png"
 K_MEDOIDS = 10
 
-# Same status palette as plot_status_hypersphere_3d.py (Okabe-Ito, colourblind safe).
-STATUS_COLORS = {
-    "TP": "#D55E00",
-    "TN": "#0072B2",
-    "FP": "#CC79A7",
-    "FN": "#009E73",
-}
+# Status palette is shared (figure_style.STATUS_COLORS, Okabe-Ito).
 
 
 def summarize(x: np.ndarray) -> dict:
@@ -131,7 +125,7 @@ def main() -> None:
         ax.legend(fontsize=11.0)
     axes[0, 0].text(0.02, 0.98,
                    f"cosine ceiling $\\pm2\\sin(\\gamma/2)=\\pm{ceiling:.3f}$",
-                   transform=axes[0, 0].transAxes, ha="left", va="top", fontsize=9,
+                   transform=axes[0, 0].transAxes, ha="left", va="top", fontsize=11,
                    bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=1.5))
     axes[0, 0].set_ylabel("events")
     axes[1, 0].set_ylabel("events")

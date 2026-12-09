@@ -20,7 +20,9 @@ from arcefn.data.loader import load_awkward, get_h5_len
 from arcefn.utils.physics import compute_features, print_feature_stats
 from arcefn.utils.device import get_device
 from arcefn.utils.paths import DATA_DIR, EXPERIMENTS
-from arcefn.utils.figure_style import apply_style, fig_size, panel_label, add_grid, save_fig, COLORS, LEGEND_KWARGS
+from arcefn.utils.figure_style import (apply_style, fig_size, panel_label, add_grid,
+                                     save_fig, COLORS, LEGEND_KWARGS,
+                                     TICK_SIZE, LABEL_SIZE, TITLE_SIZE, LEGEND_SIZE)
 OUT = EXPERIMENTS / 'eda'
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -155,7 +157,6 @@ def plot_fig2_kinematics(full: dict, outdir: Path):
         ax.set_xlabel(xlabel)
         ax.set_ylabel("Density")
         ax.set_title(title)
-        ax.legend(fontsize=11.0)
         if xlim:
             ax.set_xlim(xlim)
 
@@ -168,7 +169,14 @@ def plot_fig2_kinematics(full: dict, outdir: Path):
     plot_kde(axes[1, 1], full['mult'][top_mask], full['mult'][qcd_mask],
              "Number of constituents", r"Constituent Multiplicity", xlim=(0, 200))
 
-    plt.tight_layout()
+    # one shared legend below the panels: per-panel legends covered the histograms
+    from matplotlib.patches import Patch
+    fig.legend(handles=[Patch(facecolor=COLORS["qcd"], alpha=0.5, label='QCD'),
+                       Patch(facecolor=COLORS["top"], alpha=0.5, label='Top')],
+               loc='lower center', ncol=2, frameon=False, fontsize=LEGEND_SIZE,
+               handlelength=1.4, handletextpad=0.4, columnspacing=1.2,
+               bbox_to_anchor=(0.5, 0.0))
+    plt.tight_layout(rect=[0, 0.04, 1, 1])
     save_fig(fig, 'eda_figA2_kinematics.png', dpi=240)
 
 
@@ -203,17 +211,18 @@ def plot_fig3_substructure(sub: dict, outdir: Path):
                 label='QCD' if i == 0 else '', histtype='stepfilled')
         ax.hist(d_top, bins=bins, density=True, alpha=0.5, color=COLORS["top"],
                 label='Top' if i == 0 else '', histtype='stepfilled')
-        ax.set_xlabel(names_tex[i], fontsize=12.0)
-        ax.set_ylabel("Density", fontsize=12.0)
+        ax.set_xlabel(names_tex[i], fontsize=LABEL_SIZE)
+        ax.set_ylabel("Density", fontsize=LABEL_SIZE)
         ax.ticklabel_format(style='sci', scilimits=(-3, 3), axis='y')
-        ax.tick_params(labelsize=11)
+        ax.tick_params(labelsize=TICK_SIZE)
 
     for j in range(n_feats, len(axes)):
         axes[j].set_visible(False)
 
-    fig.legend(['QCD', 'Top'], loc='upper right', fontsize=11.0,
-               bbox_to_anchor=(0.98, 0.98))
-    fig.suptitle("Substructure Feature Distributions (100K training events)", fontsize=13.5)
+    fig.legend(['QCD', 'Top'], loc='upper right', fontsize=LEGEND_SIZE,
+               bbox_to_anchor=(0.98, 0.98), handlelength=1.4,
+               handletextpad=0.4, borderpad=0.3)
+    fig.suptitle("Substructure Feature Distributions (100K training events)", fontsize=TITLE_SIZE)
     plt.tight_layout(rect=[0, 0, 1, 0.95])
     fpath = outdir / 'eda_figA3_substructure.png'
     fig.savefig(fpath, bbox_inches='tight', dpi=330)
@@ -229,9 +238,13 @@ def plot_fig4_correlation(sub: dict, outdir: Path):
     corr = np.corrcoef(feats.T)
     mask = np.triu(np.ones_like(corr, dtype=bool), k=1)
 
-    fig, ax = plt.subplots(figsize=(5.11, 4.47))
+    # authored canvas = printed width * 4/3 (universal figure contract)
+    fig, ax = plt.subplots(figsize=fig_size(6.5, aspect=4.47 / 5.11))
     cmap = plt.cm.RdBu_r
     im = ax.imshow(corr, cmap=cmap, vmin=-1, vmax=1)
+    # imshow defaults to equal aspect, which trims the tight canvas to ~8.3 in
+    # and inflates the effective print size; 'auto' fills the contract canvas.
+    ax.set_aspect('auto')
 
     ax.set_xticks(range(len(names_short)))
     ax.set_yticks(range(len(names_short)))
@@ -244,7 +257,7 @@ def plot_fig4_correlation(sub: dict, outdir: Path):
                 val = corr[i, j]
                 color = 'white' if abs(val) > 0.5 else 'black'
                 ax.text(j, i, f"{val:.2f}", ha='center', va='center',
-                        fontsize=11.0, color=color)
+                        fontsize=TICK_SIZE, color=color)
 
     fig.colorbar(im, ax=ax, shrink=0.8, label='Pearson $r$')
     plt.tight_layout()

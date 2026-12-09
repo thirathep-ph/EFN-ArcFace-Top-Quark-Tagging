@@ -1,63 +1,456 @@
-"""Make combined POC figure for paper."""
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
-import matplotlib.image as mpimg
+"""Build the combined POC paper figure (five panels) directly from data.
+
+Re-plots every panel from the underlying numbers instead of embedding the
+rasterized panel PNGs produced by ``scripts/analysis/poc_injection_scan.py``
+and ``scripts/analysis/poc_mass_decoupled_accuracy.py``:
+
+  top row    Calibration, Accuracy vs signal fraction, Margin vs signal
+             fraction  <- experiments/poc_injection_scan_results.json
+  bottom row Accuracy per mass bin (+ N-events strip), AUC per mass bin
+             <- per-event margins/labels/jet-mass of the same 50k sample
+             (cached in experiments/poc_mass_per_event_50k.npz), cross-checked
+             against experiments/poc_mass_decoupled_results.json and
+             experiments/mass_window_null.json
+
+Printed at \\textwidth (6.5 in); the canvas is authored at 8.66 in = 6.5*4/3,
+so the native 11/12/13.5 pt fonts print at 8.25/9.0/10.1 pt exactly
+(figure_style universal contract).
+
+Run:  .\\.venv\\Scripts\\python.exe scripts\\figures\\make_combined_figure.py
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import shutil
+import sys
 from pathlib import Path
 
-import matplotlib as _mpl
-_mpl.rcParams.update({
-    "font.family": "DejaVu Serif", "font.size": 11,
-    "axes.labelsize": 12, "axes.titlesize": 13.5,
-    "xtick.labelsize": 11, "ytick.labelsize": 11, "legend.fontsize": 11,
-    "axes.linewidth": 0.6, "lines.linewidth": 1.2, "lines.markersize": 4,
-})
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib as mpl
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.collections import Collection
+from matplotlib.gridspec import GridSpec
+from matplotlib.legend import Legend
+from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
+from matplotlib.path import Path as MplPath
+from matplotlib.spines import Spine
+from matplotlib.ticker import MultipleLocator
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from arcefn.utils.figure_style import COLORS, apply_style, fig_size  # noqa: E402
+
+EXPERIMENTS = ROOT / "experiments"
+PAPER_FIG = ROOT.parent / "ArcEFN-paper" / "paper" / "figures"
+EVENT_CACHE = EXPERIMENTS / "poc_mass_per_event_50k.npz"
+
+PRINTED_W_IN = 6.5
+ASPECT = 1.5                      # wider than tall
+DPI = 400                         # >= 2746x2072 px at 8.66x5.78 in
+MASS_BINS = np.arange(0, 400, 20)  # same bins as the panel script
+MIN_COUNT = 50
+
+# In-panel reference values kept identical to the panel scripts.
+OVERALL_ACC_50_50 = 0.9184
+OVERALL_AUC = 0.973
+
+# Native point sizes; at 6.5/8.667 print scale: 7.65 / 8.25 / 8.85 pt effective.
+NATIVE_TICK = 10.2
+NATIVE_LABEL = 11.0
+NATIVE_TITLE = 11.8
 
 
-_root = Path(__file__).resolve().parents[2]
-exp = _root / "experiments" / "poc_injection_scan.png"
-mass = _root / "experiments" / "poc_mass_decoupled.png"
+# --------------------------------------------------------------------------
+# Per-event arrays for the mass-decoupled panels
+# --------------------------------------------------------------------------
+def _build_event_cache(path: Path) -> None:
+    """One deterministic pass of the 50k test sample through the checkpoint.
 
-# The composite embeds raster panels, so a stale panel silently ships old
-# numbers. Refuse to build when a panel predates its results artifact.
-for png, res in [(exp, _root / "experiments" / "poc_injection_scan_results.json"),
-                 (mass, _root / "experiments" / "poc_mass_decoupled_results.json")]:
-    # 60 s tolerance: producers save the PNG just before the JSON.
-    if png.stat().st_mtime + 60 < res.stat().st_mtime:
-        raise SystemExit(f"STALE: {png.name} older than {res.name}; rerun its producer")
+    Same data, model, batching and preprocessing as
+    scripts/analysis/poc_mass_decoupled_accuracy.py; cached so the figure
+    rebuilds without rerunning inference.
+    """
+    import torch
+    from torch.utils.data import DataLoader
 
-img_exp = mpimg.imread(str(exp))
-img_mass = mpimg.imread(str(mass))
+    from arcefn.data.loader import JetTaggingDataset, load_awkward
+    from arcefn.models.efn_arcface import TopTaggingModel
+    from arcefn.utils.device import get_device
+    from arcefn.utils.paths import DATA_DIR
+    from arcefn.utils.physics import load_cached_features
 
-h_exp, w_exp = img_exp.shape[:2]
-h_mass, w_mass = img_mass.shape[:2]
+    device, _ = get_device()
+    model = TopTaggingModel(s=16.0, m=0.5, embedding_dim=64, particle_dim=128).to(device)
+    ckpt = EXPERIMENTS / "robustness_s16_m05" / "checkpoint.pt"
+    sd = torch.load(ckpt, map_location=device, weights_only=False)
+    model.load_state_dict(sd, strict=True)
+    model.eval()
 
-# Printed at \textwidth (16.5 cm): 6.3 in printed -> 8.4 in authored.
-# The tight bbox grows ~0.19 in around the (a)/(b) labels, which still
-# leaves the embedded panels' native 11 pt fonts at ~8.3 pt in print.
-fig_w = 6.3 * 4 / 3
-fig_h_top = fig_w * h_exp / w_exp
-fig_h_bot = fig_w * h_mass / w_mass
-gap = 0.14
-fig_h = fig_h_top + fig_h_bot + gap
+    events, labels, weights = load_awkward(DATA_DIR / "test.h5", max_events=50000, lazy=False)
+    loader = DataLoader(JetTaggingDataset(events, labels, weights),
+                        batch_size=512, shuffle=False, num_workers=0)
+    margins, ys = [], []
+    with torch.no_grad():
+        for x, y, _, mask, _ in loader:
+            _, sim, _ = model(x.to(device), mask=mask.to(device))
+            margins.append((sim[:, 1] - sim[:, 0]).cpu().numpy())
+            ys.append(y.numpy())
+    mass = load_cached_features(events)[:, 0]
+    np.savez_compressed(path, margins=np.concatenate(margins),
+                        labels=np.concatenate(ys).astype(np.int8), mass=mass)
+    print(f"cached per-event arrays: {path}")
 
-fig = plt.figure(figsize=(fig_w, fig_h))
 
-ax_top = fig.add_axes([0, (fig_h_bot + gap) / fig_h, 1, fig_h_top / fig_h])
-ax_top.imshow(img_exp)
-ax_top.axis('off')
+def _event_arrays():
+    if not EVENT_CACHE.exists():
+        _build_event_cache(EVENT_CACHE)
+    z = np.load(EVENT_CACHE)
+    return z["margins"], z["labels"].astype(int), z["mass"]
 
-ax_bot = fig.add_axes([0, 0, 1, fig_h_bot / fig_h])
-ax_bot.imshow(img_mass)
-ax_bot.axis('off')
 
-ax_top.text(-0.01, 1.01, '(a)', transform=ax_top.transAxes,
-            fontsize=12, fontweight='bold', va='bottom')
-ax_bot.text(-0.01, 1.01, '(b)', transform=ax_bot.transAxes,
-            fontsize=12, fontweight='bold', va='bottom')
+def _bin_metrics(margins, labels, mass):
+    """Per-20-GeV-bin metrics, identical formulas to the panel script."""
+    centers = 0.5 * (MASS_BINS[:-1] + MASS_BINS[1:])
+    rows = []
+    for lo, hi in zip(MASS_BINS[:-1], MASS_BINS[1:]):
+        sel = (mass >= lo) & (mass < hi)
+        n = int(sel.sum())
+        if n < MIN_COUNT:
+            rows.append((0.5 * (lo + hi), n, 0.0, 0.0, 0.0, 0.0))
+            continue
+        y, s, mm = labels[sel], margins[sel], mass[sel]
+        n_pos = int((y == 1).sum())
+        n_neg = n - n_pos
+        acc = float(((s > 0) == y).mean())
+        auc = float((s[y == 1][:, None] > s[y == 0][None, :]).mean()) if n_pos and n_neg else 0.5
+        mass_auc = float((mm[y == 1][:, None] > mm[y == 0][None, :]).mean()) if n_pos and n_neg else 0.5
+        rows.append((0.5 * (lo + hi), n, acc, auc, mass_auc, max(n_pos, n_neg) / n))
+    return centers, np.array(rows)
 
-for out in (_root.parent / "ArcEFN-paper" / "paper" / "figures" / "poc_combined.png",):
-    out.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(str(out), dpi=320, bbox_inches='tight', pad_inches=0.05)
-    print(f"Saved: {out}")
-plt.close()
+
+def _check(name: str, got: float, expected: float, tol: float = 1e-9) -> None:
+    if not np.isclose(got, expected, rtol=0, atol=tol):
+        raise SystemExit(f"DATA MISMATCH {name}: recomputed {got!r} != artifact {expected!r}")
+    print(f"  OK {name:<34} {got:.10f}")
+
+
+def _cross_check(centers, rows, margins, labels, mass) -> None:
+    """Prove the re-plotted numbers are the shipped ones (no refit/resample)."""
+    print("data cross-checks (recomputed vs artifacts):")
+    shipped = json.loads((EXPERIMENTS / "poc_mass_decoupled_results.json").read_text())
+    for (center, n, acc, auc, _, _), entry in zip(rows, shipped["per_bin_20gev"]):
+        if entry["n"] < MIN_COUNT:
+            continue
+        _check(f"bin {entry['lo']:.0f}-{entry['hi']:.0f} n", n, entry["n"], 0)
+        _check(f"bin {entry['lo']:.0f}-{entry['hi']:.0f} acc", acc, entry["acc"])
+        _check(f"bin {entry['lo']:.0f}-{entry['hi']:.0f} auc", auc, entry["auc"])
+
+    from sklearn.metrics import roc_auc_score
+
+    null = json.loads((EXPERIMENTS / "mass_window_null.json").read_text())
+    _check("50k sample size", len(mass), null["n_events"], 0)
+    for w in null["windows"]:
+        sel = (mass >= w["lo"]) & (mass < w["hi"])
+        y, s, mm = labels[sel], margins[sel], mass[sel]
+        n_pos = int((y == 1).sum())
+        _check(f"window [{w['lo']:.0f},{w['hi']:.0f}) n", int(sel.sum()), w["n"], 0)
+        _check(f"window [{w['lo']:.0f},{w['hi']:.0f}) majority",
+               max(n_pos, len(y) - n_pos) / len(y), w["majority_acc"])
+        _check(f"window [{w['lo']:.0f},{w['hi']:.0f}) model acc",
+               float(((s > 0) == y).mean()), w["model_acc"])
+        _check(f"window [{w['lo']:.0f},{w['hi']:.0f}) model auc",
+               roc_auc_score(y, s), w["model_auc"])
+        _check(f"window [{w['lo']:.0f},{w['hi']:.0f}) mass auc",
+               roc_auc_score(y, mm), w["mass_only_auc"])
+
+
+# --------------------------------------------------------------------------
+# Overlap check (numeric, on the real rendered figure)
+# --------------------------------------------------------------------------
+def _seg_rect(p0, p1, bb) -> bool:
+    """Exact segment / axis-aligned rectangle intersection (Liang-Barsky)."""
+    x0, y0 = p0
+    x1, y1 = p1
+    dx, dy = x1 - x0, y1 - y0
+    t0, t1 = 0.0, 1.0
+    for p, q in ((-dx, x0 - bb.x0), (dx, bb.x1 - x0), (-dy, y0 - bb.y0), (dy, bb.y1 - y0)):
+        if p == 0:
+            if q < 0:
+                return False
+        else:
+            r = q / p
+            if p < 0:
+                if r > t1:
+                    return False
+                t0 = max(t0, r)
+            else:
+                if r < t0:
+                    return False
+                t1 = min(t1, r)
+    return True
+
+
+def _data_artists(ax):
+    for artist in ax.get_children():
+        if not artist.get_visible() or isinstance(artist, (Spine, Legend)):
+            continue
+        if artist is ax.patch:
+            continue
+        if isinstance(artist, (Line2D, Collection, Patch)):
+            yield artist
+
+
+def _artist_hits(artist, bb, renderer) -> bool:
+    if isinstance(artist, Line2D):
+        pts = artist.get_transform().transform(artist.get_xydata())
+        if len(pts) == 1:
+            return bb.contains(pts[0][0], pts[0][1])
+        return any(_seg_rect(p0, p1, bb) for p0, p1 in zip(pts[:-1], pts[1:]))
+    if isinstance(artist, Collection):
+        corners = np.array([[bb.x0, bb.y0], [bb.x1, bb.y0], [bb.x0, bb.y1], [bb.x1, bb.y1]])
+        for path in artist.get_paths():
+            if not len(path.vertices):
+                continue
+            verts = artist.get_transform().transform(path.vertices)
+            if ((verts[:, 0] >= bb.x0) & (verts[:, 0] <= bb.x1)
+                    & (verts[:, 1] >= bb.y0) & (verts[:, 1] <= bb.y1)).any():
+                return True
+            if any(_seg_rect(p0, p1, bb) for p0, p1 in zip(verts[:-1], verts[1:])):
+                return True
+            if MplPath(verts).contains_points(corners).any():
+                return True
+        return False
+    return artist.get_window_extent(renderer).overlaps(bb)
+
+
+def _overlap_report(fig, axes, tolerance_px=1.0) -> list[str]:
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    problems = []
+
+    texts = []
+    for ax in axes:
+        tag = ax.get_title() or "counts"
+        items = [(ax.title, "title"), (ax.xaxis.label, "xlabel"),
+                 (ax.yaxis.label, "ylabel")]
+        items += [(t, "text") for t in ax.texts]
+        for loc, tick in zip(ax.get_xticks(), ax.xaxis.get_major_ticks()):
+            if ax.get_xlim()[0] <= loc <= ax.get_xlim()[1]:
+                items.append((tick.label1, "xtick"))
+        for loc, tick in zip(ax.get_yticks(), ax.yaxis.get_major_ticks()):
+            if ax.get_ylim()[0] <= loc <= ax.get_ylim()[1]:
+                items.append((tick.label2, "ytick"))
+        if ax.get_legend() is not None:
+            items += [(t, "legend") for t in ax.get_legend().get_texts()]
+        for t, kind in items:
+            if t.get_visible() and t.get_text().strip():
+                texts.append((t, t.get_window_extent(renderer), f"{tag}/{kind}"))
+    for t in fig.texts:
+        if t.get_visible() and t.get_text().strip():
+            texts.append((t, t.get_window_extent(renderer), "figure"))
+    for i, (ti, bi, si) in enumerate(texts):
+        for tj, bj, sj in texts[i + 1:]:
+            inter = mpl.transforms.Bbox.intersection(bi, bj)
+            if inter is not None and inter.width > tolerance_px and inter.height > tolerance_px:
+                problems.append(f"text-text: {ti.get_text()!r} [{si}] <-> "
+                                f"{tj.get_text()!r} [{sj}] "
+                                f"({inter.width:.1f}x{inter.height:.1f} px)")
+    print(f"  text-text   : {len(problems)} overlaps among {len(texts)} text objects")
+
+    n_before = len(problems)
+    n_legends = 0
+    for ax in axes:
+        leg = ax.get_legend()
+        if leg is None:
+            continue
+        n_legends += 1
+        bb = leg.get_window_extent(renderer).expanded(1.04, 1.04)  # marker-radius slack
+        for artist in _data_artists(ax):
+            if _artist_hits(artist, bb, renderer):
+                label = artist.get_label() or type(artist).__name__
+                problems.append(f"legend-data [{ax.get_title() or 'counts'}] covers {label!r}")
+    print(f"  legend-data : {len(problems) - n_before} overlaps ({n_legends} legends)")
+
+    n_before = len(problems)
+    for ax in axes:
+        for t in ax.texts:
+            if not (t.get_visible() and t.get_text().strip()):
+                continue
+            bb = t.get_window_extent(renderer)
+            for artist in _data_artists(ax):
+                if _artist_hits(artist, bb, renderer):
+                    problems.append(f"label-data: {t.get_text()!r} covers "
+                                    f"{(artist.get_label() or type(artist).__name__)!r}")
+    print(f"  label-data  : {len(problems) - n_before} overlaps")
+
+    n_before = len(problems)
+    for ax in axes:
+        ax_bb = ax.get_window_extent(renderer)
+        title_bb = ax.title.get_window_extent(renderer)
+        if ax.title.get_text().strip() and title_bb.width > ax_bb.width + 0.5:
+            problems.append(f"title-too-wide: {ax.title.get_text()!r} "
+                            f"{title_bb.width:.0f}px > axes {ax_bb.width:.0f}px")
+    print(f"  title-width : {len(problems) - n_before} too wide")
+
+    n_before = len(problems)
+    fig_bb = fig.bbox
+    for t, bb, src in texts:
+        if (bb.x0 < fig_bb.x0 - 0.5 or bb.y0 < fig_bb.y0 - 0.5
+                or bb.x1 > fig_bb.x1 + 0.5 or bb.y1 > fig_bb.y1 + 0.5):
+            problems.append(f"clipped: {t.get_text()!r} [{src}] {bb} outside canvas")
+    print(f"  clipping    : {len(problems) - n_before} clipped")
+    return problems
+
+
+# --------------------------------------------------------------------------
+# Figure
+# --------------------------------------------------------------------------
+def _legend(ax, loc, **kwargs):
+    kw = dict(fontsize=NATIVE_TICK, frameon=True, fancybox=True, framealpha=0.92,
+              edgecolor="0.45", facecolor="white", borderpad=0.25,
+              labelspacing=0.2, handlelength=1.2, handletextpad=0.4,
+              borderaxespad=0.5)
+    kw.update(kwargs)
+    return ax.legend(loc=loc, **kw)
+
+
+def main() -> int:
+    apply_style()
+    # Small, crisp print text: at 6.5/8.667 scale this gives ~7.7 pt ticks and
+    # legends, ~8.3 pt labels, ~8.9 pt titles.
+    mpl.rcParams.update({"legend.fontsize": NATIVE_TICK, "axes.titlepad": 3,
+                         "axes.labelsize": NATIVE_LABEL, "axes.titlesize": NATIVE_TITLE,
+                         "xtick.labelsize": NATIVE_TICK, "ytick.labelsize": NATIVE_TICK,
+                         "lines.linewidth": 1.0, "lines.markersize": 3,
+                         "savefig.bbox": "standard"})
+
+    width, height = fig_size(PRINTED_W_IN, aspect=1 / ASPECT)
+    fig = plt.figure(figsize=(width, height))
+    gs = GridSpec(2, 6, figure=fig, left=0.075, right=0.98, top=0.925,
+                  bottom=0.105, wspace=0.6, hspace=0.5)
+    ax_cal = fig.add_subplot(gs[0, 0:2])
+    ax_acc = fig.add_subplot(gs[0, 2:4])
+    ax_mrg = fig.add_subplot(gs[0, 4:6])
+    sub = gs[1, 0:3].subgridspec(2, 1, height_ratios=[3.5, 1], hspace=0.2)
+    ax_bin = fig.add_subplot(sub[0])
+    ax_cnt = fig.add_subplot(sub[1], sharex=ax_bin)
+    ax_auc = fig.add_subplot(gs[1, 3:6])
+    axes = [ax_cal, ax_acc, ax_mrg, ax_bin, ax_cnt, ax_auc]
+
+    # ---- top row: injection scan -----------------------------------------
+    inj = json.loads((EXPERIMENTS / "poc_injection_scan_results.json").read_text())
+    tsf = np.array([r["true_signal_frac"] for r in inj])
+    psf = np.array([r["pred_signal_frac"] for r in inj])
+    acc_f = np.array([r["accuracy"] for r in inj])
+    m_top = np.array([r["margin_mean_top"] for r in inj])
+    m_qcd = np.array([r["margin_mean_qcd"] for r in inj])
+
+    ax_cal.plot(tsf, psf, "o-", color=COLORS["qcd"], ms=3, label="Predicted")
+    ax_cal.plot([0, 1], [0, 1], "k--", lw=1.0, alpha=0.5, label="Perfect calibration")
+    ax_cal.set(xlabel="True Signal Fraction", ylabel="Predicted Signal Fraction",
+               title="Calibration Curve", xlim=(-0.02, 1.02), ylim=(-0.02, 1.02))
+    ax_cal.set_aspect("equal")
+    _legend(ax_cal, "upper left", handlelength=0.5, handletextpad=0.2,
+            borderpad=0.1, labelspacing=0.1, borderaxespad=0.25)
+
+    ax_acc.plot(tsf, acc_f, "s-", color=COLORS["top"], ms=3)
+    ax_acc.axhline(OVERALL_ACC_50_50, color="gray", ls=":", alpha=0.7,
+                   label="Full test set (50:50)")
+    ax_acc.set(xlabel="True Signal Fraction", ylabel="Accuracy",
+               title="Accuracy vs Signal Fraction", ylim=(0.888, 0.947))
+    _legend(ax_acc, "upper left")
+
+    ax_mrg.plot(tsf, m_top, "^-", color=COLORS["top"], ms=3, label="Top (signal)")
+    ax_mrg.plot(tsf, m_qcd, "s-", color=COLORS["qcd"], ms=3, label="QCD (background)")
+    ax_mrg.axhline(0, color="gray", ls="--", alpha=0.5)
+    ax_mrg.set(xlabel="True Signal Fraction", ylabel="Mean Margin",
+               title="Margin vs Signal Fraction", ylim=(-0.62, 0.55))
+    _legend(ax_mrg, "center left", bbox_to_anchor=(0.02, 0.37))
+
+    # ---- bottom row: mass-decoupled --------------------------------------
+    margins, labels, mass = _event_arrays()
+    centers, rows = _bin_metrics(margins, labels, mass)
+    _cross_check(centers, rows, margins, labels, mass)
+    keep = rows[:, 1] >= MIN_COUNT
+    x = centers[keep]
+    acc_b = rows[keep, 2]
+    auc_b = rows[keep, 3]
+    mass_auc_b = rows[keep, 4]
+    majority_b = rows[keep, 5]
+    counts = rows[keep, 1]
+
+    ax_bin.plot(x, acc_b, "o-", ms=3, color=COLORS["qcd"], label="Model accuracy")
+    ax_bin.plot(x, majority_b, "^--", ms=2.8, alpha=0.8, color=COLORS["green"],
+                label="Majority-class (mass-only null)")
+    ax_bin.axhline(OVERALL_ACC_50_50, color="gray", ls="--", alpha=0.6,
+                   label="Overall accuracy (91.84%)")
+    ax_bin.fill_between(x, majority_b, acc_b, alpha=0.1, color=COLORS["qcd"],
+                        label="Beyond-mass signal")
+    ax_bin.set(xlabel="", ylabel="Accuracy", title="Accuracy per Mass Bin",
+               xlim=(0, 300), ylim=(0.55, 1.03))
+    ax_bin.tick_params(labelbottom=False)
+    ax_bin.text(215, 0.85, "model", color=COLORS["qcd"], ha="left", va="bottom")
+    ax_bin.text(198, 0.565, "mass-only null", color=COLORS["green"], ha="left",
+                va="bottom")
+    ax_bin.text(298, 0.928, "overall 91.84%", color="0.4", ha="right", va="bottom")
+
+    ax_cnt.bar(x, counts, width=18, color="0.55", alpha=0.5, lw=0)
+    ax_cnt.set(xlabel="Jet Mass [GeV]", ylim=(0, counts.max() * 1.25))
+    ax_cnt.set_yticks([0, 10000])
+    ax_cnt.xaxis.set_major_locator(MultipleLocator(50))
+    ax_cnt.grid(False)
+    ax_cnt.text(0.98, 0.85, "N events", color="0.4", transform=ax_cnt.transAxes,
+                ha="right", va="top")
+
+    ax_auc.plot(x, auc_b, "s-", ms=3, color=COLORS["top"], label="Model AUC")
+    ax_auc.plot(x, mass_auc_b, "^--", ms=2.8, alpha=0.8, color=COLORS["green"],
+                label="Mass-only ranker AUC")
+    ax_auc.axhline(OVERALL_AUC, color="gray", ls="--", alpha=0.6,
+                   label="Overall AUC (0.973)")
+    ax_auc.set(xlabel="Jet Mass [GeV]", ylabel="AUC", title="AUC per Mass Bin",
+               xlim=(0, 300), ylim=(0.40, 1.0))
+    ax_auc.xaxis.set_major_locator(MultipleLocator(50))
+    ax_auc.text(145, 0.90, "model", color=COLORS["top"], ha="left", va="bottom")
+    ax_auc.text(95, 0.70, "mass-only", color=COLORS["green"], ha="left",
+                va="bottom")
+    ax_auc.text(298, 0.968, "overall 0.973", color="0.4", ha="right", va="top")
+
+    # group labels (a)/(b) as in the caption, in the left margin
+    for ax, tag in ((ax_cal, "(a)"), (ax_bin, "(b)")):
+        pos = ax.get_position()
+        fig.text(0.006, pos.y1 + 0.03, tag, fontweight="bold", fontsize=NATIVE_TITLE,
+                 va="bottom", ha="left")
+
+    problems = _overlap_report(fig, axes)
+    if problems:
+        for p in problems:
+            print("  FAIL", p)
+        return 1
+
+    out_code = EXPERIMENTS / "poc_combined.png"
+    out_paper = PAPER_FIG / "poc_combined.png"
+    fig.savefig(out_code, dpi=DPI)
+    plt.close(fig)
+    out_paper.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(out_code, out_paper)
+
+    from PIL import Image
+    px = Image.open(out_code).size
+    content_in = px[0] / DPI
+    scale = PRINTED_W_IN / content_in
+    print(f"size {px[0]}x{px[1]} px @ {DPI} dpi "
+          f"({px[0] / DPI:.3f}x{px[1] / DPI:.3f} in)")
+    print(f"effective at {PRINTED_W_IN} in: ticks/legend {NATIVE_TICK * scale:.2f} pt, "
+          f"labels {NATIVE_LABEL * scale:.2f} pt, titles {NATIVE_TITLE * scale:.2f} pt")
+    for out in (out_code, out_paper):
+        print(f"{hashlib.md5(out.read_bytes()).hexdigest()}  {out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

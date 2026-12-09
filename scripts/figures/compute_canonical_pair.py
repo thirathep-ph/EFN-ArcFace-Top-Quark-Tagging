@@ -25,7 +25,7 @@ from arcefn.utils.figure_style import apply_style, fig_size, TICK_SIZE, LABEL_SI
 
 OUT = EXPERIMENTS / "robustness_s16_m05"
 PAPER_FIGURES = Path(r"D:\research\ArcEFN-paper\paper\figures")
-DPI = 510
+DPI = 530  # >= previous 4430x1524 px after the smaller markers/fonts trimmed the bbox
 
 # Canvas and native fonts follow the universal figure contract
 # (figure_style): authored = printed * 4/3, so text keeps its print size.
@@ -117,18 +117,19 @@ def main():
         marks.append(bool(tau[idx] < 0.5 and m > 0.15))
 
     fig, axes = plt.subplots(1, 3, figsize=fig_size(6.5, aspect=0.47))
-    names = ["QCD: most confident correct", "MOST WRONG (any class)",
-             "Top: most confident correct"]
+    # short titles: each line must fit inside its panel (see layout_guard.py);
+    # the caption carries the full left/middle/right description.
+    names = ["QCD, confident", "MOST WRONG", "Top, confident"]
     apply_style()
     for j, (name, mark) in enumerate(zip(names, marks)):
         de, dp, pt, z, mx, my = parts[j]
         ax = axes[j]
-        sc = ax.scatter(de, dp, s=np.minimum(pt*8, 220), c=z, cmap="plasma", alpha=0.8,
-                        edgecolors="black", linewidth=0.4)
+        sc = ax.scatter(de, dp, s=np.minimum(pt*4, 120), c=z, cmap="plasma", alpha=0.8,
+                        edgecolors="black", linewidth=0.2)
         if mark:
             fallback = [(-1.0, 0.4), (1.0, 0.6), (0.0, -1.0)]
             for i, (u, v) in enumerate(zip(mx, my)):
-                ax.add_patch(plt.Circle((u, v), 0.14, fill=False, color="red", linewidth=2, zorder=5))
+                ax.add_patch(plt.Circle((u, v), 0.14, fill=False, color="red", linewidth=1.2, zorder=5))
                 r = float(np.hypot(u, v))
                 dx, dy = (u/r, v/r) if r > 0.1 else fallback[i % 3]
                 tx = float(np.clip(u + 0.50*dx, -0.82, 0.82))
@@ -143,13 +144,15 @@ def main():
         cb.ax.tick_params(labelsize=TICK_SIZE)
         if j == len(names) - 1:  # one shared label; the scale is the same quantity
             cb.set_label("energy fraction $z$", fontsize=LABEL_SIZE)
-        verdict = "3 prongs resolved" if mark else "no resolved prongs"
-        ax.set_title(f"{name}\n$\\tau_{{32}}={tau[ids[j]]:.2f}$, "
-                     f"min $\\Delta R={dR_min[j]:.2f}$\n({verdict})")
+        verdict = "3 prongs" if mark else "no prongs"
+        ax.set_title(f"{name}\n$\\tau_{{32}}={tau[ids[j]]:.2f}$\n"
+                     f"$\\Delta R_{{\\min}}={dR_min[j]:.2f}$\n({verdict})", pad=8)
         ax.set_xlabel(r"$\Delta\eta$")
         if j == 0:  # shared y label; all panels show the same coordinates
             ax.set_ylabel(r"$\Delta\phi$")
         ax.set_xlim(-0.9, 0.9); ax.set_ylim(-0.9, 0.9); ax.set_aspect("equal")
+        # interior ticks: the extreme corner labels would collide
+        ax.set_xticks([-0.5, 0, 0.5]); ax.set_yticks([-0.5, 0, 0.5])
     # Manual layout: tight_layout sizes the columns to the 3-line titles and
     # squeezes the square axes to ~1.5 in. Titles may overhang their axes into
     # the gaps here (checked: no title-title collision).

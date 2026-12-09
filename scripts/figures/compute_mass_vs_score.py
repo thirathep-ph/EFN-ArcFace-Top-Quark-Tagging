@@ -96,10 +96,9 @@ def main():
                c=COLORS['qcd'], alpha=0.12, s=2, label='QCD', rasterized=True)
     ax.scatter(jet_mass[idx][top], top_scores[idx][top],
                c=COLORS['top'], alpha=0.12, s=2, label='Top', rasterized=True)
-    ax.axhline(0.5, color='0.3', linestyle='--', lw=0.8, label='Decision boundary')
+    ax.axhline(0.5, color='0.3', linestyle='--', lw=0.6, label='Decision boundary')
     ax.set_xlabel('Jet mass (GeV)')
     ax.set_ylabel('$P(\\mathrm{top} \\mid \\mathrm{jet})$')
-    ax.legend(markerscale=5, **LEGEND_KWARGS)
     add_grid(ax)
     panel_label(ax, '(a)')
 
@@ -109,16 +108,26 @@ def main():
     h = ax.hist2d(jet_mass, top_scores, bins=(80, 80), cmap='viridis',
                   range=[[0, 350], [0, 1]], norm=LogNorm(vmin=1))
     plt.colorbar(h[3], ax=ax, label='Count')
-    ax.axhline(0.5, color='white', linestyle='--', lw=0.8, label='Decision boundary')
+    ax.axhline(0.5, color='white', linestyle='--', lw=0.6, label='Decision boundary')
     ax.set_xlabel('Jet mass (GeV)')
     ax.set_ylabel('$P(\\mathrm{top} \\mid \\mathrm{jet})$')
-    ax.legend(**LEGEND_KWARGS)
     add_grid(ax)
     panel_label(ax, '(b)')
 
-    plt.tight_layout()
+    # One shared legend below both panels: never covers the scatter/density.
+    from matplotlib.lines import Line2D
+    handles = [Line2D([0], [0], marker='o', ls='none', markersize=4,
+                      markerfacecolor=COLORS['qcd'], markeredgecolor='none', label='QCD'),
+               Line2D([0], [0], marker='o', ls='none', markersize=4,
+                      markerfacecolor=COLORS['top'], markeredgecolor='none', label='Top'),
+               Line2D([0], [0], color='0.3', ls='--', lw=0.6, label='Decision boundary')]
+    fig.legend(handles=handles, loc='upper center', ncol=3, frameon=False,
+               fontsize=LEGEND_KWARGS["fontsize"], bbox_to_anchor=(0.5, 0.10),
+               handletextpad=0.3, columnspacing=1.2)
+
+    plt.tight_layout(rect=[0, 0.13, 1, 1])
     save_path = os.path.join(str(EXPERIMENTS), 'mass_vs_score_scatter.png')
-    save_fig(fig, save_path, dpi=300)
+    save_fig(fig, save_path, dpi=301)  # keeps width above the previous 2538 px
     shutil.copy2(save_path, os.path.join(PAPER_FIGURES, 'mass_vs_score_scatter.png'))
     print(f"\n  Saved: {save_path}")
 

@@ -30,6 +30,7 @@ import numpy as np
 from matplotlib import gridspec
 
 from arcefn.data.loader import load_awkward
+from arcefn.utils.figure_style import apply_style, fig_size
 from arcefn.utils.paths import DATA_DIR, EXPERIMENTS
 
 EXP = EXPERIMENTS / "robustness_s16_m05"
@@ -104,17 +105,17 @@ def three_prong_axes(ev: ak.Array) -> tuple[np.ndarray, np.ndarray, float]:
 
 
 def draw_rep(ax, deta, dphi, pt, z, title, axes_xy=None):
-    sc = ax.scatter(deta, dphi, c=z, s=np.minimum(pt * 8, 220), cmap="plasma",
-                    edgecolors="k", linewidths=0.25)
+    sc = ax.scatter(deta, dphi, c=z, s=np.minimum(pt * 4, 120), cmap="plasma",
+                    edgecolors="k", linewidths=0.2)
     if axes_xy is not None:
         mx, my = axes_xy
         for i, (x, y) in enumerate(zip(mx, my)):
-            ax.add_patch(plt.Circle((x, y), 0.15, fill=False, ec="red", lw=1.2))
+            ax.add_patch(plt.Circle((x, y), 0.15, fill=False, ec="red", lw=1.0))
             ox = 0.50 * x / max(np.hypot(x, y), 1e-9)
             oy = 0.50 * y / max(np.hypot(x, y), 1e-9)
             ax.annotate("prong %d" % (i + 1), (x, y),
                         xytext=(np.clip(ox, -0.82, 0.82), np.clip(oy, -0.82, 0.82)),
-                        fontsize=9, color="red", ha="center", va="center",
+                        fontsize=11, color="red", ha="center", va="center",
                         arrowprops=dict(arrowstyle="-|>", color="red", lw=0.9,
                                         shrinkA=2, shrinkB=1, mutation_scale=8),
                         bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.9))
@@ -123,8 +124,9 @@ def draw_rep(ax, deta, dphi, pt, z, title, axes_xy=None):
     ax.set_aspect("equal")
     ax.set_xlabel(r"$\Delta\eta$")
     ax.set_ylabel(r"$\Delta\phi$")
-    ax.set_title(title, fontsize=10)
-    plt.colorbar(sc, ax=ax, label="energy fraction $z$", fraction=0.046, pad=0.04)
+    ax.set_title(title, fontsize=11)
+    cb = plt.colorbar(sc, ax=ax, label="energy fraction $z$", fraction=0.046, pad=0.04)
+    cb.ax.tick_params(labelsize=11)
 
 
 def main() -> None:
@@ -255,25 +257,28 @@ def main() -> None:
     # --- figure ------------------------------------------------------------
     names = {"most_top": "MOST Top", "most_qcd": "MOST QCD",
              "least_top": "LEAST Top", "least_qcd": "LEAST QCD"}
-    # 8.66 in = 16.5 cm printed width * 4/3 (universal figure contract)
-    fig = plt.figure(figsize=(8.66, 8.66))
+    apply_style()
+    fig = plt.figure(figsize=fig_size(6.5, aspect=1.0))
     gs = gridspec.GridSpec(2, 2, figure=fig, hspace=0.30, wspace=0.34,
                            top=0.90, bottom=0.05, left=0.07, right=0.94)
     for pos, k in enumerate(order):
         r = extremes[k]
         ax = fig.add_subplot(gs[pos // 2, pos % 2])
-        title = ("%s: true %s$\\rightarrow$pred %s, $s$=%+.4f\n"
-                 "m=%.0f GeV, $\\tau_{32}$=%.2f, min$\\Delta R$=%.2f%s"
+        # three short lines: every line must fit inside its panel
+        title = ("%s: %s$\\rightarrow$%s\n"
+                 "$s$=%+.3f, m=%.0f GeV\n"
+                 "$\\tau_{32}$=%.2f, min$\\Delta R$=%.2f%s"
                  % (names[k], "Top" if r["true_label"] else "QCD",
                     "Top" if r["pred_label"] else "QCD", r["signed_margin"],
                     r["mass"], r["tau32"], panel[k]["min_dR"],
-                    " (3 prongs)" if panel[k]["prongs"] else " (no prongs)"))
+                    " (3 pr)" if panel[k]["prongs"] else " (no pr)"))
         draw_rep(ax, panel[k]["deta"], panel[k]["dphi"], panel[k]["pt"], panel[k]["z"],
                  title, axes_xy=panel[k]["axes_xy"])
     fig.suptitle("Four extremes: every |signed margin| is within %.1e of the ceiling "
                  "%.5f\n\u2014 the four differ in physics, not confidence" % (max_dev, ceiling),
-                 fontsize=12)
-    fig.savefig(EXP / "four_extremes.png", dpi=200, bbox_inches="tight")
+                 fontsize=13.5)
+    # 300 dpi keeps the wide canvas well above the previous 1801x1714 px
+    fig.savefig(EXP / "four_extremes.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
 
     print(f"gamma = {np.degrees(gamma):.3f} deg   ceiling = {ceiling:.9f}")

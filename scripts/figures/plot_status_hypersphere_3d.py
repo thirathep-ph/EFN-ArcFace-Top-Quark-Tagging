@@ -21,28 +21,18 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from arcefn.utils.figure_style import (apply_style, add_grid, save_fig, fig_size,
-                                      FONT_SIZE, LABEL_SIZE, TITLE_SIZE,
-                                      TICK_SIZE, LEGEND_SIZE, CLASS_COLORS)
+                                      STATUS_COLORS, TICK_SIZE)
 
 EXP = Path(r"D:\research\ArcEFN\experiments\robustness_s16_m05")
 OUT_PNG = EXP / "status_hypersphere_3d.png"
 OUT_JSON = EXP / "status_hypersphere_3d.json"
 
-# figure_style contract: authored canvas = printed width * 4/3 and fixed native
-# sizes, so effective print size = native * 3/4.  This figure prints at
-# \textwidth (6.5 in), so FONT_SCALE is 1.  Titles stay at the native contract
-# size: they are the widest artists, and scaling them inflates the tight bbox,
-# which would shrink every other element on the page.
-PRINTED_IN = 6.5
-AUTHORED_IN = fig_size(6.5, aspect=0.52)[0]
-FONT_SCALE = 0.75 * AUTHORED_IN / PRINTED_IN
-
-# Okabe-Ito, colourblind safe, and double-coded by marker.
+# Okabe-Ito status colours from the shared palette, double-coded by marker.
 STATUS = {
-    "TP": dict(n=190018, color="#D55E00", marker="o"),
-    "TN": dict(n=181017, color="#0072B2", marker="s"),
-    "FP": dict(n=20897, color="#CC79A7", marker="^"),
-    "FN": dict(n=12068, color="#009E73", marker="D"),
+    "TP": dict(n=190018, color=STATUS_COLORS["TP"], marker="o"),
+    "TN": dict(n=181017, color=STATUS_COLORS["TN"], marker="s"),
+    "FP": dict(n=20897, color=STATUS_COLORS["FP"], marker="^"),
+    "FN": dict(n=12068, color=STATUS_COLORS["FN"], marker="D"),
 }
 
 
@@ -87,16 +77,10 @@ def main() -> int:
     sample = rng.choice(len(Xn), size=min(60000, len(Xn)), replace=False)
 
     apply_style()
-    matplotlib.rcParams.update({
-        "font.size":        LABEL_SIZE * FONT_SCALE,
-        "axes.labelsize":   LABEL_SIZE * FONT_SCALE,
-        "axes.titlesize":   TITLE_SIZE,
-        "xtick.labelsize":  TICK_SIZE * FONT_SCALE,
-        "ytick.labelsize":  TICK_SIZE * FONT_SCALE,
-        "legend.fontsize":  LEGEND_SIZE * FONT_SCALE,
-        "figure.titlesize": TITLE_SIZE,
-    })
-    fig = plt.figure(figsize=fig_size(6.25, aspect=0.54))
+    # The square 3-D/2-D panels trim the tight bbox, so the canvas is widened
+    # until the saved content is ~8.6 in: at print width 6.5 in that puts the
+    # native sizes at ticks 7.9 / labels 8.3 / title 8.7 pt.
+    fig = plt.figure(figsize=fig_size(7.55, aspect=0.54))
     ax3 = fig.add_subplot(1, 2, 1, projection="3d")
     ax2 = fig.add_subplot(1, 2, 2)
 
@@ -136,7 +120,7 @@ def main() -> int:
                 a.scatter([c[0]], [c[1]], marker="*", s=190, color="k", zorder=6)
         rad = c / (np.linalg.norm(c) + 1e-12)
         ax2.annotate(f"$w_{{{wl}}}$",
-                     c + 0.14 * rad,
+                     np.clip(c + 0.10 * rad, -0.93, 0.93),
                      ha="center", va="center", zorder=9,
                      bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=1.6))
 
@@ -144,21 +128,26 @@ def main() -> int:
     ax3.set_xlim(-lim, lim); ax3.set_ylim(-lim, lim); ax3.set_zlim(-lim, lim)
     ax3.set_box_aspect((1, 1, 1))
     ax3.view_init(elev=22, azim=-60)
+    ax3.set_xticks([-1, 0, 1]); ax3.set_yticks([-1, 0, 1]); ax3.set_zticks([-1, 0, 1])
+    ax3.tick_params(labelsize=TICK_SIZE * 0.9)
     ax3.set_xlabel("$a_1$"); ax3.set_ylabel("$a_2$"); ax3.set_zlabel("$a_3$")
-    ax3.set_title(f"on the unit sphere: distance from the prototype plane\nmean {off_norm.mean():.4f}, max {off_norm.max():.4f} (axes locked to $\\pm1$)")
+    # short enough to fit inside the small 3-D axes box (see layout_guard.py)
+    # short title: the off-plane mean/max are quoted in the caption and JSON
+    ax3.set_title("on the unit sphere")
 
     ax2.set_xlim(-lim, lim); ax2.set_ylim(-lim, lim)
     ax2.set_aspect("equal")
     ax2.set_xlabel("$a_1$")
     ax2.set_ylabel("$a_2$")
-    ax2.set_title("face-on: classes separate by angle along the circle")
+    ax2.set_title("face-on: classes separate by angle")
     add_grid(ax2)
     ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.20), ncol=2,
                markerscale=2.2, framealpha=0.95,
                handletextpad=0.3, columnspacing=1.2)
     fig.suptitle("Embedding on $S^{63}$ projected onto the plane spanned by the two prototypes")
-    fig.tight_layout(rect=(0, 0.05, 1, 0.94))
-    save_fig(fig, str(OUT_PNG), to_paper=False, dpi=250)
+    fig.tight_layout(rect=(0.03, 0.05, 1, 0.94))
+    # 271 dpi keeps the width above the previous 2218 px at the same content size
+    save_fig(fig, str(OUT_PNG), to_paper=False, dpi=271)
     print("wrote", OUT_PNG)
 
     OUT_JSON.write_text(json.dumps({
