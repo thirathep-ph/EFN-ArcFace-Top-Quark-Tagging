@@ -29,13 +29,12 @@ OUT_PNG = EXP / "status_hypersphere_3d.png"
 OUT_JSON = EXP / "status_hypersphere_3d.json"
 
 # figure_style contract: authored canvas = printed width * 4/3 and fixed native
-# sizes, so effective print size = native * 3/4.  This figure prints at 17 cm;
-# scale the contract sizes by 3/4 * authored/printed so the same effective size
-# holds on this (wider) canvas.  Titles stay at the native contract size: they
-# are the widest artists, and scaling them inflates the tight bbox, which would
-# shrink every other element on the page.
-PRINTED_IN = 17.0 / 2.54
-AUTHORED_IN = fig_size(7.4, aspect=0.52)[0]
+# sizes, so effective print size = native * 3/4.  This figure prints at
+# \textwidth (6.5 in), so FONT_SCALE is 1.  Titles stay at the native contract
+# size: they are the widest artists, and scaling them inflates the tight bbox,
+# which would shrink every other element on the page.
+PRINTED_IN = 6.5
+AUTHORED_IN = fig_size(6.5, aspect=0.52)[0]
 FONT_SCALE = 0.75 * AUTHORED_IN / PRINTED_IN
 
 # Okabe-Ito, colourblind safe, and double-coded by marker.
@@ -97,7 +96,7 @@ def main() -> int:
         "legend.fontsize":  LEGEND_SIZE * FONT_SCALE,
         "figure.titlesize": TITLE_SIZE,
     })
-    fig = plt.figure(figsize=fig_size(7.4, aspect=0.54))
+    fig = plt.figure(figsize=fig_size(6.25, aspect=0.54))
     ax3 = fig.add_subplot(1, 2, 1, projection="3d")
     ax2 = fig.add_subplot(1, 2, 2)
 
@@ -159,7 +158,7 @@ def main() -> int:
                handletextpad=0.3, columnspacing=1.2)
     fig.suptitle("Embedding on $S^{63}$ projected onto the plane spanned by the two prototypes")
     fig.tight_layout(rect=(0, 0.05, 1, 0.94))
-    save_fig(fig, str(OUT_PNG), to_paper=False)
+    save_fig(fig, str(OUT_PNG), to_paper=False, dpi=250)
     print("wrote", OUT_PNG)
 
     OUT_JSON.write_text(json.dumps({

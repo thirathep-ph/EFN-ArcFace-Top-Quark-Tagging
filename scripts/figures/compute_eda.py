@@ -20,7 +20,7 @@ from arcefn.data.loader import load_awkward, get_h5_len
 from arcefn.utils.physics import compute_features, print_feature_stats
 from arcefn.utils.device import get_device
 from arcefn.utils.paths import DATA_DIR, EXPERIMENTS
-from arcefn.utils.figure_style import apply_style, panel_label, add_grid, save_fig, COLORS, LEGEND_KWARGS
+from arcefn.utils.figure_style import apply_style, fig_size, panel_label, add_grid, save_fig, COLORS, LEGEND_KWARGS
 OUT = EXPERIMENTS / 'eda'
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -143,7 +143,7 @@ def plot_fig1_class_balance(stats_list: list[dict], outdir: Path):
 def plot_fig2_kinematics(full: dict, outdir: Path):
     """Fig A2: Kinematics — pT, eta, mass, multiplicity (2x2)."""
     apply_style()
-    fig, axes = plt.subplots(2, 2, figsize=(5.11, 4.09))
+    fig, axes = plt.subplots(2, 2, figsize=fig_size(6.5, aspect=4.09 / 5.11))
     labels = full['labels']
     top_mask = labels == 1
     qcd_mask = labels == 0
@@ -169,7 +169,7 @@ def plot_fig2_kinematics(full: dict, outdir: Path):
              "Number of constituents", r"Constituent Multiplicity", xlim=(0, 200))
 
     plt.tight_layout()
-    save_fig(fig, 'eda_figA2_kinematics.png')
+    save_fig(fig, 'eda_figA2_kinematics.png', dpi=240)
 
 
 def plot_fig3_substructure(sub: dict, outdir: Path):
@@ -183,7 +183,7 @@ def plot_fig3_substructure(sub: dict, outdir: Path):
     n_feats = feats.shape[1]
     n_cols = 5
     n_rows = int(np.ceil(n_feats / n_cols))
-    fig, axes = plt.subplots(n_rows, n_cols, figsize=(6.07, 2.36))
+    fig, axes = plt.subplots(n_rows, n_cols, figsize=fig_size(6.5, aspect=2.36 / 6.07))
     axes = axes.flatten()
 
     for i in range(n_feats):
@@ -216,7 +216,7 @@ def plot_fig3_substructure(sub: dict, outdir: Path):
     fig.suptitle("Substructure Feature Distributions (100K training events)", fontsize=13.5)
     plt.tight_layout(rect=[0, 0, 1, 0.95])
     fpath = outdir / 'eda_figA3_substructure.png'
-    fig.savefig(fpath, bbox_inches='tight', dpi=150)
+    fig.savefig(fpath, bbox_inches='tight', dpi=330)
     print(f"  Saved {fpath}")
     plt.close(fig)
 

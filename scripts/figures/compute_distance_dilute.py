@@ -30,7 +30,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from arcefn.utils.figure_style import apply_style, save_fig
+from arcefn.utils.figure_style import apply_style, fig_size, save_fig
 from arcefn.utils.paths import EXPERIMENTS
 from arcefn.utils.pred_labels import arcface_preds_from_centers, check_cm, normalize
 
@@ -114,9 +114,8 @@ def main() -> None:
     print(f"wrote {OUT_JSON} in {time.time() - t0:.1f}s")
 
     apply_style()
-    # canvas kept at (slightly above) the on-disk content width so the
-    # regeneration does not shrink the published figure's resolution
-    fig, axes = plt.subplots(2, 2, figsize=(10.3, 7.1), sharex=True)
+    # authored canvas = printed width * 4/3 (universal figure contract)
+    fig, axes = plt.subplots(2, 2, figsize=fig_size(6.5, aspect=7.1 / 10.3), sharex=True)
     bins = np.linspace(-0.75, 0.75, 81)
     for ax, name in zip(axes.flat, ("TP", "TN", "FP", "FN")):
         m = margin[groups[name]]
@@ -138,7 +137,7 @@ def main() -> None:
     axes[1, 0].set_ylabel("events")
     fig.suptitle("Boundary margin per prediction status (dilute = near 0)")
     fig.tight_layout()
-    save_fig(fig, PAPER_FIG_DIR / FIG_NAME)
+    save_fig(fig, PAPER_FIG_DIR / FIG_NAME, dpi=250)
     print(f"saved figure {FIG_NAME}")
 
 

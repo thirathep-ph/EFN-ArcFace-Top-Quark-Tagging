@@ -21,21 +21,14 @@ sys.path.insert(0, str(ROOT))
 from arcefn.data.loader import load_events_by_indices  # noqa: E402
 from arcefn.utils.paths import EXPERIMENTS  # noqa: E402
 from arcefn.utils.pred_labels import normalize  # noqa: E402
+from arcefn.utils.figure_style import apply_style, fig_size, TICK_SIZE, LABEL_SIZE  # noqa: E402
 
 OUT = EXPERIMENTS / "robustness_s16_m05"
 PAPER_FIGURES = Path(r"D:\research\ArcEFN-paper\paper\figures")
-DPI = 380
+DPI = 510
 
-# Local rcParams (shared style modules are off-limits here). The canvas is
-# 10 in wide but prints at \textwidth (6.5 in), factor 0.65:
-# ticks 13 -> 8.5 pt, labels/titles 15 -> 9.8 pt in print.
-plt.rcParams.update({
-    "font.size": 13,
-    "axes.titlesize": 15,
-    "axes.labelsize": 15,
-    "xtick.labelsize": 13,
-    "ytick.labelsize": 13,
-})
+# Canvas and native fonts follow the universal figure contract
+# (figure_style): authored = printed * 4/3, so text keeps its print size.
 
 
 def load_prototypes(checkpoint):
@@ -123,9 +116,10 @@ def main():
         dR_min.append(m)
         marks.append(bool(tau[idx] < 0.5 and m > 0.15))
 
-    fig, axes = plt.subplots(1, 3, figsize=(10, 4))
+    fig, axes = plt.subplots(1, 3, figsize=fig_size(6.5, aspect=0.47))
     names = ["QCD: most confident correct", "MOST WRONG (any class)",
              "Top: most confident correct"]
+    apply_style()
     for j, (name, mark) in enumerate(zip(names, marks)):
         de, dp, pt, z, mx, my = parts[j]
         ax = axes[j]
@@ -141,14 +135,14 @@ def main():
                 ty = float(np.clip(v + 0.50*dy, -0.82, 0.82))
                 ax.annotate(f"prong {i+1}",
                             xy=(u + 0.15*dx, v + 0.15*dy), xytext=(tx, ty),
-                            color="red", fontsize=13, ha="center", va="center",
+                            color="red", fontsize=TICK_SIZE, ha="center", va="center",
                             bbox=dict(facecolor="white", edgecolor="none", alpha=0.9, pad=0.25),
                             arrowprops=dict(arrowstyle="-|>", color="red", lw=1.0,
                                             mutation_scale=8, shrinkA=2, shrinkB=1))
         cb = fig.colorbar(sc, ax=ax, fraction=0.046, pad=0.02)
-        cb.ax.tick_params(labelsize=13)
+        cb.ax.tick_params(labelsize=TICK_SIZE)
         if j == len(names) - 1:  # one shared label; the scale is the same quantity
-            cb.set_label("energy fraction $z$", fontsize=15)
+            cb.set_label("energy fraction $z$", fontsize=LABEL_SIZE)
         verdict = "3 prongs resolved" if mark else "no resolved prongs"
         ax.set_title(f"{name}\n$\\tau_{{32}}={tau[ids[j]]:.2f}$, "
                      f"min $\\Delta R={dR_min[j]:.2f}$\n({verdict})")

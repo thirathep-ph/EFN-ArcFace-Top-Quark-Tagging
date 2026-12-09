@@ -16,7 +16,7 @@ Output
     Two-panel figure: (left) scatter of 50k events;
     (right) 2-D histogram of all 404k events.
 """
-import os, sys, time
+import os, shutil, sys, time
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
@@ -27,12 +27,13 @@ from torch.utils.data import DataLoader
 from arcefn.utils.paths import EXPERIMENTS, DATA_DIR, CHECKPOINT
 from arcefn.data.loader import load_awkward, JetTaggingDataset
 from arcefn.models.efn_arcface import TopTaggingModel
-from arcefn.utils.figure_style import apply_style, panel_label, add_grid, save_fig, COLORS, LEGEND_KWARGS
+from arcefn.utils.figure_style import apply_style, fig_size, panel_label, add_grid, save_fig, COLORS, LEGEND_KWARGS
 from arcefn.utils.physics import compute_features
 from arcefn.utils.device import get_device
 
 MAX_EVENTS = 50000
 BATCH_SIZE = 2048
+PAPER_FIGURES = r"D:\research\ArcEFN-paper\paper\figures"
 
 
 def get_embeddings_and_scores(model, events, labels, weights, device):
@@ -83,7 +84,7 @@ def main():
 
     print("\nStep 4: Plotting...")
     apply_style()
-    fig, axes = plt.subplots(1, 2, figsize=(5.11, 2.13))
+    fig, axes = plt.subplots(1, 2, figsize=fig_size(6.5, aspect=2.13 / 5.11))
 
     # Left: scatter subsample
     ax = axes[0]
@@ -117,7 +118,8 @@ def main():
 
     plt.tight_layout()
     save_path = os.path.join(str(EXPERIMENTS), 'mass_vs_score_scatter.png')
-    save_fig(fig, 'mass_vs_score_scatter.png')
+    save_fig(fig, save_path, dpi=300)
+    shutil.copy2(save_path, os.path.join(PAPER_FIGURES, 'mass_vs_score_scatter.png'))
     print(f"\n  Saved: {save_path}")
 
     print(f"\n{'='*60}\nDIAGNOSTIC\n{'='*60}")
