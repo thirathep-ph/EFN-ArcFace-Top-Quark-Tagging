@@ -34,7 +34,7 @@ def fit_bounded(zg, z_cut=0.1, z_max=0.5, n_bins=20):
     hist, edges = np.histogram(valid, bins=n_bins, density=True)
     centers = 0.5 * (edges[:-1] + edges[1:])
     popt, _ = curve_fit(ap_power_law, centers, hist,
-                        p0=[1.0, -1.0, 0.0], bounds=([0, -2, -np.inf], [np.inf, 0, np.inf]),
+                        p0=[1.0, -1.0, 0.0], bounds=([0.0, -2.0, 0.0], [100.0, 0.0, 10.0]),
                         maxfev=20000)
     pred = ap_power_law(centers, *popt)
     ss = 1 - np.sum((hist - pred)**2) / np.sum((hist - hist.mean())**2)

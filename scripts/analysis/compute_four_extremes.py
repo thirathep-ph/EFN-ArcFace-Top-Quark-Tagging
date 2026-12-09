@@ -114,7 +114,7 @@ def draw_rep(ax, deta, dphi, pt, z, title, axes_xy=None):
             oy = 0.50 * y / max(np.hypot(x, y), 1e-9)
             ax.annotate("prong %d" % (i + 1), (x, y),
                         xytext=(np.clip(ox, -0.82, 0.82), np.clip(oy, -0.82, 0.82)),
-                        fontsize=7, color="red", ha="center", va="center",
+                        fontsize=9, color="red", ha="center", va="center",
                         arrowprops=dict(arrowstyle="-|>", color="red", lw=0.9,
                                         shrinkA=2, shrinkB=1, mutation_scale=8),
                         bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.9))
@@ -123,7 +123,7 @@ def draw_rep(ax, deta, dphi, pt, z, title, axes_xy=None):
     ax.set_aspect("equal")
     ax.set_xlabel(r"$\Delta\eta$")
     ax.set_ylabel(r"$\Delta\phi$")
-    ax.set_title(title, fontsize=9)
+    ax.set_title(title, fontsize=10)
     plt.colorbar(sc, ax=ax, label="energy fraction $z$", fraction=0.046, pad=0.04)
 
 
@@ -255,7 +255,8 @@ def main() -> None:
     # --- figure ------------------------------------------------------------
     names = {"most_top": "MOST Top", "most_qcd": "MOST QCD",
              "least_top": "LEAST Top", "least_qcd": "LEAST QCD"}
-    fig = plt.figure(figsize=(11.0, 11.0))
+    # 8.66 in = 16.5 cm printed width * 4/3 (universal figure contract)
+    fig = plt.figure(figsize=(8.66, 8.66))
     gs = gridspec.GridSpec(2, 2, figure=fig, hspace=0.30, wspace=0.34,
                            top=0.90, bottom=0.05, left=0.07, right=0.94)
     for pos, k in enumerate(order):
@@ -270,9 +271,9 @@ def main() -> None:
         draw_rep(ax, panel[k]["deta"], panel[k]["dphi"], panel[k]["pt"], panel[k]["z"],
                  title, axes_xy=panel[k]["axes_xy"])
     fig.suptitle("Four extremes: every |signed margin| is within %.1e of the ceiling "
-                 "%.5f — the four differ in physics, not confidence" % (max_dev, ceiling),
+                 "%.5f\n\u2014 the four differ in physics, not confidence" % (max_dev, ceiling),
                  fontsize=12)
-    fig.savefig(EXP / "four_extremes.png", dpi=150, bbox_inches="tight")
+    fig.savefig(EXP / "four_extremes.png", dpi=200, bbox_inches="tight")
     plt.close(fig)
 
     print(f"gamma = {np.degrees(gamma):.3f} deg   ceiling = {ceiling:.9f}")

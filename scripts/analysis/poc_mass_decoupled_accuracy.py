@@ -23,11 +23,13 @@ from arcefn.utils.device import get_device
 from arcefn.data.loader import load_awkward
 from arcefn.models.efn_arcface import TopTaggingModel
 from arcefn.utils.physics import load_cached_features
+from arcefn.utils.figure_style import apply_style, fig_size
 import torch
 from torch.utils.data import DataLoader
 from arcefn.data.loader import JetTaggingDataset
 
 warnings.filterwarnings('ignore')
+apply_style()
 
 dev, backend = get_device()
 device = dev
@@ -107,7 +109,9 @@ for i in range(len(mass_bins) - 1):
     majority_accs.append(majority_acc)
     counts.append(n)
 
-fig, axes = plt.subplots(1, 2, figsize=(14, 6))
+# Printed at \textwidth (16.5 cm): author at 6.5*4/3 in so native fonts
+# print at 8.25 pt (ticks) and above.
+fig, axes = plt.subplots(1, 2, figsize=fig_size(6.5, aspect=0.42))
 
 # Mask bins with fewer than 50 events
 min_count = 50
@@ -129,7 +133,7 @@ ax.fill_between(bin_arr[mask], majority_acc_arr[mask], acc_arr[mask], alpha=0.1,
 ax.set_xlabel('Jet Mass [GeV]', fontsize=13)
 ax.set_ylabel('Accuracy', fontsize=13)
 ax.set_title('Accuracy per Mass Bin', fontsize=14)
-ax.legend(fontsize=9)
+ax.legend(fontsize=11)
 ax.grid(True, alpha=0.3)
 
 ax2 = ax.twinx()
@@ -145,11 +149,11 @@ ax.axhline(0.973, color='gray', linestyle='--', alpha=0.5, label='Overall AUC (0
 ax.set_xlabel('Jet Mass [GeV]', fontsize=13)
 ax.set_ylabel('AUC', fontsize=13)
 ax.set_title('AUC per Mass Bin', fontsize=14)
-ax.legend(fontsize=10)
+ax.legend(fontsize=11)
 ax.grid(True, alpha=0.3)
 
 fig.tight_layout()
-fig.savefig(str(EXPERIMENTS / 'poc_mass_decoupled.png'), dpi=150, bbox_inches='tight')
+fig.savefig(str(EXPERIMENTS / 'poc_mass_decoupled.png'), dpi=320, bbox_inches='tight')
 print(f"\nSaved: {EXPERIMENTS / 'poc_mass_decoupled.png'}")
 
 print(f"\n{'MassBin':<15} {'Njets':<8} {'Acc':<10} {'AUC':<10}")

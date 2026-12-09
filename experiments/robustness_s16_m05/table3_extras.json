@@ -44,19 +44,19 @@
     },
     {
       "bin": 7,
-      "girth": 0.146,
+      "girth": 0.147,
       "nSD": 35.78,
       "nhard": 4.12
     },
     {
       "bin": 8,
-      "girth": 0.188,
+      "girth": 0.197,
       "nSD": 45.28,
       "nhard": 3.94
     },
     {
       "bin": 9,
-      "girth": 0.199,
+      "girth": 0.228,
       "nSD": 51.92,
       "nhard": 4.12
     }
@@ -64,61 +64,61 @@
   "top": [
     {
       "bin": 0,
-      "girth": 0.163,
+      "girth": 0.253,
       "nSD": 43.03,
       "nhard": 2.96
     },
     {
       "bin": 1,
-      "girth": 0.162,
+      "girth": 0.25,
       "nSD": 46.3,
       "nhard": 3.44
     },
     {
       "bin": 2,
-      "girth": 0.163,
+      "girth": 0.249,
       "nSD": 48.13,
       "nhard": 3.77
     },
     {
       "bin": 3,
-      "girth": 0.164,
+      "girth": 0.249,
       "nSD": 49.97,
       "nhard": 3.9
     },
     {
       "bin": 4,
-      "girth": 0.167,
+      "girth": 0.25,
       "nSD": 51.56,
       "nhard": 3.81
     },
     {
       "bin": 5,
-      "girth": 0.173,
+      "girth": 0.254,
       "nSD": 54.06,
       "nhard": 4.22
     },
     {
       "bin": 6,
-      "girth": 0.181,
+      "girth": 0.26,
       "nSD": 56.36,
       "nhard": 4.24
     },
     {
       "bin": 7,
-      "girth": 0.188,
+      "girth": 0.262,
       "nSD": 57.47,
       "nhard": 4.31
     },
     {
       "bin": 8,
-      "girth": 0.192,
+      "girth": 0.258,
       "nSD": 56.7,
       "nhard": 4.24
     },
     {
       "bin": 9,
-      "girth": 0.196,
+      "girth": 0.248,
       "nSD": 55.12,
       "nhard": 3.95
     }

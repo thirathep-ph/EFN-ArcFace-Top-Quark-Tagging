@@ -123,7 +123,9 @@ for jtype, cname in class_config:
 print(f"\nTotal: {sum(len(v) for v in all_cos_qcd.values())} jets in {total_time:.0f}s")
 
 # ── Figure: 2-panel violin plot ──
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=fig_size(12.4, aspect=0.42))
+# Printed at \textwidth (16.5 cm = 6.5 in): author at 6.5*4/3 in so the
+# native 11/12/13.5 pt fonts print at 8.25/9.0/10.1 pt (universal contract).
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=fig_size(6.5, aspect=0.42))
 class_labels = ['gluon', 'light quark', 'W boson', 'Z boson', 'top quark']
 colors = ['#377eb8', '#ff7f0e', '#2ca02c', '#e41a1c', '#984ea3']
 
@@ -136,7 +138,7 @@ for i, pc in enumerate(parts_qcd['bodies']):
     pc.set_alpha(0.6)
 parts_qcd['cmeans'].set_color('black')
 ax1.set_xticks(range(len(class_labels)))
-ax1.set_xticklabels(class_labels, rotation=15, ha='right')
+ax1.set_xticklabels(class_labels, rotation=30, ha='right')
 ax1.set_ylabel('Cosine similarity to $W_{\\mathrm{QCD}}$')
 ax1.set_title('(a) QCD prototype')
 ax1.axhline(y=0, color='gray', linestyle='--', alpha=0.4, lw=0.8)
@@ -152,7 +154,7 @@ for i, pc in enumerate(parts_top['bodies']):
     pc.set_alpha(0.6)
 parts_top['cmeans'].set_color('black')
 ax2.set_xticks(range(len(class_labels)))
-ax2.set_xticklabels(class_labels, rotation=15, ha='right')
+ax2.set_xticklabels(class_labels, rotation=30, ha='right')
 ax2.set_ylabel('Cosine similarity to $W_{\\mathrm{Top}}$')
 ax2.set_title('(b) Top prototype')
 ax2.axhline(y=0, color='gray', linestyle='--', alpha=0.4, lw=0.8)
@@ -160,8 +162,13 @@ add_grid(ax2)
 ax2.set_xlim(-0.6, len(class_labels) - 0.4)
 
 fig.suptitle('Out-of-Distribution Generalization: ArcFace Cosine Similarity')
-fig.tight_layout()
-save_fig(fig, 'poc_ood_similarity.png')
+from matplotlib.lines import Line2D
+mean_handle = Line2D([0], [0], color='black', lw=2, label='Mean')
+fig.legend(handles=[mean_handle], loc='lower center', ncol=1, frameon=False,
+           fontsize=11)
+fig.tight_layout(rect=[0, 0.06, 1, 0.97])
+# dpi raised from 200 so the smaller authored canvas keeps >= 3280x1368 px.
+save_fig(fig, 'poc_ood_similarity.png', dpi=400)
 
 # Summary table
 print(f"\n{'='*80}")

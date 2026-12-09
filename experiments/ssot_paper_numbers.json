@@ -1978,7 +1978,7 @@
       "scale": 1,
       "tol": 0.5,
       "expect": 40.608912,
-      "paper_text": "41\\%$ at $30\\%$"
+      "paper_text": "41$ pp at $30\\%$"
     },
     {
       "name": "massdec_spread70_pp",
@@ -1987,7 +1987,7 @@
       "scale": 1,
       "tol": 0.5,
       "expect": 57.734575,
-      "paper_text": "58\\%$ at $70\\%$"
+      "paper_text": "58$ pp at $70\\%$"
     },
     {
       "name": "massdec_slab172_auc_s",

@@ -19,6 +19,9 @@ from arcefn.utils.paths import EXPERIMENTS, DATA_DIR, MODEL_DIR
 from arcefn.utils.device import get_device
 from arcefn.data.loader import load_awkward
 from arcefn.models.efn_arcface import TopTaggingModel
+from arcefn.utils.figure_style import apply_style, fig_size
+
+apply_style()
 
 dev, backend = get_device()
 device = dev
@@ -62,7 +65,9 @@ signal_fracs = np.arange(0.0, 1.05, 0.05)
 n_per_bin = 20000
 
 results = []
-fig, axes = plt.subplots(1, 3, figsize=(18, 6))
+# Printed at \textwidth (16.5 cm): author at 6.5*4/3 in so native fonts
+# print at 8.25 pt (ticks) and above.
+fig, axes = plt.subplots(1, 3, figsize=fig_size(6.5, aspect=0.32))
 
 for sf in signal_fracs:
     n_sig = int(n_per_bin * sf)
@@ -136,7 +141,7 @@ axes[2].legend(fontsize=11)
 axes[2].grid(True, alpha=0.3)
 
 fig.tight_layout()
-fig.savefig(str(EXPERIMENTS / 'poc_injection_scan.png'), dpi=150, bbox_inches='tight')
+fig.savefig(str(EXPERIMENTS / 'poc_injection_scan.png'), dpi=320, bbox_inches='tight')
 print(f"\nSaved: {EXPERIMENTS / 'poc_injection_scan.png'}")
 
 print(f"\n{'TrueFrac':<10} {'PredFrac':<10} {'Accuracy':<10} {'MarginTop':<12} {'MarginQCD':<12}")

@@ -9,13 +9,16 @@ inp = pathlib.Path("experiments/dim_3way_50k.json")
 dat = json.loads(inp.read_text())
 
 heads = ["ArcFace", "CosLinear", "Linear"]
-labels = [r"ArcFace ($S^{63},\,m=0.5$)", r"CosLinear ($S^{63},\,m=0$)", r"Linear (Euclid.)"]
+# S=63 is common to all heads (stated in the caption); titles only carry what differs.
+labels = [r"ArcFace, $m{=}0.5$", r"CosLinear, $m{=}0$", r"Linear (Euclid.)"]
+# Okabe-Ito colours from the shared palette: red / orange / green stay distinct
+# from the grey grid and from each other (also separated by ls + marker).
 styles = [dict(color=COLORS["top"], ls="-", marker="o"),
-          dict(color=COLORS["gray"], ls="--", marker="s"),
-          dict(color=COLORS["gray"], ls=":", marker="^")]
+          dict(color=COLORS["orange"], ls="--", marker="s"),
+          dict(color=COLORS["green"], ls=":", marker="^")]
 
 apply_style()
-fig, axes = plt.subplots(1, 3, figsize=(6.07, 2.30), sharey=True)
+fig, axes = plt.subplots(1, 3, figsize=(6.65, 2.45), sharey=True)
 fig.subplots_adjust(wspace=0.14, left=0.085, right=0.985, top=0.87, bottom=0.19)
 
 x = np.arange(1, 7)
@@ -40,7 +43,7 @@ axes[1].set_xlabel("Principal component rank", fontsize=12.0)
 axes[0].set_ylabel("Cumulative variance (%)", fontsize=12.0)
 # no legend: every panel is titled with its head; ArcFace is the solid red subject curve
 
-out = pathlib.Path("paper/figures/dimensionality_3way.png")
+out = pathlib.Path(r"D:\research\ArcEFN-paper\paper\figures\dimensionality_3way.png")
 out.parent.mkdir(parents=True, exist_ok=True)
 fig.savefig(out, dpi=300, bbox_inches="tight")
 print(f"saved to {out} {out.stat().st_size} bytes")

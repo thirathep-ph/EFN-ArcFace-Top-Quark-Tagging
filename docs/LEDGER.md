@@ -30,6 +30,7 @@ Updated 2026-12-03. Nothing here is deleted; retracted items are marked RETRACTE
 | B5 | No fraction-matched null can be constructed | RETRACTED | 0/1500 came from holding gamma fixed; solving gamma per draw matches 200/200. |
 | B6 | Fraction-matched null SUCCEEDS -> selectivity is causal (p<0.005) | RETRACTED | artifact's own flag: degenerate=True, matched gamma median 2.5 deg vs learned 43.61 deg. Null is a collapsed prototype, not a rotated head. Selectivity causal claim UNRESOLVED and unconstructible by gamma solving. |
 | B7 | JetNet tops map to neither prototype because of 30-constituent multiplicity | FALSIFIED 2026-12-03 | in-distribution jets mean 48.9 constituents (min 2, max 140); truncating to 30 hardest-pT changes accuracy -0.23 pp and frac_top -0.8 pp, while JetNet top frac_top is 0.109 vs in-distribution true-top 0.943. Multiplicity is NOT the cause. |
+| B9 | Table 3 girth is computed over jet constituents | RETRACTED 2026-12-09 | test.h5 record 200 is the truth-level top four-vector (truthE/PX/PY/PZ), nonzero exactly for the 202,086 signal events, not a constituent. Including it put ~half the energy at Delta-R~0 for true tops only and made the arms incomparable. Corrected Top bin 0 0.163 -> 0.253 (cross-check: the paper's OOD in-distribution top girth is 0.250). |
 | B8 | CosLinear/Linear DGLAP exponents and R² in the three-head comparison measure prediction status on the 404k set | RETRACTED 2026-12-09 | `head_geometry_params_3way.json` is a spectral-subgroup fit (~50k, keys QCD_Dense/QCD_Dilute/Top_Dense/Top_Dilute, renamed from Core/Edge in 7e781e3); no status-resolved three-head artifact exists. The R²=0.67 was also paired with the wrong fit (Top_Dense 0.667 vs Top_Dilute 0.984). Comparison removed from main.tex. |
 
 ## C. Commitment ledger (promised vs delivered)
@@ -57,6 +58,11 @@ Updated 2026-12-03. Nothing here is deleted; retracted items are marked RETRACTE
 | D4 | p_acc=0.078 non-significant | RESOLVED - reported as no significant advantage |
 | D5 | compute_dglap_fit.py legacy loose bounds (alpha>0.5 in 4/16 fits) | LOW - not SSOT source |
 | D6 | paper repo default branch still feat/py-input | LOW - web UI only |
+| D7 | tab:phys-evol QCD bin 3 n_SD printed 9.8 (double rounding through 9.75) | FIXED 2026-12-09 - exact 9.746789 -> 9.7 |
+| D8 | tab:ds-metrics bootstrap CIs matched a stale frozen mirror, not the current producer | FIXED 2026-12-09 - producer rerun reproduced the working artifact; paper + mirror updated (old mirror archived) |
+| D9 | tab:subsample carried five prose SE estimates with no stored source | FIXED 2026-12-09 - replaced by qualitative justification or removed |
+| D10 | frozen-ParT numbers (1.21M jets, loss 0.9495-0.9497, s/m, 20 epochs) resolved only to an external log | FIXED 2026-12-09 - log pinned in-repo (sha256 in part_control_source.json) and gated |
+| D11 | Figure audit (22 figures): stale composites, effective text 3.4-18 pt, non-colorblind palettes, mislabeled axes (frozen controls PC1/PC2), unbounded beta in the by-distance DGLAP fit, row-2 realign claimed but not implemented, girth defined differently in the 3x3 figures and Table 3 | FIXED 2026-12-09 - all 22 audited; girth now constituent-only (see B9); 3x3 rows realigned and de-mixed; see figure commits |
 
 ## E. Venue assessment (evidence-based)
 

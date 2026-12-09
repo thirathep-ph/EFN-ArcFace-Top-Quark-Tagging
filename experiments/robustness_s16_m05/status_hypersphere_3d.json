@@ -1,5 +1,5 @@
 {
-  "protocol": "unit-normalised test embeddings projected onto the orthonormal 2-plane basis {e1 = w_Top, e2 = w_QCD - (w_QCD.e1)e1}; points are drawn on the unit sphere at their in-plane angle; the off-plane residual is the distance from span{w_QCD,w_Top}, reported numerically in the panel title; axes locked to +-1.05 so no auto-scaled z-axis can exaggerate it",
+  "protocol": "unit-normalised test embeddings projected onto the orthonormal 2-plane basis {e1 = w_Top, e2 = w_QCD - (w_QCD.e1)e1}; points are drawn on the unit sphere at their in-plane angle; the off-plane residual is the distance from span{w_QCD,w_Top}, reported numerically in the panel title; axes locked to +-1 so no auto-scaled z-axis can exaggerate it",
   "n_events": 404000,
   "n_sampled": 60000,
   "prototype_angle_deg": 43.61048235310326,

@@ -3,7 +3,7 @@
 The previous figure let matplotlib auto-scale the third axis to +-0.01, which
 magnifies 0.0013 of genuine off-plane thickness into apparent 3-D structure and
 contradicts the paper's own "two dimensions are enough" claim. Here the axes are
-locked to the unit sphere (+-1.05) and the off-plane residual is reported as a
+locked to the unit sphere (+-1) and the off-plane residual is reported as a
 number in the panel titles instead of being drawn as if it were structure.
 
 Left panel: the data on the unit sphere, coloured by TP/FP/TN/FN.
@@ -20,11 +20,23 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from arcefn.utils.figure_style import apply_style, add_grid, save_fig, fig_size, CLASS_COLORS
+from arcefn.utils.figure_style import (apply_style, add_grid, save_fig, fig_size,
+                                      FONT_SIZE, LABEL_SIZE, TITLE_SIZE,
+                                      TICK_SIZE, LEGEND_SIZE, CLASS_COLORS)
 
 EXP = Path(r"D:\research\ArcEFN\experiments\robustness_s16_m05")
 OUT_PNG = EXP / "status_hypersphere_3d.png"
 OUT_JSON = EXP / "status_hypersphere_3d.json"
+
+# figure_style contract: authored canvas = printed width * 4/3 and fixed native
+# sizes, so effective print size = native * 3/4.  This figure prints at 17 cm;
+# scale the contract sizes by 3/4 * authored/printed so the same effective size
+# holds on this (wider) canvas.  Titles stay at the native contract size: they
+# are the widest artists, and scaling them inflates the tight bbox, which would
+# shrink every other element on the page.
+PRINTED_IN = 17.0 / 2.54
+AUTHORED_IN = fig_size(7.4, aspect=0.52)[0]
+FONT_SCALE = 0.75 * AUTHORED_IN / PRINTED_IN
 
 # Okabe-Ito, colourblind safe, and double-coded by marker.
 STATUS = {
@@ -76,7 +88,16 @@ def main() -> int:
     sample = rng.choice(len(Xn), size=min(60000, len(Xn)), replace=False)
 
     apply_style()
-    fig = plt.figure(figsize=fig_size(7.4, aspect=0.52))
+    matplotlib.rcParams.update({
+        "font.size":        LABEL_SIZE * FONT_SCALE,
+        "axes.labelsize":   LABEL_SIZE * FONT_SCALE,
+        "axes.titlesize":   TITLE_SIZE,
+        "xtick.labelsize":  TICK_SIZE * FONT_SCALE,
+        "ytick.labelsize":  TICK_SIZE * FONT_SCALE,
+        "legend.fontsize":  LEGEND_SIZE * FONT_SCALE,
+        "figure.titlesize": TITLE_SIZE,
+    })
+    fig = plt.figure(figsize=fig_size(7.4, aspect=0.54))
     ax3 = fig.add_subplot(1, 2, 1, projection="3d")
     ax2 = fig.add_subplot(1, 2, 2)
 
@@ -117,34 +138,33 @@ def main() -> int:
         rad = c / (np.linalg.norm(c) + 1e-12)
         ax2.annotate(f"$w_{{{wl}}}$",
                      c + 0.14 * rad,
-                     ha="center", va="center", fontsize=9.5, zorder=9,
+                     ha="center", va="center", zorder=9,
                      bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=1.6))
 
-    lim = 1.05
+    lim = 1.0
     ax3.set_xlim(-lim, lim); ax3.set_ylim(-lim, lim); ax3.set_zlim(-lim, lim)
     ax3.set_box_aspect((1, 1, 1))
     ax3.view_init(elev=22, azim=-60)
-    ax3.set_xlabel("$a_1$", fontsize=9); ax3.set_ylabel("$a_2$", fontsize=9); ax3.set_zlabel("$a_3$", fontsize=9)
-    ax3.tick_params(labelsize=7)
-    ax3.set_title(f"on the unit sphere: distance from the prototype plane\nmean {off_norm.mean():.4f}, max {off_norm.max():.4f} (axes locked to $\\pm1$)", fontsize=9.5)
+    ax3.set_xlabel("$a_1$"); ax3.set_ylabel("$a_2$"); ax3.set_zlabel("$a_3$")
+    ax3.set_title(f"on the unit sphere: distance from the prototype plane\nmean {off_norm.mean():.4f}, max {off_norm.max():.4f} (axes locked to $\\pm1$)")
 
     ax2.set_xlim(-lim, lim); ax2.set_ylim(-lim, lim)
     ax2.set_aspect("equal")
-    ax2.set_xlabel("$a_1$ (mass-collimation axis)", fontsize=9)
-    ax2.set_ylabel("$a_2$ (pronginess axis)", fontsize=9)
-    ax2.set_title("face-on: classes separate by angle along the circle", fontsize=10)
+    ax2.set_xlabel("$a_1$")
+    ax2.set_ylabel("$a_2$")
+    ax2.set_title("face-on: classes separate by angle along the circle")
     add_grid(ax2)
-    ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.20), ncol=4,
-               fontsize=7.5, markerscale=2.2, framealpha=0.95,
+    ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.20), ncol=2,
+               markerscale=2.2, framealpha=0.95,
                handletextpad=0.3, columnspacing=1.2)
-    fig.suptitle("Embedding on $S^{63}$ projected onto the plane spanned by the two prototypes", fontsize=11)
+    fig.suptitle("Embedding on $S^{63}$ projected onto the plane spanned by the two prototypes")
     fig.tight_layout(rect=(0, 0.05, 1, 0.94))
     save_fig(fig, str(OUT_PNG), to_paper=False)
     print("wrote", OUT_PNG)
 
     OUT_JSON.write_text(json.dumps({
         "protocol": "unit-normalised test embeddings projected onto the orthonormal 2-plane basis {e1 = w_Top, e2 = w_QCD - (w_QCD.e1)e1}; "
-                    "points are drawn on the unit sphere at their in-plane angle; the off-plane residual is the distance from span{w_QCD,w_Top}, reported numerically in the panel title; axes locked to +-1.05 so no auto-scaled z-axis can exaggerate it",
+                    "points are drawn on the unit sphere at their in-plane angle; the off-plane residual is the distance from span{w_QCD,w_Top}, reported numerically in the panel title; axes locked to +-1 so no auto-scaled z-axis can exaggerate it",
         "n_events": int(len(labels)),
         "n_sampled": int(len(sample)),
         "prototype_angle_deg": float(np.degrees(np.arccos(np.clip(W[0] @ W[1], -1, 1)))),

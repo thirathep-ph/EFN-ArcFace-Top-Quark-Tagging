@@ -16,13 +16,14 @@ Artifacts read:
 
 Output:
   * experiments/distance_dilute.json
-  * paper/figures/distance_dilute.png  (and experiments copy)
+  * paper/figures/distance_dilute.png
 """
 from __future__ import annotations
 
 import argparse
 import json
 import time
+from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
@@ -36,8 +37,17 @@ from arcefn.utils.pred_labels import arcface_preds_from_centers, check_cm, norma
 EMBEDDINGS = EXPERIMENTS / "robustness_s16_m05" / "embeddings.npz"
 CHECKPOINT = EXPERIMENTS / "robustness_s16_m05" / "checkpoint.pt"
 OUT_JSON = EXPERIMENTS / "distance_dilute.json"
+PAPER_FIG_DIR = Path(r"D:\research\ArcEFN-paper\paper\figures")
 FIG_NAME = "distance_dilute.png"
 K_MEDOIDS = 10
+
+# Same status palette as plot_status_hypersphere_3d.py (Okabe-Ito, colourblind safe).
+STATUS_COLORS = {
+    "TP": "#D55E00",
+    "TN": "#0072B2",
+    "FP": "#CC79A7",
+    "FN": "#009E73",
+}
 
 
 def summarize(x: np.ndarray) -> dict:
@@ -70,6 +80,12 @@ def main() -> None:
     sd = torch.load(str(CHECKPOINT), map_location="cpu", weights_only=False)
     centers = normalize(sd["arcface_head.class_centers"].detach().cpu().numpy().astype(np.float64))
 
+    # |cos(e, w1) - cos(e, w2)| <= 2 sin(gamma/2) for unit e, with gamma the
+    # prototype angle; the margin is bounded by this, not by 1.
+    gamma = float(np.arccos(np.clip(centers[0] @ centers[1], -1.0, 1.0)))
+    ceiling = 2.0 * np.sin(gamma / 2.0)
+    print(f"prototype angle {np.degrees(gamma):.3f} deg -> margin ceiling +-{ceiling:.6f}")
+
     cos = normalize(embeddings) @ centers.T  # (N, 2), cols = QCD, Top
     margin = cos[:, 1] - cos[:, 0]  # signed distance to boundary; >0 -> Top
     angle_pred = np.degrees(np.arccos(np.clip(cos[np.arange(len(preds)), preds], -1.0, 1.0)))
@@ -98,22 +114,31 @@ def main() -> None:
     print(f"wrote {OUT_JSON} in {time.time() - t0:.1f}s")
 
     apply_style()
-    fig, axes = plt.subplots(2, 2, figsize=(4.81, 3.37), sharex=True)
-    bins = np.linspace(-1.0, 1.0, 81)
+    # canvas kept at (slightly above) the on-disk content width so the
+    # regeneration does not shrink the published figure's resolution
+    fig, axes = plt.subplots(2, 2, figsize=(10.3, 7.1), sharex=True)
+    bins = np.linspace(-0.75, 0.75, 81)
     for ax, name in zip(axes.flat, ("TP", "TN", "FP", "FN")):
         m = margin[groups[name]]
-        ax.hist(m, bins=bins, alpha=0.8)
+        ax.hist(m, bins=bins, alpha=0.8, color=STATUS_COLORS[name])
         ax.axvline(0.0, color="k", lw=1)
-        ax.axvline(float(np.median(m)), color="r", lw=1.5,
+        for s in (-1.0, 1.0):
+            ax.axvline(s * ceiling, color="0.45", ls=":", lw=1.0)
+        ax.axvline(float(np.median(m)), color="k", lw=1.5, ls="--",
                    label=f"median {np.median(m):+.2f}")
+        ax.set_xlim(-0.75, 0.75)
         ax.set_title(f"{name} (n={len(m)})")
         ax.set_xlabel("margin = cos(Top) - cos(QCD)")
         ax.legend(fontsize=11.0)
+    axes[0, 0].text(0.02, 0.98,
+                   f"cosine ceiling $\\pm2\\sin(\\gamma/2)=\\pm{ceiling:.3f}$",
+                   transform=axes[0, 0].transAxes, ha="left", va="top", fontsize=9,
+                   bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=1.5))
     axes[0, 0].set_ylabel("events")
     axes[1, 0].set_ylabel("events")
     fig.suptitle("Boundary margin per prediction status (dilute = near 0)")
     fig.tight_layout()
-    save_fig(fig, FIG_NAME, to_paper=True)
+    save_fig(fig, PAPER_FIG_DIR / FIG_NAME)
     print(f"saved figure {FIG_NAME}")
 
 

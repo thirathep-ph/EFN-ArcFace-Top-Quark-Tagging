@@ -32,7 +32,7 @@ from pathlib import Path
 
 from arcefn.utils.paths import EXPERIMENTS, DATA_DIR
 from arcefn.utils.figure_style import (
-    apply_style, panel_label, add_grid, save_fig,
+    apply_style, panel_label, add_grid, save_fig, fig_size,
     COLORS, LEGEND_KWARGS, PAPER_FIGURES,
 )
 apply_style()
@@ -349,8 +349,12 @@ def replot(scores_npz, results_json):
         "coslinear_seed42": COLORS["top"],
     }
 
+    # 16.5 cm printed width * 4/3 (universal figure contract) -> native fonts
+    # print at 3/4 size: labels 9.0pt, ticks/legend 8.25pt.
+    canvas = fig_size(16.5 / 2.54, aspect=3.49 / 3.96)
+
     # --- Panel (a): ROC curves with bootstrap CI bands + low-FPR inset ---
-    fig, ax = plt.subplots(figsize=(3.96, 3.49))
+    fig, ax = plt.subplots(figsize=canvas)
     rng = np.random.RandomState(42)
     fpr_grid = np.linspace(0, 1, 200)
     n = len(labels)
@@ -372,8 +376,8 @@ def replot(scores_npz, results_json):
                         np.clip(mean_tpr + 1.96 * std_tpr, 0, 1),
                         color=colors[name], alpha=0.12)
     ax.plot([0, 1], [0, 1], 'k--', alpha=0.5, linewidth=0.8)
-    ax.set_xlabel('False Positive Rate', fontsize=12.0)
-    ax.set_ylabel('True Positive Rate', fontsize=12.0)
+    ax.set_xlabel('False Positive Rate', fontsize=11.0)
+    ax.set_ylabel('True Positive Rate', fontsize=11.0)
     ax.tick_params(labelsize=11)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=3, fontsize=11.0,
               **{k: v for k, v in LEGEND_KWARGS.items() if k not in ("ncol", "fontsize")})
@@ -390,7 +394,7 @@ def replot(scores_npz, results_json):
     ax_in.set_xticks([0, 0.1])
     ax_in.set_yticks([0.8, 0.9, 1.0])
     ax_in.tick_params(labelsize=11)
-    ax_in.set_title("zoom: low FPR", fontsize=13.5, pad=3)
+    ax_in.set_title("zoom: low FPR", fontsize=11.0, pad=3)
     ax_in.grid(True, alpha=0.2, linestyle="--", linewidth=0.4)
     for spine in ax_in.spines.values():
         spine.set_edgecolor("0.45")
@@ -398,7 +402,7 @@ def replot(scores_npz, results_json):
     save_fig(fig, "final_roc_curves.png", to_paper=False)
 
     # --- Panel (b): rejection rates, 50%-TPR values annotated from JSON ---
-    fig, ax = plt.subplots(figsize=(3.96, 3.49))
+    fig, ax = plt.subplots(figsize=canvas)
     tpr_labels = ["tpr_30", "tpr_50", "tpr_70", "tpr_80", "tpr_90", "tpr_95"]
     tpr_values = [0.30, 0.50, 0.70, 0.80, 0.90, 0.95]
     for name in MODEL_ORDER:
@@ -410,17 +414,17 @@ def replot(scores_npz, results_json):
            for name in MODEL_ORDER}
     # Staggered labels: the three 50%-TPR values sit within ~10 units on a log
     # axis, so stacked-right labels with fanned leaders (was: overlapping).
-    ax.annotate(f"{r50['coslinear_seed42']:.1f}x", xy=(0.50, r50['coslinear_seed42']),
+    ax.annotate(f"{r50['coslinear_seed42']:.0f}x", xy=(0.50, r50['coslinear_seed42']),
                 xytext=(0.60, 260), fontsize=11.0, color=colors["coslinear_seed42"],
                 arrowprops=dict(arrowstyle="-", color=colors["coslinear_seed42"], lw=0.8))
-    ax.annotate(f"{r50['arcface_s16_m05']:.1f}x", xy=(0.50, r50['arcface_s16_m05']),
+    ax.annotate(f"{r50['arcface_s16_m05']:.0f}x", xy=(0.50, r50['arcface_s16_m05']),
                 xytext=(0.62, 150), fontsize=11.0, color=colors["arcface_s16_m05"],
                 arrowprops=dict(arrowstyle="-", color=colors["arcface_s16_m05"], lw=0.8))
-    ax.annotate(f"{r50['linear_seed42']:.1f}x", xy=(0.50, r50['linear_seed42']),
+    ax.annotate(f"{r50['linear_seed42']:.0f}x", xy=(0.50, r50['linear_seed42']),
                 xytext=(0.62, 85), fontsize=11.0, color=colors["linear_seed42"],
                 arrowprops=dict(arrowstyle="-", color=colors["linear_seed42"], lw=0.8))
-    ax.set_xlabel('Signal Efficiency (TPR)', fontsize=12.0)
-    ax.set_ylabel('Background Rejection ($1/\\mathrm{FPR}$)', fontsize=12.0)
+    ax.set_xlabel('Signal Efficiency (TPR)', fontsize=11.0)
+    ax.set_ylabel('Background Rejection ($1/\\mathrm{FPR}$)', fontsize=11.0)
     ax.tick_params(labelsize=11)
     ax.set_xticks(tpr_values)
     ax.set_xticklabels([f'{int(v*100)}%' if v < 0.95 else '' for v in tpr_values])

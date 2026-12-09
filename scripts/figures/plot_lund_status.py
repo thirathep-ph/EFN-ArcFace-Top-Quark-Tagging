@@ -1,12 +1,12 @@
-"""Regenerate the four status-only Lund planes at the paper's resolution.
+"""Regenerate the four status-only Lund planes at the paper's print size.
 
-The untracked archive/make_lund_status.py produced 561x481 figures after the
-2026-11 plotting restyle (arcefn/utils/plotting.py), while the paper embeds the
-2026-08 figures (1502x1240, figsize 9x7).  This script keeps the archived event
-selection -- 2000 events per prediction status, seed 42, cached ArcFace class
-centers, no forward pass -- and reproduces the paper's figure size and serif
-style.  It also asserts that the selection matches the recorded
-experiments/lund_status.json, so the embedded figures and the artifact agree.
+Each panel is authored 3.3 in wide, its final print size being 0.48\\textwidth
+(3.12 in), so ticks stay >= 7.5 pt on the page.  The four panels share axis
+limits and one log colour norm so colours are comparable across panels.
+The event selection is the archived one -- 2000 events per prediction status,
+seed 42, cached ArcFace class centers, no forward pass -- and is asserted
+against experiments/lund_status.json, so the embedded figures and the
+artifact agree.
 
 Run from D:\\research\\ArcEFN:
   .\\.venv\\Scripts\\python.exe scripts/figures/plot_lund_status.py
@@ -23,6 +23,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.colors import LogNorm
 
 from arcefn.data.loader import load_events_by_indices
 from arcefn.utils.physics import get_lund_coordinates
@@ -31,23 +32,35 @@ from arcefn.utils.paths import EXPERIMENTS
 _mpl = matplotlib
 _mpl.rcParams.update({
     "font.family": "DejaVu Serif",
-    "font.size": 9,
-    "axes.labelsize": 10,
-    "axes.titlesize": 11.5,
+    "mathtext.fontset": "dejavuserif",
+    "font.size": 8,
+    "axes.labelsize": 9,
+    "axes.titlesize": 9.5,
     "xtick.labelsize": 8,
     "ytick.labelsize": 8,
-    "legend.fontsize": 8.5,
-    "axes.linewidth": 0.6,
+    "legend.fontsize": 8,
+    "axes.linewidth": 0.5,
     "lines.linewidth": 1.2,
     "lines.markersize": 4,
 })
 
 STATUS = [
-    ("tp", "True Positive (top correct)", "tp"),
-    ("fp", "False Positive (QCD mistaken)", "fp"),
-    ("tn", "True Negative (QCD correct)", "tn"),
-    ("fn", "False Negative (top missed)", "fn"),
+    ("tp", "TP"),
+    ("fp", "FP"),
+    ("tn", "TN"),
+    ("fn", "FN"),
 ]
+
+# Authored at the panel's final print width (3.12 in = 0.48\textwidth); 460 dpi
+# keeps 1518x1265 px, above the previous 1488x1240 px, never shrinking resolution.
+FIG_W, FIG_H, DPI = 3.3, 2.75, 460
+PRINT_W = 3.12
+TICK_PT, LABEL_PT, TITLE_PT = 8, 9, 9.5
+
+# Shared across the four panels; splittings outside are clipped and counted.
+X_LIM = (-1.0, 9.0)
+Y_LIM = (-6.0, 5.5)
+BINS = 50
 
 
 def normalize(x: np.ndarray) -> np.ndarray:
@@ -64,22 +77,44 @@ def load_centers(checkpoint_path: str) -> np.ndarray:
     return normalize(sd["arcface_head.class_centers"].detach().cpu().numpy())
 
 
-def plot_lund_plane_paper(events, label: str, save_path: str) -> bool:
-    """The pre-3a9d162 plotting style: figsize 9x7, 200 dpi, tight bbox."""
+def lund_grid(events):
+    """2D histogram on the shared grid, plus splittings that fall outside it."""
     ln_inv_delta, ln_kt = get_lund_coordinates(events)
-    if len(ln_inv_delta) == 0:
-        print(f"Warning: no Lund coordinates for {label}")
-        return False
-    plt.figure(figsize=(9, 7))
-    plt.hist2d(ln_inv_delta, ln_kt, bins=50, cmap="viridis", cmin=1)
-    plt.colorbar(label="Splitting Density")
-    plt.xlabel(r"$\ln(1/\Delta)$")
-    plt.ylabel(r"$\ln(k_t)$")
-    plt.title(f"Lund Plane ({label})")
-    plt.grid(True, alpha=0.1)
-    plt.savefig(save_path, dpi=200, bbox_inches="tight")
-    plt.close()
-    return True
+    H, xe, ye = np.histogram2d(ln_inv_delta, ln_kt, bins=BINS, range=(X_LIM, Y_LIM))
+    outside = int(np.count_nonzero(
+        (ln_inv_delta < X_LIM[0]) | (ln_inv_delta > X_LIM[1])
+        | (ln_kt < Y_LIM[0]) | (ln_kt > Y_LIM[1])))
+    return H, xe, ye, len(ln_inv_delta), outside
+
+
+def render_panel(H, xe, ye, norm, title: str, save_path: str) -> None:
+    fig, ax = plt.subplots(figsize=(FIG_W, FIG_H), constrained_layout=True)
+    mesh = ax.pcolormesh(xe, ye, H.T, cmap="viridis", norm=norm)
+    ax.set_xlim(X_LIM)
+    ax.set_ylim(Y_LIM)
+    ax.set_xlabel(r"$\ln(1/\Delta)$")
+    ax.set_ylabel(r"$\ln(k_T/\mathrm{GeV})$")
+    ax.set_title(title)
+    ax.tick_params(labelsize=TICK_PT)
+    ax.grid(True, alpha=0.1)
+    cb = fig.colorbar(mesh, ax=ax)
+    cb.set_label("Splittings", fontsize=LABEL_PT)
+    cb.ax.tick_params(labelsize=TICK_PT)
+    fig.savefig(save_path, dpi=DPI)
+    plt.close(fig)
+
+
+def verify_png(path: str) -> str:
+    """Check the saved raster never drops below the previous resolution."""
+    from PIL import Image
+    with Image.open(path) as im:
+        w, h = im.size
+        dpi = float(im.info.get("dpi", (0, 0))[0])
+    assert (w, h) >= (1488, 1240), f"{path}: {w}x{h} below 1488x1240"
+    scale = PRINT_W / FIG_W
+    return (f"{w}x{h} px @ {dpi:.0f} dpi; at {PRINT_W} in: ticks "
+            f"{TICK_PT * scale:.2f} pt, labels {LABEL_PT * scale:.2f} pt, "
+            f"title {TITLE_PT * scale:.2f} pt")
 
 
 def main() -> None:
@@ -108,7 +143,7 @@ def main() -> None:
 
     rng = np.random.RandomState(args.seed)
     parts = [rng.choice(np.where(masks[k])[0], size=args.per_group, replace=False)
-             for k, _, _ in STATUS]
+             for k, _ in STATUS]
     phys_idx = np.unique(np.concatenate(parts))
     rng.shuffle(phys_idx)
 
@@ -116,7 +151,7 @@ def main() -> None:
         rec = json.load(open(args.json))
         assert rec["n_physics_sample"] == len(phys_idx), (
             f"selection drift: recorded {rec['n_physics_sample']}, now {len(phys_idx)}")
-        for k, _, _ in STATUS:
+        for k, _ in STATUS:
             n_rec = rec["panels"][k]["n_plotted"]
             n_now = int(masks[k][phys_idx].sum())
             assert n_rec == n_now, f"panel {k}: recorded {n_rec}, now {n_now}"
@@ -126,10 +161,25 @@ def main() -> None:
     test_h5 = EXPERIMENTS.parent / "data" / "top_tagging" / "test.h5"
     events = load_events_by_indices(test_h5, phys_idx)
     os.makedirs(args.out_dir, exist_ok=True)
-    for key, label, stem in STATUS:
-        out = os.path.join(args.out_dir, f"lund_status_{stem}.png")
-        ok = plot_lund_plane_paper(events[masks[key][phys_idx]], label, out)
-        print(f"  {key}: n={int(masks[key][phys_idx].sum())} -> {out} {'OK' if ok else 'SKIP'}")
+
+    grids = {}
+    for key, _ in STATUS:
+        H, xe, ye, n_tot, outside = lund_grid(events[masks[key][phys_idx]])
+        grids[key] = (H, xe, ye)
+        frac = 100 * outside / n_tot if n_tot else 0.0
+        print(f"  {key}: n={n_tot}, {outside} splittings ({frac:.1f}%) outside "
+              f"x{X_LIM} y{Y_LIM} (clipped)")
+
+    vmax = max(g[0].max() for g in grids.values())
+    norm = LogNorm(vmin=1, vmax=vmax)
+    print(f"shared: limits x={X_LIM}, y={Y_LIM}; norm LogNorm(vmin=1, vmax={vmax:g})")
+
+    for key, short in STATUS:
+        H, xe, ye = grids[key]
+        n = int(masks[key][phys_idx].sum())
+        out = os.path.join(args.out_dir, f"lund_status_{key}.png")
+        render_panel(H, xe, ye, norm, f"{short} (n={n})", out)
+        print(f"  {key}: n={n} -> {out} [{verify_png(out)}]")
     print(f"[COMPLETE] {time.time() - t0:.0f}s")
 
 

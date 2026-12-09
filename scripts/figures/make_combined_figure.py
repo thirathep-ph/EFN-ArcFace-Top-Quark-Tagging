@@ -18,20 +18,32 @@ _root = Path(__file__).resolve().parents[2]
 exp = _root / "experiments" / "poc_injection_scan.png"
 mass = _root / "experiments" / "poc_mass_decoupled.png"
 
+# The composite embeds raster panels, so a stale panel silently ships old
+# numbers. Refuse to build when a panel predates its results artifact.
+for png, res in [(exp, _root / "experiments" / "poc_injection_scan_results.json"),
+                 (mass, _root / "experiments" / "poc_mass_decoupled_results.json")]:
+    # 60 s tolerance: producers save the PNG just before the JSON.
+    if png.stat().st_mtime + 60 < res.stat().st_mtime:
+        raise SystemExit(f"STALE: {png.name} older than {res.name}; rerun its producer")
+
 img_exp = mpimg.imread(str(exp))
 img_mass = mpimg.imread(str(mass))
 
 h_exp, w_exp = img_exp.shape[:2]
 h_mass, w_mass = img_mass.shape[:2]
 
-fig_w = 5.11
+# Printed at \textwidth (16.5 cm): 6.3 in printed -> 8.4 in authored.
+# The tight bbox grows ~0.19 in around the (a)/(b) labels, which still
+# leaves the embedded panels' native 11 pt fonts at ~8.3 pt in print.
+fig_w = 6.3 * 4 / 3
 fig_h_top = fig_w * h_exp / w_exp
 fig_h_bot = fig_w * h_mass / w_mass
-fig_h = fig_h_top + fig_h_bot + 0.3
+gap = 0.14
+fig_h = fig_h_top + fig_h_bot + gap
 
 fig = plt.figure(figsize=(fig_w, fig_h))
 
-ax_top = fig.add_axes([0, (fig_h_bot + 0.3) / fig_h, 1, fig_h_top / fig_h])
+ax_top = fig.add_axes([0, (fig_h_bot + gap) / fig_h, 1, fig_h_top / fig_h])
 ax_top.imshow(img_exp)
 ax_top.axis('off')
 
@@ -39,12 +51,13 @@ ax_bot = fig.add_axes([0, 0, 1, fig_h_bot / fig_h])
 ax_bot.imshow(img_mass)
 ax_bot.axis('off')
 
-ax_top.text(-0.02, 1.02, '(a)', transform=ax_top.transAxes,
-            fontsize=11.0, fontweight='bold', va='bottom')
-ax_bot.text(-0.02, 1.02, '(b)', transform=ax_bot.transAxes,
-            fontsize=11.0, fontweight='bold', va='bottom')
+ax_top.text(-0.01, 1.01, '(a)', transform=ax_top.transAxes,
+            fontsize=12, fontweight='bold', va='bottom')
+ax_bot.text(-0.01, 1.01, '(b)', transform=ax_bot.transAxes,
+            fontsize=12, fontweight='bold', va='bottom')
 
-out = _root / "paper" / "figures" / "poc_combined.png"
-fig.savefig(str(out), dpi=200, bbox_inches='tight', pad_inches=0.05)
+for out in (_root.parent / "ArcEFN-paper" / "paper" / "figures" / "poc_combined.png",):
+    out.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(str(out), dpi=320, bbox_inches='tight', pad_inches=0.05)
+    print(f"Saved: {out}")
 plt.close()
-print(f"Saved: {out}")

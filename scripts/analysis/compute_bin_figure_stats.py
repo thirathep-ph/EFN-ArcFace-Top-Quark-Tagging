@@ -9,8 +9,9 @@ PREDICTED class over all 404k test events.  (`bin_idx` inside
 prototype_distance_evolution.npz is a POOLED binning and is NOT used.)
 
 Row quantities, one per figure row:
-  row 1  representative jet : mass, tau32, purity, medoid index
-  row 2  constituent density: girth (pT-weighted mean dR), n_constituents
+  row 1  representative jet : mass, tau32, purity, medoid index, bin prong fraction
+  row 2  constituent density: girth (energy-fraction-weighted mean dR about the
+         momentum-sum axis, 200 constituent slots only), n_constituents
   row 3  Lund splitting     : n_SD (SoftDrop multiplicity, z_cut=0.1), n(kT>1)
 
 Reads : experiments/robustness_s16_m05/prototype_distance_evolution.npz
@@ -45,7 +46,12 @@ def quantile_bins(own: np.ndarray) -> np.ndarray:
 
 
 def chunked(ev: ak.Array, n: int = 20_000) -> dict[str, np.ndarray]:
-    """Per-event quantities: pT-weighted girth and n(kT>1) from primary Lund declusterings.
+    """Per-event quantities: girth and n(kT>1) from primary Lund declusterings.
+
+    Girth = energy-fraction-weighted mean dR of the constituents about the
+    momentum-sum jet axis, over the 200 constituent slots the loader exposes.
+    The trailing record in test.h5 is the truth-level top four-vector, not a
+    constituent, and is deliberately excluded.
 
     arcefn.utils.physics.get_lund_coordinates flattens with axis=None and so loses
     the per-event grouping, hence the direct fastjet call here.
@@ -59,15 +65,21 @@ def chunked(ev: ak.Array, n: int = 20_000) -> dict[str, np.ndarray]:
 
         pt = np.sqrt(sub.px ** 2 + sub.py ** 2)
         phi = np.arctan2(sub.py, sub.px)
-        eta = np.arcsinh(np.where(sub.E > 0, sub.pz / np.maximum(sub.E, 1e-12), 0.0))
-        ws = ak.sum(pt, axis=1)
-        pb = ak.sum(pt * phi, axis=1) / np.maximum(ws, 1e-12)
-        eb = ak.sum(pt * eta, axis=1) / np.maximum(ws, 1e-12)
-        dphi = np.abs(phi - ak.broadcast_arrays(pb[:, None], phi)[0])
-        dphi = ak.where(dphi > np.pi, 2 * np.pi - dphi, dphi)
-        deta = eta - ak.broadcast_arrays(eb[:, None], eta)[0]
+        eta = np.arcsinh(np.where(pt > 0, sub.pz / np.maximum(pt, 1e-12), 0.0))
+        e_tot = ak.to_numpy(ak.sum(sub.E, axis=1))
+        px_t = ak.to_numpy(ak.sum(sub.px, axis=1))
+        py_t = ak.to_numpy(ak.sum(sub.py, axis=1))
+        pz_t = ak.to_numpy(ak.sum(sub.pz, axis=1))
+        jpt = np.hypot(px_t, py_t)
+        jeta = np.arcsinh(np.where(jpt > 0, pz_t / np.maximum(jpt, 1e-12), 0.0))
+        jphi = np.arctan2(py_t, px_t)
+        dphi = phi - ak.broadcast_arrays(jphi[:, None], phi)[0]
+        dphi = ak.where(dphi > np.pi, dphi - 2 * np.pi, dphi)
+        dphi = ak.where(dphi < -np.pi, dphi + 2 * np.pi, dphi)
+        deta = eta - ak.broadcast_arrays(jeta[:, None], eta)[0]
         dR = np.sqrt(deta ** 2 + dphi ** 2)
-        girths.append(ak.to_numpy(ak.sum(pt * dR, axis=1) / np.maximum(ws, 1e-12)).astype(float))
+        num = ak.to_numpy(ak.sum(sub.E * dR, axis=1))
+        girths.append(ak.to_numpy(num / np.maximum(e_tot, 1e-12)).astype(float))
 
         cons = ak.zip({"px": ak.values_astype(sub.px, np.float64),
                        "py": ak.values_astype(sub.py, np.float64),
@@ -81,29 +93,72 @@ def chunked(ev: ak.Array, n: int = 20_000) -> dict[str, np.ndarray]:
     return {"girth": np.concatenate(girths), "n_kt1": np.concatenate(n_kt1)}
 
 
+def check_girth(ev: ak.Array, girth: np.ndarray, n: int = 64) -> None:
+    """Self-consistency of the girth column (no external reference values).
+
+    Checks the range, recomputes girth per event with an independent scalar path,
+    and checks rotation invariance: girth is a radial mean about the momentum-sum
+    axis, which rotates with the event.
+    """
+    assert np.isfinite(girth).all(), "non-finite girth"
+    assert (girth >= 0).all() and (girth < 2).all(), "girth outside [0, 2)"
+
+    def one(px, py, pz, en, rotate: float = 0.0) -> float:
+        if rotate:
+            c, s = np.cos(rotate), np.sin(rotate)
+            px, py = c * px - s * py, s * px + c * py
+        pt = np.hypot(px, py)
+        eta = np.arcsinh(np.divide(pz, pt, out=np.zeros_like(pz), where=pt > 0))
+        phi = np.arctan2(py, px)
+        jpt = np.hypot(px.sum(), py.sum())
+        jeta = np.arcsinh(pz.sum() / jpt) if jpt > 0 else 0.0
+        jphi = np.arctan2(py.sum(), px.sum())
+        dr = np.hypot(eta - jeta, (phi - jphi + np.pi) % (2 * np.pi) - np.pi)
+        return float((en * dr).sum() / max(en.sum(), 1e-12))
+
+    worst = 0.0
+    for i in np.linspace(0, len(ev) - 1, n).astype(int):
+        e = ev[int(i)]
+        px = np.asarray(e.px, dtype=float)
+        py = np.asarray(e.py, dtype=float)
+        pz = np.asarray(e.pz, dtype=float)
+        en = np.asarray(e.E, dtype=float)
+        g0 = one(px, py, pz, en)
+        worst = max(worst, abs(g0 - girth[int(i)]))
+        assert abs(one(px, py, pz, en, rotate=0.7) - g0) < 1e-6, "girth not rotation invariant"
+    assert worst < 1e-6, worst  # float32 inputs: agreement to a few ulp
+    print(f"girth self-check: {n} events, max |scalar - vectorised| = {worst:.2e}, rotation invariant")
+
+
 def main() -> None:
     z = np.load(EXP / "prototype_distance_evolution.npz")
     preds = z["preds"]
     labels = z["labels"]
     Xn = z["X_norm"]
     d_top, d_qcd = z["dist_to_top"], z["dist_to_qcd"]
+    tau32_all = z["tau32"].astype(np.float64)
 
     feats = pd.read_parquet(EXP / "test_features.parquet")
     assert len(feats) == len(preds), f"{len(feats)} vs {len(preds)}"
     n_sd = feats["nSD"].to_numpy()
     n_mult = feats["Mult"].to_numpy()
 
-    ev, _, _ = load_awkward(DATA_DIR / "test.h5", max_events=len(preds), lazy=False)
+    h5_path = DATA_DIR / "test.h5"
+    ev, _, _ = load_awkward(h5_path, max_events=len(preds), lazy=False)
     extra = chunked(ev)
+    check_girth(ev, extra["girth"])
 
     out: dict = {
         "protocol": {
             "binning": ("equal-frequency of arccos distance to the predicted class prototype, "
                         "within each predicted class, all 404k test events"),
             "n_bins": N_BINS,
-            "girth": "pT-weighted mean dR of constituents about the pT-weighted jet axis",
+            "girth": ("energy-fraction-weighted mean dR of constituents about the "
+                      "momentum-sum jet axis, over the 200 constituent slots the loader "
+                      "exposes (the trailing truth-level record in test.h5 is excluded)"),
             "n_SD": "number of constituents surviving SoftDrop (beta=0, z_cut=0.1)",
             "n_kt1": f"number of C/A declusterings with kT > {KT_CUT} GeV",
+            "prong_frac": "bin-level fraction of jets with tau32 < 0.5",
         },
         "classes": {},
     }
@@ -131,6 +186,7 @@ def main() -> None:
                 "dist_own": float(own[sel].mean()),
                 "rep_index": global_idx,
                 "purity": float(purity_all[sel].mean()),
+                "frac_tau32_lt_half": float((tau32_all[arm_mask][sel] < 0.5).mean()),
                 "girth": float(extra["girth"][arm_mask][sel].mean()),
                 "n_const": float(n_mult[arm_mask][sel].mean()),
                 "n_sd": float(n_sd[arm_mask][sel].mean()),
@@ -138,6 +194,7 @@ def main() -> None:
             })
         out["classes"][arm] = {"n_total": int(arm_mask.sum()), "bins": bins}
 
+    # Self-consistency of the 200-record girth (no external reference values).
     dst = EXP / "bin_figure_stats.json"
     dst.write_text(json.dumps(out, indent=2))
     print(f"wrote {dst}")
@@ -145,10 +202,11 @@ def main() -> None:
     for arm in ("top", "qcd"):
         c = out["classes"][arm]
         print(f"\n{arm.upper()}  n_total={c['n_total']}")
-        print("%-3s %7s %8s %7s %7s %7s %7s" % ("bin", "d", "girth", "ncons", "nSD", "n(kT>1)", "purity"))
+        print("%-3s %7s %8s %7s %7s %7s %7s %7s" % ("bin", "d", "girth", "ncons", "nSD", "n(kT>1)", "purity", "P(t32<.5)"))
         for b in c["bins"]:
-            print("%-3d %7.3f %8.3f %7.1f %7.1f %7.2f %7.3f" % (
-                b["bin"], b["dist_own"], b["girth"], b["n_const"], b["n_sd"], b["n_kt1"], b["purity"]))
+            print("%-3d %7.3f %8.3f %7.1f %7.1f %7.2f %7.3f %7.3f" % (
+                b["bin"], b["dist_own"], b["girth"], b["n_const"], b["n_sd"], b["n_kt1"],
+                b["purity"], b["frac_tau32_lt_half"]))
 
 
 if __name__ == "__main__":

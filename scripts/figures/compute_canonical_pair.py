@@ -5,6 +5,7 @@ Both constituents and the three subjet circles use the SAME rotation
 QCD: single core. Top: three prongs.
 
 Output: experiments/robustness_s16_m05/canonical_pair.png
+        D:/research/ArcEFN-paper/paper/figures/canonical_pair.png (identical copy)
 """
 import sys
 from pathlib import Path
@@ -17,12 +18,36 @@ import fastjet
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "scripts/figures"))
-from compute_bin_representatives import load_prototypes  # noqa: E402
 from arcefn.data.loader import load_events_by_indices  # noqa: E402
 from arcefn.utils.paths import EXPERIMENTS  # noqa: E402
+from arcefn.utils.pred_labels import normalize  # noqa: E402
 
 OUT = EXPERIMENTS / "robustness_s16_m05"
+PAPER_FIGURES = Path(r"D:\research\ArcEFN-paper\paper\figures")
+DPI = 380
+
+# Local rcParams (shared style modules are off-limits here). The canvas is
+# 10 in wide but prints at \textwidth (6.5 in), factor 0.65:
+# ticks 13 -> 8.5 pt, labels/titles 15 -> 9.8 pt in print.
+plt.rcParams.update({
+    "font.size": 13,
+    "axes.titlesize": 15,
+    "axes.labelsize": 15,
+    "xtick.labelsize": 13,
+    "ytick.labelsize": 13,
+})
+
+
+def load_prototypes(checkpoint):
+    """Normalized ArcFace class centers, shape (2, D)."""
+    import torch
+    try:
+        import torch_directml  # noqa: F401  (registers PrivateUse1 so the checkpoint loads)
+    except ImportError:
+        pass
+    sd = torch.load(str(checkpoint), map_location="cpu", weights_only=False)
+    key = "arcface_head.class_centers" if "arcface_head.class_centers" in sd else "class_centers"
+    return normalize(sd[key].detach().cpu().numpy())
 
 
 def best_correct(cls, proto, labels, Xn):
@@ -98,7 +123,7 @@ def main():
         dR_min.append(m)
         marks.append(bool(tau[idx] < 0.5 and m > 0.15))
 
-    fig, axes = plt.subplots(1, 3, figsize=(15, 5))
+    fig, axes = plt.subplots(1, 3, figsize=(10, 4))
     names = ["QCD: most confident correct", "MOST WRONG (any class)",
              "Top: most confident correct"]
     for j, (name, mark) in enumerate(zip(names, marks)):
@@ -116,23 +141,28 @@ def main():
                 ty = float(np.clip(v + 0.50*dy, -0.82, 0.82))
                 ax.annotate(f"prong {i+1}",
                             xy=(u + 0.15*dx, v + 0.15*dy), xytext=(tx, ty),
-                            color="red", fontsize=7.5, ha="center", va="center",
+                            color="red", fontsize=13, ha="center", va="center",
                             bbox=dict(facecolor="white", edgecolor="none", alpha=0.9, pad=0.25),
                             arrowprops=dict(arrowstyle="-|>", color="red", lw=1.0,
                                             mutation_scale=8, shrinkA=2, shrinkB=1))
         cb = fig.colorbar(sc, ax=ax, fraction=0.046, pad=0.02)
-        cb.set_label("energy fraction $z$", fontsize=8)
+        cb.ax.tick_params(labelsize=13)
+        if j == len(names) - 1:  # one shared label; the scale is the same quantity
+            cb.set_label("energy fraction $z$", fontsize=15)
         verdict = "3 prongs resolved" if mark else "no resolved prongs"
         ax.set_title(f"{name}\n$\\tau_{{32}}={tau[ids[j]]:.2f}$, "
-                     f"min $\\Delta R={dR_min[j]:.2f}$ ({verdict})", fontsize=9)
-        ax.set_xlabel(r"$\Delta\eta$", fontsize=9); ax.set_ylabel(r"$\Delta\phi$", fontsize=9)
+                     f"min $\\Delta R={dR_min[j]:.2f}$\n({verdict})")
+        ax.set_xlabel(r"$\Delta\eta$")
+        if j == 0:  # shared y label; all panels show the same coordinates
+            ax.set_ylabel(r"$\Delta\phi$")
         ax.set_xlim(-0.9, 0.9); ax.set_ylim(-0.9, 0.9); ax.set_aspect("equal")
-    fig.suptitle("Most-confident correct QCD  |  most-confident wrong  |  most-confident correct Top",
-                 fontsize=12)
-    fig.tight_layout(rect=[0, 0, 1, 0.94])
-    out = OUT / "canonical_pair.png"
-    fig.savefig(out, dpi=150)
-    print("saved", out)
+    # Manual layout: tight_layout sizes the columns to the 3-line titles and
+    # squeezes the square axes to ~1.5 in. Titles may overhang their axes into
+    # the gaps here (checked: no title-title collision).
+    fig.subplots_adjust(left=0.085, right=0.93, bottom=0.15, top=0.78, wspace=0.50)
+    for out in (OUT / "canonical_pair.png", PAPER_FIGURES / "canonical_pair.png"):
+        fig.savefig(out, dpi=DPI)
+        print("saved", out)
 
 
 if __name__ == "__main__":
