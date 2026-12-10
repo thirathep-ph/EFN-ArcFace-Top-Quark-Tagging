@@ -10,7 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from arcefn.utils.figure_style import (apply_style, panel_label, add_grid, fig_size,
                                       COLORS, TICK_SIZE, LABEL_SIZE, TITLE_SIZE,
-                                      LEGEND_SIZE)
+                                      LEGEND_SIZE, FONT_SIZE)
 from matplotlib.lines import Line2D
 
 MAX_EVENTS = 5000
@@ -54,8 +54,8 @@ lim = np.ceil(max(np.abs(p).max() for _, p, _ in panels) * 1.05 * 10) / 10
 
 apply_style()
 # authored canvas = printed width * 4/3 (universal figure contract)
-fig, axes = plt.subplots(1, 3, figsize=fig_size(6.5, aspect=3.25 / 7.1), sharex=True, sharey=True)
-fig.subplots_adjust(wspace=0.42, left=0.09, right=0.985, top=0.89, bottom=0.22)
+fig, axes = plt.subplots(1, 3, figsize=fig_size(6.5, aspect=2.75 / 7.1), sharex=True, sharey=True)
+fig.subplots_adjust(wspace=0.32, left=0.09, right=0.985, top=0.90, bottom=0.12)
 
 for col, (name, proj, var2) in enumerate(panels):
     ax = axes[col]
@@ -71,18 +71,22 @@ for col, (name, proj, var2) in enumerate(panels):
     ax.set_xlim(-lim, lim)
     ax.set_ylim(-lim, lim)
     ax.set_aspect("equal", adjustable="box")
-    ax.set_title(f"({chr(97+col)}) {LABELS[col]}\n2-PC variance: {var2*100:.1f}%",
-                 fontsize=TITLE_SIZE, pad=3, linespacing=1.1)
+    ax.set_title(f"({chr(97+col)}) {LABELS[col]}", fontsize=TITLE_SIZE, pad=3)
+    ax.text(0.03, 0.97, f"2-PC var: {var2*100:.1f}%", transform=ax.transAxes,
+            ha="left", va="top", fontsize=FONT_SIZE,
+            bbox=dict(facecolor="white", edgecolor="none", alpha=0.8, pad=1.2))
 
-# single compact legend outside
-handles = [Line2D([0], [0], marker='o', color='w', markerfacecolor=COLORS["qcd"], markersize=4, alpha=0.8),
-           Line2D([0], [0], marker='o', color='w', markerfacecolor=COLORS["top"], markersize=4, alpha=0.8)]
+# single compact legend just under the panels
+handles = [Line2D([0], [0], marker='o', color='w', markerfacecolor=COLORS["qcd"], markersize=3, alpha=0.8),
+           Line2D([0], [0], marker='o', color='w', markerfacecolor=COLORS["top"], markersize=3, alpha=0.8)]
 fig.legend(handles, ["QCD", "Top"], loc="lower center", ncol=2, fontsize=LEGEND_SIZE,
-           frameon=True, handlelength=1.0, handletextpad=0.3, borderpad=0.25,
-           columnspacing=0.8, bbox_to_anchor=(0.5, 0.005))
+           frameon=True, handlelength=0.8, handletextpad=0.25, borderpad=0.2,
+           columnspacing=0.6, bbox_to_anchor=(0.5, 0.005))
 
 out = pathlib.Path(r"D:\research\ArcEFN-paper\paper\figures\pca_scatter_3way.png")
 out.parent.mkdir(parents=True, exist_ok=True)
-fig.savefig(out, dpi=300, bbox_inches="tight")
+# 360 dpi keeps the pixel dimensions above the old 2549x1097 file after the
+# empty bottom band was removed (physical layout, hence effective pt, unchanged).
+fig.savefig(out, dpi=360, bbox_inches="tight")
 print(f"saved {out} {out.stat().st_size}")
 plt.close(fig)

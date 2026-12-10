@@ -54,7 +54,7 @@ def panel(ax, pts: np.ndarray, y: np.ndarray, label: str, title: str,
                    alpha=0.30, linewidths=0, label=name)
     # annotation folded into the title: two short lines, never overlapping
     ax.set_title(f"{label} {title}\n{annot}", fontsize=TITLE_SIZE * FONT_SCALE,
-                 loc="left", pad=3, linespacing=1.15)
+                 loc="center", pad=3, linespacing=1.15)
     if cosine:
         ax.set_xlabel(r"$\cos\theta_{\mathrm{QCD}}$", fontsize=LABEL_SIZE * FONT_SCALE)
         ax.set_ylabel(r"$\cos\theta_{\mathrm{Top}}$", fontsize=LABEL_SIZE * FONT_SCALE)

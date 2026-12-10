@@ -228,16 +228,30 @@ def _artist_hits(artist, bb, renderer) -> bool:
     return artist.get_window_extent(renderer).overlaps(bb)
 
 
-def _overlap_report(fig, axes, tolerance_px=1.0) -> list[str]:
+def _overlap_report(fig, axes, names, tolerance_px=1.0) -> list[str]:
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
     problems = []
 
+    def _intersect(bb_a, bb_b):
+        inter = mpl.transforms.Bbox.intersection(bb_a, bb_b)
+        if inter is None or inter.width <= tolerance_px or inter.height <= tolerance_px:
+            return None
+        return inter
+
+    def _axes_hits(bb, owner, kind, what):
+        for ax in axes:
+            if ax is owner:
+                continue
+            inter = _intersect(bb, ax.get_window_extent(renderer))
+            if inter is not None:
+                problems.append(f"{kind}: {what} enters axes [{names[ax]}] "
+                                f"({inter.width:.1f}x{inter.height:.1f} px)")
+
     texts = []
     for ax in axes:
-        tag = ax.get_title() or "counts"
-        items = [(ax.title, "title"), (ax.xaxis.label, "xlabel"),
-                 (ax.yaxis.label, "ylabel")]
+        tag = names[ax]
+        items = [(ax.xaxis.label, "xlabel"), (ax.yaxis.label, "ylabel")]
         items += [(t, "text") for t in ax.texts]
         for loc, tick in zip(ax.get_xticks(), ax.xaxis.get_major_ticks()):
             if ax.get_xlim()[0] <= loc <= ax.get_xlim()[1]:
@@ -245,22 +259,30 @@ def _overlap_report(fig, axes, tolerance_px=1.0) -> list[str]:
         for loc, tick in zip(ax.get_yticks(), ax.yaxis.get_major_ticks()):
             if ax.get_ylim()[0] <= loc <= ax.get_ylim()[1]:
                 items.append((tick.label2, "ytick"))
-        if ax.get_legend() is not None:
-            items += [(t, "legend") for t in ax.get_legend().get_texts()]
+        leg = ax.get_legend()
+        if leg is not None:
+            items += [(t, "legend") for t in leg.get_texts()]
+            items.append((leg.get_title(), "legend-title"))
         for t, kind in items:
             if t.get_visible() and t.get_text().strip():
-                texts.append((t, t.get_window_extent(renderer), f"{tag}/{kind}"))
+                texts.append((t, t.get_window_extent(renderer), f"{tag}/{kind}", ax))
     for t in fig.texts:
         if t.get_visible() and t.get_text().strip():
-            texts.append((t, t.get_window_extent(renderer), "figure"))
-    for i, (ti, bi, si) in enumerate(texts):
-        for tj, bj, sj in texts[i + 1:]:
-            inter = mpl.transforms.Bbox.intersection(bi, bj)
-            if inter is not None and inter.width > tolerance_px and inter.height > tolerance_px:
+            texts.append((t, t.get_window_extent(renderer), "figure", None))
+
+    for i, (ti, bi, si, _) in enumerate(texts):
+        for tj, bj, sj, _ in texts[i + 1:]:
+            inter = _intersect(bi, bj)
+            if inter is not None:
                 problems.append(f"text-text: {ti.get_text()!r} [{si}] <-> "
                                 f"{tj.get_text()!r} [{sj}] "
                                 f"({inter.width:.1f}x{inter.height:.1f} px)")
     print(f"  text-text   : {len(problems)} overlaps among {len(texts)} text objects")
+
+    n_before = len(problems)
+    for t, bb, _src, owner in texts:
+        _axes_hits(bb, owner, "text-axes", repr(t.get_text()))
+    print(f"  text-axes   : {len(problems) - n_before} hits (every text vs every other axes)")
 
     n_before = len(problems)
     n_legends = 0
@@ -269,12 +291,19 @@ def _overlap_report(fig, axes, tolerance_px=1.0) -> list[str]:
         if leg is None:
             continue
         n_legends += 1
-        bb = leg.get_window_extent(renderer).expanded(1.04, 1.04)  # marker-radius slack
+        bb = leg.get_window_extent(renderer)
+        _axes_hits(bb, ax, "legend-axes", f"[{names[ax]}]")
+        ax_bb = ax.get_window_extent(renderer)
+        if bb.width > ax_bb.width + 0.5:
+            problems.append(f"legend-too-wide: [{names[ax]}] {bb.width:.0f}px > axes "
+                            f"{ax_bb.width:.0f}px")
+        padded = bb.expanded(1.04, 1.04)  # marker-radius slack
         for artist in _data_artists(ax):
-            if _artist_hits(artist, bb, renderer):
+            if _artist_hits(artist, padded, renderer):
                 label = artist.get_label() or type(artist).__name__
-                problems.append(f"legend-data [{ax.get_title() or 'counts'}] covers {label!r}")
-    print(f"  legend-data : {len(problems) - n_before} overlaps ({n_legends} legends)")
+                problems.append(f"legend-data [{names[ax]}] covers {label!r}")
+    print(f"  legend-data : {len(problems) - n_before} hits ({n_legends} legends: box vs "
+          f"other axes, width, data)")
 
     n_before = len(problems)
     for ax in axes:
@@ -289,17 +318,8 @@ def _overlap_report(fig, axes, tolerance_px=1.0) -> list[str]:
     print(f"  label-data  : {len(problems) - n_before} overlaps")
 
     n_before = len(problems)
-    for ax in axes:
-        ax_bb = ax.get_window_extent(renderer)
-        title_bb = ax.title.get_window_extent(renderer)
-        if ax.title.get_text().strip() and title_bb.width > ax_bb.width + 0.5:
-            problems.append(f"title-too-wide: {ax.title.get_text()!r} "
-                            f"{title_bb.width:.0f}px > axes {ax_bb.width:.0f}px")
-    print(f"  title-width : {len(problems) - n_before} too wide")
-
-    n_before = len(problems)
     fig_bb = fig.bbox
-    for t, bb, src in texts:
+    for t, bb, src, _ in texts:
         if (bb.x0 < fig_bb.x0 - 0.5 or bb.y0 < fig_bb.y0 - 0.5
                 or bb.x1 > fig_bb.x1 + 0.5 or bb.y1 > fig_bb.y1 + 0.5):
             problems.append(f"clipped: {t.get_text()!r} [{src}] {bb} outside canvas")
@@ -310,13 +330,15 @@ def _overlap_report(fig, axes, tolerance_px=1.0) -> list[str]:
 # --------------------------------------------------------------------------
 # Figure
 # --------------------------------------------------------------------------
-def _legend(ax, loc, **kwargs):
-    kw = dict(fontsize=NATIVE_TICK, frameon=True, fancybox=True, framealpha=0.92,
-              edgecolor="0.45", facecolor="white", borderpad=0.25,
-              labelspacing=0.2, handlelength=1.2, handletextpad=0.4,
-              borderaxespad=0.5)
+def _legend(ax, title, ncol=1, **kwargs):
+    """Header block above the axes: panel title + entries, outside the data."""
+    kw = dict(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=ncol,
+              fontsize=NATIVE_TICK, title=title, title_fontsize=NATIVE_TITLE,
+              frameon=False, borderpad=0.0, borderaxespad=0.1,
+              labelspacing=0.25, handlelength=1.2, handletextpad=0.4,
+              columnspacing=0.6)
     kw.update(kwargs)
-    return ax.legend(loc=loc, **kw)
+    return ax.legend(**kw)
 
 
 def main() -> int:
@@ -331,16 +353,18 @@ def main() -> int:
 
     width, height = fig_size(PRINTED_W_IN, aspect=1 / ASPECT)
     fig = plt.figure(figsize=(width, height))
-    gs = GridSpec(2, 6, figure=fig, left=0.075, right=0.98, top=0.925,
-                  bottom=0.105, wspace=0.6, hspace=0.5)
+    gs = GridSpec(2, 6, figure=fig, left=0.075, right=0.98, top=0.90,
+                  bottom=0.105, wspace=0.95, hspace=0.68, height_ratios=[1, 1.15])
     ax_cal = fig.add_subplot(gs[0, 0:2])
     ax_acc = fig.add_subplot(gs[0, 2:4])
     ax_mrg = fig.add_subplot(gs[0, 4:6])
-    sub = gs[1, 0:3].subgridspec(2, 1, height_ratios=[3.5, 1], hspace=0.2)
+    sub = gs[1, 0:4].subgridspec(2, 1, height_ratios=[3.5, 1], hspace=0.2)
     ax_bin = fig.add_subplot(sub[0])
     ax_cnt = fig.add_subplot(sub[1], sharex=ax_bin)
-    ax_auc = fig.add_subplot(gs[1, 3:6])
+    ax_auc = fig.add_subplot(gs[1, 4:6])
     axes = [ax_cal, ax_acc, ax_mrg, ax_bin, ax_cnt, ax_auc]
+    names = {ax_cal: "calibration", ax_acc: "accuracy-frac", ax_mrg: "margin",
+             ax_bin: "accuracy-mass", ax_cnt: "counts", ax_auc: "auc-mass"}
 
     # ---- top row: injection scan -----------------------------------------
     inj = json.loads((EXPERIMENTS / "poc_injection_scan_results.json").read_text())
@@ -351,26 +375,23 @@ def main() -> int:
     m_qcd = np.array([r["margin_mean_qcd"] for r in inj])
 
     ax_cal.plot(tsf, psf, "o-", color=COLORS["qcd"], ms=3, label="Predicted")
-    ax_cal.plot([0, 1], [0, 1], "k--", lw=1.0, alpha=0.5, label="Perfect calibration")
+    ax_cal.plot([0, 1], [0, 1], "k--", lw=1.0, alpha=0.5, label="Ideal")
     ax_cal.set(xlabel="True Signal Fraction", ylabel="Predicted Signal Fraction",
-               title="Calibration Curve", xlim=(-0.02, 1.02), ylim=(-0.02, 1.02))
+               xlim=(-0.02, 1.02), ylim=(-0.02, 1.02))
     ax_cal.set_aspect("equal")
-    _legend(ax_cal, "upper left", handlelength=0.5, handletextpad=0.2,
-            borderpad=0.1, labelspacing=0.1, borderaxespad=0.25)
+    _legend(ax_cal, "Calibration Curve", ncol=2)
 
     ax_acc.plot(tsf, acc_f, "s-", color=COLORS["top"], ms=3)
     ax_acc.axhline(OVERALL_ACC_50_50, color="gray", ls=":", alpha=0.7,
                    label="Full test set (50:50)")
-    ax_acc.set(xlabel="True Signal Fraction", ylabel="Accuracy",
-               title="Accuracy vs Signal Fraction", ylim=(0.888, 0.947))
-    _legend(ax_acc, "upper left")
+    ax_acc.set(xlabel="True Signal Fraction", ylabel="Accuracy", ylim=(0.888, 0.947))
+    _legend(ax_acc, "Accuracy vs Signal Fraction")
 
-    ax_mrg.plot(tsf, m_top, "^-", color=COLORS["top"], ms=3, label="Top (signal)")
-    ax_mrg.plot(tsf, m_qcd, "s-", color=COLORS["qcd"], ms=3, label="QCD (background)")
+    ax_mrg.plot(tsf, m_top, "^-", color=COLORS["top"], ms=3, label="Top")
+    ax_mrg.plot(tsf, m_qcd, "s-", color=COLORS["qcd"], ms=3, label="QCD")
     ax_mrg.axhline(0, color="gray", ls="--", alpha=0.5)
-    ax_mrg.set(xlabel="True Signal Fraction", ylabel="Mean Margin",
-               title="Margin vs Signal Fraction", ylim=(-0.62, 0.55))
-    _legend(ax_mrg, "center left", bbox_to_anchor=(0.02, 0.37))
+    ax_mrg.set(xlabel="True Signal Fraction", ylabel="Mean Margin", ylim=(-0.62, 0.55))
+    _legend(ax_mrg, "Margin vs Signal Fraction", ncol=2)
 
     # ---- bottom row: mass-decoupled --------------------------------------
     margins, labels, mass = _event_arrays()
@@ -384,20 +405,16 @@ def main() -> int:
     majority_b = rows[keep, 5]
     counts = rows[keep, 1]
 
-    ax_bin.plot(x, acc_b, "o-", ms=3, color=COLORS["qcd"], label="Model accuracy")
+    ax_bin.plot(x, acc_b, "o-", ms=3, color=COLORS["qcd"], label="Model")
     ax_bin.plot(x, majority_b, "^--", ms=2.8, alpha=0.8, color=COLORS["green"],
-                label="Majority-class (mass-only null)")
+                label="Mass-only null")
     ax_bin.axhline(OVERALL_ACC_50_50, color="gray", ls="--", alpha=0.6,
-                   label="Overall accuracy (91.84%)")
+                   label="Overall 91.84%")
     ax_bin.fill_between(x, majority_b, acc_b, alpha=0.1, color=COLORS["qcd"],
-                        label="Beyond-mass signal")
-    ax_bin.set(xlabel="", ylabel="Accuracy", title="Accuracy per Mass Bin",
-               xlim=(0, 300), ylim=(0.55, 1.03))
+                        label="Beyond mass")
+    ax_bin.set(xlabel="", ylabel="Accuracy", xlim=(0, 300), ylim=(0.55, 1.03))
     ax_bin.tick_params(labelbottom=False)
-    ax_bin.text(215, 0.85, "model", color=COLORS["qcd"], ha="left", va="bottom")
-    ax_bin.text(198, 0.565, "mass-only null", color=COLORS["green"], ha="left",
-                va="bottom")
-    ax_bin.text(298, 0.928, "overall 91.84%", color="0.4", ha="right", va="bottom")
+    _legend(ax_bin, "Accuracy per Mass Bin", ncol=4)
 
     ax_cnt.bar(x, counts, width=18, color="0.55", alpha=0.5, lw=0)
     ax_cnt.set(xlabel="Jet Mass [GeV]", ylim=(0, counts.max() * 1.25))
@@ -407,18 +424,14 @@ def main() -> int:
     ax_cnt.text(0.98, 0.85, "N events", color="0.4", transform=ax_cnt.transAxes,
                 ha="right", va="top")
 
-    ax_auc.plot(x, auc_b, "s-", ms=3, color=COLORS["top"], label="Model AUC")
+    ax_auc.plot(x, auc_b, "s-", ms=3, color=COLORS["top"], label="Model")
     ax_auc.plot(x, mass_auc_b, "^--", ms=2.8, alpha=0.8, color=COLORS["green"],
-                label="Mass-only ranker AUC")
+                label="Mass-only")
     ax_auc.axhline(OVERALL_AUC, color="gray", ls="--", alpha=0.6,
-                   label="Overall AUC (0.973)")
-    ax_auc.set(xlabel="Jet Mass [GeV]", ylabel="AUC", title="AUC per Mass Bin",
-               xlim=(0, 300), ylim=(0.40, 1.0))
+                   label="Overall 0.973")
+    ax_auc.set(xlabel="Jet Mass [GeV]", ylabel="AUC", xlim=(0, 300), ylim=(0.40, 1.0))
     ax_auc.xaxis.set_major_locator(MultipleLocator(50))
-    ax_auc.text(145, 0.90, "model", color=COLORS["top"], ha="left", va="bottom")
-    ax_auc.text(95, 0.70, "mass-only", color=COLORS["green"], ha="left",
-                va="bottom")
-    ax_auc.text(298, 0.968, "overall 0.973", color="0.4", ha="right", va="top")
+    _legend(ax_auc, "AUC per Mass Bin", ncol=2)
 
     # group labels (a)/(b) as in the caption, in the left margin
     for ax, tag in ((ax_cal, "(a)"), (ax_bin, "(b)")):
@@ -426,7 +439,7 @@ def main() -> int:
         fig.text(0.006, pos.y1 + 0.03, tag, fontweight="bold", fontsize=NATIVE_TITLE,
                  va="bottom", ha="left")
 
-    problems = _overlap_report(fig, axes)
+    problems = _overlap_report(fig, axes, names)
     if problems:
         for p in problems:
             print("  FAIL", p)
