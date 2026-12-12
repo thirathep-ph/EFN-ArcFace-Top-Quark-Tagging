@@ -1,0 +1,51 @@
+\documentclass[tikz,border=2pt]{standalone}
+
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing,calc}
+
+%% Top-decay topology for the ArcEFN paper: t -> W + b, W -> q + q'.
+%% Only the topology is drawn (no couplings, spinor lines or gluon
+%% propagators). The three final-state legs b, q, q' are the three prongs,
+%% i.e. the three energy deposits seen by the tagger.
+%% Text sizes are chosen so that, at 8 cm column width, the smallest label
+%% is >= 8 pt effective (picture natural width ~8 cm, \small = 9 pt).
+\begin{document}
+\begin{tikzpicture}[
+  font=\normalsize,
+  leg/.style={draw=black!85, line width=0.6pt},
+  vtx/.style={circle, fill=black!85, inner sep=0pt, minimum size=2.2pt},
+  plab/.style={font=\normalsize, inner sep=1.5pt},
+  note/.style={font=\small, text=black!65, align=center},
+]
+  % decay vertices
+  \coordinate (A) at (-1.4, 0);   % t -> W b
+  \coordinate (B) at ( 1.0, 0);   % W -> q q'
+
+  % t -> W + b
+  \draw[leg] (-2.9, 0) -- (A);
+  \draw[leg] (A) -- (B);
+  \draw[leg] (A) -- (2.8, 1.8);
+  % W -> q + q'
+  \draw[leg] (B) -- (2.8, 0.75);
+  \draw[leg] (B) -- (2.8,-0.75);
+
+  \node[vtx] at (A) {};
+  \node[vtx] at (B) {};
+
+  \node[plab, left=2pt]  at (-2.9, 0)    {$t$};
+  \node[plab, below=1pt] at (-0.2, 0)    {$W$};
+  \node[plab, right=2pt] at (2.8, 1.8)   {$b$};
+  \node[plab, right=2pt] at (2.8, 0.75)  {$q$};
+  \node[plab, right=2pt] at (2.8,-0.75)  {$q'$};
+
+  % the three prongs (final-state energy deposits)
+  \draw[decorate, decoration={brace, amplitude=4pt}, draw=black!60,
+        line width=0.5pt]
+       (3.5,-0.95) -- (3.5,2.0)
+       node[midway, right=5pt, note] {3-prong};
+
+  % what the tagger sees
+  \node[note] at (0.2,-1.55) {3 energy deposits, seen by the tagger};
+\end{tikzpicture}
+\end{document}
