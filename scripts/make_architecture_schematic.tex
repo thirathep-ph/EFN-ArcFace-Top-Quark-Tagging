@@ -1,4 +1,4 @@
-\documentclass[tikz,border=2pt]{standalone}
+\documentclass[tikz,border=3.2pt]{standalone}
 
 \usepackage{amsmath}
 \usepackage{tikz}
@@ -9,12 +9,12 @@
 %% EFN+ArcFace backbone schematic.
 %% Source: jet_tagging/paper/diagrams.tex (archschematic), Row 3 (subclass
 %% clustering branch) removed because clustering is not part of the backbone.
-%% Text sizes are chosen so that, at \textwidth = 16.5cm, the smallest label
-%% is >= 9pt effective (picture natural width ~16.3cm).
+%% Text sizes are chosen so that, at \textwidth = 16.5cm, node text is
+%% ~8pt and the smallest label ~7.5pt effective (picture natural width ~16.4cm).
 \newcommand{\archschematic}{
 \begin{tikzpicture}[
   >=Stealth,
-  font=\normalsize,
+  font=\footnotesize,
   >={Stealth[length=3pt,width=2.5pt]},
   block/.style={rectangle, rounded corners=2pt,
                draw=blue!65!black, fill=blue!6, line width=0.6pt,
@@ -29,7 +29,7 @@
                 draw=red!55!black, fill=red!6, line width=0.6pt,
                 minimum width=2.45cm, minimum height=1.0cm, align=center},
   arr/.style={->, line width=0.6pt, >=Stealth, draw=black!85},
-  lab/.style={font=\small, text=black!65, above, inner sep=1pt},
+  lab/.style={font=\fontsize{7.5}{9}\selectfont, text=black!65, above, yshift=0.6cm, inner sep=1pt},
 ]
 
 % ---- ROW 1: EFN+ArcFace backbone ----
@@ -46,9 +46,9 @@
 
 % z_i bypasses Phi and enters the energy-weighted pooling
 \draw[arr] (C.south) -- ++(0,-0.45) -| (S.south);
-\node[font=\small, text=black!65, below] at (3.7,-0.95) {$z_i$ (energy weight)};
+\node[font=\fontsize{7.5}{9}\selectfont, text=black!65, below] at (3.7,-0.95) {$z_i$ (energy weight)};
 
-\node[font=\bfseries\large] at (7.45,1.7) {EFN+ArcFace backbone};
+\node[font=\bfseries\small] at (7.45,1.7) {EFN+ArcFace backbone};
 
 % ---- ROW 2: Hypersphere + Classification ----
 \node[blockG] (E)   at (13.85,-2.55) {$\mathbf{e}\in S^{63}$};

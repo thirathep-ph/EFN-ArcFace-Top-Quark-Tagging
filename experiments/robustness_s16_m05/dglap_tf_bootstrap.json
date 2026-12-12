@@ -1,0 +1,169 @@
+{
+  "meta": {
+    "description": "Event bootstrap of the bounded zg power-law fit per prediction status",
+    "artifact_input": "experiments/robustness_s16_m05/tpfp_dglap.npz",
+    "n_boot": 200,
+    "seed": 42,
+    "fit": "P(zg)=A zg^alpha (1-zg)^beta, alpha in [-2,0], beta in [0,10], 30 bins, zg in (0.1,0.5)",
+    "bound_rule": "parameter within 1e-6 of a bound",
+    "note": "TP (alpha) and TN (beta) are bound-pinned in the point fit; their bootstrap distributions pile on the bound, so difference CIs involving them are conservative/edge-distributed, not standard-coverage intervals."
+  },
+  "status": {
+    "TP": {
+      "n_group": 190018,
+      "point": {
+        "A": 5.668467450520465,
+        "alpha": -9.9991083955452e-19,
+        "beta": 2.4215312884807405,
+        "r2": 0.9638173067128759,
+        "n": 190013
+      },
+      "bootstrap": {
+        "n_boot": 200,
+        "n_valid": 200,
+        "n_failed": 0,
+        "alpha_mean": -2.7130813181766202e-14,
+        "alpha_ci95": {
+          "lo": -3.1689157456724835e-13,
+          "median": -1.5366266956662164e-18,
+          "hi": -1.8521139007052032e-20
+        },
+        "beta_mean": 2.4213902400857363,
+        "beta_ci95": {
+          "lo": 2.3925448197494426,
+          "median": 2.421707770879598,
+          "hi": 2.448623140646034
+        },
+        "frac_alpha_at_bound": 1.0,
+        "frac_beta_at_bound": 0.0
+      }
+    },
+    "TN": {
+      "n_group": 181017,
+      "point": {
+        "A": 0.7302204246109201,
+        "alpha": -0.889539823662863,
+        "beta": 1.3854467466696267e-23,
+        "r2": 0.9890125675732354,
+        "n": 179087
+      },
+      "bootstrap": {
+        "n_boot": 200,
+        "n_valid": 200,
+        "n_failed": 0,
+        "alpha_mean": -0.8896810587114931,
+        "alpha_ci95": {
+          "lo": -0.8997876056631732,
+          "median": -0.8889330405486843,
+          "hi": -0.8785258459396877
+        },
+        "beta_mean": 1.0463460881522768e-15,
+        "beta_ci95": {
+          "lo": 9.113224099700734e-25,
+          "median": 1.8907680152626214e-19,
+          "hi": 1.1938946326228053e-14
+        },
+        "frac_alpha_at_bound": 0.0,
+        "frac_beta_at_bound": 1.0
+      }
+    },
+    "FP": {
+      "n_group": 20897,
+      "point": {
+        "A": 2.0700839782789355,
+        "alpha": -0.24771765376972193,
+        "beta": 0.39375129446632856,
+        "r2": 0.8965741071043499,
+        "n": 20894
+      },
+      "bootstrap": {
+        "n_boot": 200,
+        "n_valid": 200,
+        "n_failed": 0,
+        "alpha_mean": -0.2513497067065615,
+        "alpha_ci95": {
+          "lo": -0.35572170409206455,
+          "median": -0.252873101969117,
+          "hi": -0.14554458090805206
+        },
+        "beta_mean": 0.3857396066444169,
+        "beta_ci95": {
+          "lo": 0.10853498333176859,
+          "median": 0.37401441337852503,
+          "hi": 0.6874266775647594
+        },
+        "frac_alpha_at_bound": 0.0,
+        "frac_beta_at_bound": 0.005
+      }
+    },
+    "FN": {
+      "n_group": 12068,
+      "point": {
+        "A": 1.177287540578613,
+        "alpha": -0.5973948900290017,
+        "beta": 0.1632201414332207,
+        "r2": 0.9714436073191824,
+        "n": 12061
+      },
+      "bootstrap": {
+        "n_boot": 200,
+        "n_valid": 200,
+        "n_failed": 0,
+        "alpha_mean": -0.5856399394301147,
+        "alpha_ci95": {
+          "lo": -0.6784794221486401,
+          "median": -0.6014718979230336,
+          "hi": -0.45054470407428177
+        },
+        "beta_mean": 0.20039063083931338,
+        "beta_ci95": {
+          "lo": 2.6022487227568942e-17,
+          "median": 0.1540151327919136,
+          "hi": 0.6134577282789635
+        },
+        "frac_alpha_at_bound": 0.0,
+        "frac_beta_at_bound": 0.22
+      }
+    }
+  },
+  "separations": {
+    "FP_minus_TN": {
+      "point": 0.641822169893141,
+      "bootstrap_mean": 0.6383313520049316,
+      "ci95": {
+        "lo": 0.5361045641055147,
+        "median": 0.6373747557428752,
+        "hi": 0.7462947862817793
+      },
+      "frac_positive": 1.0,
+      "excludes_zero_95": true
+    },
+    "FP_minus_TP": {
+      "point": -0.24771765376972193,
+      "bootstrap_mean": -0.2513497067065344,
+      "ci95": {
+        "lo": -0.35572170409206455,
+        "median": -0.252873101969117,
+        "hi": -0.14554458090805206
+      },
+      "frac_positive": 0.0,
+      "excludes_zero_95": true
+    },
+    "closeness_margin_2FP_minus_TP_minus_TN": {
+      "point": 0.3941045161234191,
+      "bootstrap_mean": 0.3869816452983973,
+      "ci95": {
+        "lo": 0.18714081358341292,
+        "median": 0.38743357439018344,
+        "hi": 0.6007502053737273
+      },
+      "frac_positive": 1.0,
+      "excludes_zero_95": true
+    },
+    "definition": {
+      "FP_minus_TN": "alpha_FP - alpha_TN; positive means FP is shallower (less QCD-like)",
+      "FP_minus_TP": "alpha_FP - alpha_TP; negative means FP is steeper than TP",
+      "closeness_margin": "(alpha_FP-alpha_TN) - (alpha_TP-alpha_FP); positive means FP is closer to TP than to TN"
+    }
+  }
+}

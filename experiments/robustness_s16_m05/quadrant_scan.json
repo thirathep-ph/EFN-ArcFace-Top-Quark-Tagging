@@ -1,0 +1,706 @@
+{
+  "meta": {
+    "description": "Threshold scan of the mass-like/not-prong-like failure quadrant",
+    "artifact_input": "experiments/robustness_s16_m05/prototype_distance_evolution.npz",
+    "n_events": 404000,
+    "n_errors": 32965,
+    "mass_cuts_GeV": [
+      150,
+      155,
+      160,
+      165,
+      170,
+      175,
+      180
+    ],
+    "tau32_cuts": [
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6
+    ],
+    "region": "mass > mass_cut AND tau32 > tau32_cut"
+  },
+  "scan": [
+    {
+      "mass_cut": 150,
+      "tau32_cut": 0.4,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 181881,
+      "frac_of_test": 0.45020049504950493,
+      "n_errors": 22529,
+      "frac_of_all_errors": 0.6834218110116791,
+      "n_fp": 16789,
+      "n_fn": 5740,
+      "accuracy": 0.8761332959462506,
+      "error_enrichment": 1.5180387816688845,
+      "prong_like_complement": {
+        "n": 29335,
+        "frac_of_test": 0.07261138613861386,
+        "n_errors": 382,
+        "frac_of_all_errors": 0.011588047929622326
+      }
+    },
+    {
+      "mass_cut": 150,
+      "tau32_cut": 0.45,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 161886,
+      "frac_of_test": 0.40070792079207923,
+      "n_errors": 22102,
+      "frac_of_all_errors": 0.6704686789018656,
+      "n_fp": 16403,
+      "n_fn": 5699,
+      "accuracy": 0.8634718258527606,
+      "error_enrichment": 1.6732104460938788,
+      "prong_like_complement": {
+        "n": 49330,
+        "frac_of_test": 0.1221039603960396,
+        "n_errors": 809,
+        "frac_of_all_errors": 0.024541180039435766
+      }
+    },
+    {
+      "mass_cut": 150,
+      "tau32_cut": 0.5,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 138370,
+      "frac_of_test": 0.3425,
+      "n_errors": 21343,
+      "frac_of_all_errors": 0.6474442590626422,
+      "n_fp": 15736,
+      "n_fn": 5607,
+      "accuracy": 0.8457541374575414,
+      "error_enrichment": 1.8903482016427509,
+      "prong_like_complement": {
+        "n": 72846,
+        "frac_of_test": 0.1803118811881188,
+        "n_errors": 1568,
+        "frac_of_all_errors": 0.04756559987865919
+      }
+    },
+    {
+      "mass_cut": 150,
+      "tau32_cut": 0.55,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 113057,
+      "frac_of_test": 0.2798440594059406,
+      "n_errors": 20004,
+      "frac_of_all_errors": 0.6068254209009556,
+      "n_fp": 14596,
+      "n_fn": 5408,
+      "accuracy": 0.8230627028843858,
+      "error_enrichment": 2.168441317600733,
+      "prong_like_complement": {
+        "n": 98159,
+        "frac_of_test": 0.2429678217821782,
+        "n_errors": 2907,
+        "frac_of_all_errors": 0.08818443804034583
+      }
+    },
+    {
+      "mass_cut": 150,
+      "tau32_cut": 0.6,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 87327,
+      "frac_of_test": 0.2161559405940594,
+      "n_errors": 17990,
+      "frac_of_all_errors": 0.5457303200364022,
+      "n_fp": 12977,
+      "n_fn": 5013,
+      "accuracy": 0.7939926941266733,
+      "error_enrichment": 2.524706554613195,
+      "prong_like_complement": {
+        "n": 123889,
+        "frac_of_test": 0.30665594059405943,
+        "n_errors": 4921,
+        "frac_of_all_errors": 0.14927953890489915
+      }
+    },
+    {
+      "mass_cut": 155,
+      "tau32_cut": 0.4,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 171492,
+      "frac_of_test": 0.4244851485148515,
+      "n_errors": 20480,
+      "frac_of_all_errors": 0.6212649780069771,
+      "n_fp": 15455,
+      "n_fn": 5025,
+      "accuracy": 0.8805775196510625,
+      "error_enrichment": 1.4635729428475892,
+      "prong_like_complement": {
+        "n": 28079,
+        "frac_of_test": 0.06950247524752476,
+        "n_errors": 372,
+        "frac_of_all_errors": 0.011284695889579857
+      }
+    },
+    {
+      "mass_cut": 155,
+      "tau32_cut": 0.45,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 152378,
+      "frac_of_test": 0.3771732673267327,
+      "n_errors": 20081,
+      "frac_of_all_errors": 0.6091612316092826,
+      "n_fp": 15090,
+      "n_fn": 4991,
+      "accuracy": 0.8682158841827561,
+      "error_enrichment": 1.6150700072855015,
+      "prong_like_complement": {
+        "n": 47193,
+        "frac_of_test": 0.11681435643564357,
+        "n_errors": 771,
+        "frac_of_all_errors": 0.02338844228727438
+      }
+    },
+    {
+      "mass_cut": 155,
+      "tau32_cut": 0.5,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 129931,
+      "frac_of_test": 0.32161138613861384,
+      "n_errors": 19375,
+      "frac_of_all_errors": 0.5877445775822843,
+      "n_fp": 14467,
+      "n_fn": 4908,
+      "accuracy": 0.8508823914231399,
+      "error_enrichment": 1.8274992830290142,
+      "prong_like_complement": {
+        "n": 69640,
+        "frac_of_test": 0.17237623762376236,
+        "n_errors": 1477,
+        "frac_of_all_errors": 0.044805096314272715
+      }
+    },
+    {
+      "mass_cut": 155,
+      "tau32_cut": 0.55,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 105819,
+      "frac_of_test": 0.26192821782178216,
+      "n_errors": 18131,
+      "frac_of_all_errors": 0.550007583801001,
+      "n_fp": 13401,
+      "n_fn": 4730,
+      "accuracy": 0.8286602594997118,
+      "error_enrichment": 2.0998408967728333,
+      "prong_like_complement": {
+        "n": 93752,
+        "frac_of_test": 0.23205940594059407,
+        "n_errors": 2721,
+        "frac_of_all_errors": 0.0825420900955559
+      }
+    },
+    {
+      "mass_cut": 155,
+      "tau32_cut": 0.6,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 81455,
+      "frac_of_test": 0.20162128712871288,
+      "n_errors": 16307,
+      "frac_of_all_errors": 0.49467617169725464,
+      "n_fp": 11914,
+      "n_fn": 4393,
+      "accuracy": 0.7998035725247069,
+      "error_enrichment": 2.453491785227314,
+      "prong_like_complement": {
+        "n": 118116,
+        "frac_of_test": 0.29236633663366335,
+        "n_errors": 4545,
+        "frac_of_all_errors": 0.13787350219930228
+      }
+    },
+    {
+      "mass_cut": 160,
+      "tau32_cut": 0.4,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 158313,
+      "frac_of_test": 0.3918638613861386,
+      "n_errors": 18365,
+      "frac_of_all_errors": 0.5571060215379948,
+      "n_fp": 14015,
+      "n_fn": 4350,
+      "accuracy": 0.8839956289123445,
+      "error_enrichment": 1.4216825699806708,
+      "prong_like_complement": {
+        "n": 26172,
+        "frac_of_test": 0.06478217821782178,
+        "n_errors": 355,
+        "frac_of_all_errors": 0.01076899742150766
+      }
+    },
+    {
+      "mass_cut": 160,
+      "tau32_cut": 0.45,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 140577,
+      "frac_of_test": 0.3479628712871287,
+      "n_errors": 17989,
+      "frac_of_all_errors": 0.545699984832398,
+      "n_fp": 13670,
+      "n_fn": 4319,
+      "accuracy": 0.8720345433463511,
+      "error_enrichment": 1.5682707261663629,
+      "prong_like_complement": {
+        "n": 43908,
+        "frac_of_test": 0.10868316831683168,
+        "n_errors": 731,
+        "frac_of_all_errors": 0.022175034127104504
+      }
+    },
+    {
+      "mass_cut": 160,
+      "tau32_cut": 0.5,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 119732,
+      "frac_of_test": 0.29636633663366335,
+      "n_errors": 17319,
+      "frac_of_all_errors": 0.5253753981495526,
+      "n_fp": 13075,
+      "n_fn": 4244,
+      "accuracy": 0.8553519526943507,
+      "error_enrichment": 1.7727229216284641,
+      "prong_like_complement": {
+        "n": 64753,
+        "frac_of_test": 0.16027970297029703,
+        "n_errors": 1401,
+        "frac_of_all_errors": 0.04249962080994995
+      }
+    },
+    {
+      "mass_cut": 160,
+      "tau32_cut": 0.55,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 97320,
+      "frac_of_test": 0.24089108910891088,
+      "n_errors": 16168,
+      "frac_of_all_errors": 0.49045957834066434,
+      "n_fp": 12079,
+      "n_fn": 4089,
+      "accuracy": 0.8338676531031648,
+      "error_enrichment": 2.036022088467205,
+      "prong_like_complement": {
+        "n": 87165,
+        "frac_of_test": 0.2157549504950495,
+        "n_errors": 2552,
+        "frac_of_all_errors": 0.07741544061883816
+      }
+    },
+    {
+      "mass_cut": 160,
+      "tau32_cut": 0.6,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 74693,
+      "frac_of_test": 0.18488366336633663,
+      "n_errors": 14510,
+      "frac_of_all_errors": 0.4401638101016229,
+      "n_fp": 10707,
+      "n_fn": 3803,
+      "accuracy": 0.8057381548471745,
+      "error_enrichment": 2.380760971992766,
+      "prong_like_complement": {
+        "n": 109792,
+        "frac_of_test": 0.2717623762376238,
+        "n_errors": 4210,
+        "frac_of_all_errors": 0.12771120885787957
+      }
+    },
+    {
+      "mass_cut": 165,
+      "tau32_cut": 0.4,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 141810,
+      "frac_of_test": 0.3510148514851485,
+      "n_errors": 16312,
+      "frac_of_all_errors": 0.4948278477172759,
+      "n_fp": 12522,
+      "n_fn": 3790,
+      "accuracy": 0.884972850997814,
+      "error_enrichment": 1.4097063005273216,
+      "prong_like_complement": {
+        "n": 23270,
+        "frac_of_test": 0.0575990099009901,
+        "n_errors": 342,
+        "frac_of_all_errors": 0.01037463976945245
+      }
+    },
+    {
+      "mass_cut": 165,
+      "tau32_cut": 0.45,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 125952,
+      "frac_of_test": 0.31176237623762376,
+      "n_errors": 15954,
+      "frac_of_all_errors": 0.4839678446837555,
+      "n_fp": 12193,
+      "n_fn": 3761,
+      "accuracy": 0.8733326981707317,
+      "error_enrichment": 1.552361290429983,
+      "prong_like_complement": {
+        "n": 39128,
+        "frac_of_test": 0.09685148514851485,
+        "n_errors": 700,
+        "frac_of_all_errors": 0.02123464280297285
+      }
+    },
+    {
+      "mass_cut": 165,
+      "tau32_cut": 0.5,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 107323,
+      "frac_of_test": 0.2656509900990099,
+      "n_errors": 15329,
+      "frac_of_all_errors": 0.46500834218110115,
+      "n_fp": 11640,
+      "n_fn": 3689,
+      "accuracy": 0.8571694790492252,
+      "error_enrichment": 1.7504483683941454,
+      "prong_like_complement": {
+        "n": 57757,
+        "frac_of_test": 0.1429628712871287,
+        "n_errors": 1325,
+        "frac_of_all_errors": 0.04019414530562718
+      }
+    },
+    {
+      "mass_cut": 165,
+      "tau32_cut": 0.55,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 87215,
+      "frac_of_test": 0.21587871287128713,
+      "n_errors": 14265,
+      "frac_of_all_errors": 0.4327316851205824,
+      "n_fp": 10718,
+      "n_fn": 3547,
+      "accuracy": 0.8364386860058476,
+      "error_enrichment": 2.0045129941949815,
+      "prong_like_complement": {
+        "n": 77865,
+        "frac_of_test": 0.1927351485148515,
+        "n_errors": 2389,
+        "frac_of_all_errors": 0.0724708023661459
+      }
+    },
+    {
+      "mass_cut": 165,
+      "tau32_cut": 0.6,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 66927,
+      "frac_of_test": 0.16566089108910892,
+      "n_errors": 12771,
+      "frac_of_all_errors": 0.3874108903382375,
+      "n_fp": 9475,
+      "n_fn": 3296,
+      "accuracy": 0.8091801515083599,
+      "error_enrichment": 2.338577848949571,
+      "prong_like_complement": {
+        "n": 98153,
+        "frac_of_test": 0.2429529702970297,
+        "n_errors": 3883,
+        "frac_of_all_errors": 0.11779159714849083
+      }
+    },
+    {
+      "mass_cut": 170,
+      "tau32_cut": 0.4,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 121491,
+      "frac_of_test": 0.300720297029703,
+      "n_errors": 14384,
+      "frac_of_all_errors": 0.4363415743970878,
+      "n_fp": 11086,
+      "n_fn": 3298,
+      "accuracy": 0.8816043986797376,
+      "error_enrichment": 1.4509881065792813,
+      "prong_like_complement": {
+        "n": 19229,
+        "frac_of_test": 0.04759653465346535,
+        "n_errors": 331,
+        "frac_of_all_errors": 0.010040952525405733
+      }
+    },
+    {
+      "mass_cut": 170,
+      "tau32_cut": 0.45,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 108269,
+      "frac_of_test": 0.26799257425742573,
+      "n_errors": 14048,
+      "frac_of_all_errors": 0.42614894585166085,
+      "n_fp": 10777,
+      "n_fn": 3271,
+      "accuracy": 0.8702491017742844,
+      "error_enrichment": 1.5901520668341906,
+      "prong_like_complement": {
+        "n": 32451,
+        "frac_of_test": 0.08032425742574258,
+        "n_errors": 667,
+        "frac_of_all_errors": 0.0202335810708327
+      }
+    },
+    {
+      "mass_cut": 170,
+      "tau32_cut": 0.5,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 92600,
+      "frac_of_test": 0.22920792079207922,
+      "n_errors": 13468,
+      "frac_of_all_errors": 0.40855452752919763,
+      "n_fp": 10263,
+      "n_fn": 3205,
+      "accuracy": 0.8545572354211664,
+      "error_enrichment": 1.7824625175139939,
+      "prong_like_complement": {
+        "n": 48120,
+        "frac_of_test": 0.1191089108910891,
+        "n_errors": 1247,
+        "frac_of_all_errors": 0.03782799939329592
+      }
+    },
+    {
+      "mass_cut": 170,
+      "tau32_cut": 0.55,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 75439,
+      "frac_of_test": 0.18673019801980198,
+      "n_errors": 12480,
+      "frac_of_all_errors": 0.3785833459730017,
+      "n_fp": 9404,
+      "n_fn": 3076,
+      "accuracy": 0.8345683267275548,
+      "error_enrichment": 2.027435037223355,
+      "prong_like_complement": {
+        "n": 65281,
+        "frac_of_test": 0.16158663366336634,
+        "n_errors": 2235,
+        "frac_of_all_errors": 0.06779918094949189
+      }
+    },
+    {
+      "mass_cut": 170,
+      "tau32_cut": 0.6,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 58012,
+      "frac_of_test": 0.14359405940594058,
+      "n_errors": 11117,
+      "frac_of_all_errors": 0.3372364629152131,
+      "n_fp": 8275,
+      "n_fn": 2842,
+      "accuracy": 0.8083672343653038,
+      "error_enrichment": 2.348540491928327,
+      "prong_like_complement": {
+        "n": 82708,
+        "frac_of_test": 0.2047227722772277,
+        "n_errors": 3598,
+        "frac_of_all_errors": 0.10914606400728045
+      }
+    },
+    {
+      "mass_cut": 175,
+      "tau32_cut": 0.4,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 98651,
+      "frac_of_test": 0.24418564356435643,
+      "n_errors": 12497,
+      "frac_of_all_errors": 0.37909904444107384,
+      "n_fp": 9678,
+      "n_fn": 2819,
+      "accuracy": 0.8733211016614124,
+      "error_enrichment": 1.5525034105502613,
+      "prong_like_complement": {
+        "n": 13914,
+        "frac_of_test": 0.03444059405940594,
+        "n_errors": 314,
+        "frac_of_all_errors": 0.009525254057333536
+      }
+    },
+    {
+      "mass_cut": 175,
+      "tau32_cut": 0.45,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 88538,
+      "frac_of_test": 0.21915346534653465,
+      "n_errors": 12182,
+      "frac_of_all_errors": 0.3695434551797361,
+      "n_fp": 9389,
+      "n_fn": 2793,
+      "accuracy": 0.8624093609523594,
+      "error_enrichment": 1.6862314022522915,
+      "prong_like_complement": {
+        "n": 24027,
+        "frac_of_test": 0.05947277227722772,
+        "n_errors": 629,
+        "frac_of_all_errors": 0.01908084331867132
+      }
+    },
+    {
+      "mass_cut": 175,
+      "tau32_cut": 0.5,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 76226,
+      "frac_of_test": 0.18867821782178218,
+      "n_errors": 11632,
+      "frac_of_all_errors": 0.35285909297740026,
+      "n_fp": 8901,
+      "n_fn": 2731,
+      "accuracy": 0.8474011492141789,
+      "error_enrichment": 1.870163376838214,
+      "prong_like_complement": {
+        "n": 36339,
+        "frac_of_test": 0.0899480198019802,
+        "n_errors": 1179,
+        "frac_of_all_errors": 0.03576520552100713
+      }
+    },
+    {
+      "mass_cut": 175,
+      "tau32_cut": 0.55,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 62435,
+      "frac_of_test": 0.1545420792079208,
+      "n_errors": 10746,
+      "frac_of_all_errors": 0.32598210222963747,
+      "n_fp": 8133,
+      "n_fn": 2613,
+      "accuracy": 0.8278850004004165,
+      "error_enrichment": 2.109342024517875,
+      "prong_like_complement": {
+        "n": 50130,
+        "frac_of_test": 0.12408415841584158,
+        "n_errors": 2065,
+        "frac_of_all_errors": 0.0626421962687699
+      }
+    },
+    {
+      "mass_cut": 175,
+      "tau32_cut": 0.6,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 48310,
+      "frac_of_test": 0.11957920792079207,
+      "n_errors": 9517,
+      "frac_of_all_errors": 0.288700136508418,
+      "n_fp": 7117,
+      "n_fn": 2400,
+      "accuracy": 0.8030014489753674,
+      "error_enrichment": 2.4143004584848042,
+      "prong_like_complement": {
+        "n": 64255,
+        "frac_of_test": 0.1590470297029703,
+        "n_errors": 3294,
+        "frac_of_all_errors": 0.09992416198998938
+      }
+    },
+    {
+      "mass_cut": 180,
+      "tau32_cut": 0.4,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 76739,
+      "frac_of_test": 0.1899480198019802,
+      "n_errors": 10727,
+      "frac_of_all_errors": 0.3254057333535568,
+      "n_fp": 8323,
+      "n_fn": 2404,
+      "accuracy": 0.8602144932824248,
+      "error_enrichment": 1.7131304326983274,
+      "prong_like_complement": {
+        "n": 8854,
+        "frac_of_test": 0.021915841584158414,
+        "n_errors": 294,
+        "frac_of_all_errors": 0.008918549977248598
+      }
+    },
+    {
+      "mass_cut": 180,
+      "tau32_cut": 0.45,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 69647,
+      "frac_of_test": 0.17239356435643563,
+      "n_errors": 10428,
+      "frac_of_all_errors": 0.31633550735628696,
+      "n_fp": 8050,
+      "n_fn": 2378,
+      "accuracy": 0.8502735221904748,
+      "error_enrichment": 1.834961232672476,
+      "prong_like_complement": {
+        "n": 15946,
+        "frac_of_test": 0.03947029702970297,
+        "n_errors": 593,
+        "frac_of_all_errors": 0.01798877597451843
+      }
+    },
+    {
+      "mass_cut": 180,
+      "tau32_cut": 0.5,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 60693,
+      "frac_of_test": 0.15023019801980197,
+      "n_errors": 9925,
+      "frac_of_all_errors": 0.30107689974215074,
+      "n_fp": 7603,
+      "n_fn": 2322,
+      "accuracy": 0.8364720808000923,
+      "error_enrichment": 2.0041037268849604,
+      "prong_like_complement": {
+        "n": 24900,
+        "frac_of_test": 0.06163366336633663,
+        "n_errors": 1096,
+        "frac_of_all_errors": 0.03324738358865463
+      }
+    },
+    {
+      "mass_cut": 180,
+      "tau32_cut": 0.55,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 50257,
+      "frac_of_test": 0.12439851485148515,
+      "n_errors": 9126,
+      "frac_of_all_errors": 0.27683907174275746,
+      "n_fp": 6910,
+      "n_fn": 2216,
+      "accuracy": 0.8184133553534831,
+      "error_enrichment": 2.2254210355587083,
+      "prong_like_complement": {
+        "n": 35336,
+        "frac_of_test": 0.08746534653465346,
+        "n_errors": 1895,
+        "frac_of_all_errors": 0.05748521158804793
+      }
+    },
+    {
+      "mass_cut": 180,
+      "tau32_cut": 0.6,
+      "region": "mass > cut & tau32 > cut (mass-like, not prong-like)",
+      "n": 39223,
+      "frac_of_test": 0.09708663366336634,
+      "n_errors": 8025,
+      "frac_of_all_errors": 0.2434400121340816,
+      "n_fp": 6001,
+      "n_fn": 2024,
+      "accuracy": 0.7954006577773245,
+      "error_enrichment": 2.507451365325675,
+      "prong_like_complement": {
+        "n": 46370,
+        "frac_of_test": 0.11477722772277228,
+        "n_errors": 2996,
+        "frac_of_all_errors": 0.09088427119672379
+      }
+    }
+  ],
+  "summary": {
+    "frac_of_all_errors_min": 0.2434400121340816,
+    "frac_of_all_errors_min_at": {
+      "mass_cut": 180,
+      "tau32_cut": 0.6
+    },
+    "frac_of_all_errors_max": 0.6834218110116791,
+    "frac_of_all_errors_max_at": {
+      "mass_cut": 150,
+      "tau32_cut": 0.4
+    },
+    "frac_of_test_min": 0.09708663366336634,
+    "frac_of_test_max": 0.45020049504950493
+  }
+}

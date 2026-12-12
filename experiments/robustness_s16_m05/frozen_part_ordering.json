@@ -1,0 +1,315 @@
+{
+  "meta": {
+    "description": "Ordering metrics for the frozen-ParT post-hoc ArcFace head",
+    "artifact_input": "D:\\research\\ParT-latent-geometry\\outputs\\part_arcface_head_cos.npz",
+    "feature_input": "experiments/robustness_s16_m05/prototype_distance_evolution.npz",
+    "prototype_distance": "arccos(cos to the ParT-predicted prototype), 10 equal-frequency bins",
+    "matching": {
+      "n_events": 404000,
+      "labels_identical_to_arcefn_test_order": true,
+      "part_accuracy": 0.8664158415841584,
+      "paper_expected_accuracy": 0.8664,
+      "mass_tau32_source": "experiments/robustness_s16_m05/prototype_distance_evolution.npz (same 404k test order; verified equal to test_features.parquet)"
+    }
+  },
+  "overall": {
+    "bin_vs_mass": {
+      "rho": 0.5840698272608944,
+      "p": 0.0,
+      "n": 404000
+    },
+    "bin_vs_tau32": {
+      "rho": -0.2387506929136675,
+      "p": 0.0,
+      "n": 404000
+    },
+    "distance_vs_mass": {
+      "rho": 0.5867766567322124,
+      "p": 0.0,
+      "n": 404000
+    },
+    "distance_vs_tau32": {
+      "rho": -0.23932232628184158,
+      "p": 0.0,
+      "n": 404000
+    },
+    "margin_vs_mass": {
+      "rho": 0.7948895227717165,
+      "p": 0.0,
+      "n": 404000
+    },
+    "margin_vs_tau32": {
+      "rho": -0.5354013863882947,
+      "p": 0.0,
+      "n": 404000
+    }
+  },
+  "by_predicted_class": {
+    "QCD": {
+      "n": 167726,
+      "bin_vs_mass": {
+        "rho": 0.9010533414320908,
+        "p": 0.0,
+        "n": 167726
+      },
+      "bin_vs_tau32": {
+        "rho": -0.12778086069716293,
+        "p": 0.0,
+        "n": 167726
+      },
+      "distance_vs_mass": {
+        "rho": 0.9055394119531671,
+        "p": 0.0,
+        "n": 167726
+      },
+      "distance_vs_tau32": {
+        "rho": -0.12811881537689115,
+        "p": 0.0,
+        "n": 167726
+      },
+      "margin_vs_mass": {
+        "rho": 0.8928118094313471,
+        "p": 0.0,
+        "n": 167726
+      },
+      "margin_vs_tau32": {
+        "rho": -0.13727067550413324,
+        "p": 0.0,
+        "n": 167726
+      }
+    },
+    "Top": {
+      "n": 236274,
+      "bin_vs_mass": {
+        "rho": -0.06868344305790572,
+        "p": 5.949539305285232e-245,
+        "n": 236274
+      },
+      "bin_vs_tau32": {
+        "rho": 0.22346273697618116,
+        "p": 0.0,
+        "n": 236274
+      },
+      "distance_vs_mass": {
+        "rho": -0.06877584677194111,
+        "p": 1.3156306248285226e-245,
+        "n": 236274
+      },
+      "distance_vs_tau32": {
+        "rho": 0.2248935883056235,
+        "p": 0.0,
+        "n": 236274
+      },
+      "margin_vs_mass": {
+        "rho": 0.15085353737607757,
+        "p": 0.0,
+        "n": 236274
+      },
+      "margin_vs_tau32": {
+        "rho": -0.25839499531360594,
+        "p": 0.0,
+        "n": 236274
+      }
+    }
+  },
+  "by_true_label": {
+    "QCD": {
+      "n": 201914,
+      "bin_vs_mass": {
+        "rho": 0.8736445202077577,
+        "p": 0.0,
+        "n": 201914
+      },
+      "bin_vs_tau32": {
+        "rho": -0.0954023931493495,
+        "p": 0.0,
+        "n": 201914
+      },
+      "distance_vs_mass": {
+        "rho": 0.8771707086847325,
+        "p": 0.0,
+        "n": 201914
+      },
+      "distance_vs_tau32": {
+        "rho": -0.09512007156400872,
+        "p": 0.0,
+        "n": 201914
+      },
+      "margin_vs_mass": {
+        "rho": 0.9179908539636488,
+        "p": 0.0,
+        "n": 201914
+      },
+      "margin_vs_tau32": {
+        "rho": -0.12403802673112313,
+        "p": 0.0,
+        "n": 201914
+      }
+    },
+    "Top": {
+      "n": 202086,
+      "bin_vs_mass": {
+        "rho": -0.03600326456081445,
+        "p": 5.928281544675299e-59,
+        "n": 202086
+      },
+      "bin_vs_tau32": {
+        "rho": 0.18247162293868957,
+        "p": 0.0,
+        "n": 202086
+      },
+      "distance_vs_mass": {
+        "rho": -0.035960027120263215,
+        "p": 8.131355443754323e-59,
+        "n": 202086
+      },
+      "distance_vs_tau32": {
+        "rho": 0.18379266188615742,
+        "p": 0.0,
+        "n": 202086
+      },
+      "margin_vs_mass": {
+        "rho": 0.11691784773975644,
+        "p": 0.0,
+        "n": 202086
+      },
+      "margin_vs_tau32": {
+        "rho": -0.19451536761066368,
+        "p": 0.0,
+        "n": 202086
+      }
+    }
+  },
+  "reference_arcefn": {
+    "overall": {
+      "bin_vs_mass": {
+        "rho": 0.6358575491855769,
+        "p": 0.0,
+        "n": 404000
+      },
+      "bin_vs_tau32": {
+        "rho": -0.05775194816471001,
+        "p": 1.7901641348224462e-295,
+        "n": 404000
+      }
+    },
+    "by_predicted_class": {
+      "QCD": {
+        "bin_vs_mass": {
+          "rho": 0.8873721326213382,
+          "p": 0.0,
+          "n": 193085
+        },
+        "bin_vs_tau32": {
+          "rho": -0.0440876936724486,
+          "p": 1.0936896644009593e-83,
+          "n": 193085
+        }
+      },
+      "Top": {
+        "bin_vs_mass": {
+          "rho": 0.05079083973096086,
+          "p": 1.7064278882380167e-120,
+          "n": 210915
+        },
+        "bin_vs_tau32": {
+          "rho": 0.7218903873157222,
+          "p": 0.0,
+          "n": 210915
+        }
+      }
+    }
+  },
+  "bins": [
+    {
+      "bin": 0,
+      "n": 40400,
+      "dist_mean": 1.4757985684495156,
+      "mass_mean": 44.83879505840379,
+      "tau32_mean": 0.7438507134564996,
+      "pred_top_frac": 0.0,
+      "true_top_frac": 7.425742574257426e-05
+    },
+    {
+      "bin": 1,
+      "n": 40400,
+      "dist_mean": 1.8041255241622363,
+      "mass_mean": 64.20329871390126,
+      "tau32_mean": 0.7469227290288131,
+      "pred_top_frac": 0.000594059405940594,
+      "true_top_frac": 0.0008910891089108911
+    },
+    {
+      "bin": 2,
+      "n": 40400,
+      "dist_mean": 2.154166553149823,
+      "mass_mean": 101.24603036361165,
+      "tau32_mean": 0.6889354060918536,
+      "pred_top_frac": 0.2295792079207921,
+      "true_top_frac": 0.20287128712871288
+    },
+    {
+      "bin": 3,
+      "n": 40400,
+      "dist_mean": 2.3473870402151853,
+      "mass_mean": 154.1588361402077,
+      "tau32_mean": 0.5783454682814455,
+      "pred_top_frac": 0.7601237623762376,
+      "true_top_frac": 0.6873514851485149
+    },
+    {
+      "bin": 4,
+      "n": 40400,
+      "dist_mean": 2.4172210691816103,
+      "mass_mean": 167.07722600370352,
+      "tau32_mean": 0.5761464144440718,
+      "pred_top_frac": 0.8506683168316832,
+      "true_top_frac": 0.759009900990099
+    },
+    {
+      "bin": 5,
+      "n": 40400,
+      "dist_mean": 2.4654187488355155,
+      "mass_mean": 172.09623682277038,
+      "tau32_mean": 0.5841236882878117,
+      "pred_top_frac": 0.8770544554455445,
+      "true_top_frac": 0.7666336633663366
+    },
+    {
+      "bin": 6,
+      "n": 40400,
+      "dist_mean": 2.5084263562387834,
+      "mass_mean": 171.36170715511435,
+      "tau32_mean": 0.5961991097910865,
+      "pred_top_frac": 0.8707920792079208,
+      "true_top_frac": 0.7390346534653466
+    },
+    {
+      "bin": 7,
+      "n": 40400,
+      "dist_mean": 2.552707039779583,
+      "mass_mean": 167.55381097189272,
+      "tau32_mean": 0.6103611199720071,
+      "pred_top_frac": 0.8417821782178218,
+      "true_top_frac": 0.6928960396039604
+    },
+    {
+      "bin": 8,
+      "n": 40400,
+      "dist_mean": 2.6063222947729927,
+      "mass_mean": 160.47866338871492,
+      "tau32_mean": 0.6298307693900891,
+      "pred_top_frac": 0.7757920792079208,
+      "true_top_frac": 0.6166831683168317
+    },
+    {
+      "bin": 9,
+      "n": 40400,
+      "dist_mean": 2.6846238820435526,
+      "mass_mean": 153.49921111720624,
+      "tau32_mean": 0.6537975248502623,
+      "pred_top_frac": 0.641980198019802,
+      "true_top_frac": 0.5366831683168317
+    }
+  ]
+}

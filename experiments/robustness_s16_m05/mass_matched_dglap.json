@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "description": "Mass(- and tau32-)matched QCD control for the FP zg exponent",
+    "artifact_inputs": [
+      "experiments/robustness_s16_m05/tpfp_dglap.npz",
+      "experiments/robustness_s16_m05/prototype_distance_evolution.npz"
+    ],
+    "matching": "for each FP event, draw one reservoir event from its k=200 nearest in jet mass; tau32 variant draws among the 5 closest in tau32 inside that mass window",
+    "n_boot": 200,
+    "seed": 42,
+    "reservoirs": {
+      "qcd_all": "all true-QCD jets (includes FP)",
+      "tn": "correctly classified QCD only"
+    },
+    "note": "qcd_all contains the FP sample itself; tn is clean but prediction-selected and sparse at high mass. unique_reservoir_events reports the effective pool used by one matched draw."
+  },
+  "point_fits": {
+    "FP": {
+      "A": 2.0700839782789355,
+      "alpha": -0.24771765376972193,
+      "beta": 0.39375129446632856,
+      "r2": 0.8965741071043499,
+      "n": 20894
+    },
+    "TP": {
+      "A": 5.668467450520465,
+      "alpha": -9.9991083955452e-19,
+      "beta": 2.4215312884807405,
+      "r2": 0.9638173067128759,
+      "n": 190013
+    },
+    "TN": {
+      "A": 0.7302204246109201,
+      "alpha": -0.889539823662863,
+      "beta": 1.3854467466696267e-23,
+      "r2": 0.9890125675732354,
+      "n": 179087
+    },
+    "FP_mass_mean": 178.41152022670673,
+    "FP_mass_median": 173.2401885986328,
+    "FP_tau32_mean": 0.6753258492506856,
+    "FP_tau32_median": 0.6878499388694763
+  },
+  "variants": {
+    "qcd_all_mass": {
+      "reservoir": "qcd_all",
+      "tau32_matched": false,
+      "matched_mass_mean": 178.39851907425887,
+      "matched_tau32_mean": 0.7106014904852472,
+      "unique_reservoir_events_per_draw": 16226.775,
+      "ks_mass_vs_FP": 0.0012441977317317887,
+      "ks_tau32_vs_FP": 0.13633535914246064,
+      "matched_qcd_alpha_mean": -0.2716831573893764,
+      "matched_qcd_alpha_ci95": {
+        "lo": -0.3682316786564522,
+        "median": -0.2705997824183644,
+        "hi": -0.16938140377504435
+      },
+      "matched_qcd_alpha_median": -0.2705997824183644,
+      "FP_alpha_mean": -0.24921290783115102,
+      "FP_alpha_ci95": {
+        "lo": -0.35476769677671455,
+        "median": -0.2502125614887961,
+        "hi": -0.12175939216926086
+      },
+      "FP_minus_matched_QCD": {
+        "mean": 0.02247024955822536,
+        "ci95": {
+          "lo": -0.13457131191812016,
+          "median": 0.028176347716731442,
+          "hi": 0.16572218921117904
+        }
+      },
+      "FP_closer_to_TP_than_matched_QCD": {
+        "mean": -0.18197006467365726,
+        "ci95": {
+          "lo": -0.3174074913632069,
+          "median": -0.19888123210300546,
+          "hi": 0.029582312412773117
+        },
+        "frac_positive": 0.05,
+        "positive_means_closer_to_TP": true
+      },
+      "dist_FP_to_TP_point": 0.24771765376972193,
+      "dist_FP_to_matched_QCD_mean": 0.06724284315749374
+    },
+    "qcd_all_mass_tau32": {
+      "reservoir": "qcd_all",
+      "tau32_matched": true,
+      "matched_mass_mean": 178.40122825132053,
+      "matched_tau32_mean": 0.6762996095435687,
+      "unique_reservoir_events_per_draw": 16235.725,
+      "ks_mass_vs_FP": 0.0008135139015169601,
+      "ks_tau32_vs_FP": 0.00555103603388046,
+      "matched_qcd_alpha_mean": -0.3013660586440101,
+      "matched_qcd_alpha_ci95": {
+        "lo": -0.40590767075350165,
+        "median": -0.3007210756435339,
+        "hi": -0.20246332979338924
+      },
+      "matched_qcd_alpha_median": -0.3007210756435339,
+      "FP_alpha_mean": -0.24132486835046194,
+      "FP_alpha_ci95": {
+        "lo": -0.34093452283544073,
+        "median": -0.24401888924859316,
+        "hi": -0.13706694951479503
+      },
+      "FP_minus_matched_QCD": {
+        "mean": 0.0600411902935482,
+        "ci95": {
+          "lo": -0.09327479233314237,
+          "median": 0.059342437644746934,
+          "hi": 0.24742807322868834
+        }
+      },
+      "FP_closer_to_TP_than_matched_QCD": {
+        "mean": -0.16090836508305262,
+        "ci95": {
+          "lo": -0.30703896176891815,
+          "median": -0.18639610031572737,
+          "hi": 0.09568253332685739
+        },
+        "frac_positive": 0.09,
+        "positive_means_closer_to_TP": true
+      },
+      "dist_FP_to_TP_point": 0.24771765376972193,
+      "dist_FP_to_matched_QCD_mean": 0.08041650326740932
+    },
+    "tn_mass": {
+      "reservoir": "tn",
+      "tau32_matched": false,
+      "matched_mass_mean": 178.33359291065526,
+      "matched_tau32_mean": 0.7487052100282804,
+      "unique_reservoir_events_per_draw": 11609.105,
+      "ks_mass_vs_FP": 0.00287122553476582,
+      "ks_tau32_vs_FP": 0.2855912331913672,
+      "matched_qcd_alpha_mean": -5.216193448764656e-14,
+      "matched_qcd_alpha_ci95": {
+        "lo": -3.867711972019807e-13,
+        "median": -2.534646018729072e-18,
+        "hi": -1.7751616881772113e-20
+      },
+      "matched_qcd_alpha_median": -2.534646018729072e-18,
+      "FP_alpha_mean": -0.2459607337591934,
+      "FP_alpha_ci95": {
+        "lo": -0.34977175358116186,
+        "median": -0.24639143870591668,
+        "hi": -0.1426743123476746
+      },
+      "FP_minus_matched_QCD": {
+        "mean": -0.24596073375914124,
+        "ci95": {
+          "lo": -0.34977175358116186,
+          "median": -0.24639143870591532,
+          "hi": -0.1426743123476746
+        }
+      },
+      "FP_closer_to_TP_than_matched_QCD": {
+        "mean": -5.2159596086731595e-14,
+        "ci95": {
+          "lo": -3.8676700730988495e-13,
+          "median": 0.0,
+          "hi": 0.0
+        },
+        "frac_positive": 0.0,
+        "positive_means_closer_to_TP": true
+      },
+      "dist_FP_to_TP_point": 0.24771765376972193,
+      "dist_FP_to_matched_QCD_mean": 0.24596073375914124
+    },
+    "tn_mass_tau32": {
+      "reservoir": "tn",
+      "tau32_matched": true,
+      "matched_mass_mean": 178.35061850563167,
+      "matched_tau32_mean": 0.6793537985529303,
+      "unique_reservoir_events_per_draw": 10173.205,
+      "ks_mass_vs_FP": 0.0027276642580273958,
+      "ks_tau32_vs_FP": 0.02378331817964302,
+      "matched_qcd_alpha_mean": -1.6643482904208863e-13,
+      "matched_qcd_alpha_ci95": {
+        "lo": -3.29384543960779e-13,
+        "median": -1.0518786737326093e-15,
+        "hi": -8.502357631211243e-20
+      },
+      "matched_qcd_alpha_median": -1.0518786737326093e-15,
+      "FP_alpha_mean": -0.25300785186839797,
+      "FP_alpha_ci95": {
+        "lo": -0.34212959725867026,
+        "median": -0.25705402945667466,
+        "hi": -0.129258221654218
+      },
+      "FP_minus_matched_QCD": {
+        "mean": -0.25300785186823155,
+        "ci95": {
+          "lo": -0.34212959725867,
+          "median": -0.25705402945666506,
+          "hi": -0.12925822165421608
+        }
+      },
+      "FP_closer_to_TP_than_matched_QCD": {
+        "mean": -1.6643519895609416e-13,
+        "ci95": {
+          "lo": -3.293962325123799e-13,
+          "median": -1.0547118733938987e-15,
+          "hi": 0.0
+        },
+        "frac_positive": 0.0,
+        "positive_means_closer_to_TP": true
+      },
+      "dist_FP_to_TP_point": 0.24771765376972193,
+      "dist_FP_to_matched_QCD_mean": 0.25300785186823155
+    }
+  }
+}
