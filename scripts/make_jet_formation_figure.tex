@@ -54,7 +54,7 @@
   \draw[leg] ($(S)+(\a:0.18)$) -- ($(S)+(\a+180:0.18)$);
 }
 \node[vtx] at (S) {};
-\node[note, anchor=north] at (1.2,3.45) {pp collision};
+\node[note, anchor=south west] at (0.85,4.55) {pp collision};
 
 % branches
 \draw[arr] (S) -- (4.6,5.75);
@@ -80,7 +80,7 @@
 \node[dep] at (8.55,5.4) {};
 \node[plabS, anchor=north] at (8.1,6.28) {$b$};
 \node[plabS, anchor=north] at (8.65,5.88) {$q$};
-\node[plabS, anchor=north] at (8.55,5.33) {$q\,\raisebox{0.35ex}{$\prime$}$};
+\node[plabS, anchor=north] at (8.55,5.33) {$q'$};
 
 % hadronization: each prong -> dots -> hadrons
 \foreach \a/\b in {{(8.3,6.4)}/{(9.2,6.55)},{(8.85,5.95)}/{(9.75,6.15)},
@@ -119,8 +119,7 @@
                 {(8.4,1.2)},{(8.9,2.05)},{(9.3,1.3)},{(10.0,2.05)},
                 {(10.4,1.45)},{(10.9,1.6)}}
   \node[soft] at \p {};
-\node[note, anchor=west] at (9.8,1.1) {soft};
-\node[note, anchor=west] at (9.1,1.7) {dominant};
+
 
 % ================= what the tagger sees =================
 \node[head, anchor=west] at (14.0,6.15) {Top jet (3-prong)};
