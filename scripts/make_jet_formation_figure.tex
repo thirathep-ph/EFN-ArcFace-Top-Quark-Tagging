@@ -79,12 +79,12 @@
 \node[dep] at (8.65,5.95) {};
 \node[dep] at (8.55,5.4) {};
 \node[plabS, anchor=north] at (8.1,6.28) {$b$};
-\node[plabS, anchor=west]  at (8.78,5.97) {$q$};
-\node[plabS, anchor=west]  at (8.68,5.38) {$q'$};
+\node[plabS, anchor=north] at (8.65,5.88) {$q$};
+\node[plabS, anchor=north] at (8.55,5.33) {$q\,\raisebox{0.35ex}{$\prime$}$};
 
 % hadronization: each prong -> dots -> hadrons
-\foreach \a/\b in {{(8.1,6.35)}/{(9.2,6.55)},{(8.65,5.95)}/{(9.75,6.15)},
-                  {(8.55,5.4)}/{(9.65,5.2)}} {
+\foreach \a/\b in {{(8.3,6.4)}/{(9.2,6.55)},{(8.85,5.95)}/{(9.75,6.15)},
+                  {(8.75,5.4)}/{(9.65,5.2)}} {
   \draw[black!50, line width=0.3pt, dotted] \a -- \b;
 }
 \foreach \p in {{(8.6,6.42)},{(9.1,6.6)},{(9.2,6.05)},{(9.7,6.18)},{(9.05,5.3)},{(9.6,5.15)}}
