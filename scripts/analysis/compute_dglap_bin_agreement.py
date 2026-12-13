@@ -38,23 +38,32 @@ FLAGS = {
 N_BOOT = 1000
 
 
-def ref_cdf(z):
-    return np.log(z / LO) / LN5
+def ref_cdf(z, lo=LO, hi=HI):
+    return np.log(z / lo) / np.log(hi / lo)
 
 
-def ks(z):
+def ks(z, lo=LO, hi=HI):
     z = np.sort(z)
     n = len(z)
     i = np.arange(1, n + 1) / n
-    f = ref_cdf(z)
+    f = ref_cdf(z, lo, hi)
     return float(max(np.max(i - f), np.max(f - (i - 1 / n))))
+
+
+def ks_two_shapes(p, q, grid):
+    """KS between two continuous shapes given their densities on one grid."""
+    c1 = np.cumsum(p) / np.sum(p)
+    c2 = np.cumsum(q) / np.sum(q)
+    return float(np.max(np.abs(c1 - c2)))
 
 
 def main() -> None:
     D = np.load(EXP / "prototype_distance_evolution.npz")
-    zg, pred, down = D["zg"], D["preds"], D["dist_to_own"]
+    zg, pred, down, lab = D["zg"], D["preds"], D["dist_to_own"], D["labels"]
     fits = json.load(open(EXP / "dglap_by_distance.json"))
     rng = np.random.default_rng(42)
+    grid = np.linspace(LO, HI, 200001)
+    pdf_ref = 1.0 / grid
 
     out = {"protocol": {
         "z_g_range": [LO, HI],
@@ -68,17 +77,20 @@ def main() -> None:
 
     for arm, name in ((0, "QCD"), (1, "Top")):
         m = pred == arm
-        dd, z = down[m], zg[m]
+        dd, z, l = down[m], zg[m], lab[m]
         q = np.quantile(dd, np.linspace(0, 1, 11))
         q[-1] += 1e-12
         idx = np.clip(np.digitize(dd, q) - 1, 0, 9)
         rows = []
         for b in range(10):
-            zb = z[(idx == b) & (z > LO) & (z < HI)]
+            sel = (idx == b) & (z > LO) & (z < HI)
+            zb, lb = z[sel], l[sel]
+            same = lb == arm
             point = ks(zb)
             boot = np.array([ks(rng.choice(zb, len(zb), replace=True))
                              for _ in range(N_BOOT)])
             fit = fits["qcd" if arm == 0 else "top"][b]
+            pdf_fit = grid ** fit["alpha"] * (1 - grid) ** fit["beta"]
             rows.append({
                 "bin": b, "n": int(len(zb)),
                 "dist_mean": float(dd[idx == b].mean()),
@@ -86,10 +98,31 @@ def main() -> None:
                 "ks_ci": [round(float(np.percentile(boot, 2.5)), 4),
                           round(float(np.percentile(boot, 97.5)), 4)],
                 "null95": round(1.36 / np.sqrt(len(zb)), 4),
+                "n_own": int(same.sum()), "n_other": int((~same).sum()),
+                "ks_own": round(ks(zb[same]), 4) if same.sum() > 100 else None,
+                "ks_other": (round(ks(zb[~same]), 4)
+                             if (~same).sum() > 100 else None),
+                "ks_fit_vs_ref": round(ks_two_shapes(pdf_fit, pdf_ref, grid), 4),
                 "alpha": fit["alpha"], "beta": fit["beta"], "r2_fit": fit["r2"],
                 "flag": FLAGS.get((name, b)),
             })
         out["arms"][name] = rows
+
+    # Grooming-edge probe: QCD bin 0, drop the SoftDrop edge and renormalise
+    # the reference to the remaining window.
+    m = pred == 0
+    dd, z = down[m], zg[m]
+    q = np.quantile(dd, np.linspace(0, 1, 11))
+    q[-1] += 1e-12
+    idx = np.clip(np.digitize(dd, q) - 1, 0, 9)
+    z0 = z[(idx == 0) & (z > LO) & (z < HI)]
+    edge = 0.15
+    z0r = z0[z0 > edge]
+    out["grooming_probe"] = {
+        "bin": "QCD-0", "edge": edge, "n_full": int(len(z0)),
+        "ks_full": round(ks(z0), 4), "n_restricted": int(len(z0r)),
+        "ks_restricted": round(ks(z0r, edge, HI), 4),
+        "reference": "1/z renormalised on [edge, 0.5] after dropping z < edge"}
 
     (EXP / "dglap_bin_agreement.json").write_text(json.dumps(out, indent=2))
     print("wrote", EXP / "dglap_bin_agreement.json")
@@ -125,9 +158,13 @@ def main() -> None:
     for name in ("QCD", "Top"):
         for r in out["arms"][name]:
             star = "$^{*}$" if r["flag"] else ""
+            own = "---" if r["ks_own"] is None else f"{r['ks_own']:.3f}"
+            oth = "---" if r["ks_other"] is None else f"{r['ks_other']:.3f}"
             print(f"{name} & {r['bin']}{star} & {r['n']} & {r['dist_mean']:.3f} & "
                   f"{r['alpha']:.3f} & {r['beta']:.3f} & {r['r2_fit']:.3f} & "
-                  f"{r['ks']:.3f} & {r['null95']:.3f} \\\\")
+                  f"{r['ks']:.3f} & {r['null95']:.3f} & {own} & {oth} & "
+                  f"{r['ks_fit_vs_ref']:.3f} \\\\")
+    print("grooming probe:", out["grooming_probe"])
 
 
 if __name__ == "__main__":
