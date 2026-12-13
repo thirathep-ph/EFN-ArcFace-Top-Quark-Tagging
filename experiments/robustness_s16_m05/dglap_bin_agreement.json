@@ -429,5 +429,47 @@
     "n_restricted": 16906,
     "ks_restricted": 0.1552,
     "reference": "1/z renormalised on [edge, 0.5] after dropping z < edge"
+  },
+  "status": {
+    "TP": {
+      "n": 190013,
+      "ks": 0.058,
+      "ks_ci": [
+        0.0563,
+        0.0598
+      ],
+      "null95": 0.0031,
+      "ks_fit_vs_ref": 0.0504
+    },
+    "TN": {
+      "n": 179087,
+      "ks": 0.0316,
+      "ks_ci": [
+        0.0296,
+        0.0338
+      ],
+      "null95": 0.0032,
+      "ks_fit_vs_ref": 0.0222
+    },
+    "FP": {
+      "n": 20894,
+      "ks": 0.1177,
+      "ks_ci": [
+        0.111,
+        0.1245
+      ],
+      "null95": 0.0094,
+      "ks_fit_vs_ref": 0.1223
+    },
+    "FN": {
+      "n": 12061,
+      "ks": 0.0676,
+      "ks_ci": [
+        0.0604,
+        0.0776
+      ],
+      "null95": 0.0124,
+      "ks_fit_vs_ref": 0.0697
+    }
   }
 }

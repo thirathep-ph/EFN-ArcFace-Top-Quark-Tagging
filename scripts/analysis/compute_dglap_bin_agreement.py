@@ -124,6 +124,24 @@ def main() -> None:
         "ks_restricted": round(ks(z0r, edge, HI), 4),
         "reference": "1/z renormalised on [edge, 0.5] after dropping z < edge"}
 
+    # Same reference fixed, per prediction status (T/F analysis).
+    tf = json.load(open(EXP / "tpfp_dglap.json"))
+    status = np.where(pred == lab, np.where(lab == 1, "TP", "TN"),
+                      np.where(lab == 1, "FN", "FP"))
+    out["status"] = {}
+    for s in ("TP", "TN", "FP", "FN"):
+        zs = zg[(status == s) & (zg > LO) & (zg < HI)]
+        boot = np.array([ks(rng.choice(zs, len(zs), replace=True))
+                         for _ in range(N_BOOT)])
+        fit = tf[s]["dglap"]
+        pdf_fit = grid ** fit["alpha"] * (1 - grid) ** fit["beta"]
+        out["status"][s] = {
+            "n": int(len(zs)), "ks": round(ks(zs), 4),
+            "ks_ci": [round(float(np.percentile(boot, 2.5)), 4),
+                      round(float(np.percentile(boot, 97.5)), 4)],
+            "null95": round(1.36 / np.sqrt(len(zs)), 4),
+            "ks_fit_vs_ref": round(ks_two_shapes(pdf_fit, pdf_ref, grid), 4)}
+
     (EXP / "dglap_bin_agreement.json").write_text(json.dumps(out, indent=2))
     print("wrote", EXP / "dglap_bin_agreement.json")
 
