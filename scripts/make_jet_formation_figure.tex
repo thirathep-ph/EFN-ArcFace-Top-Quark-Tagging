@@ -1,4 +1,4 @@
-\documentclass[tikz,border=2pt]{standalone}
+\documentclass[tikz,border=12pt]{standalone}
 
 \usepackage{amsmath}
 \usepackage{tikz}
@@ -54,7 +54,7 @@
   \draw[leg] ($(S)+(\a:0.18)$) -- ($(S)+(\a+180:0.18)$);
 }
 \node[vtx] at (S) {};
-\node[note, anchor=south west] at (0.85,4.55) {pp collision};
+\node[note, anchor=south west] at (1.25,4.15) {pp collision};
 
 % branches
 \draw[arr] (S) -- (4.6,5.75);
@@ -124,11 +124,11 @@
 % ================= what the tagger sees =================
 \node[head, anchor=west] at (14.0,6.15) {Top jet (3-prong)};
 \node[verdict] at (14.0,5.75) {tagger sees};
-\node[anchor=west] at (14.0,5.35) {3 energy deposits};
+\node[head, anchor=west] at (14.0,5.35) {3 energy deposits};
 
 \node[head, anchor=west] at (14.0,2.2) {QCD jet (1-prong)};
 \node[verdict] at (14.0,1.8) {tagger sees};
-\node[anchor=west] at (14.0,1.4) {1 dominant + soft};
+\node[head, anchor=west] at (14.0,1.4) {1 dominant + soft};
 
 \end{tikzpicture}
 \end{document}

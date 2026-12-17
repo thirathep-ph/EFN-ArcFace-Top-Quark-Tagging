@@ -1,0 +1,92 @@
+{
+  "coslinear_42": {
+    "accuracy": 0.9197945544554456,
+    "confusion_matrix": [
+      [
+        181361,
+        20553
+      ],
+      [
+        11850,
+        190236
+      ]
+    ],
+    "n_events": 404000,
+    "checkpoint_dir": "D:\\research\\jet_tagging\\experiments\\baselines_coslinear_seed_42"
+  },
+  "coslinear_123": {
+    "accuracy": 0.9203267326732674,
+    "confusion_matrix": [
+      [
+        182116,
+        19798
+      ],
+      [
+        12390,
+        189696
+      ]
+    ],
+    "n_events": 404000,
+    "checkpoint_dir": "D:\\research\\jet_tagging\\experiments\\baselines_coslinear_seed_123"
+  },
+  "coslinear_7": {
+    "accuracy": 0.9197747524752475,
+    "confusion_matrix": [
+      [
+        181865,
+        20049
+      ],
+      [
+        12362,
+        189724
+      ]
+    ],
+    "n_events": 404000,
+    "checkpoint_dir": "D:\\research\\jet_tagging\\experiments\\baselines_coslinear_seed_7"
+  },
+  "linear_42": {
+    "accuracy": 0.9194554455445545,
+    "confusion_matrix": [
+      [
+        181619,
+        20295
+      ],
+      [
+        12245,
+        189841
+      ]
+    ],
+    "n_events": 404000,
+    "checkpoint_dir": "D:\\research\\jet_tagging\\experiments\\baselines_linear_seed_42"
+  },
+  "linear_123": {
+    "accuracy": 0.9195148514851486,
+    "confusion_matrix": [
+      [
+        181504,
+        20410
+      ],
+      [
+        12106,
+        189980
+      ]
+    ],
+    "n_events": 404000,
+    "checkpoint_dir": "D:\\research\\jet_tagging\\experiments\\baselines_linear_seed_123"
+  },
+  "linear_7": {
+    "accuracy": 0.919289603960396,
+    "confusion_matrix": [
+      [
+        181706,
+        20208
+      ],
+      [
+        12399,
+        189687
+      ]
+    ],
+    "n_events": 404000,
+    "checkpoint_dir": "D:\\research\\jet_tagging\\experiments\\baselines_linear_seed_7"
+  }
+}

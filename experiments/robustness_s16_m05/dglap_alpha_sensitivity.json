@@ -1,0 +1,107 @@
+{
+  "protocol": {
+    "fit": "P(zg)=A*zg^alpha*(1-zg)^beta, curve_fit on 30-bin density histogram over 0.1<zg<0.5 (identical to compute_tpfp_dglap.py)",
+    "published_bounds": "alpha in [-2,0], beta in [0,10]",
+    "sensitivity_bounds": "alpha in [-2,2], beta in [0,10]",
+    "bootstrap": "200 resamples within status, percentile 95% CI, seed 42",
+    "source_npz": "prototype_distance_evolution.npz (404k test events)"
+  },
+  "statuses": {
+    "TP": {
+      "n_total": 190018,
+      "n_in_window": 190013,
+      "published_refit": {
+        "A": 5.668467450520465,
+        "alpha": -9.9991083955452e-19,
+        "beta": 2.4215312884807405,
+        "r2": 0.9638173067128759,
+        "n": 190013
+      },
+      "published_artifact_alpha": -9.9991083955452e-19,
+      "alpha_diff_vs_artifact": 0.0,
+      "sensitivity": {
+        "A": 12.207681176841454,
+        "alpha": 0.3194667465481137,
+        "beta": 3.4177591685589053,
+        "r2": 0.9732707438579533
+      },
+      "alpha_ci95": [
+        0.27554033179446585,
+        0.35635926633041964
+      ],
+      "n_boot_ok": 200
+    },
+    "TN": {
+      "n_total": 181017,
+      "n_in_window": 179087,
+      "published_refit": {
+        "A": 0.7302204246109201,
+        "alpha": -0.889539823662863,
+        "beta": 1.3854467466696267e-23,
+        "r2": 0.9890125675732354,
+        "n": 179087
+      },
+      "published_artifact_alpha": -0.889539823662863,
+      "alpha_diff_vs_artifact": 0.0,
+      "sensitivity": {
+        "A": 0.7302204312783735,
+        "alpha": -0.8895398181295143,
+        "beta": 1.9371424239754134e-18,
+        "r2": 0.9890125675732354
+      },
+      "alpha_ci95": [
+        -0.8997637702106673,
+        -0.8776543423202782
+      ],
+      "n_boot_ok": 200
+    },
+    "FP": {
+      "n_total": 20897,
+      "n_in_window": 20894,
+      "published_refit": {
+        "A": 2.0700839782789355,
+        "alpha": -0.24771765376972193,
+        "beta": 0.39375129446632856,
+        "r2": 0.8965741071043499,
+        "n": 20894
+      },
+      "published_artifact_alpha": -0.24771765376972193,
+      "alpha_diff_vs_artifact": 0.0,
+      "sensitivity": {
+        "A": 2.0700806478442297,
+        "alpha": -0.2477183456501414,
+        "beta": 0.393749355737675,
+        "r2": 0.8965741071037556
+      },
+      "alpha_ci95": [
+        -0.3530481558490719,
+        -0.13619176063738925
+      ],
+      "n_boot_ok": 200
+    },
+    "FN": {
+      "n_total": 12068,
+      "n_in_window": 12061,
+      "published_refit": {
+        "A": 1.177287540578613,
+        "alpha": -0.5973948900290017,
+        "beta": 0.1632201414332207,
+        "r2": 0.9714436073191824,
+        "n": 12061
+      },
+      "published_artifact_alpha": -0.5973948900290017,
+      "alpha_diff_vs_artifact": 0.0,
+      "sensitivity": {
+        "A": 1.1772875300154597,
+        "alpha": -0.5973948927432746,
+        "beta": 0.16322012400993477,
+        "r2": 0.9714436073191823
+      },
+      "alpha_ci95": [
+        -0.6812218712762977,
+        -0.4578353242233003
+      ],
+      "n_boot_ok": 200
+    }
+  }
+}

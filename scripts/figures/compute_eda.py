@@ -161,13 +161,13 @@ def plot_fig2_kinematics(full: dict, outdir: Path):
             ax.set_xlim(xlim)
 
     plot_kde(axes[0, 0], full['pt'][top_mask], full['pt'][qcd_mask],
-             r"$p_T$ (GeV)", r"Jet $p_T$ Distribution", xlim=(500, 700))
+             r"$p_T$ (GeV)", r"Jet $p_T$ Distribution", xlim=(540, 660))
     plot_kde(axes[0, 1], full['eta'][top_mask], full['eta'][qcd_mask],
              r"$\eta$", r"Pseudorapidity Distribution")
     plot_kde(axes[1, 0], full['mass'][top_mask], full['mass'][qcd_mask],
-             r"Mass (GeV)", r"Jet Mass Distribution", xlim=(0, 400))
+             r"Mass (GeV)", r"Jet Mass Distribution", xlim=(0, 320))
     plot_kde(axes[1, 1], full['mult'][top_mask], full['mult'][qcd_mask],
-             "Number of constituents", r"Constituent Multiplicity", xlim=(0, 200))
+             "Number of constituents", r"Constituent Multiplicity", xlim=(0, 125))
 
     # one shared legend below the panels: per-panel legends covered the histograms
     from matplotlib.patches import Patch
@@ -177,6 +177,7 @@ def plot_fig2_kinematics(full: dict, outdir: Path):
                handlelength=1.4, handletextpad=0.4, columnspacing=1.2,
                bbox_to_anchor=(0.5, 0.0))
     plt.tight_layout(rect=[0, 0.04, 1, 1])
+    fig.subplots_adjust(bottom=0.16)
     save_fig(fig, 'eda_figA2_kinematics.png', dpi=240)
 
 
@@ -191,7 +192,7 @@ def plot_fig3_substructure(sub: dict, outdir: Path):
     n_feats = feats.shape[1]
     n_cols = 5
     n_rows = int(np.ceil(n_feats / n_cols))
-    fig, axes = plt.subplots(n_rows, n_cols, figsize=fig_size(6.5, aspect=2.36 / 6.07))
+    fig, axes = plt.subplots(n_rows, n_cols, figsize=fig_size(6.5, aspect=3.4 / 6.07))
     axes = axes.flatten()
 
     for i in range(n_feats):
@@ -212,7 +213,8 @@ def plot_fig3_substructure(sub: dict, outdir: Path):
         ax.hist(d_top, bins=bins, density=True, alpha=0.5, color=COLORS["top"],
                 label='Top' if i == 0 else '', histtype='stepfilled')
         ax.set_xlabel(names_tex[i], fontsize=LABEL_SIZE)
-        ax.set_ylabel("Density", fontsize=LABEL_SIZE)
+        if i % n_cols == 0:
+            ax.set_ylabel("Density", fontsize=LABEL_SIZE)
         ax.ticklabel_format(style='sci', scilimits=(-3, 3), axis='y')
         ax.tick_params(labelsize=TICK_SIZE)
 
@@ -223,7 +225,8 @@ def plot_fig3_substructure(sub: dict, outdir: Path):
                bbox_to_anchor=(0.98, 0.98), handlelength=1.4,
                handletextpad=0.4, borderpad=0.3)
     fig.suptitle("Substructure Feature Distributions (100K training events)", fontsize=TITLE_SIZE)
-    plt.tight_layout(rect=[0, 0, 1, 0.95])
+    plt.tight_layout(rect=[0, 0, 1, 0.90])
+    fig.subplots_adjust(wspace=0.35, hspace=0.55)
     fpath = outdir / 'eda_figA3_substructure.png'
     fig.savefig(fpath, bbox_inches='tight', dpi=330)
     print(f"  Saved {fpath}")
@@ -253,11 +256,10 @@ def plot_fig4_correlation(sub: dict, outdir: Path):
 
     for i in range(len(names_short)):
         for j in range(len(names_short)):
-            if not mask[i, j]:
-                val = corr[i, j]
-                color = 'white' if abs(val) > 0.5 else 'black'
-                ax.text(j, i, f"{val:.2f}", ha='center', va='center',
-                        fontsize=TICK_SIZE, color=color)
+            val = corr[i, j]
+            color = 'white' if abs(val) > 0.65 else 'black'
+            ax.text(j, i, f"{val:.2f}", ha='center', va='center',
+                    fontsize=TICK_SIZE, color=color)
 
     fig.colorbar(im, ax=ax, shrink=0.8, label='Pearson $r$')
     plt.tight_layout()

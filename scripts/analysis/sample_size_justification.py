@@ -33,7 +33,9 @@ from arcefn.utils.physics import load_cached_features
 EMBEDDINGS = EXPERIMENTS / "robustness_s16_m05" / "embeddings.npz"
 OUT_DIR = EXPERIMENTS / "robustness_s16_m05"
 OUT_JSON = OUT_DIR / "sample_size_justification.json"
-STAGING = Path("C:/Users/Thirathep/AppData/Local/Temp/opencode/staging")
+import tempfile
+
+STAGING = Path(tempfile.gettempdir()) / "arcefn_staging"
 
 
 def hopkins_at_n(X: np.ndarray, n_sample: int, seed: int = 42) -> float:

@@ -87,7 +87,7 @@ def render_panel(H, xe, ye, norm, title: str, save_path: str) -> None:
     ax.set_title(title)
     ax.tick_params(labelsize=TICK_PT)
     ax.grid(True, alpha=0.15, linestyle="--", linewidth=0.4)
-    cb = fig.colorbar(mesh, ax=ax)
+    cb = fig.colorbar(mesh, ax=ax, pad=0.06)
     cb.set_label("Splittings", fontsize=LABEL_PT)
     cb.ax.tick_params(labelsize=TICK_PT)
     fig.savefig(save_path, dpi=DPI)  # tight bbox: colorbar tick labels are never clipped

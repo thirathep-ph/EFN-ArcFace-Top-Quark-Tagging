@@ -19,7 +19,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from arcefn.utils.figure_style import apply_style, fig_size, COLORS
+from arcefn.utils.figure_style import apply_style, fig_size, COLORS, LEGEND_SIZE
 
 EXP = Path(__file__).resolve().parents[2] / "experiments" / "robustness_s16_m05"
 D = np.load(EXP / "prototype_distance_evolution.npz")
@@ -55,6 +55,7 @@ def main() -> None:
         ax.set_xlabel(r"$\ln z_g$")
     axes[0].set_ylabel(r"$\ln P(z_g)$")
     axes[0].legend()
+    axes[1].legend(loc="lower left", fontsize=LEGEND_SIZE)
     fig.tight_layout()
     for out in (PAPER, COPY):
         fig.savefig(out)

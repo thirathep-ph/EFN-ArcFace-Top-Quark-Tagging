@@ -42,7 +42,7 @@ from arcefn.utils.device import get_device
 
 import matplotlib as _mpl
 _mpl.rcParams.update({
-    "font.family": "DejaVu Serif", "font.size": 11,
+    "font.size": 11,
     "axes.labelsize": 12, "axes.titlesize": 13.5,
     "xtick.labelsize": 11, "ytick.labelsize": 11, "legend.fontsize": 11,
     "axes.linewidth": 0.6, "lines.linewidth": 1.2, "lines.markersize": 4,
@@ -412,17 +412,18 @@ def replot(scores_npz, results_json):
         rejections = [stored["rejection_rates"][name]["rejection_rates"][k]["rejection"]
                        for k in tpr_labels]
         ax.plot(tpr_values, rejections, 'o-', color=colors[name],
-                label=DISPLAY_NAMES[name], linewidth=1.2, markersize=4)
+                label=DISPLAY_NAMES[name], linewidth=1.2, markersize=4,
+                markeredgewidth=0.7, zorder=3)
     r50 = {name: stored["rejection_rates"][name]["rejection_rates"]["tpr_50"]["rejection"]
            for name in MODEL_ORDER}
-    # Staggered labels: the three 50%-TPR values sit within ~10 units on a log
-    # axis, so stacked-right labels with fanned leaders (was: overlapping).
-    # axes-fraction heights: fixed vertical spacing, independent of the log range
-    for name, ytxt in (("coslinear_seed42", 0.32), ("arcface_s16_m05", 0.22),
-                       ("linear_seed42", 0.12)):
+    # Short offset-points labels beside each 50%-TPR point (staggered so the
+    # three close values stay readable on the log axis).
+    for name, off in (("coslinear_seed42", (14, 18)), ("arcface_s16_m05", (14, 0)),
+                      ("linear_seed42", (10, -26))):
         ax.annotate(f"{r50[name]:.0f}x", xy=(0.50, r50[name]),
-                    xytext=(0.62, ytxt), textcoords="axes fraction",
+                    xytext=off, textcoords="offset points",
                     fontsize=FONT_SIZE, color=colors[name],
+                    bbox=dict(facecolor="white", edgecolor="none", alpha=0.9),
                     arrowprops=dict(arrowstyle="-", color=colors[name], lw=0.6))
     ax.set_xlabel('Signal Efficiency (TPR)', fontsize=11.0)
     ax.set_ylabel('Background Rejection ($1/\\mathrm{FPR}$)', fontsize=11.0)

@@ -111,10 +111,10 @@ def draw_rep(ax, deta, dphi, pt, z, title, axes_xy=None):
         mx, my = axes_xy
         for i, (x, y) in enumerate(zip(mx, my)):
             ax.add_patch(plt.Circle((x, y), 0.15, fill=False, ec="red", lw=1.0))
-            ox = 0.50 * x / max(np.hypot(x, y), 1e-9)
-            oy = 0.50 * y / max(np.hypot(x, y), 1e-9)
+            rr = max(np.hypot(x, y), 1e-9)
+            dx, dy = x / rr, y / rr
             ax.annotate("prong %d" % (i + 1), (x, y),
-                        xytext=(np.clip(ox, -0.82, 0.82), np.clip(oy, -0.82, 0.82)),
+                        xytext=(np.clip(x + 0.42 * dx, -0.82, 0.82), np.clip(y + 0.42 * dy, -0.82, 0.82)),
                         fontsize=11, color="red", ha="center", va="center",
                         arrowprops=dict(arrowstyle="-|>", color="red", lw=0.9,
                                         shrinkA=2, shrinkB=1, mutation_scale=8),
@@ -259,8 +259,8 @@ def main() -> None:
              "least_top": "LEAST Top", "least_qcd": "LEAST QCD"}
     apply_style()
     fig = plt.figure(figsize=fig_size(6.5, aspect=1.0))
-    gs = gridspec.GridSpec(2, 2, figure=fig, hspace=0.30, wspace=0.34,
-                           top=0.90, bottom=0.05, left=0.07, right=0.94)
+    gs = gridspec.GridSpec(2, 2, figure=fig, hspace=0.60, wspace=0.34,
+                           top=0.84, bottom=0.05, left=0.07, right=0.94)
     for pos, k in enumerate(order):
         r = extremes[k]
         ax = fig.add_subplot(gs[pos // 2, pos % 2])
@@ -276,9 +276,9 @@ def main() -> None:
                  title, axes_xy=panel[k]["axes_xy"])
     fig.suptitle("Four extremes: every |signed margin| is within %.1e of the ceiling "
                  "%.5f\n\u2014 the four differ in physics, not confidence" % (max_dev, ceiling),
-                 fontsize=13.5)
+                 fontsize=11.5)
     # 300 dpi keeps the wide canvas well above the previous 1801x1714 px
-    fig.savefig(EXP / "four_extremes.png", dpi=300, bbox_inches="tight")
+    fig.savefig(EXP / "four_extremes.png", dpi=300, bbox_inches="tight", pad_inches=0.08)
     plt.close(fig)
 
     print(f"gamma = {np.degrees(gamma):.3f} deg   ceiling = {ceiling:.9f}")

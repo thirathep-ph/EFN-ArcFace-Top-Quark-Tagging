@@ -55,7 +55,7 @@ lim = np.ceil(max(np.abs(p).max() for _, p, _ in panels) * 1.05 * 10) / 10
 apply_style()
 # authored canvas = printed width * 4/3 (universal figure contract)
 fig, axes = plt.subplots(1, 3, figsize=fig_size(6.5, aspect=2.75 / 7.1), sharex=True, sharey=True)
-fig.subplots_adjust(wspace=0.32, left=0.09, right=0.985, top=0.90, bottom=0.12)
+fig.subplots_adjust(wspace=0.32, left=0.09, right=0.985, top=0.90, bottom=0.22)
 
 for col, (name, proj, var2) in enumerate(panels):
     ax = axes[col]
@@ -72,9 +72,10 @@ for col, (name, proj, var2) in enumerate(panels):
     ax.set_ylim(-lim, lim)
     ax.set_aspect("equal", adjustable="box")
     ax.set_title(f"({chr(97+col)}) {LABELS[col]}", fontsize=TITLE_SIZE, pad=3)
+    bb = (dict(facecolor="white", edgecolor="none", alpha=1.0, pad=2)
+          if col == 0 else dict(facecolor="white", edgecolor="none", alpha=0.8, pad=1.2))
     ax.text(0.03, 0.97, f"2-PC var: {var2*100:.1f}%", transform=ax.transAxes,
-            ha="left", va="top", fontsize=FONT_SIZE,
-            bbox=dict(facecolor="white", edgecolor="none", alpha=0.8, pad=1.2))
+            ha="left", va="top", fontsize=FONT_SIZE, bbox=bb)
 
 # single compact legend just under the panels
 handles = [Line2D([0], [0], marker='o', color='w', markerfacecolor=COLORS["qcd"], markersize=3, alpha=0.8),

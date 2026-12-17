@@ -107,35 +107,37 @@ def main() -> int:
         phi = np.arctan2(coords[m, 1], coords[m, 0])
         ax3.scatter(np.cos(phi), np.sin(phi), np.zeros_like(phi), s=size, lw=0,
                     color=st["color"], marker=st["marker"], alpha=alpha,
-                    label=f"{name} ({st['n']:,})")
+                    label=f"{name} ({m.size:,})")
         ax2.scatter(coords[m, 0], coords[m, 1], s=size, lw=0,
                     color=st["color"], marker=st["marker"], alpha=alpha,
-                    label=f"{name} ({st['n']:,})", zorder=5 if err else 3)
+                    label=f"{name} ({m.size:,})", zorder=5 if err else 3)
+    ax2.plot(np.cos(th), np.sin(th), "--", color="0.35", lw=0.8, alpha=0.7, zorder=2)
     for j, wl in enumerate(("QCD", "Top")):
         c = np.array([W[j] @ e1, W[j] @ e2])
         for a in (ax3, ax2):
             if a is ax3:
-                a.scatter([c[0]], [c[1]], [0], marker="*", s=190, color="k", zorder=6)
+                a.scatter([c[0]], [c[1]], [0], marker="*", s=190, color="k", zorder=6, clip_on=False)
             else:
-                a.scatter([c[0]], [c[1]], marker="*", s=190, color="k", zorder=6)
+                a.scatter([c[0]], [c[1]], marker="*", s=190, color="k", zorder=6, clip_on=False)
         rad = c / (np.linalg.norm(c) + 1e-12)
         ax2.annotate(f"$w_{{{wl}}}$",
-                     np.clip(c + 0.10 * rad, -0.93, 0.93),
+                     np.clip(c + 0.10 * rad, -0.80, 0.80),
                      ha="center", va="center", zorder=9,
                      bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=1.6))
 
-    lim = 1.0
+    lim = 1.06
     ax3.set_xlim(-lim, lim); ax3.set_ylim(-lim, lim); ax3.set_zlim(-lim, lim)
     ax3.set_box_aspect((1, 1, 1))
     ax3.view_init(elev=22, azim=-60)
     ax3.set_xticks([-1, 0, 1]); ax3.set_yticks([-1, 0, 1]); ax3.set_zticks([-1, 0, 1])
-    ax3.tick_params(labelsize=TICK_SIZE * 0.9)
+    ax3.tick_params(labelsize=TICK_SIZE)
     ax3.set_xlabel("$a_1$"); ax3.set_ylabel("$a_2$"); ax3.set_zlabel("$a_3$")
     # short enough to fit inside the small 3-D axes box (see layout_guard.py)
     # short title: the off-plane mean/max are quoted in the caption and JSON
     ax3.set_title("on the unit sphere")
 
     ax2.set_xlim(-lim, lim); ax2.set_ylim(-lim, lim)
+    ax2.tick_params(pad=4)
     ax2.set_aspect("equal")
     ax2.set_xlabel("$a_1$")
     ax2.set_ylabel("$a_2$")

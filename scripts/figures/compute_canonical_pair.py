@@ -119,7 +119,7 @@ def main():
     fig, axes = plt.subplots(1, 3, figsize=fig_size(6.5, aspect=0.47))
     # short titles: each line must fit inside its panel (see layout_guard.py);
     # the caption carries the full left/middle/right description.
-    names = ["QCD, confident", "MOST WRONG", "Top, confident"]
+    names = ["QCD, confident", "Highest-margin FP", "Top, confident"]
     apply_style()
     for j, (name, mark) in enumerate(zip(names, marks)):
         de, dp, pt, z, mx, my = parts[j]
@@ -132,8 +132,8 @@ def main():
                 ax.add_patch(plt.Circle((u, v), 0.14, fill=False, color="red", linewidth=1.2, zorder=5))
                 r = float(np.hypot(u, v))
                 dx, dy = (u/r, v/r) if r > 0.1 else fallback[i % 3]
-                tx = float(np.clip(u + 0.50*dx, -0.82, 0.82))
-                ty = float(np.clip(v + 0.50*dy, -0.82, 0.82))
+                tx = float(np.clip(u + 0.42*dx, -0.48, 0.48))
+                ty = float(np.clip(v + 0.42*dy, -0.82, 0.82))
                 ax.annotate(f"prong {i+1}",
                             xy=(u + 0.15*dx, v + 0.15*dy), xytext=(tx, ty),
                             color="red", fontsize=TICK_SIZE, ha="center", va="center",
@@ -142,8 +142,7 @@ def main():
                                             mutation_scale=8, shrinkA=2, shrinkB=1))
         cb = fig.colorbar(sc, ax=ax, fraction=0.046, pad=0.02)
         cb.ax.tick_params(labelsize=TICK_SIZE)
-        if j == len(names) - 1:  # one shared label; the scale is the same quantity
-            cb.set_label("energy fraction $z$", fontsize=LABEL_SIZE)
+        cb.set_label("energy fraction $z$", fontsize=LABEL_SIZE)
         verdict = "3 prongs" if mark else "no prongs"
         ax.set_title(f"{name}\n$\\tau_{{32}}={tau[ids[j]]:.2f}$\n"
                      f"$\\Delta R_{{\\min}}={dR_min[j]:.2f}$\n({verdict})", pad=8)

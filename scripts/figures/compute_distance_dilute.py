@@ -43,7 +43,7 @@ K_MEDOIDS = 10
 
 # Status palette is shared (figure_style.STATUS_COLORS, Okabe-Ito).
 # Histogram mass is one-sided per status, so the legend goes in the free half.
-LEGEND_LOC = {"TP": "upper left", "TN": "upper right", "FP": "upper left", "FN": "upper right"}
+LEGEND_LOC = {"TP": "upper right", "TN": "upper right", "FP": "upper left", "FN": "upper right"}
 
 
 def summarize(x: np.ndarray) -> dict:
@@ -123,16 +123,17 @@ def main() -> None:
                    label=f"median {np.median(m):+.2f}")
         ax.set_xlim(-0.75, 0.75)
         ax.set_title(f"{name} (n={len(m)})")
-        ax.set_xlabel("margin = cos(Top) - cos(QCD)")
+        if name in ("FP", "FN"):
+            ax.set_xlabel("margin = cos(Top) - cos(QCD)")
         # bars are one-sided (TP/FP right, TN/FN left): put the legend in the
         # empty half so it never sits on the histogram
         ax.legend(fontsize=10, loc=LEGEND_LOC[name], frameon=True, framealpha=0.9,
                   handlelength=1.2, handletextpad=0.3, borderaxespad=0.25,
                   borderpad=0.2, labelspacing=0.15)
-    axes[0, 0].text(0.02, 0.02,
+    axes[0, 0].text(0.02, 0.90,
                    f"cosine ceiling $\\pm2\\sin(\\gamma/2)=\\pm{ceiling:.3f}$",
-                   transform=axes[0, 0].transAxes, ha="left", va="bottom", fontsize=10,
-                   bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=1.5))
+                   transform=axes[0, 0].transAxes, ha="left", va="top", fontsize=10, zorder=10,
+                   bbox=dict(facecolor="white", edgecolor="none", alpha=1.0, pad=1.5))
     axes[0, 0].set_ylabel("events")
     axes[1, 0].set_ylabel("events")
     fig.suptitle("Signed boundary margin per prediction status")

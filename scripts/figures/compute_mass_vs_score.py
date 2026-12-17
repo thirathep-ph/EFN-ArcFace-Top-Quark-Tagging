@@ -27,7 +27,7 @@ from torch.utils.data import DataLoader
 from arcefn.utils.paths import EXPERIMENTS, DATA_DIR, CHECKPOINT
 from arcefn.data.loader import load_awkward, JetTaggingDataset
 from arcefn.models.efn_arcface import TopTaggingModel
-from arcefn.utils.figure_style import apply_style, fig_size, panel_label, add_grid, save_fig, COLORS, LEGEND_KWARGS
+from arcefn.utils.figure_style import apply_style, fig_size, panel_label, add_grid, save_fig, COLORS, LEGEND_KWARGS, LABEL_SIZE, TICK_SIZE, LEGEND_SIZE
 from arcefn.utils.physics import compute_features
 from arcefn.utils.device import get_device
 
@@ -84,7 +84,11 @@ def main():
 
     print("\nStep 4: Plotting...")
     apply_style()
-    fig, axes = plt.subplots(1, 2, figsize=fig_size(6.5, aspect=2.13 / 5.11))
+    matplotlib.rcParams.update({"axes.labelsize": LABEL_SIZE * 0.89,
+                                "xtick.labelsize": TICK_SIZE * 0.89,
+                                "ytick.labelsize": TICK_SIZE * 0.89,
+                                "legend.fontsize": LEGEND_SIZE * 0.89})
+    fig, axes = plt.subplots(1, 2, figsize=fig_size(6.5, aspect=2.13 / 5.11), sharey=True)
 
     # Left: scatter subsample
     ax = axes[0]
@@ -99,6 +103,7 @@ def main():
     ax.axhline(0.5, color='0.3', linestyle='--', lw=0.6, label='Decision boundary')
     ax.set_xlabel('Jet mass (GeV)')
     ax.set_ylabel('$P(\\mathrm{top} \\mid \\mathrm{jet})$')
+    ax.set_ylim(-0.03, 1.05); ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
     add_grid(ax)
     panel_label(ax, '(a)')
 
@@ -110,7 +115,7 @@ def main():
     plt.colorbar(h[3], ax=ax, label='Count')
     ax.axhline(0.5, color='white', linestyle='--', lw=0.6, label='Decision boundary')
     ax.set_xlabel('Jet mass (GeV)')
-    ax.set_ylabel('$P(\\mathrm{top} \\mid \\mathrm{jet})$')
+    ax.set_ylim(-0.03, 1.05); ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
     add_grid(ax)
     panel_label(ax, '(b)')
 
@@ -122,10 +127,10 @@ def main():
                       markerfacecolor=COLORS['top'], markeredgecolor='none', label='Top'),
                Line2D([0], [0], color='0.3', ls='--', lw=0.6, label='Decision boundary')]
     fig.legend(handles=handles, loc='upper center', ncol=3, frameon=False,
-               fontsize=LEGEND_KWARGS["fontsize"], bbox_to_anchor=(0.5, 0.10),
+               fontsize=LEGEND_SIZE * 0.89, bbox_to_anchor=(0.5, 0.03),
                handletextpad=0.3, columnspacing=1.2)
 
-    plt.tight_layout(rect=[0, 0.13, 1, 1])
+    fig.subplots_adjust(bottom=0.20, top=0.96)
     save_path = os.path.join(str(EXPERIMENTS), 'mass_vs_score_scatter.png')
     save_fig(fig, save_path, dpi=301)  # keeps width above the previous 2538 px
     shutil.copy2(save_path, os.path.join(PAPER_FIGURES, 'mass_vs_score_scatter.png'))

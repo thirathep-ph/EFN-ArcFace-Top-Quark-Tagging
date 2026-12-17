@@ -332,7 +332,7 @@ def _overlap_report(fig, axes, names, tolerance_px=1.0) -> list[str]:
 # --------------------------------------------------------------------------
 def _legend(ax, title, ncol=1, **kwargs):
     """Header block above the axes: panel title + entries, outside the data."""
-    kw = dict(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=ncol,
+    kw = dict(loc="lower center", bbox_to_anchor=(0.5, 1.04), ncol=ncol,
               fontsize=NATIVE_TICK, title=title, title_fontsize=NATIVE_TITLE,
               frameon=False, borderpad=0.0, borderaxespad=0.1,
               labelspacing=0.25, handlelength=1.2, handletextpad=0.4,
@@ -345,7 +345,7 @@ def main() -> int:
     apply_style()
     # Small, crisp print text: at 6.5/8.667 scale this gives ~7.7 pt ticks and
     # legends, ~8.3 pt labels, ~8.9 pt titles.
-    mpl.rcParams.update({"legend.fontsize": NATIVE_TICK, "axes.titlepad": 3,
+    mpl.rcParams.update({"legend.fontsize": NATIVE_TICK, "axes.titlepad": 14,
                          "axes.labelsize": NATIVE_LABEL, "axes.titlesize": NATIVE_TITLE,
                          "xtick.labelsize": NATIVE_TICK, "ytick.labelsize": NATIVE_TICK,
                          "lines.linewidth": 1.0, "lines.markersize": 3,
@@ -436,7 +436,7 @@ def main() -> int:
     # group labels (a)/(b) as in the caption, in the left margin
     for ax, tag in ((ax_cal, "(a)"), (ax_bin, "(b)")):
         pos = ax.get_position()
-        fig.text(0.006, pos.y1 + 0.03, tag, fontweight="bold", fontsize=NATIVE_TITLE,
+        fig.text(0.012, pos.y1 + 0.03, tag, fontweight="bold", fontsize=NATIVE_TITLE,
                  va="bottom", ha="left")
 
     problems = _overlap_report(fig, axes, names)

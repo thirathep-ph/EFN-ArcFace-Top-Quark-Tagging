@@ -30,7 +30,9 @@ from arcefn.utils.physics import load_cached_features
 
 OUT_DIR = EXPERIMENTS / "robustness_s16_m05"
 OUT_JSON = OUT_DIR / "pysr_bootstrap_ensemble.json"
-STAGING = Path("C:/Users/Thirathep/AppData/Local/Temp/opencode/staging")
+import tempfile
+
+STAGING = Path(tempfile.gettempdir()) / "arcefn_staging"
 
 
 def compact_form(x, a, b, c):

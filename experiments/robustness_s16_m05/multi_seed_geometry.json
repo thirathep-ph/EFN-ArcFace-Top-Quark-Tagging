@@ -1,0 +1,72 @@
+{
+  "protocol": "First 50000 test events (load_awkward max_events=50000, lazy=False), unit-normalised 64-d embeddings, batch 1024. PCA/PR/TwoNN identical to compute_dim_seed_sweep.py (cosine-metric TwoNN). off_plane = mean Euclidean residual norm from span{w_top,w_qcd} orthonormalised, as in plot_status_hypersphere_3d.py. accuracy on the same 50k events.",
+  "device": "privateuseone:0",
+  "backend": "dml",
+  "checkpoints": {
+    "canonical_robustness_s16_m05": {
+      "accuracy_50k": 0.91708,
+      "gamma_deg": 43.6105,
+      "pca_cum2": 0.999996,
+      "pc1_frac": 0.836075,
+      "pc2_frac": 0.163921,
+      "residual_frac_beyond2": 4.47e-06,
+      "participation_ratio": 1.3776,
+      "twonn_cosine": 2.2146,
+      "off_plane_mean": 0.0029,
+      "off_plane_max": 0.014516,
+      "n": 50000
+    },
+    "arcface_seed_123": {
+      "accuracy_50k": 0.91702,
+      "gamma_deg": 43.2667,
+      "pca_cum2": 0.999993,
+      "pc1_frac": 0.839945,
+      "pc2_frac": 0.160048,
+      "residual_frac_beyond2": 6.68e-06,
+      "participation_ratio": 1.3678,
+      "twonn_cosine": 1.761,
+      "off_plane_mean": 0.005375,
+      "off_plane_max": 0.040967,
+      "n": 50000
+    },
+    "arcface_seed_7": {
+      "accuracy_50k": 0.91698,
+      "gamma_deg": 43.4007,
+      "pca_cum2": 0.999998,
+      "pc1_frac": 0.828916,
+      "pc2_frac": 0.171081,
+      "residual_frac_beyond2": 2.38e-06,
+      "participation_ratio": 1.3959,
+      "twonn_cosine": 1.812,
+      "off_plane_mean": 0.001524,
+      "off_plane_max": 0.01021,
+      "n": 50000
+    },
+    "arcface_seed_404": {
+      "accuracy_50k": 0.91728,
+      "gamma_deg": 43.4011,
+      "pca_cum2": 0.999997,
+      "pc1_frac": 0.831667,
+      "pc2_frac": 0.168331,
+      "residual_frac_beyond2": 2.5e-06,
+      "participation_ratio": 1.3889,
+      "twonn_cosine": 1.1269,
+      "off_plane_mean": 0.00171,
+      "off_plane_max": 0.014433,
+      "n": 50000
+    },
+    "arcface_seed_67": {
+      "accuracy_50k": 0.918,
+      "gamma_deg": 43.5746,
+      "pca_cum2": 0.999998,
+      "pc1_frac": 0.834468,
+      "pc2_frac": 0.16553,
+      "residual_frac_beyond2": 2.32e-06,
+      "participation_ratio": 1.3817,
+      "twonn_cosine": 1.4813,
+      "off_plane_mean": 0.001136,
+      "off_plane_max": 0.013243,
+      "n": 50000
+    }
+  }
+}

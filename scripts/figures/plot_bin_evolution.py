@@ -57,7 +57,7 @@ FIXED_ANGLE = 0.0
 
 # Authored at AUTHOR_W in, printed at PRINTED_W in.
 AUTHOR_W, PRINTED_W, FIG_H = 7.5, 6.5, 8.0
-TICK_PT, LABEL_PT, TITLE_PT, ANNOT_PT, SUPTITLE_PT = 9.0, 10.0, 9.0, 9.0, 11.0
+TICK_PT, LABEL_PT, TITLE_PT, ANNOT_PT, SUPTITLE_PT = 9.0, 10.0, 10.5, 9.0, 11.0
 DPI = 240
 CBARS: list = []
 
@@ -178,19 +178,12 @@ def draw_rep(ax, deta, dphi, pt, z, title, axes_xy=None):
                     edgecolors="k", linewidths=0.25)
     if axes_xy is not None:
         mx, my = axes_xy
-        n = len(mx)
-        base = np.arctan2(my, mx)
-        order = np.argsort(base)
-        slots = 2 * np.pi * np.arange(n) / n
-        offset = np.angle(np.mean(np.exp(1j * (base[order] - slots))))
-        lab = np.empty(n)
-        for rank, i in enumerate(order):
-            lab[i] = slots[rank] + offset
         for i, (x, y) in enumerate(zip(mx, my)):
             ax.add_patch(plt.Circle((x, y), 0.15, fill=False, ec="red", lw=1.2))
-            ox, oy = 0.58 * np.cos(lab[i]), 0.58 * np.sin(lab[i])
+            rr = float(np.hypot(x, y))
+            dx, dy = (x / rr, y / rr) if rr > 1e-9 else (1.0, 0.0)
             ax.annotate("prong %d" % (i + 1), (x, y),
-                        xytext=(np.clip(ox, -0.82, 0.82), np.clip(oy, -0.82, 0.82)),
+                        xytext=(np.clip(x + 0.42 * dx, -0.60, 0.60), np.clip(y + 0.42 * dy, -0.60, 0.60)),
                         fontsize=ANNOT_PT, color="red", ha="center", va="center",
                         arrowprops=dict(arrowstyle="-|>", color="red", lw=0.9,
                                         shrinkA=2, shrinkB=1, mutation_scale=8),
@@ -231,11 +224,14 @@ def draw_density(ax, deta, dphi, title):
 
 def draw_lund(ax, x, y, title):
     h = ax.hist2d(x, y, bins=60, cmap="viridis", norm=LogNorm())
+    xs, ys = float(x.max() - x.min()), float(y.max() - y.min())
+    ax.set_xlim(float(x.min()) - 0.05 * xs, float(x.max()) + 0.05 * xs)
+    ax.set_ylim(float(y.min()) - 0.05 * ys, float(y.max()) + 0.05 * ys)
     ax.xaxis.set_major_locator(MaxNLocator(nbins=5, prune="both"))
     ax.yaxis.set_major_locator(MaxNLocator(nbins=5, prune="both"))
     ax.set_xlabel(r"$\ln(1/\Delta)$", labelpad=1)
     ax.set_ylabel(r"$\ln(k_T)$", labelpad=1)
-    ax.set_title(title, fontsize=TITLE_PT)
+    ax.set_title(title, fontsize=TITLE_PT, pad=10)
     ax.tick_params(labelsize=TICK_PT, pad=1.5)
     cb = plt.colorbar(h[3], ax=ax, fraction=0.04, pad=0.02)
     cb.set_label("splittings / cell", fontsize=ANNOT_PT, labelpad=1)
@@ -325,7 +321,7 @@ def plot_arm(arm: str) -> None:
     fig = plt.figure(figsize=(AUTHOR_W, FIG_H))
     # Old 3x3 composition, opened up so the nine per-panel colourbars fit at 7.5 in.
     gs = gridspec.GridSpec(3, 3, figure=fig, hspace=0.8, wspace=0.9,
-                           top=0.88, bottom=0.05, left=0.06, right=0.95)
+                           top=0.88, bottom=0.05, left=0.06, right=0.92)
 
     for col, b in enumerate(SHOWN_BINS):
         r = rows[b]
@@ -349,7 +345,9 @@ def plot_arm(arm: str) -> None:
               f"|after-0deg| max {np.degrees(dev).max():.2e} deg, n={len(ang_a)}")
 
         ax1 = fig.add_subplot(gs[0, col])
+        hdr = {0: "near", 5: "middle", 9: "far"}[b]
         draw_rep(ax1, r_deta, r_dphi, r_pt, r_z,
+                 "bin %d (%s)\n" % (b, hdr) +
                  "m=%.0f GeV, $\\tau_{32}$=%.2f\n"
                  "purity=%.2f, P($\\tau_{32}$<.5)=%.0f%%\n"
                  "min$\\Delta R$=%.2f%s"
@@ -360,8 +358,7 @@ def plot_arm(arm: str) -> None:
 
         ax2 = fig.add_subplot(gs[1, col])
         t2 = "girth=%.3f, $n_{cons}$=%.0f" % (r["girth"], r["n_const"])
-        if col == 0:
-            t2 += "\nlead $k_T$ subjet $\\to 0^\\circ$"
+        t2 += "\nlead $k_T$ subjet $\\to 0^\\circ$"
         draw_density(ax2, d2e, d2p, t2)
 
         ax3 = fig.add_subplot(gs[2, col])
@@ -377,7 +374,7 @@ def plot_arm(arm: str) -> None:
     audit_text_layout(fig, arm)
 
     out = EXP / f"bin_evol_{arm}.png"
-    fig.savefig(out, dpi=DPI, bbox_inches="tight", pad_inches=0.02)
+    fig.savefig(out, dpi=DPI, bbox_inches="tight", pad_inches=0.06)
     plt.close(fig)
     print(f"saved {out}")
 
