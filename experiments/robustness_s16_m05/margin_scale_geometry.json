@@ -1,0 +1,122 @@
+{
+ "protocol": "50k test events; embeddings out[-1] L2-normalised; accuracy by nearest checkpoint class center; TwoNN cosine",
+ "checkpoints": {
+  "s8_m0.00": {
+   "accuracy_50k_prototype": 0.91762,
+   "gamma_deg": 89.47378287581341,
+   "pca_cum2": 0.4928138554096222,
+   "pc1_frac": 0.3819153904914856,
+   "pc2_frac": 0.110898457467556,
+   "residual_frac_beyond2": 0.5071862936019897,
+   "participation_ratio": 5.606986803506408,
+   "twonn_cosine": 5.262651797971121,
+   "off_plane_mean": 0.8635216355323792,
+   "off_plane_max": 0.9999991655349731,
+   "n": 50000
+  },
+  "s16_m0.00": {
+   "accuracy_50k_prototype": 0.91772,
+   "gamma_deg": 43.83046569478477,
+   "pca_cum2": 0.48848190903663635,
+   "pc1_frac": 0.38369908928871155,
+   "pc2_frac": 0.10478281229734421,
+   "residual_frac_beyond2": 0.5115180611610413,
+   "participation_ratio": 5.564573439570988,
+   "twonn_cosine": 5.1587926339833015,
+   "off_plane_mean": 0.8590826392173767,
+   "off_plane_max": 0.9999999403953552,
+   "n": 50000
+  },
+  "s8_m0.30": {
+   "accuracy_50k_prototype": 0.9179,
+   "gamma_deg": 49.855121274240794,
+   "pca_cum2": 0.9999959468841553,
+   "pc1_frac": 0.8660027980804443,
+   "pc2_frac": 0.13399314880371094,
+   "residual_frac_beyond2": 4.144648301007692e-06,
+   "participation_ratio": 1.3022275135346555,
+   "twonn_cosine": 2.6725766782215583,
+   "off_plane_mean": 0.0019074103329330683,
+   "off_plane_max": 0.014069470576941967,
+   "n": 50000
+  },
+  "s8_m0.50": {
+   "accuracy_50k_prototype": 0.89494,
+   "gamma_deg": 45.2855501561329,
+   "pca_cum2": 0.9927231073379517,
+   "pc1_frac": 0.9048057794570923,
+   "pc2_frac": 0.08791735768318176,
+   "residual_frac_beyond2": 0.007276697084307671,
+   "participation_ratio": 1.210060027008333,
+   "twonn_cosine": 4.865699556773003,
+   "off_plane_mean": 0.06964236497879028,
+   "off_plane_max": 0.23295509815216064,
+   "n": 50000
+  },
+  "s16_m0.30": {
+   "accuracy_50k_prototype": 0.91742,
+   "gamma_deg": 36.05497879565336,
+   "pca_cum2": 0.9999966025352478,
+   "pc1_frac": 0.8752015829086304,
+   "pc2_frac": 0.12479504197835922,
+   "residual_frac_beyond2": 3.455207206570776e-06,
+   "participation_ratio": 1.2795060043558903,
+   "twonn_cosine": 2.574175418645871,
+   "off_plane_mean": 0.001373759936541319,
+   "off_plane_max": 0.010664032772183418,
+   "n": 50000
+  },
+  "s16_m0.50": {
+   "accuracy_50k_prototype": 0.91708,
+   "gamma_deg": 43.610481394727714,
+   "pca_cum2": 0.9999957084655762,
+   "pc1_frac": 0.8360752463340759,
+   "pc2_frac": 0.16392043232917786,
+   "residual_frac_beyond2": 4.3824888962262776e-06,
+   "participation_ratio": 1.37761582319246,
+   "twonn_cosine": 2.9383786414568407,
+   "off_plane_mean": 0.0028995287138968706,
+   "off_plane_max": 0.014515991322696209,
+   "n": 50000
+  },
+  "s32_m0.00": {
+   "accuracy_50k_prototype": 0.91902,
+   "gamma_deg": 22.266489826929217,
+   "pca_cum2": 0.6294763088226318,
+   "pc1_frac": 0.487846702337265,
+   "pc2_frac": 0.14162957668304443,
+   "residual_frac_beyond2": 0.37052369117736816,
+   "participation_ratio": 3.669566335273781,
+   "twonn_cosine": 5.130541223285568,
+   "off_plane_mean": 0.8426874279975891,
+   "off_plane_max": 0.9999961256980896,
+   "n": 50000
+  },
+  "s32_m0.30": {
+   "accuracy_50k_prototype": 0.91622,
+   "gamma_deg": 27.566418672197766,
+   "pca_cum2": 0.9999961256980896,
+   "pc1_frac": 0.8716807961463928,
+   "pc2_frac": 0.12831534445285797,
+   "residual_frac_beyond2": 3.876365553878713e-06,
+   "participation_ratio": 1.2881745992808105,
+   "twonn_cosine": 2.4721268658065085,
+   "off_plane_mean": 0.0029724272899329662,
+   "off_plane_max": 0.011753218248486519,
+   "n": 50000
+  },
+  "s32_m0.50": {
+   "accuracy_50k_prototype": 0.91614,
+   "gamma_deg": 35.7578085091596,
+   "pca_cum2": 0.9999976754188538,
+   "pc1_frac": 0.8291399478912354,
+   "pc2_frac": 0.17085771262645721,
+   "residual_frac_beyond2": 2.5002709662658162e-06,
+   "participation_ratio": 1.3953513306785126,
+   "twonn_cosine": 2.3536826617426647,
+   "off_plane_mean": 0.0014505962608382106,
+   "off_plane_max": 0.007623093668371439,
+   "n": 50000
+  }
+ }
+}
