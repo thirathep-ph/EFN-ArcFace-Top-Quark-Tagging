@@ -26,6 +26,6 @@ setup(
             'arcefn-baselines=scripts.train_baselines:main',
         ],
     },
-    author="Thirathep Naowabut Phiankham",
+    author="Thirathep N. Phiankham",
     description="EFN-ArcFace Top Quark Tagging and Jet Substructure via Hyperspherical Prototypes",
 )

@@ -31,6 +31,8 @@ checkpoints/
 !paper/figures/*.png
 !paper_arxiv/figures/*.png
 !docs/infographic.png
+!docs/figures/dimensionality_3way.png
+!docs/figures/pca_scatter_3way.png
 
 # ===== PYTHON =====
 __pycache__/
@@ -98,6 +100,7 @@ paper/overleaf.zip
 
 # ===== PySR / symbolic-regression scratch (outputs/) =====
 outputs/
+experiments/physics_sr/
 
 # training run error logs
 experiments/*.log.err
@@ -127,4 +130,9 @@ manim_slides/deck_assets/
 
 # ===== LOCAL ARCHIVE (not versioned) =====
 archive/
+
+# ===== LOCAL-ONLY LARGE CLUSTERING ARTIFACTS (2026-12-16 cleanup) =====
+experiments/robustness_s16_m05/leiden_clustering.json
+experiments/robustness_s16_m05/recursive_spectral_subclasses.json
+experiments/robustness_s16_m05/deep_recursive_spectral.json
 
