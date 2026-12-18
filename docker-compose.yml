@@ -1,18 +1,9 @@
-version: '3.8'
-
 services:
-  jet-tagging:
+  arcefn-repro:
     build: .
-    container_name: jet_tagging_container
+    image: arcefn-repro
     volumes:
-      - .:/app
-      # Mount data separately (large H5 files)
-      - ./data:/app/data
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
-    command: python scripts/train_arcface.py --quick --epochs 10
+      # Data files (downloaded via scripts/download_data.py) are not in the
+      # image; mount the local data directory read-only for eval runs.
+      - ./data:/app/data:ro
+    command: ["python", "scripts/docker_smoke.py"]

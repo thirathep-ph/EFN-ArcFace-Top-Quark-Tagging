@@ -90,6 +90,24 @@ top level because the paper or this document references them:
 - `experiments/archive/baselines_coslinear_seed_*_metrics.json` — final-epoch roc_auc anomaly; paper uses best-val checkpoints via `compute_bootstrap_ci.py`
 - `experiments/archive/jetnet_poc/*`, `lorentznet_subclasses*.json` — POCs, not in the paper
 
+## Docker (alternative environment)
+
+The repo-root `Dockerfile` builds a Linux CPU image (Python 3.12,
+dependencies pinned in `requirements-docker.txt`, CPU-resident
+`checkpoint_cpu.pt` included):
+
+```bash
+docker build -t arcefn-repro .
+docker run --rm arcefn-repro            # smoke test: checkpoint load + forward pass
+docker compose run --rm arcefn-repro    # same smoke, with ./data mounted read-only
+```
+
+Data files are not in the image; download them as described above and
+mount `./data` (compose does this). Inside the container the same
+`scripts/analysis/` entry points run as on the host, at CPU speed.
+GPU users can swap the torch wheel index in the Dockerfile for the
+matching CUDA build.
+
 ## Generative-AI disclosure
 
 See the "Use of Generative AI Tools" section at the end of the preprint.
@@ -97,6 +115,7 @@ See the "Use of Generative AI Tools" section at the end of the preprint.
 ## Git hygiene
 
 - `experiments/*.json` (small result files) ARE tracked; the canonical checkpoint
-  `experiments/robustness_s16_m05/checkpoint.pt` is tracked (force-added exception);
+  `experiments/robustness_s16_m05/checkpoint.pt` and its CPU-resident copy
+  `checkpoint_cpu.pt` are tracked (force-added exceptions);
   other checkpoints, `.npz`, `.png`, `.onnx` are ignored (regenerable).
 - Repo: https://github.com/thirathep-ph/EFN-ArcFace-Top-Quark-Tagging (branch `main`).

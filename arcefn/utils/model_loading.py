@@ -146,7 +146,15 @@ def load_model_from_dir(
             s=info['scale'],
         )
 
-    sd = torch.load(str(info['checkpoint_path']), map_location='cpu', weights_only=False)
+    try:
+        sd = torch.load(str(info['checkpoint_path']), map_location='cpu', weights_only=False)
+    except NotImplementedError:
+        # DirectML-saved checkpoint on a torch build without the PrivateUse1
+        # backend: fall back to the CPU-resident sibling file if present.
+        alt = info['checkpoint_path'].with_name('checkpoint_cpu.pt')
+        if not alt.exists():
+            raise
+        sd = torch.load(str(alt), map_location='cpu', weights_only=False)
     model.load_state_dict(sd, strict=True)
     model = model.to(device)
     model.eval()
