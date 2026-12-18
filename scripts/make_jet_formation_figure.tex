@@ -54,7 +54,7 @@
   \draw[leg] ($(S)+(\a:0.18)$) -- ($(S)+(\a+180:0.18)$);
 }
 \node[vtx] at (S) {};
-\node[note, anchor=south west] at (1.25,4.15) {pp collision};
+\node[note, anchor=west] at (1.85,3.62) {pp collision};
 
 % branches
 \draw[arr] (S) -- (4.6,5.75);
@@ -71,16 +71,16 @@
 \draw[leg] (A) -- (7.5,5.7);             % W
 \coordinate (B) at (7.5,5.7);
 \node[vtx] at (B) {};
-\node[plabS] at (7.0,5.97) {$W$};
+\node[plabS] at (6.85,5.60) {$W$};
 \draw[leg] (B) -- (8.65,5.95);           % q
 \draw[leg] (B) -- (8.55,5.4);            % q'
 
 \node[dep] at (8.1,6.35) {};
 \node[dep] at (8.65,5.95) {};
 \node[dep] at (8.55,5.4) {};
-\node[plabS, anchor=north] at (8.1,6.28) {$b$};
-\node[plabS, anchor=north] at (8.65,5.88) {$q$};
-\node[plabS, anchor=north] at (8.55,5.33) {$q'$};
+\node[plabS, anchor=north] at (7.78,6.16) {$b$};
+\node[plabS, anchor=south] at (8.45,6.04) {$q$};
+\node[plabS, anchor=north] at (8.43,5.33) {$q'$};
 
 % hadronization: each prong -> dots -> hadrons
 \foreach \a/\b in {{(8.3,6.4)}/{(9.2,6.55)},{(8.85,5.95)}/{(9.75,6.15)},
