@@ -109,24 +109,8 @@ def draw_rep(ax, deta, dphi, pt, z, title, axes_xy=None):
     order = np.argsort(-pt)  # largest first: small constituents stay visible on top
     sc = ax.scatter(deta[order], dphi[order], c=z[order], s=np.minimum(pt[order] * 4, 120),
                     cmap="plasma", alpha=0.65, edgecolors="white", linewidths=0.45)
-    if axes_xy is not None:
-        mx, my, sub_pt = axes_xy
-        d2 = (deta[None, :] - mx[:, None])**2 + (dphi[None, :] - my[:, None])**2
-        memb = np.argmin(d2, axis=0)
-        for i, (x, y) in enumerate(zip(mx, my)):
-            sel = memb == i
-            if sel.any():
-                dd = np.sqrt(d2[i][sel])
-                ww = pt[sel]
-                rms = float(np.sqrt(np.average(dd**2, weights=ww)))
-                seps = [float(np.hypot(x - mx[j], y - my[j])) for j in range(len(mx)) if j != i]
-                hi = min(0.30, 0.45 * min(seps)) if seps else 0.30
-                pr = float(np.clip(1.6 * rms, 0.12, max(hi, 0.12)))
-            else:
-                pr = 0.15
-            if sub_pt[i] < 0.05 * pt.sum():
-                continue  # forced leftover axis (e.g. one soft particle): not a prong
-            ax.add_patch(plt.Circle((x, y), pr, fill=False, ec="red", lw=1.0, zorder=6))
+    # no subjet axes drawn here: this figure shows the extremes themselves;
+    # the prong test is annotated only in canonical_pair
     ax.set_xlim(-1.2, 1.2)
     ax.set_ylim(-1.2, 1.2)
     ax.set_aspect("equal")
@@ -203,7 +187,7 @@ def main() -> None:
         mx, my, min_dr, sub_pt = three_prong_axes(one)
         marks = bool((tau32[idx[k]] < 0.5) and (min_dr > 0.15))
         panel[k] = dict(deta=deta, dphi=dphi, pt=pt, z=zz,
-                        axes_xy=(mx, my, sub_pt) if marks else None,
+                        axes_xy=None,
                         min_dR=min_dr, prongs=marks)
 
     # --- JSON --------------------------------------------------------------
