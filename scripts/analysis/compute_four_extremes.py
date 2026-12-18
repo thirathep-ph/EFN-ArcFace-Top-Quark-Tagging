@@ -116,7 +116,7 @@ def draw_rep(ax, deta, dphi, pt, z, title, axes_xy=None):
     ax.set_aspect("equal")
     ax.set_xlabel(r"$\Delta\eta$")
     ax.set_ylabel(r"$\Delta\phi$")
-    ax.set_title(title, fontsize=11, linespacing=1.3)
+    ax.set_title(title, fontsize=13.5, linespacing=1.3)
     cb = plt.colorbar(sc, ax=ax, label="energy fraction $z$", fraction=0.046, pad=0.04)
     cb.ax.tick_params(labelsize=11)
 
@@ -268,7 +268,7 @@ def main() -> None:
                  title, axes_xy=panel[k]["axes_xy"])
     fig.suptitle("Four extremes: every |signed margin| is within %.1e of the ceiling "
                  "%.5f\n\u2014 the four differ in physics, not confidence" % (max_dev, ceiling),
-                 fontsize=11.5)
+                 fontsize=16, fontweight="bold")
     # 300 dpi keeps the wide canvas well above the previous 1801x1714 px
     fig.savefig(EXP / "four_extremes.png", dpi=300, bbox_inches="tight", pad_inches=0.08)
     plt.close(fig)

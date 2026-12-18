@@ -57,7 +57,7 @@ FIXED_ANGLE = 0.0
 
 # Authored at AUTHOR_W in, printed at PRINTED_W in.
 AUTHOR_W, PRINTED_W, FIG_H = 7.5, 6.5, 8.0
-TICK_PT, LABEL_PT, TITLE_PT, ANNOT_PT, SUPTITLE_PT = 9.0, 10.0, 10.5, 9.0, 11.0
+TICK_PT, LABEL_PT, TITLE_PT, ANNOT_PT, SUPTITLE_PT = 9.5, 10.5, 11.5, 9.5, 13.5
 DPI = 240
 CBARS: list = []
 
@@ -341,7 +341,7 @@ def plot_arm(arm: str) -> None:
         draw_rep(ax1, r_deta, r_dphi, r_pt, r_z,
                  "bin %d (%s), m=%.0f GeV\n" % (b, hdr, rep["mass"]) +
                  "$\\tau_{32}$=%.2f, purity=%.2f\n"
-                 "P($\\tau_{32}$<.5)=%.0f%%, min$\\Delta R$=%.2f%s"
+                 "P<.5=%.0f%%, min$\\Delta R$=%.2f%s"
                  % (rep["tau32"], r["purity"],
                     100 * r["frac_tau32_lt_half"], min_dr,
                     " (3 pr)" if marks else " (no pr)"),
@@ -360,7 +360,7 @@ def plot_arm(arm: str) -> None:
 
     fig.suptitle(f"{arm.upper()} arm -- medoid jet / constituent density / "
                  f"C/A Lund plane by distance bin",
-                 fontsize=SUPTITLE_PT)
+                 fontsize=SUPTITLE_PT, fontweight="bold")
     fix_colorbars(fig)
     audit_text_layout(fig, arm)
 

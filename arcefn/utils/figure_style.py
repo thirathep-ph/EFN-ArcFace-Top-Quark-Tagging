@@ -11,10 +11,14 @@ the SAME physical size, whatever width the paper gives it:
 
     effective_pt = native_pt * printed_in / authored_in
                 = native_pt * 3/4
-    ->  ticks 7.9pt, labels 8.25pt, titles 8.6pt, legend 7.5pt
+    ->  ticks 8.25pt, labels 9.0pt, titles 10.1pt, suptitle 12.0pt bold
 
-Deliberately small, crisp text: the paper prefers compact typography over
-slide-sized labels.  Nothing that must be read goes below 7pt.
+Hierarchy by level, in size AND weight (suptitle bold > panel title >
+axis label > ticks/legend), following journal figure practice (e.g. the
+Nature Research Figure Guide prints panel labels at 8pt bold against
+5-7pt for other text at final size).  Nothing that must be read goes
+below 7pt at print size: reading speed falls off below a critical print
+size (Legge & Bigelow 2011, J Vis 11(5):8).
 
 So a figure printed at 0.48\\textwidth and one printed at 1.0\\textwidth
 are typographically identical, and re-sizing a figure in LaTeX can
@@ -37,11 +41,12 @@ import matplotlib as mpl
 # otherwise (matplotlib ships it, so the fallback is always deterministic).
 FONT_FAMILY = "sans-serif"
 FONT_SANS_SERIF = ["Arial", "DejaVu Sans"]
-FONT_SIZE = 10.5
-LABEL_SIZE = 11
-TITLE_SIZE = 11.5
-TICK_SIZE = 10.5
-LEGEND_SIZE = 10
+FONT_SIZE = 11.0
+LABEL_SIZE = 12
+TITLE_SIZE = 13.5
+SUPTITLE_SIZE = 16.0
+TICK_SIZE = 11
+LEGEND_SIZE = 11
 AUTHOR_FACTOR = 4.0 / 3.0
 
 # ── Color Palette (CERN/HEP official) ──────────────────────────────────────
@@ -159,11 +164,11 @@ def save_fig(fig, path, dpi=None, to_paper=False, **kwargs):
 
 
 def panel_label(ax, label, fontsize=TITLE_SIZE, loc="left", pad=6):
-    """Add a plain panel label like (a) to an axes (no bold titles)."""
+    """Add a panel label like (a): bold, one level above axis text."""
     if loc == "left":
-        ax.set_title(label, fontsize=fontsize, loc="left", pad=pad)
+        ax.set_title(label, fontsize=fontsize, loc="left", pad=pad, fontweight="bold")
     else:
-        ax.set_title(label, fontsize=fontsize, loc=loc, pad=pad)
+        ax.set_title(label, fontsize=fontsize, loc=loc, pad=pad, fontweight="bold")
 
 
 def style_legend(ax, **kwargs):
