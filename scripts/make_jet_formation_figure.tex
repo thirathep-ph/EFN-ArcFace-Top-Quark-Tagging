@@ -20,6 +20,8 @@
   legL/.style={draw=black!55, line width=0.6pt},
   arr/.style={->, draw=black!85, line width=0.6pt, >=Stealth},
   arrL/.style={->, draw=black!55, line width=0.6pt, >=Stealth},
+  arrB/.style={draw=black!85, line width=0.7pt, -{Stealth[length=4pt,width=3.4pt]}},
+  arrG/.style={draw=black!55, line width=0.7pt, -{Stealth[length=4pt,width=3.4pt]}},
   cone/.style={draw=black!70, dashed, line width=0.6pt},
   recoil/.style={draw=black!55, dashed, line width=0.6pt},
   dep/.style={circle, fill=black!85, inner sep=0pt, minimum size=3.4pt},
@@ -77,16 +79,20 @@
 % ================= top case: pp -> t tbar (highlighted t to the right) =================
 \node[plab] at (4.35,6.18) {$t$};
 % antitop to the left: decays to separate jets (de-emphasised)
-\draw[draw=black!55, line width=0.9pt, -{Stealth[length=5pt,width=4.2pt]}] (Ct) -- (2.65,5.75);
+\draw[arrG] (Ct) -- (2.52,5.75);
 \node[plab] at (2.85,6.02) {$\bar{t}$};
 \coordinate (At) at (2.3,5.75);
 \node[vtx] at (At) {};
 \draw[legL] (At) -- (1.15,6.30);
+\draw[arrG] (At) -- (1.35,6.21);
 \coordinate (Bt) at (1.55,5.55);
 \node[vtx] at (Bt) {};
 \draw[legL] (At) -- (Bt);
+\draw[arrG] (At) -- (1.76,5.61);
 \draw[legL] (Bt) -- (0.75,5.85);
+\draw[arrG] (Bt) -- (0.96,5.77);
 \draw[legL] (Bt) -- (0.85,5.15);
+\draw[arrG] (Bt) -- (1.04,5.26);
 \node[depS] at (1.15,6.30) {};
 \node[depS] at (0.75,5.85) {};
 \node[depS] at (0.85,5.15) {};
@@ -95,17 +101,21 @@
 
 % highlighted top decay inside the cone: t -> b W, W -> q q'
 \node[vtx] at (3.4,5.75) {};
-\draw[leg] (3.4,5.75) -- (5.2,5.95);
-\draw[draw=black!85, line width=0.9pt, -{Stealth[length=5pt,width=4.2pt]}] (3.4,5.75) -- (4.85,5.91);   % head inset before decay vertex, as on the left
-\coordinate (A) at (5.2,5.95);
+\draw[leg] (3.4,5.75) -- (5.2,5.75);
+\draw[arrB] (3.4,5.75) -- (4.98,5.75);   % horizontal, parallel to the antitop arrow
+\coordinate (A) at (5.2,5.75);
 \node[vtx] at (A) {};
 \draw[leg] (A) -- (6.9,6.35);            % b
+\draw[arrB] (A) -- (6.69,6.28);
 \draw[leg] (A) -- (6.3,5.7);             % W
+\draw[arrB] (A) -- (6.08,5.71);
 \coordinate (B) at (6.3,5.7);
 \node[vtx] at (B) {};
-\node[plabS] at (5.65,5.60) {$W$};
+\node[plabS] at (5.75,5.52) {$W$};
 \draw[leg] (B) -- (7.45,5.95);           % q
+\draw[arrB] (B) -- (7.24,5.90);
 \draw[leg] (B) -- (7.35,5.4);            % q'
+\draw[arrB] (B) -- (7.14,5.46);
 
 \node[dep] at (6.9,6.35) {};
 \node[dep] at (7.45,5.95) {};
@@ -132,22 +142,25 @@
 % ================= QCD case: pp -> g g (highlighted g to the right) =================
 \node[plab] at (4.35,1.38) {$g$};
 % recoil gluon to the left (de-emphasised, not used)
-\draw[draw=black!55, line width=0.9pt, -{Stealth[length=5pt,width=4.2pt]}] (Cg) -- (2.65,1.8);
+\draw[arrG] (Cg) -- (2.52,1.8);
 \node[plab] at (2.85,2.07) {$g$};
 \coordinate (Ag) at (2.3,1.8);
 \node[vtx] at (Ag) {};
 \draw[legL] (Ag) -- (1.15,1.8);
+\draw[arrG] (Ag) -- (1.37,1.8);
 \node[depS] at (1.15,1.8) {};
 \node[note] at (1.35,1.08) {recoil jet};
 
 % highlighted QCD jet inside the cone
 \node[vtx] at (3.4,1.8) {};
-\draw[leg] (3.4,1.8) -- (4.5,1.95);
-\draw[draw=black!85, line width=0.9pt, -{Stealth[length=5pt,width=4.2pt]}] (3.4,1.8) -- (4.15,1.90);   % head inset before emission vertex, as on the left
-\coordinate (E) at (4.5,1.95);
+\draw[leg] (3.4,1.8) -- (4.5,1.8);
+\draw[arrB] (3.4,1.8) -- (4.28,1.8);   % horizontal, parallel to the recoil arrow
+\coordinate (E) at (4.5,1.8);
 \node[vtx] at (E) {};
 \draw[leg] (E) -- (5.9,2.25);            % hard emission
+\draw[arrB] (E) -- (5.69,2.18);
 \draw[leg] (E) -- (7.7,1.6);             % main line
+\draw[arrB] (E) -- (7.48,1.61);
 \node[depS] at (5.9,2.25) {};
 \node[dep]  at (7.7,1.6) {};
 
