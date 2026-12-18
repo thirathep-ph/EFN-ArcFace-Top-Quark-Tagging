@@ -116,7 +116,7 @@ def draw_rep(ax, deta, dphi, pt, z, title, axes_xy=None):
     ax.set_aspect("equal")
     ax.set_xlabel(r"$\Delta\eta$")
     ax.set_ylabel(r"$\Delta\phi$")
-    ax.set_title(title, fontsize=11)
+    ax.set_title(title, fontsize=11, linespacing=1.3)
     cb = plt.colorbar(sc, ax=ax, label="energy fraction $z$", fraction=0.046, pad=0.04)
     cb.ax.tick_params(labelsize=11)
 

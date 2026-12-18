@@ -187,7 +187,7 @@ def draw_rep(ax, deta, dphi, pt, z, title, axes_xy=None):
     ax.set_aspect("equal")
     ax.set_xlabel(r"$\Delta\eta$", labelpad=1)
     ax.set_ylabel(r"$\Delta\phi$", labelpad=1)
-    ax.set_title(title, fontsize=TITLE_PT)
+    ax.set_title(title, fontsize=TITLE_PT, linespacing=1.35)
     ax.tick_params(labelsize=TICK_PT, pad=1.5)
     cb = plt.colorbar(sc, ax=ax, fraction=0.04, pad=0.02)
     cb.set_label("energy fraction $z$", fontsize=ANNOT_PT, labelpad=1)
@@ -205,7 +205,7 @@ def draw_density(ax, deta, dphi, title):
     ax.set_aspect("equal")
     ax.set_xlabel(r"$\Delta\eta$", labelpad=1)
     ax.set_ylabel(r"$\Delta\phi$", labelpad=1)
-    ax.set_title(title, fontsize=TITLE_PT)
+    ax.set_title(title, fontsize=TITLE_PT, linespacing=1.35)
     ax.tick_params(labelsize=TICK_PT, pad=1.5)
     ax.tick_params(axis="y", pad=4.5)  # clears the x/y corner tick labels
     cb = plt.colorbar(h[3], ax=ax, fraction=0.04, pad=0.02)
@@ -223,7 +223,7 @@ def draw_lund(ax, x, y, title):
     ax.yaxis.set_major_locator(MaxNLocator(nbins=5, prune="both"))
     ax.set_xlabel(r"$\ln(1/\Delta)$", labelpad=1)
     ax.set_ylabel(r"$\ln(k_T)$", labelpad=1)
-    ax.set_title(title, fontsize=TITLE_PT, pad=10)
+    ax.set_title(title, fontsize=TITLE_PT, pad=10, linespacing=1.35)
     ax.tick_params(labelsize=TICK_PT, pad=1.5)
     cb = plt.colorbar(h[3], ax=ax, fraction=0.04, pad=0.02)
     cb.set_label("splittings / cell", fontsize=ANNOT_PT, labelpad=1)
@@ -339,13 +339,12 @@ def plot_arm(arm: str) -> None:
         ax1 = fig.add_subplot(gs[0, col])
         hdr = {0: "near", 5: "middle", 9: "far"}[b]
         draw_rep(ax1, r_deta, r_dphi, r_pt, r_z,
-                 "bin %d (%s)\n" % (b, hdr) +
-                 "m=%.0f GeV, $\\tau_{32}$=%.2f\n"
-                 "purity=%.2f, P($\\tau_{32}$<.5)=%.0f%%\n"
-                 "min$\\Delta R$=%.2f%s"
-                 % (rep["mass"], rep["tau32"], r["purity"],
+                 "bin %d (%s), m=%.0f GeV\n" % (b, hdr, rep["mass"]) +
+                 "$\\tau_{32}$=%.2f, purity=%.2f\n"
+                 "P($\\tau_{32}$<.5)=%.0f%%, min$\\Delta R$=%.2f%s"
+                 % (rep["tau32"], r["purity"],
                     100 * r["frac_tau32_lt_half"], min_dr,
-                    " (3 prongs)" if marks else " (no prongs)"),
+                    " (3 pr)" if marks else " (no pr)"),
                  )
 
         ax2 = fig.add_subplot(gs[1, col])
@@ -360,7 +359,7 @@ def plot_arm(arm: str) -> None:
                   % (ly.mean(), lx.mean(), len(lx) / len(evs)))
 
     fig.suptitle(f"{arm.upper()} arm -- medoid jet / constituent density / "
-                 f"C/A primary Lund plane by prototype-distance bin",
+                 f"C/A Lund plane by distance bin",
                  fontsize=SUPTITLE_PT)
     fix_colorbars(fig)
     audit_text_layout(fig, arm)
