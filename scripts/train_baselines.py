@@ -198,14 +198,17 @@ def main():
     
     # Calculate scheduler steps (matching train_top.py's OneCycleLR setup)
     if use_chunking:
-        total_train_batches = 0
+        # train_epoch runs per chunk and steps the scheduler for the final
+        # partial accumulation group of every chunk, so count per chunk.
+        steps_per_epoch = 0
         for chunk_idx in range(num_train_chunks):
             start = chunk_idx * args.chunk_size
             n_events = min(args.chunk_size, train_len - start)
-            total_train_batches += int(np.ceil(n_events / args.batch_size))
+            chunk_batches = int(np.ceil(n_events / args.batch_size))
+            steps_per_epoch += int(np.ceil(chunk_batches / args.accumulation_steps))
     else:
         total_train_batches = int(np.ceil(train_len / args.batch_size))
-    steps_per_epoch = int(np.ceil(total_train_batches / args.accumulation_steps))
+        steps_per_epoch = int(np.ceil(total_train_batches / args.accumulation_steps))
     total_scheduler_steps = steps_per_epoch * args.epochs
 
     # Pre-load all data once (outside seed loop) to avoid re-reading H5 for each seed
