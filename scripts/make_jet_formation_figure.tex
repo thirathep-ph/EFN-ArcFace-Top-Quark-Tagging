@@ -4,8 +4,10 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
 
-%% Jet-formation cartoon for the ArcEFN paper: pp collision -> top jet
-%% (3-prong) vs QCD jet (1-prong), drawn as explicit cones of radius R.
+%% Jet-formation cartoon for the ArcEFN paper, full-process transverse
+%% view: (top) pp -> t tbar, the boosted top forms one R=0.8 jet
+%% (3-prong, enlarged) while the antitop decays to separate jets;
+%% (bottom) pp -> g g, one gluon jet highlighted, recoil jet opposite.
 %% Topology only: no couplings, no propagators, no spinor lines.
 %% Text sizes are the x0.80 hierarchy scale (figure_style.py): at
 %% \textwidth = 16.5 cm the smallest label is ~6.7 pt effective
@@ -15,8 +17,11 @@
   font=\fontsize{8}{9.6}\selectfont,
   vtx/.style={circle, fill=black!85, inner sep=0pt, minimum size=2.2pt},
   leg/.style={draw=black!85, line width=0.6pt},
+  legL/.style={draw=black!55, line width=0.6pt},
   arr/.style={->, draw=black!85, line width=0.6pt, >=Stealth},
+  arrL/.style={->, draw=black!55, line width=0.6pt, >=Stealth},
   cone/.style={draw=black!70, dashed, line width=0.6pt},
+  recoil/.style={draw=black!55, dashed, line width=0.6pt},
   dep/.style={circle, fill=black!85, inner sep=0pt, minimum size=3.4pt},
   depS/.style={circle, fill=black!55, inner sep=0pt, minimum size=2.0pt},
   had/.style={circle, draw=black!60, fill=white, inner sep=0pt, minimum size=1.6pt},
@@ -28,108 +33,135 @@
   verdict/.style={font=\fontsize{7.2}{8.6}\selectfont, text=black!55, anchor=west},
 ]
 
-% ================= cones (dashed boundary, R = 0.8) =================
-% top jet cone
-\fill[black!4] (4.6,5.75) -- ++(11.1:8.9)
+% ================= highlighted-jet cones (dashed boundary, R = 0.8) =================
+% top jet cone (apex = collision centre, axis horizontal)
+\fill[black!4] (3.4,5.75) -- ++(11.1:8.9)
   arc[start angle=11.1, end angle=-11.1, radius=8.9] -- cycle;
-\draw[cone]  (4.6,5.75) -- ++(11.1:8.9)
+\draw[cone]  (3.4,5.75) -- ++(11.1:8.9)
   arc[start angle=11.1, end angle=-11.1, radius=8.9] -- cycle;
 % QCD jet cone
-\fill[black!4] (4.6,1.8) -- ++(11.1:8.9)
+\fill[black!4] (3.4,1.8) -- ++(11.1:8.9)
   arc[start angle=11.1, end angle=-11.1, radius=8.9] -- cycle;
-\draw[cone]  (4.6,1.8) -- ++(11.1:8.9)
+\draw[cone]  (3.4,1.8) -- ++(11.1:8.9)
   arc[start angle=11.1, end angle=-11.1, radius=8.9] -- cycle;
+% recoil-jet cone (QCD case, opposite side, de-emphasised)
+\fill[black!2] (3.4,1.8) -- (0.7,2.30) -- (0.7,1.30) -- cycle;
+\draw[recoil] (3.4,1.8) -- (0.7,2.30) -- (0.7,1.30) -- cycle;
 
-\node[note, rotate=11.1, anchor=south] at (9.45,6.98) {$R = 0.8$};
-\node[note, rotate=-11.1, anchor=north] at (8.95,0.92) {$R = 0.8$};
+\node[note, rotate=11.1, anchor=south] at (8.25,6.98) {$R = 0.8$};
+\node[note, rotate=-11.1, anchor=north] at (7.75,0.92) {$R = 0.8$};
 
-% ================= pp collisions (two alternative cases, not one event) =================
-\coordinate (St) at (1.5,5.75);
-\coordinate (Sg) at (1.5,1.80);
+% ================= collisions: incoming pp (vertical, beam axis) =================
+\coordinate (Ct) at (3.4,5.75);
+\coordinate (Cg) at (3.4,1.8);
 \node[circle, draw=black!85, fill=white, line width=0.6pt,
-      inner sep=1.2pt, font=\fontsize{7.2}{8.6}\selectfont] at (0.5,6.20) {$p$};
+      inner sep=1.2pt, font=\fontsize{7.2}{8.6}\selectfont] at (3.4,6.85) {$p$};
 \node[circle, draw=black!85, fill=white, line width=0.6pt,
-      inner sep=1.2pt, font=\fontsize{7.2}{8.6}\selectfont] at (0.5,5.30) {$p$};
+      inner sep=1.2pt, font=\fontsize{7.2}{8.6}\selectfont] at (3.4,4.65) {$p$};
 \node[circle, draw=black!85, fill=white, line width=0.6pt,
-      inner sep=1.2pt, font=\fontsize{7.2}{8.6}\selectfont] at (0.5,2.25) {$p$};
+      inner sep=1.2pt, font=\fontsize{7.2}{8.6}\selectfont] at (3.4,2.90) {$p$};
 \node[circle, draw=black!85, fill=white, line width=0.6pt,
-      inner sep=1.2pt, font=\fontsize{7.2}{8.6}\selectfont] at (0.5,1.35) {$p$};
-\draw[arr] (0.72,6.10) -- (1.3,5.84);
-\draw[arr] (0.72,5.40) -- (1.3,5.66);
-\draw[arr] (0.72,2.15) -- (1.3,1.89);
-\draw[arr] (0.72,1.45) -- (1.3,1.71);
+      inner sep=1.2pt, font=\fontsize{7.2}{8.6}\selectfont] at (3.4,0.70) {$p$};
+\draw[arr] (3.4,6.63) -- (3.4,5.97);
+\draw[arr] (3.4,4.87) -- (3.4,5.53);
+\draw[arr] (3.4,2.68) -- (3.4,2.02);
+\draw[arr] (3.4,0.92) -- (3.4,1.58);
 \foreach \a in {0,60,120} {
-  \draw[leg] ($(St)+(\a:0.18)$) -- ($(St)+(\a+180:0.18)$);
-  \draw[leg] ($(Sg)+(\a:0.18)$) -- ($(Sg)+(\a+180:0.18)$);
+  \draw[leg] ($(Ct)+(\a:0.18)$) -- ($(Ct)+(\a+180:0.18)$);
+  \draw[leg] ($(Cg)+(\a:0.18)$) -- ($(Cg)+(\a+180:0.18)$);
 }
-\node[vtx] at (St) {};
-\node[vtx] at (Sg) {};
-\node[note, anchor=west] at (1.95,5.42) {pp collision};
-\node[note, anchor=west] at (1.95,2.13) {pp collision};
+\node[vtx] at (Ct) {};
+\node[vtx] at (Cg) {};
+% (collision points are labelled in the caption, not in the graphic)
 
-% branches (one per case, horizontal)
-\draw[arr] (St) -- (4.6,5.75);
-\draw[arr] (Sg) -- (4.6,1.8);
-\node[plab] at (3.05,6.02) {$t$};
-\node[plab] at (3.05,1.53) {$g$};
-\node[note] at (8.2,3.78) {one jet shown per case};
+% ================= top case: pp -> t tbar (highlighted t to the right) =================
+\draw[arr] (Ct) -- (4.3,5.75);
+\node[plab] at (4.05,6.05) {$t$};
+% antitop to the left: decays to separate jets (de-emphasised)
+\draw[arrL] (Ct) -- (2.3,5.75);
+\node[plab] at (2.85,6.02) {$\bar{t}$};
+\coordinate (At) at (2.3,5.75);
+\node[vtx] at (At) {};
+\draw[legL] (At) -- (1.15,6.30);
+\coordinate (Bt) at (1.55,5.55);
+\node[vtx] at (Bt) {};
+\draw[legL] (At) -- (Bt);
+\draw[legL] (Bt) -- (0.75,5.85);
+\draw[legL] (Bt) -- (0.85,5.15);
+\node[depS] at (1.15,6.30) {};
+\node[depS] at (0.75,5.85) {};
+\node[depS] at (0.85,5.15) {};
+\node[plabS, anchor=south] at (1.15,6.42) {$\bar{b}$};
+\node[note] at (1.35,4.72) {antitop decay: separate jets};
 
-% ================= top jet: 3-prong =================
-\node[vtx] at (4.6,5.75) {};
-\draw[leg] (4.6,5.75) -- (6.4,5.95);
-\coordinate (A) at (6.4,5.95);
+% highlighted top decay inside the cone: t -> b W, W -> q q'
+\node[vtx] at (3.4,5.75) {};
+\draw[leg] (3.4,5.75) -- (5.2,5.95);
+\coordinate (A) at (5.2,5.95);
 \node[vtx] at (A) {};
-\draw[leg] (A) -- (8.1,6.35);            % b
-\draw[leg] (A) -- (7.5,5.7);             % W
-\coordinate (B) at (7.5,5.7);
+\draw[leg] (A) -- (6.9,6.35);            % b
+\draw[leg] (A) -- (6.3,5.7);             % W
+\coordinate (B) at (6.3,5.7);
 \node[vtx] at (B) {};
-\node[plabS] at (6.85,5.60) {$W$};
-\draw[leg] (B) -- (8.65,5.95);           % q
-\draw[leg] (B) -- (8.55,5.4);            % q'
+\node[plabS] at (5.65,5.60) {$W$};
+\draw[leg] (B) -- (7.45,5.95);           % q
+\draw[leg] (B) -- (7.35,5.4);            % q'
 
-\node[dep] at (8.1,6.35) {};
-\node[dep] at (8.65,5.95) {};
-\node[dep] at (8.55,5.4) {};
-\node[plabS, anchor=north] at (7.78,6.16) {$b$};
-\node[plabS, anchor=south] at (8.45,6.04) {$q$};
-\node[plabS, anchor=north] at (8.43,5.33) {$q'$};
+\node[dep] at (6.9,6.35) {};
+\node[dep] at (7.45,5.95) {};
+\node[dep] at (7.35,5.4) {};
+\node[plabS, anchor=north] at (6.58,6.16) {$b$};
+\node[plabS, anchor=south] at (7.25,6.04) {$q$};
+\node[plabS, anchor=north] at (7.23,5.33) {$q'$};
 
 % hadronization: each prong -> dots -> hadrons
-\foreach \a/\b in {{(8.3,6.4)}/{(9.2,6.55)},{(8.85,5.95)}/{(9.75,6.15)},
-                  {(8.75,5.4)}/{(9.65,5.2)}} {
+\foreach \a/\b in {{(7.1,6.4)}/{(8.0,6.55)},{(7.65,5.95)}/{(8.55,6.15)},
+                  {(7.55,5.4)}/{(8.45,5.2)}} {
   \draw[black!50, line width=0.3pt, dotted] \a -- \b;
 }
-\foreach \p in {{(8.6,6.42)},{(9.1,6.6)},{(9.2,6.05)},{(9.7,6.18)},{(9.05,5.3)},{(9.6,5.15)}}
+\foreach \p in {{(7.4,6.42)},{(7.9,6.6)},{(8.0,6.05)},{(8.5,6.18)},{(7.85,5.3)},{(8.4,5.15)}}
   \node[soft] at \p {};
-\node[had] at (9.35,6.6) {};
-\node[had] at (9.45,6.45) {};
-\node[had] at (9.9,6.2) {};
-\node[had] at (10.0,6.05) {};
-\node[had] at (9.8,5.25) {};
-\node[had] at (9.9,5.1) {};
-\node[note, anchor=west] at (10.35,6.55) {hadronization};
+\node[had] at (8.15,6.6) {};
+\node[had] at (8.25,6.45) {};
+\node[had] at (8.7,6.2) {};
+\node[had] at (8.8,6.05) {};
+\node[had] at (8.6,5.25) {};
+\node[had] at (8.7,5.1) {};
+\node[note, anchor=west] at (9.15,6.55) {hadronization};
 
-% ================= QCD jet: 1-prong =================
-\node[vtx] at (4.6,1.8) {};
-\draw[leg] (4.6,1.8) -- (5.7,1.95);
-\coordinate (E) at (5.7,1.95);
+% ================= QCD case: pp -> g g (highlighted g to the right) =================
+\draw[arr] (Cg) -- (4.3,1.8);
+\node[plab] at (4.05,1.50) {$g$};
+% recoil gluon to the left (de-emphasised, not used)
+\draw[arrL] (Cg) -- (2.3,1.8);
+\node[plab] at (2.85,2.07) {$g$};
+\coordinate (Ag) at (2.3,1.8);
+\node[vtx] at (Ag) {};
+\draw[legL] (Ag) -- (1.15,1.8);
+\node[depS] at (1.15,1.8) {};
+\node[note] at (1.35,1.08) {recoil jet};
+
+% highlighted QCD jet inside the cone
+\node[vtx] at (3.4,1.8) {};
+\draw[leg] (3.4,1.8) -- (4.5,1.95);
+\coordinate (E) at (4.5,1.95);
 \node[vtx] at (E) {};
-\draw[leg] (E) -- (7.1,2.25);            % hard emission
-\draw[leg] (E) -- (8.9,1.6);             % main line
-\node[depS] at (7.1,2.25) {};
-\node[dep]  at (8.9,1.6) {};
+\draw[leg] (E) -- (5.9,2.25);            % hard emission
+\draw[leg] (E) -- (7.7,1.6);             % main line
+\node[depS] at (5.9,2.25) {};
+\node[dep]  at (7.7,1.6) {};
 
 % soft radiation
-\foreach \s/\e in {{(5.9,1.9)}/{(6.3,1.5)},{(6.3,1.85)}/{(6.9,1.4)},
-                  {(7.0,1.75)}/{(7.3,2.3)},{(7.3,1.7)}/{(7.7,1.2)},
-                  {(7.9,1.65)}/{(8.4,1.2)},{(8.2,1.6)}/{(8.9,2.05)},
-                  {(8.6,1.6)}/{(9.3,1.3)},{(9.2,1.7)}/{(10.0,2.05)},
-                  {(9.6,1.7)}/{(10.4,1.45)},{(10.2,1.8)}/{(10.9,1.6)}} {
+\foreach \s/\e in {{(4.7,1.9)}/{(5.1,1.5)},{(5.1,1.85)}/{(5.7,1.4)},
+                  {(5.8,1.75)}/{(6.1,2.3)},{(6.1,1.7)}/{(6.5,1.2)},
+                  {(6.7,1.65)}/{(7.2,1.2)},{(7.0,1.6)}/{(7.7,2.05)},
+                  {(7.4,1.6)}/{(8.1,1.3)},{(8.0,1.7)}/{(8.8,2.05)},
+                  {(8.4,1.7)}/{(9.2,1.45)},{(9.0,1.8)}/{(9.7,1.6)}} {
   \draw[black!45, line width=0.4pt, dotted] \s -- \e;
 }
-\foreach \p in {{(6.3,1.5)},{(6.9,1.4)},{(7.3,2.3)},{(7.7,1.2)},
-                {(8.4,1.2)},{(8.9,2.05)},{(9.3,1.3)},{(10.0,2.05)},
-                {(10.4,1.45)},{(10.9,1.6)}}
+\foreach \p in {{(5.1,1.5)},{(5.7,1.4)},{(6.1,2.3)},{(6.5,1.2)},
+                {(7.2,1.2)},{(7.7,2.05)},{(8.1,1.3)},{(8.8,2.05)},
+                {(9.2,1.45)},{(9.7,1.6)}}
   \node[soft] at \p {};
 
 
