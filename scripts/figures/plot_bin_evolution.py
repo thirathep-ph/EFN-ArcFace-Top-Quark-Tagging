@@ -154,7 +154,7 @@ def rep_panel(ev: ak.Array):
 
     sub = cs.exclusive_jets_constituents(3)
     nsub = int(ak.to_numpy(ak.num(sub, axis=1))[0])
-    ax, ay = [], []
+    ax, ay, spts = [], [], []
     for s in range(nsub):
         sx = np.asarray(ak.flatten(sub[0, s].px, axis=None), dtype=float)
         sy = np.asarray(ak.flatten(sub[0, s].py, axis=None), dtype=float)
@@ -167,27 +167,35 @@ def rep_panel(ev: ak.Array):
         sphi = sphi + 2 * np.pi * np.round((p_bar - sphi) / (2 * np.pi))
         ax.append(float(np.average(seta, weights=sw)) - e_bar)
         ay.append(float(np.average(sphi, weights=sw)) - p_bar)
+        spts.append(float(np.hypot(sx.sum(), sy.sum())))
     ax, ay = np.array(ax), np.array(ay)
     sep = [float(np.hypot(ax[a] - ax[b], ay[a] - ay[b]))
            for a in range(len(ax)) for b in range(a + 1, len(ax))]
-    return deta, dphi, pt, z, ax, ay, (min(sep) if sep else 0.0)
+    return deta, dphi, pt, z, ax, ay, (min(sep) if sep else 0.0), np.array(spts)
 
 
 def draw_rep(ax, deta, dphi, pt, z, title, axes_xy=None):
-    sc = ax.scatter(deta, dphi, c=z, s=np.minimum(pt * 8, 220), cmap="viridis",
-                    edgecolors="k", linewidths=0.25)
+    order = np.argsort(-pt)  # largest first: small constituents stay visible on top
+    sc = ax.scatter(deta[order], dphi[order], c=z[order], s=np.minimum(pt[order] * 8, 220),
+                    cmap="viridis", alpha=0.65, edgecolors="white", linewidths=0.45)
     if axes_xy is not None:
-        mx, my = axes_xy
+        mx, my, sub_pt = axes_xy
+        d2 = (deta[None, :] - mx[:, None])**2 + (dphi[None, :] - my[:, None])**2
+        memb = np.argmin(d2, axis=0)
         for i, (x, y) in enumerate(zip(mx, my)):
-            ax.add_patch(plt.Circle((x, y), 0.15, fill=False, ec="red", lw=1.2))
-            rr = float(np.hypot(x, y))
-            dx, dy = (x / rr, y / rr) if rr > 1e-9 else (1.0, 0.0)
-            ax.annotate("prong %d" % (i + 1), (x, y),
-                        xytext=(np.clip(x + 0.42 * dx, -0.60, 0.60), np.clip(y + 0.42 * dy, -0.60, 0.60)),
-                        fontsize=ANNOT_PT, color="red", ha="center", va="center",
-                        arrowprops=dict(arrowstyle="-|>", color="red", lw=0.9,
-                                        shrinkA=2, shrinkB=1, mutation_scale=8),
-                        bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.9))
+            sel = memb == i
+            if sel.any():
+                dd = np.sqrt(d2[i][sel])
+                ww = pt[sel]
+                rms = float(np.sqrt(np.average(dd**2, weights=ww)))
+                seps = [float(np.hypot(x - mx[j], y - my[j])) for j in range(len(mx)) if j != i]
+                hi = min(0.30, 0.45 * min(seps)) if seps else 0.30
+                pr = float(np.clip(1.6 * rms, 0.12, max(hi, 0.12)))
+            else:
+                pr = 0.15
+            if sub_pt[i] < 0.05 * pt.sum():
+                continue  # forced leftover axis (e.g. one soft particle): not a prong
+            ax.add_patch(plt.Circle((x, y), pr, fill=False, ec="red", lw=1.2, zorder=6))
     ax.set_xlim(-1.2, 1.2)
     ax.set_ylim(-1.2, 1.2)
     ax.set_xticks([-1, 0, 1])
@@ -333,7 +341,7 @@ def plot_arm(arm: str) -> None:
         lx, ly = lund_points(evs)
 
         rep = r["rep"]
-        r_deta, r_dphi, r_pt, r_z, mx, my, min_dr = rep_panel(
+        r_deta, r_dphi, r_pt, r_z, mx, my, min_dr, sub_pt = rep_panel(
             events[np.array([rep["index"]])])
         marks = (rep["tau32"] < 0.5) and (min_dr > 0.15)
 
@@ -354,7 +362,7 @@ def plot_arm(arm: str) -> None:
                  % (rep["mass"], rep["tau32"], r["purity"],
                     100 * r["frac_tau32_lt_half"], min_dr,
                     " (3 prongs)" if marks else " (no prongs)"),
-                 axes_xy=(mx, my) if marks else None)
+                 axes_xy=(mx, my, sub_pt) if marks else None)
 
         ax2 = fig.add_subplot(gs[1, col])
         t2 = "girth=%.3f, $n_{cons}$=%.0f" % (r["girth"], r["n_const"])

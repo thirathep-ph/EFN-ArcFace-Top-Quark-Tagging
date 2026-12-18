@@ -102,6 +102,13 @@ def main():
     evs = load_events_by_indices(str(EXPERIMENTS.parent/"data/top_tagging/test.h5"),
                                 ids, trim_padding=True)
     parts = [aligned_parts(ev) for ev in evs]
+    masses = []
+    for ev in evs:
+        px = np.asarray(ev.px, float); py = np.asarray(ev.py, float)
+        pz = np.asarray(ev.pz, float); E = np.asarray(ev.E, float)
+        ok = E > 1e-8
+        px, py, pz, E = px[ok], py[ok], pz[ok], E[ok]
+        masses.append(float(np.sqrt(max(E.sum()**2 - px.sum()**2 - py.sum()**2 - pz.sum()**2, 0.0))))
     import pandas as pd  # after arcefn/awkward: pyarrow-first crashes this venv
     tau = pd.read_parquet(OUT / "test_features.parquet", columns=["Tau32"])["Tau32"].to_numpy()
 
@@ -124,28 +131,66 @@ def main():
     for j, (name, mark) in enumerate(zip(names, marks)):
         de, dp, pt, z, mx, my = parts[j]
         ax = axes[j]
-        sc = ax.scatter(de, dp, s=np.minimum(pt*4, 120), c=z, cmap="plasma", alpha=0.8,
-                        edgecolors="black", linewidth=0.2)
+        order = np.argsort(-pt)  # largest first: small constituents stay visible on top
+        sc = ax.scatter(de[order], dp[order], s=np.minimum(pt[order]*4, 120), c=z[order],
+                        cmap="plasma", alpha=0.65, edgecolors="white", linewidth=0.45)
         if mark:
             fallback = [(-1.0, 0.4), (1.0, 0.6), (0.0, -1.0)]
+            d2 = (de[None, :] - mx[:, None])**2 + (dp[None, :] - my[:, None])**2
+            memb = np.argmin(d2, axis=0)
+            radii = []
             for i, (u, v) in enumerate(zip(mx, my)):
-                ax.add_patch(plt.Circle((u, v), 0.14, fill=False, color="red", linewidth=1.2, zorder=5))
-                r = float(np.hypot(u, v))
-                dx, dy = (u/r, v/r) if r > 0.1 else fallback[i % 3]
-                tx = float(np.clip(u + 0.42*dx, -0.48, 0.48))
-                ty = float(np.clip(v + 0.42*dy, -0.82, 0.82))
+                sel = memb == i
+                if sel.any():
+                    dd = np.sqrt(d2[i][sel])
+                    ww = pt[sel]
+                    rms = float(np.sqrt(np.average(dd**2, weights=ww)))
+                    seps = [float(np.hypot(u - mx[k], v - my[k])) for k in range(len(mx)) if k != i]
+                    hi = min(0.30, 0.45 * min(seps)) if seps else 0.30
+                    radii.append(float(np.clip(1.6 * rms, 0.12, max(hi, 0.12))))
+                else:
+                    radii.append(0.14)
+            hw, hh = 0.30, 0.055  # approx half-size of a "prong N" label, in data units
+            for i, (u, v) in enumerate(zip(mx, my)):
+                pr = radii[i]
+                ax.add_patch(plt.Circle((u, v), pr, fill=False, color="red", linewidth=1.2, zorder=5))
+                rad = float(np.hypot(u, v))
+                dx, dy = (u/rad, v/rad) if rad > 0.1 else fallback[i % 3]
+                base = float(np.arctan2(dy, dx))
+                chosen = None
+                for dth in (0.0, np.deg2rad(45), -np.deg2rad(45), np.deg2rad(90),
+                            -np.deg2rad(90), np.deg2rad(135), -np.deg2rad(135), np.pi):
+                    ang = base + dth
+                    cdx, cdy = float(np.cos(ang)), float(np.sin(ang))
+                    tx = float(np.clip(u + (pr + 0.30) * cdx, -0.58, 0.58))
+                    ty = float(np.clip(v + (pr + 0.30) * cdy, -0.80, 0.80))
+                    ok = True
+                    for k in range(len(mx)):
+                        qx = float(np.clip(mx[k], tx - hw, tx + hw))
+                        qy = float(np.clip(my[k], ty - hh, ty + hh))
+                        if np.hypot(mx[k] - qx, my[k] - qy) <= radii[k] + 0.02:
+                            ok = False
+                            break
+                    if ok:
+                        chosen = (cdx, cdy, tx, ty)
+                        break
+                if chosen is None:
+                    chosen = (dx, dy,
+                              float(np.clip(u + (pr + 0.30) * dx, -0.58, 0.58)),
+                              float(np.clip(v + (pr + 0.30) * dy, -0.80, 0.80)))
+                cdx, cdy, tx, ty = chosen
                 ax.annotate(f"prong {i+1}",
-                            xy=(u + 0.15*dx, v + 0.15*dy), xytext=(tx, ty),
-                            color="red", fontsize=TICK_SIZE, ha="center", va="center",
-                            bbox=dict(facecolor="white", edgecolor="none", alpha=0.9, pad=0.25),
+                            xy=(u + pr*cdx, v + pr*cdy), xytext=(tx, ty),
+                            color="red", fontsize=TICK_SIZE, ha="center", va="center", zorder=7,
+                            bbox=dict(facecolor="white", edgecolor="none", alpha=0.9, pad=0.2),
                             arrowprops=dict(arrowstyle="-|>", color="red", lw=1.0,
-                                            mutation_scale=8, shrinkA=2, shrinkB=1))
+                                            mutation_scale=8, shrinkA=0, shrinkB=2))
         cb = fig.colorbar(sc, ax=ax, fraction=0.046, pad=0.02)
         cb.ax.tick_params(labelsize=TICK_SIZE)
         cb.set_label("energy fraction $z$", fontsize=LABEL_SIZE)
         verdict = "3 prongs" if mark else "no prongs"
-        ax.set_title(f"{name}\n$\\tau_{{32}}={tau[ids[j]]:.2f}$\n"
-                     f"$\\Delta R_{{\\min}}={dR_min[j]:.2f}$\n({verdict})", pad=8)
+        ax.set_title(f"{name}\n$\\tau_{{32}}={tau[ids[j]]:.2f}$, $m={masses[j]:.1f}$ GeV\n"
+                     f"$\\Delta R_{{\\min}}={dR_min[j]:.2f}$ ({verdict})", pad=8)
         ax.set_xlabel(r"$\Delta\eta$")
         if j == 0:  # shared y label; all panels show the same coordinates
             ax.set_ylabel(r"$\Delta\phi$")

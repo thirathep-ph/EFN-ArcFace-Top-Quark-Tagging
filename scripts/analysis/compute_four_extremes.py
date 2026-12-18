@@ -78,9 +78,10 @@ def three_prong_axes(ev: ak.Array) -> tuple[np.ndarray, np.ndarray, float]:
     # the awkward backend of this fastjet build drops subjet constituents, so use PseudoJet
     parts = [fastjet.PseudoJet(px[i], py[i], pz[i], en[i]) for i in range(len(px))]
     cs = fastjet.ClusterSequence(parts, fastjet.JetDefinition(fastjet.cambridge_algorithm, 1.0))
-    sub = cs.exclusive_jets(3)[:3]
-    ax, ay = [], []
+    sub = sorted(cs.exclusive_jets(3), key=lambda s: s.pt(), reverse=True)[:3]
+    ax, ay, spts = [], [], []
     for s in sub:
+        spts.append(float(s.pt()))
         cons = np.array([[p.px(), p.py(), p.pz(), p.E()] for p in s.constituents()])
         w = np.hypot(cons[:, 0], cons[:, 1])
         eta = np.arcsinh(np.where(cons[:, 3] > 0, cons[:, 2] / np.maximum(cons[:, 3], 1e-12), 0.0))
@@ -101,24 +102,31 @@ def three_prong_axes(ev: ak.Array) -> tuple[np.ndarray, np.ndarray, float]:
     my = (ay - pb + np.pi) % (2 * np.pi) - np.pi
     sep = [float(np.hypot(mx[a] - mx[b], my[a] - my[b]))
            for a in range(3) for b in range(a + 1, 3)]
-    return mx, my, min(sep)
+    return mx, my, min(sep), np.array(spts)
 
 
 def draw_rep(ax, deta, dphi, pt, z, title, axes_xy=None):
-    sc = ax.scatter(deta, dphi, c=z, s=np.minimum(pt * 4, 120), cmap="plasma",
-                    edgecolors="k", linewidths=0.2)
+    order = np.argsort(-pt)  # largest first: small constituents stay visible on top
+    sc = ax.scatter(deta[order], dphi[order], c=z[order], s=np.minimum(pt[order] * 4, 120),
+                    cmap="plasma", alpha=0.65, edgecolors="white", linewidths=0.45)
     if axes_xy is not None:
-        mx, my = axes_xy
+        mx, my, sub_pt = axes_xy
+        d2 = (deta[None, :] - mx[:, None])**2 + (dphi[None, :] - my[:, None])**2
+        memb = np.argmin(d2, axis=0)
         for i, (x, y) in enumerate(zip(mx, my)):
-            ax.add_patch(plt.Circle((x, y), 0.15, fill=False, ec="red", lw=1.0))
-            rr = max(np.hypot(x, y), 1e-9)
-            dx, dy = x / rr, y / rr
-            ax.annotate("prong %d" % (i + 1), (x, y),
-                        xytext=(np.clip(x + 0.42 * dx, -0.82, 0.82), np.clip(y + 0.42 * dy, -0.82, 0.82)),
-                        fontsize=11, color="red", ha="center", va="center",
-                        arrowprops=dict(arrowstyle="-|>", color="red", lw=0.9,
-                                        shrinkA=2, shrinkB=1, mutation_scale=8),
-                        bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.9))
+            sel = memb == i
+            if sel.any():
+                dd = np.sqrt(d2[i][sel])
+                ww = pt[sel]
+                rms = float(np.sqrt(np.average(dd**2, weights=ww)))
+                seps = [float(np.hypot(x - mx[j], y - my[j])) for j in range(len(mx)) if j != i]
+                hi = min(0.30, 0.45 * min(seps)) if seps else 0.30
+                pr = float(np.clip(1.6 * rms, 0.12, max(hi, 0.12)))
+            else:
+                pr = 0.15
+            if sub_pt[i] < 0.05 * pt.sum():
+                continue  # forced leftover axis (e.g. one soft particle): not a prong
+            ax.add_patch(plt.Circle((x, y), pr, fill=False, ec="red", lw=1.0, zorder=6))
     ax.set_xlim(-1.2, 1.2)
     ax.set_ylim(-1.2, 1.2)
     ax.set_aspect("equal")
@@ -192,10 +200,10 @@ def main() -> None:
     for k in order:
         one = ev_all[np.array([idx[k]])]
         deta, dphi, pt, zz = constituent_frame(one)
-        mx, my, min_dr = three_prong_axes(one)
+        mx, my, min_dr, sub_pt = three_prong_axes(one)
         marks = bool((tau32[idx[k]] < 0.5) and (min_dr > 0.15))
         panel[k] = dict(deta=deta, dphi=dphi, pt=pt, z=zz,
-                        axes_xy=(mx, my) if marks else None,
+                        axes_xy=(mx, my, sub_pt) if marks else None,
                         min_dR=min_dr, prongs=marks)
 
     # --- JSON --------------------------------------------------------------
