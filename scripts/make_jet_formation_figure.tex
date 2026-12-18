@@ -43,25 +43,35 @@
 \node[note, rotate=11.1, anchor=south] at (9.45,6.98) {$R = 0.8$};
 \node[note, rotate=-11.1, anchor=north] at (8.95,0.92) {$R = 0.8$};
 
-% ================= pp collision =================
-\coordinate (S) at (1.5,3.8);
+% ================= pp collisions (two alternative cases, not one event) =================
+\coordinate (St) at (1.5,5.15);
+\coordinate (Sg) at (1.5,2.45);
 \node[circle, draw=black!85, fill=white, line width=0.6pt,
-      inner sep=1.2pt, font=\fontsize{7.2}{8.6}\selectfont] at (0.5,4.25) {$p$};
+      inner sep=1.2pt, font=\fontsize{7.2}{8.6}\selectfont] at (0.5,5.60) {$p$};
 \node[circle, draw=black!85, fill=white, line width=0.6pt,
-      inner sep=1.2pt, font=\fontsize{7.2}{8.6}\selectfont] at (0.5,3.35) {$p$};
-\draw[arr] (0.72,4.15) -- (1.3,3.89);
-\draw[arr] (0.72,3.45) -- (1.3,3.71);
+      inner sep=1.2pt, font=\fontsize{7.2}{8.6}\selectfont] at (0.5,4.70) {$p$};
+\node[circle, draw=black!85, fill=white, line width=0.6pt,
+      inner sep=1.2pt, font=\fontsize{7.2}{8.6}\selectfont] at (0.5,2.90) {$p$};
+\node[circle, draw=black!85, fill=white, line width=0.6pt,
+      inner sep=1.2pt, font=\fontsize{7.2}{8.6}\selectfont] at (0.5,2.00) {$p$};
+\draw[arr] (0.72,5.50) -- (1.3,5.24);
+\draw[arr] (0.72,4.80) -- (1.3,5.06);
+\draw[arr] (0.72,2.80) -- (1.3,2.54);
+\draw[arr] (0.72,2.10) -- (1.3,2.36);
 \foreach \a in {0,60,120} {
-  \draw[leg] ($(S)+(\a:0.18)$) -- ($(S)+(\a+180:0.18)$);
+  \draw[leg] ($(St)+(\a:0.18)$) -- ($(St)+(\a+180:0.18)$);
+  \draw[leg] ($(Sg)+(\a:0.18)$) -- ($(Sg)+(\a+180:0.18)$);
 }
-\node[vtx] at (S) {};
-\node[note, anchor=west] at (1.95,3.80) {pp collision};
+\node[vtx] at (St) {};
+\node[vtx] at (Sg) {};
+\node[note, anchor=west] at (1.95,5.15) {pp collision};
+\node[note, anchor=west] at (1.95,2.45) {pp collision};
 
-% branches
-\draw[arr] (S) -- (4.6,5.75);
-\draw[arr] (S) -- (4.6,1.8);
-\node[plab] at (3.55,5.36) {$t$};
-\node[plab] at (3.55,2.20) {$g$};
+% branches (one per case)
+\draw[arr] (St) -- (4.6,5.75);
+\draw[arr] (Sg) -- (4.6,1.8);
+\node[plab] at (3.10,5.75) {$t$};
+\node[plab] at (3.10,1.82) {$g$};
 
 % ================= top jet: 3-prong =================
 \node[vtx] at (4.6,5.75) {};
