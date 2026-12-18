@@ -1,0 +1,26 @@
+{
+ "protocol": "first 50k test events; clean logits (no labels in forward); geometry estimator identical to multi_seed_geometry (TwoNN with 1e-10 offset); best-val checkpoint is selection-biased",
+ "run_dir": "experiments/retrain_shuffled2",
+ "bestval_checkpoint": {
+  "accuracy_50k": 0.70826,
+  "pca_cum2": 0.29865193367004395,
+  "participation_ratio": 13.306353316448357,
+  "twonn_cosine_paper_estimator": 4.630494665254124,
+  "gamma_deg": 74.50260644113222,
+  "off_plane_mean": 0.1439165472984314
+ },
+ "final_training_state": {
+  "weights_saved_by_trainer": false,
+  "note": "trainer saves weights only on new best val (checkpoint.pt); training_state.pt holds epoch/best_acc/history/optimizer/scheduler"
+ },
+ "history_val_acc": {
+  "n_epochs": 50,
+  "final": 0.4989506600778314,
+  "mean_final3": 0.4963530147628945,
+  "mean_epochs2plus": 0.49175066249957533,
+  "max": 0.7080478336237654,
+  "argmax_epoch": 1,
+  "min": 0.28382200591171847,
+  "source": "training_state.pt history (trainer saves no history.json)"
+ }
+}

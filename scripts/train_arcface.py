@@ -214,6 +214,8 @@ def main():
                         help='ArcFace scale parameter s')
     parser.add_argument('--margin', type=float, default=None,
                         help='ArcFace margin m (default: 0.5, warmup from 0.0)')
+    parser.add_argument('--margin_warmup_epochs', type=int, default=10,
+                        help='Epochs for margin to ramp 0->final (0 = constant margin)')
     parser.add_argument('--embedding_dim', type=int, default=64,
                         help='EFN embedding/latent dimension')
     parser.add_argument('--particle_dim', type=int, default=128,
@@ -308,7 +310,7 @@ def main():
         total_steps=total_scheduler_steps if total_scheduler_steps > 0 else 1,
     )
 
-    warmup_epochs = 10
+    warmup_epochs = args.margin_warmup_epochs
     final_margin = args.margin if args.margin is not None else 0.5
     print(f"\nTraining EFN + ArcFace (Params: {count_parameters(model):,})")
 
@@ -362,7 +364,7 @@ def main():
         return
     epoch_pbar = tqdm(range(start_epoch, args.epochs), desc="Overall Progress")
     for epoch in epoch_pbar:
-        current_m = final_margin * min(1.0, (epoch + 1) / warmup_epochs)
+        current_m = final_margin if warmup_epochs <= 0 else final_margin * min(1.0, (epoch + 1) / warmup_epochs)
         _m = model.module if hasattr(model, "module") else model
         _m.arcface_head.set_margin(current_m)
 

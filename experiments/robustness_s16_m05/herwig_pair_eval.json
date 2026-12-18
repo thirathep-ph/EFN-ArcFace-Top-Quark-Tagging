@@ -1,0 +1,63 @@
+{
+ "protocol": "Zenodo 16986897 files 0; first 25k/class/generator; PDG-mass conversion to lab 4-momenta; canonical s16m05 checkpoint (robustness_s16_m05), frozen, no retraining; estimand = Herwig-Pythia paired difference within same protocol",
+ "checkpoint": "experiments/robustness_s16_m05/checkpoint.pt",
+ "pair": {
+  "delta_accuracy_herwig_minus_pythia": 0.000500000000000056,
+  "delta_cum2_herwig_minus_pythia": -3.5762786865234375e-07,
+  "delta_offplane_herwig_minus_pythia": 0.0001440495252609253
+ },
+ "pythia": {
+  "n": 50000,
+  "accuracy": 0.80162,
+  "accuracy_ci95": [
+   0.797599,
+   0.8048215
+  ],
+  "pca_cum2": 0.9999942183494568,
+  "off_plane_mean": 0.0030699248891323805,
+  "ordering": {
+   "top": {
+    "spearman_mass": 0.2727272727272727,
+    "spearman_ncons": 0.709090909090909
+   },
+   "qcd": {
+    "spearman_mass": 0.9515151515151514,
+    "spearman_ncons": 0.9515151515151514
+   }
+  },
+  "mean_multiplicity": 72.01029968261719,
+  "conversion": {
+   "frac_constituents_unknown_code": 0.0,
+   "frac_pt_unknown_code": 0.0
+  },
+  "center_top_col": 1,
+  "logits_prototype_agreement": 1.0
+ },
+ "herwig": {
+  "n": 50000,
+  "accuracy": 0.80212,
+  "accuracy_ci95": [
+   0.7984985,
+   0.805525
+  ],
+  "pca_cum2": 0.9999938607215881,
+  "off_plane_mean": 0.0032139744143933058,
+  "ordering": {
+   "top": {
+    "spearman_mass": -0.01818181818181818,
+    "spearman_ncons": 0.406060606060606
+   },
+   "qcd": {
+    "spearman_mass": 0.8909090909090909,
+    "spearman_ncons": 0.8909090909090909
+   }
+  },
+  "mean_multiplicity": 63.67531967163086,
+  "conversion": {
+   "frac_constituents_unknown_code": 0.0,
+   "frac_pt_unknown_code": 0.0
+  },
+  "center_top_col": 1,
+  "logits_prototype_agreement": 1.0
+ }
+}
