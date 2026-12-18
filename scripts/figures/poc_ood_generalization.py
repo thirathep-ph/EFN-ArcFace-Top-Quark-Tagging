@@ -18,7 +18,7 @@ import torch
 
 from arcefn.utils.figure_style import (apply_style, panel_label, add_grid, save_fig,
                                      fig_size, LEGEND_KWARGS, COLORS, LEGEND_SIZE,
-                                     TITLE_SIZE)
+                                     TITLE_SIZE, SUPTITLE_SIZE)
 
 import io
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
@@ -166,7 +166,7 @@ add_grid(ax2)
 ax2.set_xlim(-0.6, len(class_labels) - 0.4)
 
 fig.suptitle('Out-of-Distribution Generalization: ArcFace Cosine Similarity',
-             fontsize=TITLE_SIZE)
+             fontsize=SUPTITLE_SIZE, fontweight="bold")
 from matplotlib.lines import Line2D
 mean_handle = Line2D([0], [0], color='black', lw=0.9, label='Mean')
 fig.legend(handles=[mean_handle], loc='lower center', ncol=1, frameon=False,

@@ -33,7 +33,7 @@ from pathlib import Path
 from arcefn.utils.paths import EXPERIMENTS, DATA_DIR
 from arcefn.utils.figure_style import (
     apply_style, panel_label, add_grid, save_fig, fig_size,
-    COLORS, LEGEND_KWARGS, PAPER_FIGURES, FONT_SIZE, LEGEND_SIZE,
+    COLORS, LEGEND_KWARGS, PAPER_FIGURES, FONT_SIZE, LEGEND_SIZE, LABEL_SIZE, TICK_SIZE,
 )
 apply_style()
 from arcefn.models.efn_arcface import TopTaggingModel
@@ -44,7 +44,7 @@ import matplotlib as _mpl
 _mpl.rcParams.update({
     "font.size": 11,
     "axes.labelsize": 12, "axes.titlesize": 13.5,
-    "xtick.labelsize": 11, "ytick.labelsize": 11, "legend.fontsize": 11,
+    "xtick.labelsize": TICK_SIZE, "ytick.labelsize": TICK_SIZE, "legend.fontsize": LEGEND_SIZE,
     "axes.linewidth": 0.6, "lines.linewidth": 1.2, "lines.markersize": 4,
 })
 
@@ -351,7 +351,7 @@ def replot(scores_npz, results_json):
     }
 
     # 16.5 cm printed width * 4/3 (universal figure contract) -> native fonts
-    # print at 3/4 size: labels 9.0pt, ticks/legend 8.25pt.
+    # print at 3/4 size: labels 7.2pt, ticks/legend 6.6pt, titles 8.1pt.
     canvas = fig_size(16.5 / 2.54, aspect=3.49 / 3.96)
 
     # --- Panel (a): ROC curves with bootstrap CI bands + low-FPR inset ---
@@ -378,9 +378,9 @@ def replot(scores_npz, results_json):
                         np.clip(mean_tpr + 1.96 * std_tpr, 0, 1),
                         color=colors[name], alpha=0.12)
     ax.plot([0, 1], [0, 1], 'k--', alpha=0.5, linewidth=0.8)
-    ax.set_xlabel('False Positive Rate', fontsize=11.0)
-    ax.set_ylabel('True Positive Rate', fontsize=11.0)
-    ax.tick_params(labelsize=11)
+    ax.set_xlabel('False Positive Rate', fontsize=LABEL_SIZE)
+    ax.set_ylabel('True Positive Rate', fontsize=LABEL_SIZE)
+    ax.tick_params(labelsize=TICK_SIZE)
     ax.legend(loc="lower center", bbox_to_anchor=(0.5, 0.005), ncol=3, fontsize=LEGEND_SIZE,
               **{k: v for k, v in LEGEND_KWARGS.items() if k not in ("ncol", "fontsize")})
     add_grid(ax)
@@ -395,8 +395,8 @@ def replot(scores_npz, results_json):
     ax_in.set_ylim(0.78, 1.005)
     ax_in.set_xticks([0, 0.1])
     ax_in.set_yticks([0.8, 0.9, 1.0])
-    ax_in.tick_params(labelsize=11)
-    ax_in.set_title("zoom: low FPR", fontsize=11.0, pad=3)
+    ax_in.tick_params(labelsize=TICK_SIZE)
+    ax_in.set_title("zoom: low FPR", fontsize=LABEL_SIZE, pad=3)
     ax_in.grid(True, alpha=0.2, linestyle="--", linewidth=0.4)
     for spine in ax_in.spines.values():
         spine.set_edgecolor("0.45")
@@ -425,13 +425,13 @@ def replot(scores_npz, results_json):
                     fontsize=FONT_SIZE, color=colors[name],
                     bbox=dict(facecolor="white", edgecolor="none", alpha=0.9),
                     arrowprops=dict(arrowstyle="-", color=colors[name], lw=0.6))
-    ax.set_xlabel('Signal Efficiency (TPR)', fontsize=11.0)
-    ax.set_ylabel('Background Rejection ($1/\\mathrm{FPR}$)', fontsize=11.0)
-    ax.tick_params(labelsize=11)
+    ax.set_xlabel('Signal Efficiency (TPR)', fontsize=LABEL_SIZE)
+    ax.set_ylabel('Background Rejection ($1/\\mathrm{FPR}$)', fontsize=LABEL_SIZE)
+    ax.tick_params(labelsize=TICK_SIZE)
     ax.set_xticks(tpr_values)
     ax.set_xticklabels([f'{int(v*100)}%' if v < 0.95 else '' for v in tpr_values])
     ax.set_xlim(0.27, 1.005)
-    ax.legend(loc="lower left", fontsize=11.0,
+    ax.legend(loc="lower left", fontsize=LEGEND_SIZE,
               **{k: v for k, v in LEGEND_KWARGS.items() if k not in ("ncol", "fontsize")})
     add_grid(ax)
     ax.set_yscale('log')
@@ -623,11 +623,11 @@ def main():
     im = ax.imshow(nmi_matrix, cmap='YlOrRd', aspect='auto', vmin=0, vmax=1)
     ax.set_xticks(range(len(model_names)))
     ax.set_yticks(range(len(model_names)))
-    ax.set_xticklabels(short_names, rotation=45, ha='right', fontsize=11.0)
-    ax.set_yticklabels(short_names, fontsize=11.0)
+    ax.set_xticklabels(short_names, rotation=45, ha='right', fontsize=LABEL_SIZE)
+    ax.set_yticklabels(short_names, fontsize=LABEL_SIZE)
     for i in range(len(model_names)):
         for j in range(len(model_names)):
-            ax.text(j, i, f"{nmi_matrix[i,j]:.3f}", ha='center', va='center', fontsize=11.0,
+            ax.text(j, i, f"{nmi_matrix[i,j]:.3f}", ha='center', va='center', fontsize=LABEL_SIZE,
                    color='white' if nmi_matrix[i, j] < 0.5 else 'black')
     plt.colorbar(im, ax=ax)
     ax.set_title('NMI: Subclass Stability')
@@ -636,11 +636,11 @@ def main():
     im = ax.imshow(ari_matrix, cmap='YlOrRd', aspect='auto', vmin=0, vmax=1)
     ax.set_xticks(range(len(model_names)))
     ax.set_yticks(range(len(model_names)))
-    ax.set_xticklabels(short_names, rotation=45, ha='right', fontsize=11.0)
-    ax.set_yticklabels(short_names, fontsize=11.0)
+    ax.set_xticklabels(short_names, rotation=45, ha='right', fontsize=LABEL_SIZE)
+    ax.set_yticklabels(short_names, fontsize=LABEL_SIZE)
     for i in range(len(model_names)):
         for j in range(len(model_names)):
-            ax.text(j, i, f"{ari_matrix[i,j]:.3f}", ha='center', va='center', fontsize=11.0,
+            ax.text(j, i, f"{ari_matrix[i,j]:.3f}", ha='center', va='center', fontsize=LABEL_SIZE,
                    color='white' if ari_matrix[i, j] < 0.5 else 'black')
     plt.colorbar(im, ax=ax)
     ax.set_title('ARI: Subclass Stability')

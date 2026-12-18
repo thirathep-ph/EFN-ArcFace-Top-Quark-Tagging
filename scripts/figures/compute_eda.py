@@ -22,7 +22,7 @@ from arcefn.utils.device import get_device
 from arcefn.utils.paths import DATA_DIR, EXPERIMENTS
 from arcefn.utils.figure_style import (apply_style, fig_size, panel_label, add_grid,
                                      save_fig, COLORS, LEGEND_KWARGS,
-                                     TICK_SIZE, LABEL_SIZE, TITLE_SIZE, LEGEND_SIZE)
+                                     TICK_SIZE, LABEL_SIZE, TITLE_SIZE, LEGEND_SIZE, SUPTITLE_SIZE)
 OUT = EXPERIMENTS / 'eda'
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -121,7 +121,7 @@ def plot_fig1_class_balance(stats_list: list[dict], outdir: Path):
     axes[0].set_title("Dataset Splits")
     for bar, n in zip(bars, n_events):
         axes[0].text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.02,
-                     f"{n:.2f}M", ha='center', va='bottom', fontsize=11.0)
+                     f"{n:.2f}M", ha='center', va='bottom', fontsize=TICK_SIZE)
     axes[0].set_ylim(0, max(n_events) * 1.15)
 
     # Class balance bar chart
@@ -224,7 +224,8 @@ def plot_fig3_substructure(sub: dict, outdir: Path):
     fig.legend(['QCD', 'Top'], loc='upper right', fontsize=LEGEND_SIZE,
                bbox_to_anchor=(0.98, 0.98), handlelength=1.4,
                handletextpad=0.4, borderpad=0.3)
-    fig.suptitle("Substructure Feature Distributions (100K training events)", fontsize=TITLE_SIZE)
+    fig.suptitle("Substructure Feature Distributions (100K training events)",
+             fontsize=SUPTITLE_SIZE, fontweight="bold")
     plt.tight_layout(rect=[0, 0, 1, 0.90])
     fig.subplots_adjust(wspace=0.35, hspace=0.55)
     fpath = outdir / 'eda_figA3_substructure.png'

@@ -7,11 +7,12 @@
 %% Jet-formation cartoon for the ArcEFN paper: pp collision -> top jet
 %% (3-prong) vs QCD jet (1-prong), drawn as explicit cones of radius R.
 %% Topology only: no couplings, no propagators, no spinor lines.
-%% Text sizes are chosen so that, at \textwidth = 16.5 cm, the smallest
-%% label is >= 8 pt effective (picture natural width ~16.9 cm, \small = 9 pt).
+%% Text sizes are the x0.80 hierarchy scale (figure_style.py): at
+%% \textwidth = 16.5 cm the smallest label is ~6.7 pt effective
+%% (picture natural width ~16.9 cm, small text set at 7.2 pt).
 \begin{document}
 \begin{tikzpicture}[
-  font=\normalsize,
+  font=\fontsize{8}{9.6}\selectfont,
   vtx/.style={circle, fill=black!85, inner sep=0pt, minimum size=2.2pt},
   leg/.style={draw=black!85, line width=0.6pt},
   arr/.style={->, draw=black!85, line width=0.6pt, >=Stealth},
@@ -20,11 +21,11 @@
   depS/.style={circle, fill=black!55, inner sep=0pt, minimum size=2.0pt},
   had/.style={circle, draw=black!60, fill=white, inner sep=0pt, minimum size=1.6pt},
   soft/.style={circle, fill=black!45, inner sep=0pt, minimum size=1.4pt},
-  plab/.style={font=\normalsize, inner sep=1pt},
-  plabS/.style={font=\small, inner sep=1pt},
-  note/.style={font=\small, text=black!65, align=center},
-  head/.style={font=\normalsize, text=black!85},
-  verdict/.style={font=\small, text=black!55, anchor=west},
+  plab/.style={font=\fontsize{8}{9.6}\selectfont, inner sep=1pt},
+  plabS/.style={font=\fontsize{7.2}{8.6}\selectfont, inner sep=1pt},
+  note/.style={font=\fontsize{7.2}{8.6}\selectfont, text=black!65, align=center},
+  head/.style={font=\fontsize{8}{9.6}\selectfont, text=black!85},
+  verdict/.style={font=\fontsize{7.2}{8.6}\selectfont, text=black!55, anchor=west},
 ]
 
 % ================= cones (dashed boundary, R = 0.8) =================
@@ -45,9 +46,9 @@
 % ================= pp collision =================
 \coordinate (S) at (1.5,3.8);
 \node[circle, draw=black!85, fill=white, line width=0.6pt,
-      inner sep=1.2pt, font=\small] at (0.5,4.25) {$p$};
+      inner sep=1.2pt, font=\fontsize{7.2}{8.6}\selectfont] at (0.5,4.25) {$p$};
 \node[circle, draw=black!85, fill=white, line width=0.6pt,
-      inner sep=1.2pt, font=\small] at (0.5,3.35) {$p$};
+      inner sep=1.2pt, font=\fontsize{7.2}{8.6}\selectfont] at (0.5,3.35) {$p$};
 \draw[arr] (0.72,4.15) -- (1.3,3.89);
 \draw[arr] (0.72,3.45) -- (1.3,3.71);
 \foreach \a in {0,60,120} {

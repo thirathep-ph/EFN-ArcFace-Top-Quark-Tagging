@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from arcefn.utils.figure_style import (  # noqa: E402
     apply_style, fig_size, save_fig, CLASS_COLORS, add_grid,
-    FONT_SIZE, LABEL_SIZE, TITLE_SIZE, TICK_SIZE, LEGEND_SIZE,
+    FONT_SIZE, LABEL_SIZE, TITLE_SIZE, SUPTITLE_SIZE, TICK_SIZE, LEGEND_SIZE,
 )
 
 OUT = ROOT / "experiments" / "robustness_s16_m05" / "frozen_controls_pca.png"
@@ -104,7 +104,7 @@ def main() -> None:
                fontsize=LEGEND_SIZE * FONT_SCALE, bbox_to_anchor=(0.5, 0.0),
                handletextpad=0.3, columnspacing=1.2)
     fig.suptitle("Frozen backbones: embedding geometry and post-hoc head decisions",
-                 fontsize=TITLE_SIZE * FONT_SCALE)
+                 fontsize=SUPTITLE_SIZE * FONT_SCALE, fontweight="bold")
     fig.tight_layout(rect=[0, 0.03, 1, 0.94], pad=0.5)
     save_fig(fig, OUT, dpi=200)
     print("wrote", OUT)

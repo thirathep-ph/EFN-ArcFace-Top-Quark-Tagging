@@ -57,7 +57,7 @@ FIXED_ANGLE = 0.0
 
 # Authored at AUTHOR_W in, printed at PRINTED_W in.
 AUTHOR_W, PRINTED_W, FIG_H = 7.5, 6.5, 8.0
-TICK_PT, LABEL_PT, TITLE_PT, ANNOT_PT, SUPTITLE_PT = 9.5, 10.5, 11.5, 9.5, 13.5
+TICK_PT, LABEL_PT, TITLE_PT, ANNOT_PT, SUPTITLE_PT = 7.6, 8.4, 9.2, 7.6, 10.8
 DPI = 240
 CBARS: list = []
 
@@ -180,8 +180,8 @@ def draw_rep(ax, deta, dphi, pt, z, title, axes_xy=None):
                     cmap="viridis", alpha=0.65, edgecolors="white", linewidths=0.45)
     # no subjet axes drawn here: this figure shows evolution along distance bins;
     # the prong test is annotated only in canonical_pair
-    ax.set_xlim(-1.2, 1.2)
-    ax.set_ylim(-1.2, 1.2)
+    ax.set_xlim(-1.0, 1.0)
+    ax.set_ylim(-1.0, 1.0)
     ax.set_xticks([-1, 0, 1])
     ax.set_yticks([-1, 0, 1])
     ax.set_aspect("equal")

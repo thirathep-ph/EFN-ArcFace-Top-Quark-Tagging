@@ -11,14 +11,15 @@ the SAME physical size, whatever width the paper gives it:
 
     effective_pt = native_pt * printed_in / authored_in
                 = native_pt * 3/4
-    ->  ticks 8.25pt, labels 9.0pt, titles 10.1pt, suptitle 12.0pt bold
+    ->  ticks 6.6pt, labels 7.2pt, titles 8.1pt, suptitle 9.6pt bold
 
 Hierarchy by level, in size AND weight (suptitle bold > panel title >
 axis label > ticks/legend), following journal figure practice (e.g. the
 Nature Research Figure Guide prints panel labels at 8pt bold against
-5-7pt for other text at final size).  Nothing that must be read goes
-below 7pt at print size: reading speed falls off below a critical print
-size (Legge & Bigelow 2011, J Vis 11(5):8).
+5-7pt for other text at final size).  Smallest text (ticks/legend) prints
+at 6.6pt, above that guide's 5pt legibility floor; reading speed falls
+off below a critical print size (Legge & Bigelow 2011, J Vis 11(5):8),
+so the scale is not reduced further.
 
 So a figure printed at 0.48\\textwidth and one printed at 1.0\\textwidth
 are typographically identical, and re-sizing a figure in LaTeX can
@@ -41,12 +42,12 @@ import matplotlib as mpl
 # otherwise (matplotlib ships it, so the fallback is always deterministic).
 FONT_FAMILY = "sans-serif"
 FONT_SANS_SERIF = ["Arial", "DejaVu Sans"]
-FONT_SIZE = 11.0
-LABEL_SIZE = 12
-TITLE_SIZE = 13.5
-SUPTITLE_SIZE = 16.0
-TICK_SIZE = 11
-LEGEND_SIZE = 11
+FONT_SIZE = 8.8
+LABEL_SIZE = 9.6
+TITLE_SIZE = 10.8
+SUPTITLE_SIZE = 12.8
+TICK_SIZE = 8.8
+LEGEND_SIZE = 8.8
 AUTHOR_FACTOR = 4.0 / 3.0
 
 # ── Color Palette (CERN/HEP official) ──────────────────────────────────────

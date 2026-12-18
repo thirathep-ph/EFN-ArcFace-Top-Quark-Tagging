@@ -41,7 +41,7 @@ STATUS = [
 ]
 
 # Universal figure contract: authored = printed (3.12 in = 0.48\textwidth) * 4/3,
-# native 11/12/13.5 pt fonts print at 8.25/9.0/10.1 pt. 400 dpi keeps
+# native 8.8/9.6/10.8 pt fonts print at 6.6/7.2/8.1 pt. 400 dpi keeps
 # 1664x1387 px, above the previous 1518x1265 px -- resolution never shrinks.
 PRINT_W = 3.12
 FIG_W, FIG_H, DPI = PRINT_W * 4 / 3, 2.75 * 4 / 3, 400

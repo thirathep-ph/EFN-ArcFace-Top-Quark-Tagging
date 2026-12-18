@@ -20,7 +20,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from arcefn.utils.figure_style import apply_style, add_grid, save_fig, COLORS, DPI, fig_size
+from arcefn.utils.figure_style import (apply_style, add_grid, save_fig, COLORS, DPI,
+                                       fig_size, TICK_SIZE, LEGEND_SIZE)
 
 ROOT = Path(__file__).resolve().parents[2]
 EXP = ROOT / "experiments"
@@ -34,7 +35,7 @@ BOUNDS = {"alpha": (-2.0, 0.0), "beta": (0.0, 10.0)}
 ARMS = [("qcd", "QCD"), ("top", "Top")]
 
 apply_style()
-plt.rcParams.update({"legend.fontsize": 11})
+plt.rcParams.update({"legend.fontsize": LEGEND_SIZE})
 
 d = json.load(open(JSON))
 
@@ -66,7 +67,7 @@ a1.axhline(-0.8895, color="0.35", ls="--", lw=0.9, label="QCD reference (TN)")
 a2.axhline(0.0, color="0.35", ls="--", lw=0.9, label=r"bound ($\beta=0$)")
 
 a1.annotate(r"QCD bin 0: grooming-truncated $z_g$ ($R^2\approx 0$)",
-            xy=(0, 0), xytext=(1.6, 0.27), fontsize=11, color="0.25",
+            xy=(0, 0), xytext=(1.6, 0.27), fontsize=TICK_SIZE, color="0.25",
             arrowprops=dict(arrowstyle="-", color="0.45", lw=0.6))
 a1.text(9.45, -1.9,
         f"open = at bound ({n_pins['beta']} $\\beta$ pins, {n_pins['alpha']} $\\alpha$ pins)",

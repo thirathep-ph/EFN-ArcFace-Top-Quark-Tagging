@@ -42,7 +42,7 @@ from arcefn.data.loader import load_awkward, JetTaggingDataset
 from arcefn.utils.device import get_device
 from arcefn.utils.figure_style import (
     apply_style, panel_label, add_grid, save_fig,
-    COLORS, SUBCLASS_COLORS, LEGEND_KWARGS, PAPER_FIGURES,
+    COLORS, SUBCLASS_COLORS, LEGEND_KWARGS, PAPER_FIGURES, TICK_SIZE, LEGEND_SIZE, TITLE_SIZE,
 )
 apply_style()
 from arcefn.utils.physics import compute_features
@@ -354,7 +354,7 @@ def main():
     ax.set_xlabel("UMAP 1")
     ax.set_ylabel("UMAP 2")
     panel_label(ax, "(a)", loc="left")
-    ax.legend(loc='upper right', fontsize=7, **{k: v for k, v in LEGEND_KWARGS.items() if k not in ("ncol", "fontsize")})
+    ax.legend(loc='upper right', fontsize=LEGEND_SIZE, **{k: v for k, v in LEGEND_KWARGS.items() if k not in ("ncol", "fontsize")})
     add_grid(ax)
     x_pad = (umap_coords[:, 0].max() - umap_coords[:, 0].min()) * 0.05
     y_pad = (umap_coords[:, 1].max() - umap_coords[:, 1].min()) * 0.05
@@ -393,7 +393,7 @@ def main():
     ax.set_xlabel("UMAP 1")
     ax.set_ylabel("UMAP 2")
     panel_label(ax, "(b)", loc="left")
-    ax.legend(loc='upper right', fontsize=7, **{k: v for k, v in LEGEND_KWARGS.items() if k not in ("ncol", "fontsize")})
+    ax.legend(loc='upper right', fontsize=LEGEND_SIZE, **{k: v for k, v in LEGEND_KWARGS.items() if k not in ("ncol", "fontsize")})
     add_grid(ax)
     ax.set_xlim(umap_coords[:, 0].min() - x_pad, umap_coords[:, 0].max() + x_pad)
     ax.set_ylim(umap_coords[:, 1].min() - y_pad, umap_coords[:, 1].max() + y_pad)
@@ -504,12 +504,12 @@ def main():
 
     col_titles = ["Top subclasses", "QCD: TN vs FP", "Top: TP vs FN"]
     for j in range(3):
-        axes[0, j].set_title(col_titles[j], fontsize=9)
+        axes[0, j].set_title(col_titles[j], fontsize=TITLE_SIZE)
         for i in range(3):
-            panel_label(axes[i, j], panel_labels_grid[i * 3 + j], fontsize=9, pad=4)
+            panel_label(axes[i, j], panel_labels_grid[i * 3 + j], fontsize=TITLE_SIZE, pad=4)
             axes[i, j].set_xlabel(feature_labels[i] if i == 2 else "")
             axes[i, j].set_ylabel("Density" if j == 0 else "")
-            axes[i, j].legend(fontsize=6.5, loc="upper right",
+            axes[i, j].legend(fontsize=LEGEND_SIZE, loc="upper right",
                               frameon=True, fancybox=True, framealpha=0.85, edgecolor="0.7")
             add_grid(axes[i, j])
 
@@ -541,7 +541,7 @@ def main():
         sns.heatmap(composition_matrix, annot=True, fmt=".1f", ax=ax,
                     xticklabels=categories, yticklabels=row_labels,
                     cmap="YlGnBu", cbar_kws={'label': 'Percentage (%)', 'shrink': 0.8},
-                    annot_kws={"fontsize": 8})
+                    annot_kws={"fontsize": TICK_SIZE})
         ax.set_xlabel("Prediction status")
         ax.set_ylabel("Discovered subclasses")
         plt.tight_layout()

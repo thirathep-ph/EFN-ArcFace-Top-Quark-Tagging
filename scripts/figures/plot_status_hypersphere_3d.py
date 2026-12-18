@@ -21,7 +21,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from arcefn.utils.figure_style import (apply_style, add_grid, save_fig, fig_size,
-                                      STATUS_COLORS, TICK_SIZE)
+                                      STATUS_COLORS, TICK_SIZE, SUPTITLE_SIZE)
 
 EXP = Path(r"D:\research\ArcEFN\experiments\robustness_s16_m05")
 OUT_PNG = EXP / "status_hypersphere_3d.png"
@@ -146,7 +146,8 @@ def main() -> int:
     ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.20), ncol=2,
                markerscale=2.2, framealpha=0.95,
                handletextpad=0.3, columnspacing=1.2)
-    fig.suptitle("Embedding on $S^{63}$ projected onto the plane spanned by the two prototypes")
+    fig.suptitle("Embedding on $S^{63}$ projected onto the plane spanned by the two prototypes",
+             fontsize=SUPTITLE_SIZE, fontweight="bold")
     fig.tight_layout(rect=(0.03, 0.05, 1, 0.94))
     # 271 dpi keeps the width above the previous 2218 px at the same content size
     save_fig(fig, str(OUT_PNG), to_paper=False, dpi=271)
