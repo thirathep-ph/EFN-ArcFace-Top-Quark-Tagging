@@ -8,8 +8,9 @@ exactly the statistics reported in the manuscript:
   - fixed-mass slab AUCs, 16 slabs x 5 GeV over 140-220 GeV (score s = cos_top - cos_qcd)
   - two-arm 10-bin ladder Spearman (producer: prototype_distance_evolution_10bin.py)
 Validation (seed 42): embeddings vs canonical embeddings.npz, preds/distances vs
-prototype_distance_evolution.npz, rho vs stratified_spearman_table.json, slab AUCs
-vs mass_decorrelation.json. Aborts (nonzero exit) if seed-42 validation fails.
+prototype_distance_evolution.npz, slab AUCs vs mass_decorrelation.json (abort gate).
+Per-stratum rho is cross-checked against stratified_spearman_table.json in the
+round-17 traceability audit (max diff 4e-7), not inside this script.
 No training. Output: experiments/seed_replication_physics.json
 """
 import arcefn  # noqa: F401  (must precede pandas/pyarrow/awkward-sensitive imports)
