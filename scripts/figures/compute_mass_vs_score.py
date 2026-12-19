@@ -14,7 +14,7 @@ Output
 ------
 ``experiments/mass_vs_score_scatter.png``
     Two-panel figure: (left) scatter of 50k events;
-    (right) 2-D histogram of all 404k events.
+    (right) 2-D histogram of the same 50k events.
 """
 import os, shutil, sys, time
 from pathlib import Path
