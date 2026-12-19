@@ -3,8 +3,16 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ["submission-*"]
   pull_request:
     branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
@@ -35,3 +43,7 @@ jobs:
       - name: Run tests
         run: |
           python -m pytest arcefn/tests/ -v --tb=short
+
+      - name: Smoke — CPU checkpoint load + forward pass
+        run: |
+          python scripts/docker_smoke.py

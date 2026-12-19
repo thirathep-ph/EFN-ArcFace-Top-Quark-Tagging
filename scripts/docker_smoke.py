@@ -10,7 +10,7 @@ def main():
     # CPU-resident copy: checkpoint.pt holds DirectML (PrivateUse1) tensors
     # that CPU-only torch builds cannot unpickle.
     ck = torch.load("experiments/robustness_s16_m05/checkpoint_cpu.pt",
-                    map_location="cpu", weights_only=False)
+                    map_location="cpu", weights_only=True)
     sd = ck.get("model_state_dict", ck)
     model.load_state_dict(sd)
     model.eval()
