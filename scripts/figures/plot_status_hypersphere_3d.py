@@ -1,10 +1,10 @@
 """Regenerate status_hypersphere_3d.png with an honest z-axis.
 
 The previous figure let matplotlib auto-scale the third axis to +-0.01, which
-magnifies 0.0013 of genuine off-plane thickness into apparent 3-D structure and
-contradicts the paper's own "two dimensions are enough" claim. Here the axes are
-locked to the unit sphere (+-1) and the off-plane residual is reported as a
-number in the panel titles instead of being drawn as if it were structure.
+magnifies a mean off-plane residual of 0.0029 (max 0.0187) into apparent 3-D
+structure and contradicts the paper's own "two dimensions are enough" claim.
+Here the axes are fixed at +-1.06 with ticks at +-1, and the off-plane residual
+is reported as a number in the panel titles instead of being drawn as structure.
 
 Left panel: the data on the unit sphere, coloured by TP/FP/TN/FN.
 Right panel: the same points viewed face-on to the prototype plane, so the

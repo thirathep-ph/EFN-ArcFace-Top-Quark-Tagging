@@ -496,7 +496,7 @@ ENTRIES = [
      "operating_points.2.spread_pp", 1, 0.5, r"58$ pp at $70\%$"),
     ("massdec_slab172_auc_s",
      "experiments/robustness_s16_m05/mass_decorrelation.json",
-     "narrow_slab.auc_s", 1, 0.001, "0.888"),
+     "narrow_slab.auc_s", 1, 0.001, "0.887"),
     ("massdec_slab172_n_top",
      "experiments/robustness_s16_m05/mass_decorrelation.json",
      "narrow_slab.n_top", 1, 0, "26{,}508"),
@@ -507,23 +507,10 @@ ENTRIES = [
      "experiments/robustness_s16_m05/mass_decorrelation.json",
      "mass_dependence_shape.slab_auc_s_min", 1, 0.001, "0.828"),
     ("massdec_slab5gev_auc_max",
-     "experiments/robustness_s16_m05/mass_decorrelation.json",
-     "max:mass_dependence_shape.slab_sweep.0.auc_s,"
-     "mass_dependence_shape.slab_sweep.1.auc_s,"
-     "mass_dependence_shape.slab_sweep.2.auc_s,"
-     "mass_dependence_shape.slab_sweep.3.auc_s,"
-     "mass_dependence_shape.slab_sweep.4.auc_s,"
-     "mass_dependence_shape.slab_sweep.5.auc_s,"
-     "mass_dependence_shape.slab_sweep.6.auc_s,"
-     "mass_dependence_shape.slab_sweep.7.auc_s,"
-     "mass_dependence_shape.slab_sweep.8.auc_s,"
-     "mass_dependence_shape.slab_sweep.9.auc_s,"
-     "mass_dependence_shape.slab_sweep.10.auc_s,"
-     "mass_dependence_shape.slab_sweep.11.auc_s,"
-     "mass_dependence_shape.slab_sweep.12.auc_s,"
-     "mass_dependence_shape.slab_sweep.13.auc_s,"
-     "mass_dependence_shape.slab_sweep.14.auc_s,"
-     "mass_dependence_shape.slab_sweep.15.auc_s", 1, 0.001, "0.890"),
+     "experiments/seed_replication_physics.json",
+     "max:models.arcface_seed42.slab_auc_max,"
+     "models.arcface_seed7.slab_auc_max,"
+     "models.arcface_seed123.slab_auc_max", 1, 0.001, "0.891"),
     ("massdec_slab5gev_auc_median",
      "experiments/robustness_s16_m05/mass_decorrelation.json",
      "mass_dependence_shape.slab_auc_s_median", 1, 0.001, "0.858"),
