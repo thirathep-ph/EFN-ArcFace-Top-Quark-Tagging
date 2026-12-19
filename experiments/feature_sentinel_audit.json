@@ -135,8 +135,10 @@
       ]
     }
   },
-  "tau32_eq_1": 45,
-  "tau21_eq_1": 3,
+  "tau32_fallback_eq_1": 8,
+  "tau32_ge_0999999": 45,
+  "tau21_fallback_eq_1": 3,
+  "tau21_ge_0999999": 3,
   "zg_parquet_eq_npz": true,
   "theta_g_parquet_eq_npz": true,
   "zg_parquet_eq_rf": true,

@@ -44,9 +44,14 @@ for c in feat.columns:
     s["at_failures_unique"] = sorted(set(float(v) for v in np.unique(x[fail])))[:5]
     out["columns"][c] = s
 
-# tau fallbacks (physics.py sets ratio=1.0 when denominator ~0)
-out["tau32_eq_1"] = int((feat["Tau32"].to_numpy(float) >= 0.999999).sum())
-out["tau21_eq_1"] = int((feat["Tau21"].to_numpy(float) >= 0.999999).sum())
+# tau fallbacks (physics.py sets ratio=1.0 when denominator ~0):
+# exact ==1.0 is the fallback; >=0.999999 also catches genuine ratio>1 events
+_t32 = feat["Tau32"].to_numpy(float)
+_t21 = feat["Tau21"].to_numpy(float)
+out["tau32_fallback_eq_1"] = int((_t32 == 1.0).sum())
+out["tau32_ge_0999999"] = int((_t32 >= 0.999999).sum())
+out["tau21_fallback_eq_1"] = int((_t21 == 1.0).sum())
+out["tau21_ge_0999999"] = int((_t21 >= 0.999999).sum())
 
 # cross-cache agreement for zg / theta_g
 out["zg_parquet_eq_npz"] = bool(np.allclose(zg, z["zg"].astype(float)))
@@ -63,7 +68,10 @@ dst = ROOT / "experiments" / "feature_sentinel_audit.json"
 dst.write_text(json.dumps(out, indent=2))
 print(f"n={out['n_events']} failures={out['n_softdrop_failures']} "
       f"(qcd={out['fail_by_label']['qcd']}, top={out['fail_by_label']['top']})")
-print(f"tau32==1: {out['tau32_eq_1']}  tau21==1: {out['tau21_eq_1']}")
+print(f"tau32 fallback(==1): {out['tau32_fallback_eq_1']} "
+      f"(>=0.999999: {out['tau32_ge_0999999']})  "
+      f"tau21 fallback(==1): {out['tau21_fallback_eq_1']} "
+      f"(>=0.999999: {out['tau21_ge_0999999']})")
 print("caches agree; sentinel iff holds")
 for c, s in out["columns"].items():
     print(f"{c:10s} min={s['min']:.4g} max={s['max']:.4g} neg={s['n_negative']} "
