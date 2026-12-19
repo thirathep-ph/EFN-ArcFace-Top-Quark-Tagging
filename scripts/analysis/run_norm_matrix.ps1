@@ -1,4 +1,4 @@
-$root = "D:\research\jet_tagging"
+$root = if ($env:ARCEFN_LEGACY_ROOT) { $env:ARCEFN_LEGACY_ROOT } else { "D:\research\jet_tagging" }
 Set-Location $root
 $py = "$root\.venv\Scripts\python.exe"
 $log = "$root\experiments\physics_sr\norm_matrix_run.log"

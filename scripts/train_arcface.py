@@ -274,18 +274,23 @@ def main():
               f"(seed {args.shuffle_labels}); validation labels untouched.")
 
     if use_chunking:
+        # train_chunk steps the scheduler for the final partial accumulation
+        # group of every chunk, so count per chunk (mirrors train_baselines).
         num_train_chunks = int(np.ceil(train_len / args.chunk_size))
         total_train_batches = 0
+        steps_per_epoch = 0
         for chunk_idx in range(num_train_chunks):
             start = chunk_idx * args.chunk_size
             n_events = min(args.chunk_size, train_len - start)
-            total_train_batches += int(np.ceil(n_events / args.batch_size))
+            chunk_batches = int(np.ceil(n_events / args.batch_size))
+            total_train_batches += chunk_batches
+            steps_per_epoch += int(np.ceil(chunk_batches / args.accumulation_steps))
     else:
         num_train_chunks = 1
         total_train_batches = int(np.ceil(train_len / args.batch_size))
+        steps_per_epoch = int(np.ceil(total_train_batches / args.accumulation_steps))
 
-    steps_per_epoch = int(np.ceil(total_train_batches / args.accumulation_steps))
-    total_scheduler_steps = steps_per_epoch * args.epochs + 500  # +500 buffer: covers chunk remainder (1187 vs 1184) and any ceil drift; scheduler is try-guarded below
+    total_scheduler_steps = steps_per_epoch * args.epochs
 
     print("Dataset configuration:")
     print(f"  Train events: {train_len:,}")

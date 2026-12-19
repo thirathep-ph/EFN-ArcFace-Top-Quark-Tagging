@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import time
 from pathlib import Path
 
@@ -38,7 +39,9 @@ from arcefn.utils.pred_labels import arcface_preds_from_centers, check_cm, norma
 EMBEDDINGS = EXPERIMENTS / "robustness_s16_m05" / "embeddings.npz"
 CHECKPOINT = EXPERIMENTS / "robustness_s16_m05" / "checkpoint.pt"
 OUT_JSON = EXPERIMENTS / "distance_dilute.json"
-PAPER_FIG_DIR = Path(r"D:\research\ArcEFN-paper\paper\figures")
+PAPER_FIG_DIR = Path(os.environ.get(
+    "ARCEFN_PAPER_FIGURES",
+    Path(__file__).resolve().parents[2].parent / "ArcEFN-paper" / "paper" / "figures"))
 FIG_NAME = "distance_dilute.png"
 K_MEDOIDS = 10
 

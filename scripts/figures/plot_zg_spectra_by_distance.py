@@ -12,6 +12,7 @@ Usage (from D:\\research\\ArcEFN):
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import numpy as np
@@ -25,7 +26,10 @@ EXP = Path(__file__).resolve().parents[2] / "experiments" / "robustness_s16_m05"
 D = np.load(EXP / "prototype_distance_evolution.npz")
 ZG, PRED, DOWN = D["zg"], D["preds"], D["dist_to_own"]
 
-PAPER = Path(r"D:\research\ArcEFN-paper\paper\figures\dglap_by_distance.png")
+PAPER_FIGURES = Path(os.environ.get(
+    "ARCEFN_PAPER_FIGURES",
+    Path(__file__).resolve().parents[2].parent / "ArcEFN-paper" / "paper" / "figures"))
+PAPER = PAPER_FIGURES / "dglap_spectra_by_distance.png"  # distinct from the alpha/beta paper figure
 COPY = EXP / "dglap_by_distance.png"
 
 SHOWN = (0, 5, 9)

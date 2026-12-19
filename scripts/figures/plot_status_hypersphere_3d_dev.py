@@ -14,7 +14,6 @@ from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 import torch
-import torch_directml
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -32,8 +31,12 @@ def main() -> None:
     X = e["embeddings"].astype(np.float64)
     y = e["labels"].astype(int)
     Xn = X / (np.linalg.norm(X, axis=1, keepdims=True) + 1e-12)
-    sd = torch.load(D / "checkpoint.pt", map_location=torch_directml.device(),
-                    weights_only=False)
+    try:
+        import torch_directml
+        _map, _path = torch_directml.device(), D / "checkpoint.pt"
+    except ImportError:
+        _map, _path = "cpu", D / "checkpoint_cpu.pt"
+    sd = torch.load(_path, map_location=_map, weights_only=True)
     cc = sd["arcface_head.class_centers"].detach().cpu().numpy()
     cc /= np.linalg.norm(cc, axis=1, keepdims=True)
     pred = np.argmax(Xn @ cc.T, axis=1)

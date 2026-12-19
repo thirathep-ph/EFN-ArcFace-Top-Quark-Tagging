@@ -1,4 +1,4 @@
-import json, pathlib
+import json, os, pathlib
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -48,7 +48,10 @@ axes[1].set_xlabel("Principal component rank", fontsize=LABEL_PT)
 axes[0].set_ylabel("Cumulative variance (%)", fontsize=LABEL_PT)
 # no legend: every panel is titled with its head; ArcFace is the solid red subject curve
 
-out = pathlib.Path(r"D:\research\ArcEFN-paper\paper\figures\dimensionality_3way.png")
+PAPER_FIGURES = pathlib.Path(os.environ.get(
+    "ARCEFN_PAPER_FIGURES",
+    pathlib.Path(__file__).resolve().parents[2].parent / "ArcEFN-paper" / "paper" / "figures"))
+out = PAPER_FIGURES / "dimensionality_3way.png"
 out.parent.mkdir(parents=True, exist_ok=True)
 fig.savefig(out, dpi=300, bbox_inches="tight")
 print(f"saved to {out} {out.stat().st_size} bytes")

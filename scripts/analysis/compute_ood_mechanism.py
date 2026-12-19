@@ -109,7 +109,10 @@ def reconstruct_jetnet(jets, parts):
 
 def model_margins(px, py, pz, E, mask, batch=2000):
     """Per-jet measured (cos_qcd, cos_top) from the checkpoint, poc_ood_generalization convention."""
-    import torch_directml  # must precede torch on this backend
+    try:
+        import torch_directml  # noqa: F401  (registers PrivateUse1 when present)
+    except ImportError:
+        pass
     import torch
 
     from arcefn.models.efn_arcface import TopTaggingModel

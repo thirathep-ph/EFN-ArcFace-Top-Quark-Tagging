@@ -6,21 +6,21 @@
    "embedding_dim": 2,
    "scale": 16.0,
    "margin": 0.5,
-   "config_path": "D:\\research\\jet_tagging\\experiments\\ablation_dim_2\\config.json"
+   "config_dir": "config.json"
   },
   "7": {
    "accuracy_50k": 0.91706,
    "embedding_dim": 2,
    "scale": 16.0,
    "margin": 0.5,
-   "config_path": "D:\\research\\jet_tagging\\experiments\\ablation_dim_2_seed_7\\config.json"
+   "config_dir": "config.json"
   },
   "123": {
    "accuracy_50k": 0.9176,
    "embedding_dim": 2,
    "scale": 16.0,
    "margin": 0.5,
-   "config_path": "D:\\research\\jet_tagging\\experiments\\ablation_dim_2_seed_123\\config.json"
+   "config_dir": "config.json"
   }
  }
 }

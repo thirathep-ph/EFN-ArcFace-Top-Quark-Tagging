@@ -26,6 +26,45 @@ from arcefn.models.efn_arcface import TopTaggingModel
 from arcefn.utils.paths import MODEL_DIR
 
 
+def _load_checkpoint_sd(model_dir_or_path):
+    """Load a pure state-dict checkpoint, falling back to the CPU sibling.
+
+    Accepts an experiment directory or a checkpoint file path. Returns
+    ``(state_dict, used_path)``. ``checkpoint.pt`` may hold DirectML
+    (PrivateUse1) tensors that CPU-only torch builds cannot unpickle; in
+    that case (or when it is absent) ``checkpoint_cpu.pt`` is used instead.
+    Loading uses ``weights_only=True``: inference checkpoints are pure
+    tensor state dicts, so no pickle code execution is needed.
+    """
+    p = Path(model_dir_or_path)
+    if p.is_dir():
+        primary = p / 'checkpoint.pt'
+        if not primary.exists():
+            primary = p / 'checkpoint_cpu.pt'
+        if not primary.exists():
+            raise FileNotFoundError(
+                f"No checkpoint.pt or checkpoint_cpu.pt in {p}; "
+                "cannot resolve model config.")
+    else:
+        primary = p
+    try:
+        import torch_directml  # noqa: F401  (registers PrivateUse1 when present)
+    except ImportError:
+        pass
+    try:
+        sd = torch.load(str(primary), map_location='cpu', weights_only=True)
+        used = primary
+    except NotImplementedError:
+        alt = primary.with_name('checkpoint_cpu.pt')
+        if primary.name == 'checkpoint_cpu.pt' or not alt.exists():
+            raise
+        sd = torch.load(str(alt), map_location='cpu', weights_only=True)
+        used = alt
+    if isinstance(sd, dict) and isinstance(sd.get('model_state_dict'), dict):
+        sd = sd['model_state_dict']
+    return sd, used
+
+
 def read_model_config(model_dir: str | Path | None = None) -> dict[str, Any]:
     """
     Resolve model hyperparameters from ``config.json`` (falling back to
@@ -55,19 +94,7 @@ def read_model_config(model_dir: str | Path | None = None) -> dict[str, Any]:
         with open(config_path, 'r') as f:
             config = json.load(f)
 
-    if not checkpoint_path.exists():
-        raise FileNotFoundError(
-            f"No checkpoint.pt in {model_dir}; cannot resolve model config."
-        )
-
-    # Checkpoints may store tensors on the DirectML private-use backend;
-    # registering it first is required for torch.load to succeed.
-    try:
-        import torch_directml  # noqa: F401
-    except ImportError:
-        pass
-
-    sd = torch.load(str(checkpoint_path), map_location='cpu', weights_only=False)
+    sd, checkpoint_path = _load_checkpoint_sd(model_dir)
 
     if 'arcface_head.class_centers' in sd:
         architecture = 'arcface'
@@ -146,15 +173,7 @@ def load_model_from_dir(
             s=info['scale'],
         )
 
-    try:
-        sd = torch.load(str(info['checkpoint_path']), map_location='cpu', weights_only=False)
-    except NotImplementedError:
-        # DirectML-saved checkpoint on a torch build without the PrivateUse1
-        # backend: fall back to the CPU-resident sibling file if present.
-        alt = info['checkpoint_path'].with_name('checkpoint_cpu.pt')
-        if not alt.exists():
-            raise
-        sd = torch.load(str(alt), map_location='cpu', weights_only=False)
+    sd, _used = _load_checkpoint_sd(info['checkpoint_path'])
     model.load_state_dict(sd, strict=True)
     model = model.to(device)
     model.eval()

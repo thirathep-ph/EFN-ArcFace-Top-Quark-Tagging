@@ -12,6 +12,7 @@ Run from D:\\research\\ArcEFN:
   .\\.venv\\Scripts\\python.exe scripts/figures/plot_dglap_by_distance.py
 """
 import json
+import os
 import shutil
 from pathlib import Path
 
@@ -26,7 +27,9 @@ from arcefn.utils.figure_style import (apply_style, add_grid, save_fig, COLORS, 
 ROOT = Path(__file__).resolve().parents[2]
 EXP = ROOT / "experiments"
 JSON = EXP / "robustness_s16_m05" / "dglap_by_distance.json"
-OUT = Path(r"D:\research\ArcEFN-paper\paper\figures\dglap_by_distance.png")
+PAPER_FIGURES = Path(os.environ.get(
+    "ARCEFN_PAPER_FIGURES", ROOT.parent / "ArcEFN-paper" / "paper" / "figures"))
+OUT = PAPER_FIGURES / "dglap_by_distance.png"
 COPY = EXP / "robustness_s16_m05" / "dglap_by_distance.png"
 
 PRINTED_W_CM = 16.5
@@ -71,7 +74,7 @@ a1.annotate(r"QCD bin 0: grooming-truncated $z_g$ ($R^2\approx 0$)",
             arrowprops=dict(arrowstyle="-", color="0.45", lw=0.6))
 a1.text(9.45, -1.9,
         f"open = at bound ({n_pins['beta']} $\\beta$ pins, {n_pins['alpha']} $\\alpha$ pins)",
-        ha="right", va="bottom", fontsize=11, color="0.25")
+        ha="right", va="bottom", fontsize=TICK_SIZE, color="0.25")
 
 a1.set_ylabel(r"$\alpha$ (soft divergence exponent)")
 a2.set_ylabel(r"$\beta$ (hard-tail exponent)")

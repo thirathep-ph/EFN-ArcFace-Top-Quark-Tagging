@@ -5,6 +5,7 @@ exist in the legacy repo. Manual model construction with embedding_dim=2;
 hyperparameters read from each run's config.json when present.
 """
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -16,7 +17,8 @@ from arcefn.models.efn_arcface import TopTaggingModel
 from arcefn.utils.device import get_device
 from arcefn.utils.paths import DATA_DIR, EXPERIMENTS
 
-LEGACY = Path(r"D:\research\jet_tagging\experiments")
+LEGACY = Path(os.environ.get(
+    "ARCEFN_LEGACY_EXPERIMENTS", r"D:\research\jet_tagging\experiments"))
 OUT = EXPERIMENTS / "robustness_s16_m05" / "dim_ablation_3seed_eval.json"
 DIRS = {42: LEGACY / "ablation_dim_2",
         7: LEGACY / "ablation_dim_2_seed_7",
@@ -40,7 +42,7 @@ def main():
         emb_dim = int(cfg.get("embedding_dim", 2))
         scale = float(cfg.get("scale", 16.0))
         margin = float(cfg.get("margin") or 0.5)
-        ck = torch.load(d / "checkpoint.pt", map_location="cpu", weights_only=False)
+        ck = torch.load(d / "checkpoint.pt", map_location="cpu", weights_only=True)
         sd = ck.get("model_state_dict", ck) if isinstance(ck, dict) else ck
         model = TopTaggingModel(s=scale, m=margin, embedding_dim=emb_dim, particle_dim=128)
         model.load_state_dict(sd)
@@ -53,7 +55,7 @@ def main():
         acc = correct / N
         results[str(seed)] = {"accuracy_50k": float(acc), "embedding_dim": emb_dim,
                               "scale": scale, "margin": margin,
-                              "config_path": str(cfg_path)}
+                              "config_dir": d.name}
         print(seed, results[str(seed)], flush=True)
     out = {"protocol": "first 50k test events, shared across seeds; clean logits",
            "seeds": results}

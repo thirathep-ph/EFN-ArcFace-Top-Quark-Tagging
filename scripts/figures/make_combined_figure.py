@@ -57,7 +57,7 @@ MIN_COUNT = 50
 
 # In-panel reference values kept identical to the panel scripts.
 OVERALL_ACC_50_50 = 0.9184
-OVERALL_AUC = 0.973
+OVERALL_AUC = 0.974
 
 # Native point sizes; at 6.5/8.667 print scale: 7.65 / 8.25 / 8.85 pt effective.
 NATIVE_TICK = 10.2
@@ -428,7 +428,7 @@ def main() -> int:
     ax_auc.plot(x, mass_auc_b, "^--", ms=2.8, alpha=0.8, color=COLORS["green"],
                 label="Mass-only")
     ax_auc.axhline(OVERALL_AUC, color="gray", ls="--", alpha=0.6,
-                   label="Overall 0.973")
+                   label=f"Overall {OVERALL_AUC:.3f}")
     ax_auc.set(xlabel="Jet Mass [GeV]", ylabel="AUC", xlim=(0, 300), ylim=(0.40, 1.0))
     ax_auc.xaxis.set_major_locator(MultipleLocator(50))
     _legend(ax_auc, "AUC per Mass Bin", ncol=2)

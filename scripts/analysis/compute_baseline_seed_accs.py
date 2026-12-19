@@ -2,12 +2,13 @@
 
 Checkpoints live in the legacy repo (D:\\research\\jet_tagging\\experiments\\
 baselines_{coslinear,linear}_seed_{42,123,7}); the ArcEFN copies only carry
-seed 42. Purpose: symmetric multi-seed headline comparison (ArcFace already
-has 5 seeds in arcface_seed_metrics.json). Full 404k test set, GPU via
+seed 42. Purpose: symmetric multi-seed headline comparison on the same
+three seeds (42/123/7) used for ArcFace in the paper. Full 404k test set, GPU via
 arcefn get_device(). Output:
 experiments/robustness_s16_m05/baseline_seed_accs.json
 """
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -19,7 +20,8 @@ from arcefn.utils.device import get_device
 from arcefn.utils.model_loading import load_model_from_dir
 from arcefn.utils.paths import DATA_DIR
 
-LEGACY = Path(r"D:\research\jet_tagging\experiments")
+LEGACY = Path(os.environ.get(
+    "ARCEFN_LEGACY_EXPERIMENTS", r"D:\research\jet_tagging\experiments"))
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "experiments" / "robustness_s16_m05" / "baseline_seed_accs.json"
 

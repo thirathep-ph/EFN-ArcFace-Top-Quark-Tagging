@@ -47,9 +47,13 @@ def main():
     X = emb["embeddings"].astype(np.float32)
     labels = emb["labels"].astype(int)
     Xn = X / (np.linalg.norm(X, axis=1, keepdims=True) + 1e-10)
-    import torch, torch_directml
-    dev = torch_directml.device()
-    sd = torch.load(EXP / "robustness_s16_m05" / "checkpoint.pt", map_location=dev, weights_only=False)
+    import torch
+    try:
+        import torch_directml
+        _map, _path = torch_directml.device(), EXP / "robustness_s16_m05" / "checkpoint.pt"
+    except ImportError:
+        _map, _path = "cpu", EXP / "robustness_s16_m05" / "checkpoint_cpu.pt"
+    sd = torch.load(_path, map_location=_map, weights_only=True)
     cc = sd["arcface_head.class_centers"].detach().cpu().numpy()
     cc = cc / (np.linalg.norm(cc, axis=1, keepdims=True) + 1e-10)
     preds = np.argmax(Xn @ cc.T, axis=1)  # model-view arm

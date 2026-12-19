@@ -23,7 +23,7 @@ import numpy as np
 from arcefn.utils.figure_style import (apply_style, add_grid, save_fig, fig_size,
                                       STATUS_COLORS, TICK_SIZE, SUPTITLE_SIZE)
 
-EXP = Path(r"D:\research\ArcEFN\experiments\robustness_s16_m05")
+EXP = Path(__file__).resolve().parents[2] / "experiments" / "robustness_s16_m05"
 OUT_PNG = EXP / "status_hypersphere_3d.png"
 OUT_JSON = EXP / "status_hypersphere_3d.json"
 
@@ -42,9 +42,13 @@ def main() -> int:
     Xn = X / (np.linalg.norm(X, axis=1, keepdims=True) + 1e-10)
 
     # prototypes from the checkpoint
-    import torch_directml
     import torch
-    ck = torch.load(EXP / "checkpoint.pt", map_location=torch_directml.device(), weights_only=False)
+    try:
+        import torch_directml
+        _map, _path = torch_directml.device(), EXP / "checkpoint.pt"
+    except ImportError:
+        _map, _path = "cpu", EXP / "checkpoint_cpu.pt"
+    ck = torch.load(_path, map_location=_map, weights_only=True)
     W = ck["arcface_head.class_centers"].detach().cpu().numpy().astype(np.float64)
     W = W / np.linalg.norm(W, axis=1, keepdims=True)
 

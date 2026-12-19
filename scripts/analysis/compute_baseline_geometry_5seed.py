@@ -1,10 +1,13 @@
-"""Geometry (50k protocol, paper estimators) for CosLinear/Linear at 5 seeds.
+"""SUPERSEDED (uniform 3-seed protocol): retained for provenance, not a paper producer.
+
+Geometry (50k protocol, paper estimators) for CosLinear/Linear at 5 seeds.
 
 Seeds 42/123/7 checkpoints live in the legacy repo; 67/404 are produced by
 the queued trainings in this repo. Estimators match multi_seed_geometry:
 PCA fractions from covariance eigenvalues; TwoNN cosine with 1e-10 offset.
 """
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -17,7 +20,8 @@ from arcefn.utils.device import get_device
 from arcefn.utils.model_loading import load_model_from_dir
 from arcefn.utils.paths import DATA_DIR, EXPERIMENTS
 
-LEGACY = Path(r"D:\research\jet_tagging\experiments")
+LEGACY = Path(os.environ.get(
+    "ARCEFN_LEGACY_EXPERIMENTS", r"D:\research\jet_tagging\experiments"))
 OUT = EXPERIMENTS / "robustness_s16_m05" / "baseline_geometry_5seed.json"
 N = 50000
 

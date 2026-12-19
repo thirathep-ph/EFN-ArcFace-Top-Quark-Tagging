@@ -23,8 +23,11 @@ from arcefn.models.efn_arcface import EFN, get_efn_features  # noqa: E402
 from arcefn.data.loader import load_events_by_indices  # noqa: E402
 from arcefn.utils.paths import EXPERIMENTS  # noqa: E402
 
-import torch_directml
-DEV = torch_directml.device()
+try:
+    import torch_directml
+    DEV = torch_directml.device()
+except ImportError:
+    DEV = torch.device("cpu")
 OUT = EXPERIMENTS / "robustness_s16_m05"
 N_TRAIN, N_TEST, EPOCHS = 20000, 10000, 10
 S, M = 16.0, 0.5

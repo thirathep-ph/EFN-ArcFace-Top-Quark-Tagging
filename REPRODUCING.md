@@ -14,6 +14,24 @@ to reproduce it.
   ```
   (plain `python scripts/...` fails because the `arcefn` package needs the repo root on `sys.path`).
 - Data: `data/top_tagging/test.h5` (404,000 test events) — download instructions in README.
+- Required caches (regenerable, not tracked): `experiments/robustness_s16_m05/embeddings.npz`
+  via `scripts/analysis/compute_test_logits.py`, and
+  `experiments/robustness_s16_m05/test_features.parquet` via
+  `scripts/analysis/cache_physics_features.py`. Several analysis producers
+  (margin grid, baseline-seed accuracies, dim ablation) additionally read
+  legacy checkpoints from `ARCEFN_LEGACY_EXPERIMENTS` (default
+  `D:\research\jet_tagging\experiments`, not redistributed); for those
+  artifacts the frozen JSONs in the companion paper repository are canonical.
+- CPU-only environments: create `checkpoint_cpu.pt` next to a DirectML-saved
+  `checkpoint.pt` with `scripts/make_cpu_checkpoint.py`; loaders fall back to
+  it automatically.
+- Figure producers write either directly to the companion paper figures
+  (`ARCEFN_PAPER_FIGURES` or the sibling checkout) or to `experiments/` /
+  the repo root (`plot_bin_evolution`, `plot_frozen_controls_pca`,
+  `plot_status_hypersphere_3d`, `compute_four_extremes`, `compute_eda`,
+  `poc_ood_generalization`, `compute_bootstrap_ci`); copy those PNGs into
+  `paper/figures/` after running. The Herwig paired check reads
+  `data/herwig_top/*` from Zenodo 16986897 (see the producer docstring).
 - Unless stated otherwise: **seed 42**, **no replacement**, and **full 404k test set**.
 - The canonical ArcFace checkpoint is tracked in git at
   `experiments/robustness_s16_m05/checkpoint.pt` (force-added, 364 KB). Other
@@ -33,19 +51,19 @@ to reproduce it.
 | Paper claim | Command | Artifact | Expected |
 |---|---|---|---|
 | Accuracy 91.84% [91.76, 91.92] | `compute_paired_stats.py` | `experiments/paired_model_stats.json` | acc=0.9184; 95% binomial CI [0.9176, 0.9192] |
-| Table 1 AUC / Rejection@50%TPR (0.974/0.974/0.975; 124/122/132) | `compute_bootstrap_ci.py --max-events 404000` | `experiments/archive/final_analysis_results.json` | arcface AUC 0.9739, rej50 123.6; linear 0.9743/121.6; coslinear 0.9748/131.7 (the archived copy holds the paper numbers; the script rewrites the top-level path on re-run) |
+| Table 1 AUC / Rejection@50%TPR (0.974/0.974/0.975; 124/122/132) | `compute_bootstrap_ci.py --max-events 404000` | `experiments/archive/final_analysis_results.json` | arcface AUC 0.9739, rej50 123.6; linear 0.9743/121.6; coslinear 0.9748/131.7 (the archived copy holds the paper numbers; WARNING: a full run rewrites the top-level `experiments/final_analysis_results.json` — restore the canonical 404k copy afterwards, or use `--replot` to regenerate figures only) |
 | Table 1 RF baseline (92.37% / 0.977 / 150) | `compute_rf_baseline.py --max-train-events 403000 --max-events 404000 --n-estimators 500` | `experiments/rf_baseline_results.json` | acc 0.92368, AUC 0.97655, rej50 150.01 (train val.h5 -> test.h5, seed 42; features cached in `experiments/rf_cache_{val,test}.npz`) |
 | McNemar p-values (4.3e-05 / 1.3e-08 / 0.16) | `compute_paired_stats.py` | `experiments/paired_model_stats.json` | pairwise discordants + continuity-corrected chi2 |
 | ArcFace seed variability (91.84 / 91.88 / 91.83% for seeds 42/123/7) | `compute_arcface_seed_metrics.py` | `experiments/arcface_seed_metrics.json` | test acc + confusion matrix + best/final val_acc per seed (full 404k forward pass) |
 | Robustness 4-momentum (JES) rescaling 91.84% all scales | `compute_robustness_tests.py` (N_EVENTS=404000) | `experiments/robustness_tests_results.json` | 0.9184 at 0.5/0.8/1.0/1.5/2.0x (full E,px,py,pz scaling) |
 | Robustness azimuthal rotation 91.84% all angles | same | same | 0.9184 at 0/0.1/0.5/1.0/2.0 rad (phys. phi_i -> phi_i + alpha) |
 | Robustness dropout 91.84/91.04/88.95/79.23/55.91% | same | same | at 0/10/20/50/80% |
-| Geometry 5-seed ranges (cum2 $\geq$0.99999, TwoNN 1.13--2.21, PR 1.37--1.40) | `compute_multi_seed_geometry.py` (50k/seed) | `experiments/robustness_s16_m05/multi_seed_geometry.json` | per-checkpoint pca_cum2/twonn/PR/off-plane; seed-42 PR 1.3776 |
+| Geometry 3-seed ranges (cum2 $\geq$0.99999, TwoNN 1.76--2.21, PR 1.37--1.40) | `compute_multi_seed_geometry.py` (50k/seed) | `experiments/robustness_s16_m05/multi_seed_geometry.json` | per-checkpoint pca_cum2/twonn/PR/off-plane for seeds 42/123/7 (artifact also stores 67/404); seed-42 PR 1.3776 |
 | DGLAP α sensitivity (TP +0.32, CI [0.28, 0.36], α∈[-2,2]) | `compute_deferred_additions.py` | `experiments/robustness_s16_m05/dglap_alpha_sensitivity.json` | published-bounds refit reproduces artifact α; widened fit per status |
 | Per-stratum Spearman table (Table in Appendix) | `compute_deferred_additions.py` | `experiments/robustness_s16_m05/stratified_spearman_table.json` | ρ per TP/TN/FP/FN × observable |
 | Slab AUC Hanley–McNeil SEs (median 0.0038) | `compute_deferred_additions.py` | `experiments/robustness_s16_m05/slab_auc_se.json` | 16 slabs + [172,177] GeV slab SE 0.0027 |
-| Swap + DGLAP seed replication | `compute_seed_replication.py` | `experiments/robustness_s16_m05/{swap,dglap}_seed_replication.json` | swap baselines seeds 7/123 identical at printed precision; DGLAP ordering all 5 seeds |
-| Baseline seed accuracies (full 404k, seeds 42/123/7) | `compute_baseline_seed_accs.py` | `experiments/robustness_s16_m05/baseline_seed_accs.json` | CosLinear 0.9198/0.9203/0.9198; Linear 0.9195/0.9195/0.9193 |
+| Swap + DGLAP seed replication | `compute_seed_replication.py` | `experiments/robustness_s16_m05/{swap,dglap}_seed_replication.json` | swap baselines seeds 7/123 identical at printed precision; DGLAP ordering all 3 seeds (42/123/7 subset used in the paper) |
+| Baseline seed accuracies (full 404k, seeds 42/123/7) | `compute_baseline_seed_accs.py` | `experiments/robustness_s16_m05/baseline_seed_accs.json` | CosLinear 0.9198/0.9203/0.9198; Linear 0.9195/0.9195/0.9193 (archived metrics predate the per-chunk scheduler fix; retraining now drifts slightly) |
 | SoftDrop failure fractions (QCD 1.0%, top 0.01%: zg≤0.1) | `compute_softdrop_failures.py` | `experiments/robustness_s16_m05/softdrop_failures.json` | per-class and per-status fractions |
 | Table 4 PCA 2 comps > 99.9% (83.7/16.3) | `compute_interpretation.py` | `experiments/interpretation_full_results.json` | pca_variance [0.837078, 0.162916, ...] |
 | Dim-ablation: 2D training parity (91.89% vs 91.84%, Δ=+0.05pp, p=0.125) | `compute_dim_ablation_eval.py` | `experiments/dim_ablation_results.json` | d=2 acc 0.918948 AUC 0.9741 rej50 124.79; d=64 acc 0.918403 AUC 0.9739 rej50 123.65; McNemar chi2=2.359 p=0.125; gate passed (|Δacc|<0.2pp, |ΔAUC|<0.003, |Δrej50|<30) |
@@ -102,9 +120,11 @@ docker run --rm arcefn-repro            # smoke test: checkpoint load + forward 
 docker compose run --rm arcefn-repro    # same smoke, with ./data mounted read-only
 ```
 
-Data files are not in the image; download them as described above and
-mount `./data` (compose does this). Inside the container the same
-`scripts/analysis/` entry points run as on the host, at CPU speed.
+Data files are not in the image; download them on the host as described
+above and mount `./data` (compose does this, read-only). Inside the
+container the checkpoint smoke test and scripts whose inputs are present
+run at CPU speed; producers needing the legacy checkpoints or the
+gitignored caches above cannot run from the image alone.
 GPU users can swap the torch wheel index in the Dockerfile for the
 matching CUDA build.
 

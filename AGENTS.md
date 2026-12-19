@@ -11,7 +11,7 @@ Work here for models, training, analysis scripts, experiments. Paper lives in `D
 ## Key entry points
 
 - Train: `scripts/train_arcface.py --scale 16 --seed 42`
-- SSOT: `scripts/analysis/create_ssot.py` (ENTRIES) -> `experiments/ssot_paper_numbers.json` (122 entries); gate `scripts/analysis/verify_ssot.py`
+- SSOT (code side): `scripts/analysis/create_ssot.py` (ENTRIES) -> `experiments/ssot_paper_numbers.json` (265 entries); gate `scripts/analysis/verify_ssot.py`. Paper-side gate (349 entries) lives in the paper repo `scripts/paper_checks/run_all.py`.
 - PySR config: `scripts/analysis/pysr_config.py` is the single source of truth for operators, constraints, normalization.
 
 ## Conventions

@@ -12,10 +12,11 @@ Usage:
     python scripts/train_baselines.py --model linear --epochs 50
 
     # Train CosLinear baseline (50 epochs)
-    python scripts/train_baselines.py --model coslinear --epochs 30
+    python scripts/train_baselines.py --model coslinear --epochs 50
 
-    # Train both with 3 seeds each
-    python scripts/train_baselines.py --model both --epochs 30 --seeds 42 123 7
+    # Train both with 3 seeds each (per-seed subdirectories are created
+    # automatically when more than one run is requested)
+    python scripts/train_baselines.py --model both --epochs 50 --seeds 42 123 7
 """
 import json
 import time
@@ -236,9 +237,18 @@ def main():
         print(f"  Loaded {test_len:,} test events")
 
     models_to_train = ['linear', 'coslinear'] if args.model == 'both' else [args.model]
+    n_runs = len(models_to_train) * len(args.seeds)
 
     for model_name in models_to_train:
         for seed in args.seeds:
+            # Multi-run invocations get per-run subdirectories so runs never
+            # silently overwrite each other; single runs keep the given dirs.
+            ckpt_dir_run = args.checkpoint_dir
+            out_dir_run = args.output_dir
+            if n_runs > 1:
+                suffix = f"{model_name}_seed{seed}"
+                ckpt_dir_run = os.path.join(args.checkpoint_dir, suffix)
+                out_dir_run = os.path.join(args.output_dir, suffix)
             print(f"\n{'='*60}")
             print(f"Training: {model_name} | Seed: {seed}")
             print(f"{'='*60}")
@@ -329,9 +339,9 @@ def main():
                 is_best = val_metrics['accuracy'] > best_val_acc
                 if is_best:
                     best_val_acc = val_metrics['accuracy']
-                    os.makedirs(args.checkpoint_dir, exist_ok=True)
+                    os.makedirs(ckpt_dir_run, exist_ok=True)
                     torch.save(model.state_dict(),
-                               os.path.join(args.checkpoint_dir, 'checkpoint.pt'))
+                               os.path.join(ckpt_dir_run, 'checkpoint.pt'))
 
                 print(f"Epoch {epoch+1:2d}/{args.epochs}: "
                       f"Train Loss={t_loss:.4f} Acc={t_acc:.4f} | "
@@ -345,12 +355,13 @@ def main():
             )
             test_metrics['params'] = count_parameters(model)
 
-            # Save results directly to output_dir (run_all.py includes model/seed in path)
-            os.makedirs(args.output_dir, exist_ok=True)
+            # Save results to this run's output directory (per-seed suffix
+            # added automatically for multi-run invocations, see above).
+            os.makedirs(out_dir_run, exist_ok=True)
 
-            with open(os.path.join(args.output_dir, 'metrics.json'), 'w') as f:
+            with open(os.path.join(out_dir_run, 'metrics.json'), 'w') as f:
                 json.dump(test_metrics, f, indent=2)
-            with open(os.path.join(args.output_dir, 'history.json'), 'w') as f:
+            with open(os.path.join(out_dir_run, 'history.json'), 'w') as f:
                 json.dump(history, f, indent=2)
 
             print(f"\nTest: Acc={test_metrics['accuracy']:.4f} "
@@ -358,7 +369,7 @@ def main():
                   f"Rec={test_metrics['recall']:.4f} "
                   f"F1={test_metrics['f1_score']:.4f} "
                   f"AUC={test_metrics['roc_auc']:.4f}")
-            print(f"Saved to {args.output_dir}")
+            print(f"Saved to {out_dir_run}")
 
     print(f"\n{'='*60}")
     print("All training complete!")

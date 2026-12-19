@@ -1,4 +1,4 @@
-import pathlib, json, numpy as np, torch, torch.nn.functional as F
+import os, pathlib, json, numpy as np, torch, torch.nn.functional as F
 from torch.utils.data import DataLoader
 from arcefn.data.loader import load_awkward, JetTaggingDataset
 from arcefn.utils.device import get_device
@@ -84,7 +84,10 @@ fig.legend(handles, ["QCD", "Top"], loc="lower center", ncol=2, fontsize=LEGEND_
            frameon=True, handlelength=0.8, handletextpad=0.25, borderpad=0.2,
            columnspacing=0.6, bbox_to_anchor=(0.5, 0.005))
 
-out = pathlib.Path(r"D:\research\ArcEFN-paper\paper\figures\pca_scatter_3way.png")
+PAPER_FIGURES = pathlib.Path(os.environ.get(
+    "ARCEFN_PAPER_FIGURES",
+    pathlib.Path(__file__).resolve().parents[2].parent / "ArcEFN-paper" / "paper" / "figures"))
+out = PAPER_FIGURES / "pca_scatter_3way.png"
 out.parent.mkdir(parents=True, exist_ok=True)
 # 360 dpi keeps the pixel dimensions above the old 2549x1097 file after the
 # empty bottom band was removed (physical layout, hence effective pt, unchanged).

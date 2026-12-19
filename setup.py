@@ -4,7 +4,7 @@ setup(
     name="arcefn",
     version="0.1.0",
     python_requires=">=3.10, <3.13",
-    packages=find_packages(),
+    packages=find_packages(include=["arcefn", "arcefn.*"]),
     package_data={'arcefn': ['config.json']},
     install_requires=[
         "torch",
@@ -19,13 +19,6 @@ setup(
         "seaborn",
         "umap-learn",
     ],
-    entry_points={
-        'console_scripts': [
-            'arcefn-train=scripts.train_arcface:main',
-            'arcefn-evaluate=scripts.evaluate_model:main',
-            'arcefn-baselines=scripts.train_baselines:main',
-        ],
-    },
     author="Thirathep N. Phiankham",
     description="EFN-ArcFace Top Quark Tagging and Jet Substructure via Hyperspherical Prototypes",
 )

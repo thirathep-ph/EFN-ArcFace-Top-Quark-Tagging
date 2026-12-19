@@ -17,6 +17,7 @@ Output
     (right) 2-D histogram of all 404k events.
 """
 import os, shutil, sys, time
+from pathlib import Path
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
@@ -33,7 +34,9 @@ from arcefn.utils.device import get_device
 
 MAX_EVENTS = 50000
 BATCH_SIZE = 2048
-PAPER_FIGURES = r"D:\research\ArcEFN-paper\paper\figures"
+PAPER_FIGURES = os.environ.get(
+    "ARCEFN_PAPER_FIGURES",
+    str(Path(__file__).resolve().parents[2].parent / "ArcEFN-paper" / "paper" / "figures"))
 
 
 def get_embeddings_and_scores(model, events, labels, weights, device):

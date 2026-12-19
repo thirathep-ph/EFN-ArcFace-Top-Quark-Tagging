@@ -16,13 +16,13 @@ Constituents → angular coordinates (Δη, Δφ, z) → per-particle Φ MLP →
 
 | Model | Accuracy | ROC AUC | Rejection@50%TPR |
 |:------|:--------:|:-------:|:----------------:|
-| EFN + ArcFace (5-seed mean) | **91.85% ± 0.02** | 0.974 | **124×** |
+| EFN + ArcFace (3-seed mean) | **91.85% ± 0.03** | 0.974 | **124×** |
 | EFN + Linear (3-seed mean) | 91.94% ±0.01 | 0.974 | 122× |
 | EFN + CosLinear (3-seed mean) | 92.00% ±0.03 | 0.975 | 132× |
 | Random forest (10 observables) | 92.37% | 0.977 | 150× |
 
 AUC and rejection are from the seed-42 run, as in the manuscript. Seed-to-seed
-accuracy spread for ArcFace is 0.05 pp (91.83–91.88% over five seeds). The core
+accuracy spread for ArcFace is 0.05 pp (91.83–91.88% over the three seeds 42/123/7). The core
 geometry claims (two-PC fractions, TwoNN/PR ranges, DGLAP status ordering, swap
 baselines) are replicated across seeds; the remaining single-checkpoint analyses
 (embedding-axis correlations/MI, per-stratum correlations) use seed 42 (91.84%).
@@ -51,7 +51,7 @@ Purity of the predicted class falls to 0.615 (Top) / 0.606 (QCD) in the outermos
 
 ## 4. Geometry and controls
 
-Two PCA components carry 83.7% + 16.3% of the variance (>99.99% together in every seed); TwoNN 1.13–2.21 across five seeds, participation ratio 1.37–1.40; prototypes 43.6° apart. Off-plane residual relative to the 2-D manifold is ≈0.003 (60k subsample, unit sphere).
+Two PCA components carry 83.7% + 16.3% of the variance (>99.99% together in every seed); TwoNN 1.76–2.21 across three seeds, participation ratio 1.37–1.40; prototypes 43.6° apart. Off-plane residual relative to the 2-D manifold is ≈0.003 (60k subsample, unit sphere).
 
 ![Dimensionality](figures/dimensionality_3way.png)
 ![PCA scatter](figures/pca_scatter_3way.png)
@@ -61,9 +61,8 @@ The two-PC concentration is associated with joint margin training (the frozen co
 | Setup | Accuracy | 2-PC variance |
 |:------|:--------:|:-------------:|
 | EFN + ArcFace, joint | 0.9184 | 1.000 |
+| Frozen EFN-CE + ArcFace head | 0.9182 | 0.9005 |
 | Frozen JetClass-ParT + head | 0.8664 | 0.8337 |
-| CE → ArcFace fine-tune (lr 1e-4) | 0.8755 | 0.9642 |
-| CE → ArcFace fine-tune (lr 1e-3) | 0.5158 | — |
 
 ## 5. Physics checks and robustness
 
@@ -101,11 +100,11 @@ The embedding is continuously ordered by prototype distance; no discrete-substru
 
 ```bash
 python scripts/download_data.py
-pip install -e .
+pip install -r requirements-locked.txt   # pinned environment (see REPRODUCING.md)
 python scripts/train_arcface.py --scale 16 --seed 42 --quick
 .\.venv\Scripts\python.exe -m scripts.analysis.verify_ssot   # code SSOT gate: 265 entries, 0 problems
 ```
 
-All numbers are traceable to artifacts under `experiments/`; manuscript numbers are additionally frozen by the companion paper repository's gate (341 entries).
+All numbers are traceable to artifacts under `experiments/`; manuscript numbers are additionally frozen by the companion paper repository's gate (349 entries).
 
 Provenance (what is authoritative, what is mirrored, run ledger): see [`docs/PROVENANCE.md`](PROVENANCE.md).

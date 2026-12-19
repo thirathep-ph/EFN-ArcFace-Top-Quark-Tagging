@@ -6,6 +6,11 @@
 # ===== OPENCODE (personal assistant config) =====
 .opencode/
 
+# ===== SECRETS (never commit) =====
+.env
+.env.*
+!.env.example
+
 # ===== DATA (never commit — download separately) =====
 data/top_tagging/*.h5
 data/top_tagging/*.hdf5

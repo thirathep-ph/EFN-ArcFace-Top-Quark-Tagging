@@ -7,6 +7,7 @@ QCD: single core. Top: three prongs.
 Output: experiments/robustness_s16_m05/canonical_pair.png
         D:/research/ArcEFN-paper/paper/figures/canonical_pair.png (identical copy)
 """
+import os
 import sys
 from pathlib import Path
 import numpy as np
@@ -24,7 +25,8 @@ from arcefn.utils.pred_labels import normalize  # noqa: E402
 from arcefn.utils.figure_style import apply_style, fig_size, TICK_SIZE, LABEL_SIZE  # noqa: E402
 
 OUT = EXPERIMENTS / "robustness_s16_m05"
-PAPER_FIGURES = Path(r"D:\research\ArcEFN-paper\paper\figures")
+PAPER_FIGURES = Path(os.environ.get(
+    "ARCEFN_PAPER_FIGURES", ROOT.parent / "ArcEFN-paper" / "paper" / "figures"))
 DPI = 530  # >= previous 4430x1524 px after the smaller markers/fonts trimmed the bbox
 
 # Canvas and native fonts follow the universal figure contract

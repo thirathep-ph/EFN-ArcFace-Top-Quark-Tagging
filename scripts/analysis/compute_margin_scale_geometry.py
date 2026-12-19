@@ -6,6 +6,7 @@ network output (out[-1]); accuracy uses the nearest-prototype rule from the
 checkpoint class centers, which is margin-independent at inference.
 """
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -18,7 +19,8 @@ from arcefn.utils.device import get_device
 from arcefn.utils.model_loading import load_model_from_dir
 from arcefn.utils.paths import DATA_DIR
 
-ROOT = Path(r"D:\research\jet_tagging\experiments")
+ROOT = Path(os.environ.get(
+    "ARCEFN_LEGACY_EXPERIMENTS", r"D:\research\jet_tagging\experiments"))
 OUT = Path("experiments/robustness_s16_m05/margin_scale_geometry.json")
 GRID = [(s, m) for s in (8, 16, 32) for m in (0.0, 0.3, 0.5)]
 

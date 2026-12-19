@@ -17,6 +17,7 @@ import argparse
 import json
 import os
 import time
+from pathlib import Path
 
 import matplotlib
 
@@ -110,7 +111,9 @@ def verify_png(path: str) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--model_dir", default="experiments/robustness_s16_m05")
-    ap.add_argument("--out_dir", default=r"D:\research\ArcEFN-paper\paper\figures")
+    ap.add_argument("--out_dir", default=os.environ.get(
+        "ARCEFN_PAPER_FIGURES",
+        str(Path(__file__).resolve().parents[2].parent / "ArcEFN-paper" / "paper" / "figures")))
     ap.add_argument("--json", default="experiments/lund_status.json",
                     help="recorded selection to assert against (read-only)")
     ap.add_argument("--per_group", type=int, default=2000)

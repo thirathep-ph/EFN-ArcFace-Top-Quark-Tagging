@@ -156,12 +156,30 @@ def add_grid(ax, **kwargs):
 
 
 def save_fig(fig, path, dpi=None, to_paper=False, **kwargs):
-    """Save figure with consistent settings."""
+    """Save figure with consistent settings.
+
+    With ``to_paper=True``, also copy the file into the paper repo's
+    ``paper/figures/`` directory (resolved via ``ARCEFN_PAPER_FIGURES``
+    or the sibling ``ArcEFN-paper`` checkout; silently skipped when that
+    directory does not exist, e.g. in a standalone clone).
+    """
+    import os
+    import shutil
+    from pathlib import Path
+
     import matplotlib.pyplot as plt
     if dpi is None:
         dpi = DPI
     fig.savefig(path, dpi=dpi, bbox_inches="tight", facecolor="white", **kwargs)
     plt.close(fig)
+    if to_paper:
+        env = os.environ.get("ARCEFN_PAPER_FIGURES")
+        paper_dir = (Path(env) if env else
+                     Path(__file__).resolve().parents[2].parent
+                     / "ArcEFN-paper" / "paper" / "figures")
+        dst = paper_dir / Path(path).name
+        if paper_dir.is_dir() and Path(path).resolve() != dst.resolve():
+            shutil.copyfile(path, dst)
 
 
 def panel_label(ax, label, fontsize=TITLE_SIZE, loc="left", pad=6):

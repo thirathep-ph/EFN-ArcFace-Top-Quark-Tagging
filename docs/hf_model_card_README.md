@@ -58,10 +58,10 @@ model.eval()
 
 ## Headline numbers (reference test set, 404,000 jets)
 
-- Accuracy: 91.85% ± 0.02% (mean ± s.d. over 5 training seeds);
+- Accuracy: 91.85% ± 0.03% (mean ± s.d. over 3 training seeds);
   the uploaded seed-42 checkpoint scores 91.84%.
 - Two-PC variance fraction of the normalized embeddings: > 99.99%
-  (all five seeds); a cosine-linear head without margin does not collapse.
+  (all three seeds); a cosine-linear head without margin does not collapse.
 - ROC AUC 0.974 (seed-42 checkpoint).
 
 ## Limitations

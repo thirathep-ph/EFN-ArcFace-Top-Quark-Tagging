@@ -13,8 +13,8 @@ notes below.
 Notes:
 
 - `main_s16_m05`: gated test accuracy 0.918403 (404k test events) from
-  `experiments/arcface_seed_metrics.json` key `42`; the checkpoint is not tracked in
-  git (`*.pt` ignored), so the ledger row is the pointer to it. `history.json` reports
+  `experiments/arcface_seed_metrics.json` key `42`; the checkpoint is tracked
+  in git as a force-added exception (with `checkpoint_cpu.pt` alongside). `history.json` reports
   final `val_acc` 0.9175 and wall time 17669 s; accuracy above is the disjoint test set.
   Training predates the first commit tracking these artifacts, so `84002a0` is the
   commit this row was recorded at, not the training commit.
