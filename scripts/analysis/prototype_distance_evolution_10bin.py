@@ -35,10 +35,13 @@ VARS = {
     "mSD": feat["mSD"].to_numpy(float),
 }
 
+fail = VARS["zg"] < 0  # SoftDrop failures: zg/theta_g are -1 sentinels
+
 N_BINS = 10
 out = {"protocol": {"n_bins": N_BINS, "binning": "equal-frequency of "
                     "distance to the predicted class prototype, computed "
                     "within each predicted class over all events",
+                    "zg_theta_g_means_exclude_softdrop_failures": int(fail.sum()),
                     "n_events": int(len(labels))},
        "classes": {}}
 
@@ -61,7 +64,9 @@ for cname, cval in (("top", 1), ("qcd", 0)):
                "margin": float((own[m] - other[m]).mean()),
                "frac_correct": float(purity[m].mean())}
         for k, v in VARS.items():
-            row[k] = float(v[sel][m].mean())
+            vv = v[sel]
+            sub = vv[m & ~fail[sel]] if k in ("zg", "theta_g") else vv[m]
+            row[k] = float(sub.mean())
         rows.append(row)
 
     # Spearman between bin index and each observable across bins

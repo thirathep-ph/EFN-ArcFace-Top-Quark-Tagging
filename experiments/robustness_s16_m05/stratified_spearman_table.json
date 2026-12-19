@@ -1,13 +1,13 @@
 {
-  "protocol": "Spearman rho of arccos distance to the predicted-class prototype vs observable, within each TP/TN/FP/FN stratum (404k test events, prototype_distance_evolution.npz)",
+  "protocol": "Spearman rho of arccos distance to the predicted-class prototype vs observable, within each TP/TN/FP/FN stratum (404k test events, prototype_distance_evolution.npz); zg/theta_g exclude SoftDrop failures (zg<0 sentinels)",
   "strata": {
     "TP": {
       "n": 190018,
       "rho": {
         "mass": 0.08085458707748498,
         "tau32": 0.7145346641767989,
-        "zg": 0.12797087669567167,
-        "theta_g": 0.06597000902497514,
+        "zg": 0.12802951801995668,
+        "theta_g": 0.06602643742455422,
         "n_const": 0.3536821065522328
       }
     },
@@ -16,8 +16,8 @@
       "rho": {
         "mass": 0.8648139863528173,
         "tau32": -0.005667090127287831,
-        "zg": -0.065616309839015,
-        "theta_g": 0.6244822581533297,
+        "zg": -0.07408731259825888,
+        "theta_g": 0.6292847242134845,
         "n_const": 0.698033278115382
       }
     },
@@ -26,8 +26,8 @@
       "rho": {
         "mass": -0.1537763925226158,
         "tau32": 0.4447659962781345,
-        "zg": 0.1184940135605753,
-        "theta_g": -0.01772762210916423,
+        "zg": 0.11850867404341237,
+        "theta_g": -0.01775418735327854,
         "n_const": -0.0710225279229941
       }
     },
@@ -36,8 +36,8 @@
       "rho": {
         "mass": 0.5166234696203599,
         "tau32": -0.029978790800934785,
-        "zg": 0.11954427347285558,
-        "theta_g": 0.36293727613872884,
+        "zg": 0.11857893313286774,
+        "theta_g": 0.36222994030156663,
         "n_const": 0.19466851297978943
       }
     }

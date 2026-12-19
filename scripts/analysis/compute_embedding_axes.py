@@ -43,18 +43,21 @@ def main():
     pca = PCA(n_components=2)
     S = pca.fit_transform(Xn)
 
+    keep = ~(F[:, 8] < 0)  # SoftDrop failures: zg/theta_g=-1, n_sd placeholder
     rows = []
     for j, name in enumerate(FEATURE_NAMES):
-        y = F[:, j]
+        ok = keep if name in ("n_sd", "zg", "theta_g") else np.ones(len(F), bool)
+        y = F[ok, j]
         rows.append({
             "feature": name,
-            "pearson_pc1": round(float(np.corrcoef(S[:, 0], y)[0, 1]), 4),
-            "pearson_pc2": round(float(np.corrcoef(S[:, 1], y)[0, 1]), 4),
-            "spearman_pc1": round(float(stats.spearmanr(S[:, 0], y).correlation), 4),
-            "spearman_pc2": round(float(stats.spearmanr(S[:, 1], y).correlation), 4),
-            "r2_pc1": round(float(_r2(y, S[:, :1])), 4),
-            "r2_pc2": round(float(_r2(y, S[:, 1:])), 4),
-            "r2_pc1_pc2": round(float(_r2(y, S)), 4),
+            "n_used": int(ok.sum()),
+            "pearson_pc1": round(float(np.corrcoef(S[ok, 0], y)[0, 1]), 4),
+            "pearson_pc2": round(float(np.corrcoef(S[ok, 1], y)[0, 1]), 4),
+            "spearman_pc1": round(float(stats.spearmanr(S[ok, 0], y).correlation), 4),
+            "spearman_pc2": round(float(stats.spearmanr(S[ok, 1], y).correlation), 4),
+            "r2_pc1": round(float(_r2(y, S[ok, :1])), 4),
+            "r2_pc2": round(float(_r2(y, S[ok, 1:])), 4),
+            "r2_pc1_pc2": round(float(_r2(y, S[ok])), 4),
         })
 
     out = {

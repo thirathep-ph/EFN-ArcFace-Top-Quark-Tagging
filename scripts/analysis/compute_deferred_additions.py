@@ -119,12 +119,15 @@ def main():
            "n_const": d["n_constituents"].astype(float)}
     strat = {"protocol": "Spearman rho of arccos distance to the predicted-class "
              "prototype vs observable, within each TP/TN/FP/FN stratum "
-             "(404k test events, prototype_distance_evolution.npz)",
+             "(404k test events, prototype_distance_evolution.npz); "
+             "zg/theta_g exclude SoftDrop failures (zg<0 sentinels)",
              "strata": {}}
     for name, m in statuses.items():
-        row = {"n": int(m.sum()),
-               "rho": {k: float(spearmanr(dist_own[m], v[m]).statistic)
-                       for k, v in obs.items()}}
+        rhos = {}
+        for k, v in obs.items():
+            mm = m & (zg >= 0) if k in ("zg", "theta_g") else m
+            rhos[k] = float(spearmanr(dist_own[mm], v[mm]).statistic)
+        row = {"n": int(m.sum()), "rho": rhos}
         strat["strata"][name] = row
         print(name, row["n"], {k: round(v, 3) for k, v in row["rho"].items()})
     json.dump(strat, open(OUT_STRAT, "w"), indent=2)

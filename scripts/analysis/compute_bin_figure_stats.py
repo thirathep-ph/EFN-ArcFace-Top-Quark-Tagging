@@ -142,6 +142,7 @@ def main() -> None:
     assert len(feats) == len(preds), f"{len(feats)} vs {len(preds)}"
     n_sd = feats["nSD"].to_numpy()
     n_mult = feats["Mult"].to_numpy()
+    fail = feats["zg"].to_numpy() < 0  # SoftDrop failures (nSD is a wrapper placeholder there)
 
     h5_path = DATA_DIR / "test.h5"
     ev, _, _ = load_awkward(h5_path, max_events=len(preds), lazy=False)
@@ -156,7 +157,7 @@ def main() -> None:
             "girth": ("energy-fraction-weighted mean dR of constituents about the "
                       "momentum-sum jet axis, over the 200 constituent slots the loader "
                       "exposes (the trailing truth-level record in test.h5 is excluded)"),
-            "n_SD": "number of constituents surviving SoftDrop (beta=0, z_cut=0.1)",
+            "n_SD": "number of constituents surviving SoftDrop (beta=0, z_cut=0.1); SoftDrop failures (zg<0) excluded",
             "n_kt1": f"number of C/A declusterings with kT > {KT_CUT} GeV",
             "prong_frac": "bin-level fraction of jets with tau32 < 0.5",
         },
@@ -189,7 +190,7 @@ def main() -> None:
                 "frac_tau32_lt_half": float((tau32_all[arm_mask][sel] < 0.5).mean()),
                 "girth": float(extra["girth"][arm_mask][sel].mean()),
                 "n_const": float(n_mult[arm_mask][sel].mean()),
-                "n_sd": float(n_sd[arm_mask][sel].mean()),
+                "n_sd": float(n_sd[arm_mask][sel & ~fail[arm_mask]].mean()),
                 "n_kt1": float(extra["n_kt1"][arm_mask][sel].mean()),
             })
         out["classes"][arm] = {"n_total": int(arm_mask.sum()), "bins": bins}
