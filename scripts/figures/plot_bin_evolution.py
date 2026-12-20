@@ -3,14 +3,14 @@
 Restored 3x3 composition from c33389c (per-panel colour scales), with only the
 content corrections:
 
-  row 1  medoid jet of the bin : its m, tau32, min dR, bin purity and the
-         prong density P(tau32<0.5)
+  row 1  medoid jet of the bin : its m and tau32, plus bin purity
   row 2  constituent cloud     : girth (constituent-only, energy-fraction
          weighted, about the momentum-sum axis) and <n_cons>; every jet is
          rotated so its leading kT-exclusive (R=1) subjet lies at +dEta
-         (0 deg), proper rotation with handedness preserved
-  row 3  C/A primary Lund plane: <ln kT>, <ln(1/Delta)>, <n_splits> from the
-         same ungroomed points that are drawn
+         (0 deg), proper rotation with handedness preserved (the rotation
+         itself is a constant reference and is not annotated per panel)
+  row 3  C/A primary Lund plane: <ln kT> from the same ungroomed points
+         that are drawn
 
 Row 1's m, tau32 and min dR are measured on the ONE jet drawn in the panel;
 purity and prong density are bin-level.  Girth and <n_cons> are bin means from
@@ -340,23 +340,17 @@ def plot_arm(arm: str) -> None:
         hdr = {0: "near", 5: "middle", 9: "far"}[b]
         draw_rep(ax1, r_deta, r_dphi, r_pt, r_z,
                  "bin %d (%s), m=%.0f GeV\n" % (b, hdr, rep["mass"]) +
-                 "$\\tau_{32}$=%.2f, purity=%.2f\n"
-                 "P<.5=%.0f%%, min$\\Delta R$=%.2f%s"
-                 % (rep["tau32"], r["purity"],
-                    100 * r["frac_tau32_lt_half"], min_dr,
-                    " (3 pr)" if marks else " (no pr)"),
+                 "$\\tau_{32}$=%.2f, purity=%.2f"
+                 % (rep["tau32"], r["purity"]),
                  )
 
         ax2 = fig.add_subplot(gs[1, col])
         t2 = "girth=%.3f, $n_{cons}$=%.0f" % (r["girth"], r["n_const"])
-        t2 += "\nlead $k_T$ subjet $\\to 0^\\circ$"
         draw_density(ax2, d2e, d2p, t2)
 
         ax3 = fig.add_subplot(gs[2, col])
         draw_lund(ax3, lx, ly,
-                  "$\\langle\\ln k_T\\rangle$=%.2f, $\\langle\\ln(1/\\Delta)\\rangle$=%.2f\n"
-                  "$\\langle n_{splits}\\rangle$=%.1f per jet"
-                  % (ly.mean(), lx.mean(), len(lx) / len(evs)))
+                  "$\\langle\\ln k_T\\rangle$=%.2f" % (ly.mean(),))
 
     fig.suptitle(f"{arm.upper()} arm -- medoid jet / constituent density / "
                  f"C/A Lund plane by distance bin",
