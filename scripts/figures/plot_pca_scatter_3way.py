@@ -46,18 +46,18 @@ for name, mdir in MODEL_DIRS.items():
     proj = pca.fit_transform(embs)
     panels.append((name, proj, pca.explained_variance_ratio_.sum()))
 
-# Pass 2: draw. Every panel is centred on its own full data bounding box,
-# so no panel leaves a large empty band and no point is clipped; the
-# half-width `lim` is common to all panels (3% headroom over the largest
-# half-extent) and equal aspect keeps one data unit the same length in
-# every panel and along both axes.
+# Pass 2: draw. Every panel is centred on its own full data bounding box
+# and scaled to that box (5% headroom), so every panel fills its axes the
+# same way and no point is clipped. Scales therefore differ per panel
+# (tick labels carry the values); equal aspect keeps one data unit the
+# same length along both axes within a panel.
 def _bbox_half(p):
     lo = p.min(axis=0)
     hi = p.max(axis=0)
     return (lo + hi) / 2, (hi - lo) / 2
 
 _centres_half = [_bbox_half(p) for _, p, _ in panels]
-lim = np.ceil(max(h.max() for _, h in _centres_half) * 1.03 * 20) / 20
+_lims = [np.ceil(h.max() * 1.05 * 20) / 20 for _, h in _centres_half]
 
 apply_style()
 # authored canvas = printed width * 4/3 (universal figure contract)
@@ -78,6 +78,7 @@ for col, (name, proj, var2) in enumerate(panels):
     if col > 0:
         ax.tick_params(labelleft=False)
     (cx, cy), _ = _centres_half[col]
+    lim = _lims[col]
     ax.set_xlim(cx - lim, cx + lim)
     ax.set_ylim(cy - lim, cy + lim)
     ax.set_aspect("equal", adjustable="box")
