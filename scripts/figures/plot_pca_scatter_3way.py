@@ -44,32 +44,55 @@ for name, mdir in MODEL_DIRS.items():
     embs = np.concatenate(embs, axis=0)
     pca = PCA(n_components=2)
     proj = pca.fit_transform(embs)
-    panels.append((name, proj, pca.explained_variance_ratio_.sum()))
+    # Class prototypes projected into the same PC plane (ArcFace and
+    # CosLinear only; the Linear head has no prototype). Rows are
+    # [QCD, Top], L2-normalised as in the forward pass.
+    if name == "ArcFace":
+        proto = model.arcface_head.class_centers.detach().cpu().numpy()
+    elif name == "CosLinear":
+        proto = model.class_centers.detach().cpu().numpy()
+    else:
+        proto = None
+    proj_proto = None
+    if proto is not None:
+        proto = proto / np.linalg.norm(proto, axis=1, keepdims=True)
+        proj_proto = pca.transform(proto)
+        print(name, "projected prototypes (QCD, Top):\n", np.round(proj_proto, 3))
+    panels.append((name, proj, pca.explained_variance_ratio_.sum(), proj_proto))
 
 # Pass 2: draw. Every panel is centred on its own full data bounding box,
 # so no panel leaves a large empty band and no point is clipped; the
-# half-width `lim` is common to all panels (3% headroom over the largest
-# half-extent) and equal aspect keeps one data unit the same length in
+# half-width `lim` is common to all panels (15% headroom over the largest
+# half-extent, so prototype markers near the box edge stay inside) and
+# equal aspect keeps one data unit the same length in
 # every panel and along both axes.
 def _bbox_half(p):
     lo = p.min(axis=0)
     hi = p.max(axis=0)
     return (lo + hi) / 2, (hi - lo) / 2
 
-_centres_half = [_bbox_half(p) for _, p, _ in panels]
-lim = np.ceil(max(h.max() for _, h in _centres_half) * 1.03 * 20) / 20
+def _panel_points(proj, proj_proto):
+    return proj if proj_proto is None else np.vstack([proj, proj_proto])
+
+_centres_half = [_bbox_half(_panel_points(p, pp)) for _, p, _, pp in panels]
+lim = np.ceil(max(h.max() for _, h in _centres_half) * 1.15 * 20) / 20
 
 apply_style()
 # authored canvas = printed width * 4/3 (universal figure contract)
 fig, axes = plt.subplots(1, 3, figsize=fig_size(6.5, aspect=2.75 / 7.1))
 fig.subplots_adjust(wspace=0.32, left=0.09, right=0.985, top=0.90, bottom=0.22)
 
-for col, (name, proj, var2) in enumerate(panels):
+for col, (name, proj, var2, proj_proto) in enumerate(panels):
     ax = axes[col]
     m_qcd = labels_np == 0
     m_top = labels_np == 1
     ax.scatter(proj[m_qcd, 0], proj[m_qcd, 1], s=7, alpha=0.45, c=COLORS["qcd"], edgecolors="none", rasterized=True)
     ax.scatter(proj[m_top, 0], proj[m_top, 1], s=7, alpha=0.45, c=COLORS["top"], edgecolors="none", rasterized=True)
+    if proj_proto is not None:
+        for j, key in enumerate(["qcd", "top"]):
+            ax.scatter([proj_proto[j, 0]], [proj_proto[j, 1]], marker="*",
+                       s=240, c=COLORS[key], edgecolors="black",
+                       linewidths=0.7, zorder=6)
     ax.set_xlabel("PC1", fontsize=LABEL_SIZE)
     if col == 0:
         ax.set_ylabel("PC2", fontsize=LABEL_SIZE, labelpad=1)
@@ -84,13 +107,15 @@ for col, (name, proj, var2) in enumerate(panels):
     ax.set_title(f"({chr(97+col)}) {LABELS[col]}", fontsize=TITLE_SIZE, pad=3)
     bb = (dict(facecolor="white", edgecolor="none", alpha=1.0, pad=2)
           if col == 0 else dict(facecolor="white", edgecolor="none", alpha=0.8, pad=1.2))
-    ax.text(0.03, 0.97, f"2-PC var: {var2*100:.1f}%", transform=ax.transAxes,
+    ax.text(0.03, 0.90 if col == 0 else 0.97, f"2-PC var: {var2*100:.1f}%", transform=ax.transAxes,
             ha="left", va="top", fontsize=FONT_SIZE, bbox=bb)
 
 # single compact legend just under the panels
 handles = [Line2D([0], [0], marker='o', color='w', markerfacecolor=COLORS["qcd"], markersize=3, alpha=0.8),
-           Line2D([0], [0], marker='o', color='w', markerfacecolor=COLORS["top"], markersize=3, alpha=0.8)]
-fig.legend(handles, ["QCD", "Top"], loc="lower center", ncol=2, fontsize=LEGEND_SIZE,
+           Line2D([0], [0], marker='o', color='w', markerfacecolor=COLORS["top"], markersize=3, alpha=0.8),
+           Line2D([0], [0], marker='*', color='w', markerfacecolor='white',
+                  markeredgecolor='black', markersize=11)]
+fig.legend(handles, ["QCD", "Top", "prototype (projected)"], loc="lower center", ncol=3, fontsize=LEGEND_SIZE,
            frameon=True, handlelength=0.8, handletextpad=0.25, borderpad=0.2,
            columnspacing=0.6, bbox_to_anchor=(0.5, 0.005))
 
