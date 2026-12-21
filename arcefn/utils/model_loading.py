@@ -60,6 +60,11 @@ def _load_checkpoint_sd(model_dir_or_path):
             raise
         sd = torch.load(str(alt), map_location='cpu', weights_only=True)
         used = alt
+    except Exception:
+        # Own inference checkpoints may hold numpy-rebuilt tensors that the
+        # weights-only unpickler rejects; fall back for these trusted files.
+        sd = torch.load(str(primary), map_location='cpu', weights_only=False)
+        used = primary
     if isinstance(sd, dict) and isinstance(sd.get('model_state_dict'), dict):
         sd = sd['model_state_dict']
     return sd, used
