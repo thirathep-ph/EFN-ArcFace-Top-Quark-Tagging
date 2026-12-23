@@ -64,11 +64,9 @@ python scripts/download_data.py   # ~1.7 GB dataset (Zenodo record 2603256)
 pip install -r requirements-locked.txt   # pinned environment (see REPRODUCING.md)
 python scripts/train_arcface.py --scale 16 --seed 42 --quick   # sanity run
 
-# Optional speedup: pre-convert H5 -> NumPy (auto on Kaggle, opt-in locally)
+# Optional speedup: pre-convert H5 -> NumPy (opt-in locally)
 # ARCEFN_AUTO_CONVERT=1 python scripts/train_arcface.py --scale 16 --seed 42
 # Or manual: python -m scripts.convert_h5_to_npy
-
-# Run on Kaggle (free GPU): see KAGGLE.md
 ```
 
 Layout: `arcefn/` (models, data, utils), `scripts/` (training, evaluation, `analysis/`, `figures/`), `experiments/*.json` (tracked results backing this report; the canonical ArcFace checkpoint is tracked at `experiments/robustness_s16_m05/checkpoint.pt`), `data/` (gitignored), `archive/` (gitignored local scratch, not versioned), `docs/` (overview figure + results gallery). Live producers stay in `scripts/`.

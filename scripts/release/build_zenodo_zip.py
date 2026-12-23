@@ -30,7 +30,6 @@ ROOT_FILES = {
     "ro-crate-metadata.json", ".zenodo.json", "reana.yaml", "LICENSE",
     "requirements.txt", "requirements-locked.txt", "requirements-docker.txt",
     "Dockerfile", "docker-compose.yml", "setup.py", "pyproject.toml",
-    "KAGGLE.md",
 }
 EXCLUDE_BASENAMES = {
     # RF baseline is in REPRODUCING.md's stale map rows but not in the
