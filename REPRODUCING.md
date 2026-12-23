@@ -7,7 +7,7 @@ to reproduce it.
 ## Environment
 
 - Python 3.12 venv: `.\\.venv\\Scripts\\python.exe` (Windows; equivalent on Linux/macOS).
-- Install: `pip install -r requirements-locked.txt` on AMD/Windows (verified) or `pip install -r requirements.txt` + CUDA wheel on NVIDIA/Linux/Mac (`pip install torch --index-url https://download.pytorch.org/whl/cu121`; see `arcefn/utils/device.py` `ARCEFN_DEVICE` override).
+- Install: `pip install -r requirements.txt`, then install the torch wheel for your backend — CUDA (`pip install torch --index-url https://download.pytorch.org/whl/cu121`), DirectML on Windows (`pip install torch-directml "numpy<2"`), or CPU-only. `requirements-locked.txt` is optional: it pins the exact environment that produced the archived artifacts. Backend selection is automatic (`arcefn/utils/device.py`); `ARCEFN_DEVICE=cuda|dml|cpu` forces one.
 - All analysis scripts are run **from the repository root** as modules:
   ```
   .\\.venv\\Scripts\\python.exe -m scripts.analysis.<name> [args]

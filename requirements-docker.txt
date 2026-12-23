@@ -1,7 +1,7 @@
 # Linux/container counterpart of requirements-locked.txt.
 # Same pins, except torch-directml (Windows-only) dropped and torch itself
 # is installed from the CPU wheel index in the Dockerfile. GPU users on
-# NVIDIA can swap the index URL for the matching CUDA wheel.
+# CUDA users can swap the index URL for the matching CUDA wheel.
 torchvision==0.18.1
 numpy==1.26.4
 awkward==2.10.0

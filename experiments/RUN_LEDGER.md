@@ -21,4 +21,4 @@ Notes:
 
 | run-id | date | git commit | script | artifact(s) | seed | wall time | hardware |
 |---|---|---|---|---|---|---|---|
-| `main_s16_m05` | 2026-06-24 | `84002a0` | `scripts/train_arcface.py --scale 16 --seed 42` | `experiments/robustness_s16_m05/checkpoint.pt`, `experiments/robustness_s16_m05/history.json` | 42 | 4.91 h (17669 s) | AMD GPU via torch-directml (`privateuseone:0`), single device |
+| `main_s16_m05` | 2026-06-24 | `84002a0` | `scripts/train_arcface.py --scale 16 --seed 42` | `experiments/robustness_s16_m05/checkpoint.pt`, `experiments/robustness_s16_m05/history.json` | 42 | 4.91 h (17669 s) | Windows GPU via torch-directml (`privateuseone:0`), single device |

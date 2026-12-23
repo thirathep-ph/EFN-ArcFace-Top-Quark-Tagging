@@ -1,10 +1,13 @@
 # ============================================================
-# Pinned to the verified venv (Python 3.12, Windows, AMD GPU via DirectML).
-# For NVIDIA/Linux/Mac use requirements.txt + CUDA wheel (see arcefn/utils/device.py + REPRODUCING.md).
+# Exact environment that produced the archived artifacts (Python 3.12,
+# Windows, DirectML backend). Optional for most users: install
+# requirements.txt instead and pick the torch wheel for your backend
+# (see REPRODUCING.md + arcefn/utils/device.py).
 #
-# IMPORTANT — AMD GPU / torch-directml constraints (verified 2026-08-15):
-#   * This machine uses an AMD Radeon RX 5700 XT. The ONLY supported backend
-#     is torch-directml. There is NO CUDA and NO CPU-only torch fallback.
+# IMPORTANT — torch-directml constraints:
+#   * The ONLY GPU backend in this pinned environment is torch-directml
+#     (Windows GPU). torch itself is the CPU wheel (2.3.1+cpu); GPU
+#     execution comes from the DirectML plugin. There is no CUDA build here.
 #   * torch-directml==0.2.2.dev240614 is version-locked to torch 2.3.x.
 #     Do NOT upgrade torch beyond 2.3.x (e.g. torch 2.12.0+cpu, which was
 #     previously pinned here, does not exist and breaks torch-directml).
@@ -16,10 +19,10 @@
 #   * Do NOT pass --amp: mixed precision is CUDA-only (see train_arcface.py).
 #   * Verify with:
 #       python -c "import torch_directml; print(torch_directml.device_name(0))"
-#     Expected output: AMD Radeon RX 5700 XT
+#     Expected output: your GPU's device name
 # ============================================================
 
-# --- Core ML (AMD GPU backend) ---
+# --- Core ML (DirectML backend) ---
 torch==2.3.1
 torch-directml==0.2.2.dev240614
 torchvision==0.18.1

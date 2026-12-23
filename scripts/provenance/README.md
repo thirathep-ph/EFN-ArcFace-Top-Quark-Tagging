@@ -29,7 +29,7 @@ Appends one row to `experiments/RUN_LEDGER.md`. Date and short HEAD are automati
 .\.venv\Scripts\python.exe scripts\provenance\log_run.py `
   --run-id my_run --script "scripts/train_arcface.py --quick" `
   --artifact experiments/robustness_s16_m05/history.json `
-  --seed 42 --wall-time 12m --hardware "RTX 3090"
+  --seed 42 --wall-time 12m --hardware "<gpu-name>"
 ```
 
 The ledger is append-only: never edit or reorder existing rows. Fix a bad row by

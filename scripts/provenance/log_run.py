@@ -31,7 +31,7 @@ def main() -> int:
         epilog="Example: log_run.py --run-id main_s16_m05 --script "
                "'scripts/train_arcface.py --scale 16 --seed 42' --artifact "
                "experiments/robustness_s16_m05/checkpoint.pt --seed 42 "
-               "--wall-time 4.91h --hardware 'AMD GPU via torch-directml'",
+               "--wall-time 4.91h --hardware 'Windows GPU via torch-directml'",
     )
     p.add_argument("--run-id", required=True)
     p.add_argument("--script", required=True)

@@ -2,8 +2,8 @@
 Cross-Platform Device Detection
 ===============================
 Auto-detects available compute backend in priority order:
-  1. DirectML  (AMD GPU on Windows)   — via torch_directml
-  2. CUDA      (NVIDIA GPU)            — via torch.cuda
+  1. DirectML  (Windows GPU)           — via torch_directml
+  2. CUDA      (GPU, any OS)           — via torch.cuda
   3. CPU       (fallback)
 
 All training/evaluation scripts import from here so there is a single
@@ -13,8 +13,8 @@ Usage:
     from arcefn.utils.device import get_device, empty_cache, amp_available, get_amp_scaler
     device, backend = get_device()
 
-NOTE (this machine): the project venv pins ``torch==2.3.1`` +
-``torch-directml`` (AMD Radeon RX 5700 XT).  torch-directml is
+NOTE: the pinned environment (requirements-locked.txt) uses
+``torch==2.3.1`` + ``torch-directml``.  torch-directml is
 version-locked to the torch 2.3.x series: upgrading torch beyond 2.3.x
 breaks the DML plugin and silently falls back to CPU.  Also,
 ``torch.__version__`` reporting ``2.3.1+cpu`` is expected and correct
@@ -52,24 +52,24 @@ def get_device() -> tuple[torch.device, str]:
                       f"failed ({exc!r}); falling back to auto-detection.")
         if _forced == "cpu":
             return torch.device("cpu"), "cpu"
-    # Priority 1: DirectML (AMD GPU on Windows)
+    # Priority 1: DirectML (Windows GPU)
     # Requires: pip install torch-directml — and numpy<2, because the DML
     # plugin is compiled against NumPy 1.x and its import fails under
     # NumPy 2.x (RuntimeError, not ImportError → silent CPU fallback).
     try:
         import torch_directml  # noqa: F401
         dml_device = torch_directml.device()
-        print(f"  Using DirectML device (AMD GPU): {dml_device}")
+        print(f"  Using DirectML device (Windows GPU): {dml_device}")
         return dml_device, 'dml'
     except ImportError:
         pass
     except Exception as exc:
         print(
             f"  WARNING: torch-directml import failed ({exc!r}) — falling back to CUDA/CPU. "
-            "If this machine has an AMD GPU, downgrade numpy: pip install 'numpy<2'"
+            "On a DirectML machine, downgrade numpy: pip install 'numpy<2'"
         )
 
-    # Priority 2: CUDA (NVIDIA GPU on any OS)
+    # Priority 2: CUDA (any OS)
     if torch.cuda.is_available():
         device = torch.device('cuda')
         print(f"  Using CUDA device: {torch.cuda.get_device_name(0)}")
