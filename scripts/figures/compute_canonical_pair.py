@@ -27,7 +27,7 @@ from arcefn.utils.figure_style import apply_style, fig_size, TICK_SIZE, LABEL_SI
 OUT = EXPERIMENTS / "robustness_s16_m05"
 PAPER_FIGURES = Path(os.environ.get(
     "ARCEFN_PAPER_FIGURES", ROOT.parent / "ArcEFN-paper" / "paper" / "figures"))
-DPI = 530  # >= previous 4430x1524 px after the smaller markers/fonts trimmed the bbox
+DPI = 530  # resolution chosen so markers/fonts keep print size after bbox trimming
 
 # Canvas and native fonts follow the universal figure contract
 # (figure_style): authored = printed * 4/3, so text keeps its print size.

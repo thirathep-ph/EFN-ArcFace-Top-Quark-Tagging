@@ -269,7 +269,7 @@ def main() -> None:
     fig.suptitle("Four extremes: every |signed margin| is within %.1e of the ceiling "
                  "%.5f\n\u2014 the four differ in physics, not confidence" % (max_dev, ceiling),
                  fontsize=12.8, fontweight="bold")
-    # 300 dpi keeps the wide canvas well above the previous 1801x1714 px
+    # 300 dpi for the wide canvas at print size
     fig.savefig(EXP / "four_extremes.png", dpi=300, bbox_inches="tight", pad_inches=0.08)
     plt.close(fig)
 

@@ -135,7 +135,7 @@ def main():
 
     fig.subplots_adjust(bottom=0.20, top=0.96)
     save_path = os.path.join(str(EXPERIMENTS), 'mass_vs_score_scatter.png')
-    save_fig(fig, save_path, dpi=301)  # keeps width above the previous 2538 px
+    save_fig(fig, save_path, dpi=301)  # dpi chosen to keep the saved width above 2500 px
     shutil.copy2(save_path, os.path.join(PAPER_FIGURES, 'mass_vs_score_scatter.png'))
     print(f"\n  Saved: {save_path}")
 

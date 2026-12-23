@@ -93,7 +93,7 @@ ENTRIES = [
      "FP.dglap.r2", 1, 0.001, "0.8966"),
     ("dglap_tf_FN_r2", "experiments/robustness_s16_m05/tpfp_dglap.json",
      "FN.dglap.r2", 1, 0.001, "0.9714"),
-    # beta >= 0 imposed; previously unbounded below and TN went negative.
+    # beta >= 0 bound (fit-family constraint).
     ("dglap_tf_TP_beta", "experiments/robustness_s16_m05/tpfp_dglap.json",
      "TP.dglap.beta", 1, 0.001, "2.4215"),
     ("dglap_tf_TN_beta", "experiments/robustness_s16_m05/tpfp_dglap.json",

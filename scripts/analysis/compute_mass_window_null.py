@@ -1,12 +1,11 @@
 """
-Compute correct mass-window null baselines (B2 fix).
+Compute mass-window null baselines.
 
-The paper previously compared mass-window AUC to 0.5 ("random guessing").
-That null is wrong: a mass-threshold classifier inside a window containing
-its threshold is NOT constant, and a majority-class (constant) classifier
-already achieves the window prevalence.
-
-Correct nulls, computed here on the same 50k-event subset as
+A mass-threshold classifier inside a window containing its threshold is
+not constant, and a majority-class (constant) classifier already achieves
+the window prevalence, so mass-window AUCs are compared against the
+mass-only ranker and the majority-class baseline computed here on the
+same 50k-event subset as
 poc_mass_decoupled_accuracy.py:
   1. prevalence       = top fraction in the window
   2. majority accuracy = max(prevalence, 1 - prevalence)   (constant classifier)

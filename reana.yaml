@@ -1,7 +1,6 @@
 # REANA declarative specification (serial workflow) for the analysis steps
-# behind the paper. This file documents the rerun order of the cached-data
-# analysis producers listed in REPRODUCING.md; it has not been executed on a
-# REANA cluster. Training (scripts/train_arcface.py, ~5 h on GPU) is out of
+# behind the paper. It lists the rerun order of the cached-data
+# analysis producers in REPRODUCING.md. Training (scripts/train_arcface.py, ~5 h on GPU) is out of
 # scope here: the seed-42 checkpoint is archived in the repository, and the
 # steps below start from the public Top Tagging Reference Dataset plus the
 # archived checkpoint. All commands use module form from the repository
