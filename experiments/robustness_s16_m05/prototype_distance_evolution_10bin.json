@@ -2,13 +2,13 @@
   "protocol": {
     "n_bins": 10,
     "binning": "equal-frequency of distance to the predicted class prototype, computed within each predicted class over all events",
-    "zg_theta_g_means_exclude_softdrop_failures": 1945,
+    "softdrop_failures_excluded_from_zg_theta_g_n": 1945,
     "n_events": 404000
   },
   "classes": {
     "top": {
       "n_total": 210915,
-      "accuracy": 0.9009221724391342,
+      "purity": 0.9009221724391342,
       "dist_own_mean": 2.0905826833818257,
       "dist_own_std": 0.39794063549671405,
       "bin_edges": [
@@ -167,7 +167,7 @@
     },
     "qcd": {
       "n_total": 193085,
-      "accuracy": 0.9374990289250849,
+      "purity": 0.9374990289250849,
       "dist_own_mean": 1.556951154225277,
       "dist_own_std": 0.6345089907592666,
       "bin_edges": [

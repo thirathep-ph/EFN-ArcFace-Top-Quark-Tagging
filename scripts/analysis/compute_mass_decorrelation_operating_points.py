@@ -129,7 +129,7 @@ def main() -> None:
             "n_top": nt,
             "n_qcd": nq,
             "auc_s": auc(yw, s[w]) if both else float("nan"),
-            "auc_mass_only": auc(yw, mass_dist[w]) if both else float("nan"),
+            "auc_mass_only": (1.0 - auc(yw, mass_dist[w])) if both else float("nan"),
         })
     valid_aucs = [r["auc_s"] for r in slab_sweep if np.isfinite(r["auc_s"])]
 

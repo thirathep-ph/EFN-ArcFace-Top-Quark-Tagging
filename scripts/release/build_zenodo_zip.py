@@ -29,7 +29,7 @@ ROOT_FILES = {
     "README.md", "REPRODUCING.md", "CITATION.cff", "codemeta.json",
     "ro-crate-metadata.json", ".zenodo.json", "reana.yaml", "LICENSE",
     "requirements.txt",
-    "Dockerfile", "docker-compose.yml", "setup.py", "pyproject.toml",
+    "Dockerfile", "docker-compose.yml", "setup.py",
 }
 EXCLUDE_BASENAMES = {
     # RF baseline is in REPRODUCING.md's stale map rows but not in the
@@ -73,7 +73,6 @@ EXTRA_SCRIPTS = {
     "scripts/analysis/compute_bin_rep_jets.py",
     "scripts/analysis/compute_canonical_pair_reps.py",
     "scripts/analysis/compute_four_extremes.py",
-    "scripts/analysis/compute_bin_prong_stats.py",
     "scripts/figures/plot_bin_evolution.py",
     "scripts/figures/plot_pca_scatter_3way.py",
     "scripts/figures/plot_dglap_by_distance.py",
@@ -137,9 +136,15 @@ EXTRA_ARTIFACTS = {
 
 
 def tracked() -> list[str]:
-    out = subprocess.run(
-        ["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True
-    )
+    try:
+        out = subprocess.run(
+            ["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True
+        )
+    except (subprocess.CalledProcessError, FileNotFoundError) as exc:
+        raise SystemExit(
+            "build_zenodo_zip must run inside a git checkout of the code repo "
+            "(it archives git-tracked files); an extracted release has no .git"
+        ) from exc
     return out.stdout.splitlines()
 
 
@@ -161,26 +166,35 @@ def repro_refs() -> tuple[set[str], set[str]]:
     return scripts, artifacts
 
 
-def ssot_basenames() -> set[str]:
+def ssot_paths() -> set[str]:
+    """Full repo-relative artifact paths from the paper SSOT (not basenames:
+    basename matching also pulled in same-named files the SSOT never meant,
+    e.g. both final_analysis_results.json copies)."""
     paper = ROOT.parent / "ArcEFN-paper" / "experiments_frozen" / "ssot_paper_numbers.json"
     if not paper.exists():
+        print(f"WARNING: paper SSOT not found at {paper}; "
+              "SSOT-artifact inclusion disabled")
         return set()
     data = json.loads(paper.read_text(encoding="utf-8"))
     entries = data.get("entries", []) if isinstance(data, dict) else data
-    names = set()
+    paths = set()
     for e in entries:
         if isinstance(e, dict):
             for k in ("artifact", "file", "path"):
                 v = e.get(k)
                 if isinstance(v, str):
-                    names.add(pathlib.PurePosixPath(v).name)
-    return names
+                    paths.add(v)
+                    # Paper-repo paths live under experiments_frozen/; the
+                    # same artifacts live under experiments/ in this repo.
+                    if v.startswith("experiments_frozen/"):
+                        paths.add("experiments/" + v[len("experiments_frozen/"):])
+    return paths
 
 
 def main() -> None:
     files = tracked()
     repro_scripts, repro_artifacts = repro_refs()
-    ssot_names = ssot_basenames()
+    ssot_paths_set = ssot_paths()
     include: list[str] = []
     for f in files:
         if pathlib.PurePosixPath(f).name in EXCLUDE_BASENAMES:
@@ -191,11 +205,17 @@ def main() -> None:
             include.append(f)
         elif f in EXTRA_ARTIFACTS:
             include.append(f)
-        elif f.startswith("experiments/") and pathlib.PurePosixPath(f).name in ssot_names:
+        elif f.startswith("experiments/") and f in ssot_paths_set:
             include.append(f)
         elif any(fnmatch.fnmatch(f, a) for a in repro_artifacts):
             include.append(f)
     include = sorted(set(include))
+    tracked_set = set(files)
+    for label, entries in (("ROOT_FILES", ROOT_FILES),
+                           ("EXTRA_SCRIPTS", EXTRA_SCRIPTS),
+                           ("EXTRA_ARTIFACTS", EXTRA_ARTIFACTS)):
+        for missing in sorted(entries - tracked_set):
+            print(f"WARNING: {label} entry not tracked, skipped: {missing}")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
         for f in include:

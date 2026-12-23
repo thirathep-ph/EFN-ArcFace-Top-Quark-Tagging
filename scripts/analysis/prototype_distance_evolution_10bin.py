@@ -11,11 +11,12 @@ This matches the manuscript's Table tab:phys-evol / Fig. fig:dglap-distance
 experiments_frozen/.
 """
 import json
+from pathlib import Path
 
 import numpy as np
 from scipy.stats import spearmanr
 
-D = "experiments/robustness_s16_m05"
+D = str(Path(__file__).resolve().parents[2] / "experiments" / "robustness_s16_m05")
 z = np.load(f"{D}/prototype_distance_evolution.npz")
 labels = z["labels"].astype(int)
 preds = z["preds"].astype(int)
@@ -37,11 +38,16 @@ VARS = {
 
 fail = VARS["zg"] < 0  # SoftDrop failures: zg/theta_g are -1 sentinels
 
+# Alignment guards for the positional npz<->parquet join below.
+assert len(feat) == len(labels), "npz/parquet length mismatch"
+assert np.allclose(z["mass"].astype(float), VARS["mass"], atol=1e-3), \
+    "npz/parquet mass misaligned"
+
 N_BINS = 10
 out = {"protocol": {"n_bins": N_BINS, "binning": "equal-frequency of "
                     "distance to the predicted class prototype, computed "
                     "within each predicted class over all events",
-                    "zg_theta_g_means_exclude_softdrop_failures": int(fail.sum()),
+                    "softdrop_failures_excluded_from_zg_theta_g_n": int(fail.sum()),
                     "n_events": int(len(labels))},
        "classes": {}}
 
@@ -78,7 +84,7 @@ for cname, cval in (("top", 1), ("qcd", 0)):
 
     out["classes"][cname] = {
         "n_total": int(sel.sum()),
-        "accuracy": float(purity.mean()),
+        "purity": float(purity.mean()),
         "dist_own_mean": float(own.mean()),
         "dist_own_std": float(own.std()),
         "bin_edges": [float(e) for e in edges],
@@ -91,7 +97,7 @@ with open(f"{D}/prototype_distance_evolution_10bin.json", "w",
     json.dump(out, f, indent=2)
 
 for cname, c in out["classes"].items():
-    print(f"== {cname}: n={c['n_total']} purity={c['accuracy']:.4f} "
+    print(f"== {cname}: n={c['n_total']} purity={c['purity']:.4f} "
           f"<d>={c['dist_own_mean']:.4f}+-{c['dist_own_std']:.4f}")
     print("  bin      n   <d>     mass   mSD   tau32   zg    thg   nC  "
           "purity")

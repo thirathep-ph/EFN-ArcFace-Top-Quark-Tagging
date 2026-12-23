@@ -22,7 +22,9 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 
-EXP = Path("experiments/robustness_s16_m05")
+from arcefn.utils.paths import EXPERIMENTS
+
+EXP = EXPERIMENTS / "robustness_s16_m05"
 NPZ = EXP / "prototype_distance_evolution.npz"
 OUT = EXP / "mass_decorrelation.json"
 

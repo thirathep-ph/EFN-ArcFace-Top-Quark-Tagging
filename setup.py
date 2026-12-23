@@ -7,8 +7,8 @@ setup(
     packages=find_packages(include=["arcefn", "arcefn.*"]),
     package_data={'arcefn': ['config.json']},
     install_requires=[
-        "torch",
-        "numpy",
+        "torch>=2.1.0",
+        "numpy>=1.24,<2",
         "awkward",
         "vector",
         "h5py",

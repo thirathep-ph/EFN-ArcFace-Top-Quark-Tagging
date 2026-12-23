@@ -41,8 +41,8 @@
     "n_events": 404000,
     "retraining": false,
     "new_data": false,
-    "source": "experiments/robustness_s16_m05/prototype_distance_evolution.npz",
-    "reference": "experiments/robustness_s16_m05/mass_decorrelation.json"
+    "source": "D:/research/ArcEFN/experiments/robustness_s16_m05/prototype_distance_evolution.npz",
+    "reference": "D:/research/ArcEFN/experiments/robustness_s16_m05/mass_decorrelation.json"
   },
   "verdict_rule": {
     "decorrelated": "spread_pp < 5.0 and |slope_pp_per_gev| < 0.2",
@@ -50,7 +50,7 @@
     "not_decorrelated": "otherwise"
   },
   "sanity_check": {
-    "reference_file": "experiments/robustness_s16_m05/mass_decorrelation.json",
+    "reference_file": "D:/research/ArcEFN/experiments/robustness_s16_m05/mass_decorrelation.json",
     "tolerance": 1e-09,
     "signal_eff_max_abs_diff": 0.0,
     "spread_pp_recomputed": 57.23448838628728,
@@ -324,7 +324,7 @@
         "n_top": 4379,
         "n_qcd": 3221,
         "auc_s": 0.8507484601473871,
-        "auc_mass_only": 0.45875590642846154
+        "auc_mass_only": 0.5412440935715385
       },
       {
         "mass_lo": 145.0,
@@ -332,7 +332,7 @@
         "n_top": 6417,
         "n_qcd": 2899,
         "auc_s": 0.8552385132992559,
-        "auc_mass_only": 0.4718177822222501
+        "auc_mass_only": 0.5281822177777499
       },
       {
         "mass_lo": 150.0,
@@ -340,7 +340,7 @@
         "n_top": 8802,
         "n_qcd": 2843,
         "auc_s": 0.867722361567971,
-        "auc_mass_only": 0.4766476186183184
+        "auc_mass_only": 0.5233523813816816
       },
       {
         "mass_lo": 155.0,
@@ -348,7 +348,7 @@
         "n_top": 12571,
         "n_qcd": 2515,
         "auc_s": 0.8755603836214279,
-        "auc_mass_only": 0.45950678871643263
+        "auc_mass_only": 0.5404932112835674
       },
       {
         "mass_lo": 160.0,
@@ -356,7 +356,7 @@
         "n_top": 17079,
         "n_qcd": 2326,
         "auc_s": 0.8824941749374977,
-        "auc_mass_only": 0.46005474181811623
+        "auc_mass_only": 0.5399452581818838
       },
       {
         "mass_lo": 165.0,
@@ -364,7 +364,7 @@
         "n_top": 22249,
         "n_qcd": 2111,
         "auc_s": 0.8895105734397253,
-        "auc_mass_only": 0.463516805688274
+        "auc_mass_only": 0.536483194311726
       },
       {
         "mass_lo": 170.0,
@@ -372,7 +372,7 @@
         "n_top": 26212,
         "n_qcd": 1943,
         "auc_s": 0.8853937241914949,
-        "auc_mass_only": 0.5069686056423105
+        "auc_mass_only": 0.4930313943576895
       },
       {
         "mass_lo": 175.0,
@@ -380,7 +380,7 @@
         "n_top": 25143,
         "n_qcd": 1829,
         "auc_s": 0.8756450011347884,
-        "auc_mass_only": 0.48838574463962253
+        "auc_mass_only": 0.5116142553603775
       },
       {
         "mass_lo": 180.0,
@@ -388,7 +388,7 @@
         "n_top": 19504,
         "n_qcd": 1718,
         "auc_s": 0.8742797214935045,
-        "auc_mass_only": 0.4834243875588399
+        "auc_mass_only": 0.5165756124411601
       },
       {
         "mass_lo": 185.0,
@@ -396,7 +396,7 @@
         "n_top": 13065,
         "n_qcd": 1526,
         "auc_s": 0.860643250127024,
-        "auc_mass_only": 0.46620684760490316
+        "auc_mass_only": 0.5337931523950968
       },
       {
         "mass_lo": 190.0,
@@ -404,7 +404,7 @@
         "n_top": 8588,
         "n_qcd": 1442,
         "auc_s": 0.8518833652995793,
-        "auc_mass_only": 0.4713526744733644
+        "auc_mass_only": 0.5286473255266356
       },
       {
         "mass_lo": 195.0,
@@ -412,7 +412,7 @@
         "n_top": 5984,
         "n_qcd": 1290,
         "auc_s": 0.8282462535754258,
-        "auc_mass_only": 0.4934448581229532
+        "auc_mass_only": 0.5065551418770469
       },
       {
         "mass_lo": 200.0,
@@ -420,7 +420,7 @@
         "n_top": 4199,
         "n_qcd": 1223,
         "auc_s": 0.8382021417317561,
-        "auc_mass_only": 0.4965842819329525
+        "auc_mass_only": 0.5034157180670475
       },
       {
         "mass_lo": 205.0,
@@ -428,7 +428,7 @@
         "n_top": 3227,
         "n_qcd": 1112,
         "auc_s": 0.8360051654988372,
-        "auc_mass_only": 0.4846403323576032
+        "auc_mass_only": 0.5153596676423968
       },
       {
         "mass_lo": 210.0,
@@ -436,7 +436,7 @@
         "n_top": 2585,
         "n_qcd": 1046,
         "auc_s": 0.8481576679697178,
-        "auc_mass_only": 0.5003555961551975
+        "auc_mass_only": 0.49964440384480246
       },
       {
         "mass_lo": 215.0,
@@ -444,7 +444,7 @@
         "n_top": 2074,
         "n_qcd": 910,
         "auc_s": 0.8515863596384329,
-        "auc_mass_only": 0.49547405342969475
+        "auc_mass_only": 0.5045259465703053
       }
     ],
     "slab_auc_s_min": 0.8282462535754258,

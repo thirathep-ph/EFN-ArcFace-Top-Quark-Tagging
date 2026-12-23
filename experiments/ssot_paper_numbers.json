@@ -372,7 +372,7 @@
     {
       "name": "proto_evol_top_purity",
       "artifact": "experiments/robustness_s16_m05/prototype_distance_evolution_10bin.json",
-      "pointer": "classes.top.accuracy",
+      "pointer": "classes.top.purity",
       "scale": 1,
       "tol": 0.001,
       "expect": 0.900922,
@@ -444,7 +444,7 @@
     {
       "name": "proto_evol_qcd_purity",
       "artifact": "experiments/robustness_s16_m05/prototype_distance_evolution_10bin.json",
-      "pointer": "classes.qcd.accuracy",
+      "pointer": "classes.qcd.purity",
       "scale": 1,
       "tol": 0.001,
       "expect": 0.937499,
