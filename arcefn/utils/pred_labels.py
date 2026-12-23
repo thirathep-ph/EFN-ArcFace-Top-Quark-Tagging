@@ -1,8 +1,7 @@
 """Predicted labels (what the model sees) for subclass analyses.
 
 Primary partition throughout the paper is per-PREDICTED-class clustering.
-Predictions use no angular margin (inference rule), matching
-``compute_subclass_label_comparison.py``.
+Predictions use no angular margin (inference rule).
 """
 from __future__ import annotations
 
@@ -21,7 +20,16 @@ def arcface_preds_from_centers(embeddings: np.ndarray, checkpoint: Path | str) -
         import torch_directml  # noqa: F401  (registers PrivateUse1 so the checkpoint loads)
     except ImportError:
         pass
-    sd = torch.load(str(checkpoint), map_location="cpu", weights_only=False)
+    ckpt = Path(checkpoint)
+    # Prefer the CPU-resident copy: checkpoint.pt saved from DirectML cannot
+    # be unpickled by CPU-only torch builds (see make_cpu_checkpoint.py).
+    cpu_copy = ckpt.with_name("checkpoint_cpu.pt")
+    if ckpt.name == "checkpoint.pt" and cpu_copy.exists():
+        ckpt = cpu_copy
+    sd = torch.load(str(ckpt), map_location="cpu", weights_only=False)
+    if isinstance(sd, dict) and "arcface_head.class_centers" not in sd \
+            and "class_centers" not in sd and "model_state_dict" in sd:
+        sd = sd["model_state_dict"]
     key = "arcface_head.class_centers" if "arcface_head.class_centers" in sd else "class_centers"
     centers = normalize(sd[key].detach().cpu().numpy())
     return np.argmax(normalize(embeddings) @ centers.T, axis=1)

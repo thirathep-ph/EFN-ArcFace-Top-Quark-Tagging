@@ -23,7 +23,7 @@ DEFAULT_DST = ROOT / "experiments" / "robustness_s16_m05" / "checkpoint_cpu.pt"
 
 def main() -> None:
     src = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_SRC
-    dst = Path(sys.argv[2]) if len(sys.argv) > 2 else DEFAULT_SRC.with_name("checkpoint_cpu.pt")
+    dst = Path(sys.argv[2]) if len(sys.argv) > 2 else src.with_name("checkpoint_cpu.pt")
     dev = get_device()
     device = dev[0] if isinstance(dev, tuple) else dev
     ck = torch.load(src, map_location=device, weights_only=False)

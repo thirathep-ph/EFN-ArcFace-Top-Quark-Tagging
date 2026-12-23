@@ -73,7 +73,8 @@ def estimate_clusters_eigengap(X_norm: np.ndarray, max_k: int = 10) -> tuple[int
         optimal_k = int(np.argmax(gaps) + 2)
         return optimal_k, eigenvalues
     except Exception as e:
-        print(f"Warning in eigengap calculation: {e}. Falling back to default k=5.")
+        print(f"WARNING: eigengap calculation failed ({e!r}); "
+              "falling back to default k=5 (not eigengap-selected).")
         return 5, None
 
 
@@ -132,12 +133,15 @@ def spectral_clustering_subclass(X: np.ndarray, max_k: int = 10) -> tuple[np.nda
         U = vecs / (row_norms + 1e-10)
 
         # Cluster using K-means
-        kmeans = KMeans(n_clusters=optimal_k, random_state=42, n_init=10)
+        kmeans = KMeans(n_clusters=max(1, min(optimal_k, n_samples)),
+                        random_state=42, n_init=10)
         labels = kmeans.fit_predict(U)
 
         return labels, optimal_k
     except Exception as e:
-        print(f"Warning in spectral clustering: {e}. Falling back to standard K-means.")
-        kmeans = KMeans(n_clusters=optimal_k, random_state=42, n_init=10)
+        print(f"WARNING: spectral embedding failed ({e!r}); "
+              "falling back to plain KMeans on X_norm (not spectral clustering).")
+        kmeans = KMeans(n_clusters=max(1, min(optimal_k, n_samples)),
+                        random_state=42, n_init=10)
         labels = kmeans.fit_predict(X_norm)
         return labels, optimal_k

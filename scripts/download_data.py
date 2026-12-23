@@ -1,13 +1,25 @@
 """Download Top Tagging Reference Dataset from Zenodo (record 2603256)."""
 
 import argparse
+import json
 import os
 import sys
 import urllib.request
 
-ZENODO_RECORD = "https://zenodo.org/api/records/2603256/files"
+ZENODO_RECORD = "https://zenodo.org/api/records/2603256"
 FILES = ["train.h5", "val.h5", "test.h5"]
-MIN_TOTAL_BYTES = 1_700_000_000  # ~1.7 GB across the three files
+
+
+def remote_sizes():
+    """Expected byte size per file from the Zenodo record, or {} if unreachable."""
+    try:
+        with urllib.request.urlopen(f"{ZENODO_RECORD}?size=10", timeout=30) as r:
+            rec = json.load(r)
+        return {f["key"]: f["size"] for f in rec["files"]}
+    except Exception as exc:  # offline / API change: fall back to >100 MB heuristic
+        print(f"WARNING: could not read Zenodo record ({exc!r}); "
+              "falling back to a size heuristic only")
+        return {}
 
 
 def _progress(block_count, block_size, total_size):
@@ -34,23 +46,31 @@ def main():
     args = parser.parse_args()
 
     os.makedirs(args.dest, exist_ok=True)
+    sizes = remote_sizes()
 
-    existing = [f for f in os.listdir(args.dest) if f.endswith(".h5")]
-    total = sum(os.path.getsize(os.path.join(args.dest, f)) for f in existing)
-    if total >= MIN_TOTAL_BYTES:
-        print(f"Dataset already exists in {args.dest} ({total / 1e9:.2f} GB)")
-        return
+    def complete(fname):
+        dest = os.path.join(args.dest, fname)
+        if not os.path.exists(dest):
+            return False
+        if fname in sizes:
+            return os.path.getsize(dest) == sizes[fname]
+        return os.path.getsize(dest) > 100_000_000
 
     for fname in FILES:
         dest = os.path.join(args.dest, fname)
-        if os.path.exists(dest) and os.path.getsize(dest) > 100_000_000:
-            print(f"{fname} already present, skipping")
+        if complete(fname):
+            print(f"{fname} already present and complete, skipping")
             continue
-        url = f"{ZENODO_RECORD}/{fname}/content"
+        if os.path.exists(dest):
+            print(f"{fname} present but incomplete (wrong size); re-downloading")
+        url = f"{ZENODO_RECORD}/files/{fname}/content"
         download_file(url, dest)
+        if fname in sizes and os.path.getsize(dest) != sizes[fname]:
+            raise SystemExit(
+                f"ERROR: {fname} downloaded size {os.path.getsize(dest)} "
+                f"!= expected {sizes[fname]}; delete and retry")
 
-    total = sum(os.path.getsize(os.path.join(args.dest, f))
-                for f in os.listdir(args.dest) if f.endswith(".h5"))
+    total = sum(os.path.getsize(os.path.join(args.dest, f)) for f in FILES)
     print(f"Done. Total {total / 1e9:.2f} GB in {args.dest}")
 
 

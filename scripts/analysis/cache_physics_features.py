@@ -47,6 +47,11 @@ def main():
         print(f"Cache exists: {OUT_PATH}. Use --force to recompute.")
         return
 
+    if args.max_events is not None:
+        print(f"WARNING: --max-events={args.max_events} writes a SUBSET to the "
+              f"canonical cache path {OUT_PATH}; downstream loaders assume the "
+              "full split. Re-run without --max-events to restore it.")
+
     h5_path = str(DATA_DIR / "test.h5")
     print(f"Loading {h5_path} (max_events={args.max_events})...")
     events, labels, _ = load_awkward(h5_path, max_events=args.max_events, lazy=False)
