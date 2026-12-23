@@ -10,9 +10,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         build-essential libhdf5-dev git \
     && rm -rf /var/lib/apt/lists/*
 
-COPY requirements-docker.txt ./
+COPY requirements.txt ./
 RUN pip install --index-url https://download.pytorch.org/whl/cpu torch==2.3.1 \
-    && pip install -r requirements-docker.txt
+    && pip install -r requirements.txt
 
 COPY setup.py README.md ./
 COPY arcefn/ ./arcefn/

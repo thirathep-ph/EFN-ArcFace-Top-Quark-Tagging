@@ -18,7 +18,7 @@
     "name": "Python",
     "version": "3.12"
   },
-  "runtimePlatform": "Python 3.12 (see requirements-locked.txt; Dockerfile provided)",
+  "runtimePlatform": "Python 3.12 (see requirements.txt; Dockerfile provided)",
   "license": "https://opensource.org/licenses/MIT",
   "version": "1.0.0",
   "datePublished": "2026-12-24",

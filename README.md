@@ -58,8 +58,7 @@ A 59k-parameter tagger whose decision rule is exactly nearest-class-prototype on
 
 ```bash
 python scripts/download_data.py   # ~1.7 GB dataset (Zenodo record 2603256)
-pip install -r requirements.txt          # then the torch wheel for your backend (see REPRODUCING.md)
-# optional: requirements-locked.txt pins the exact environment behind the archived artifacts
+pip install -r requirements.txt          # install the torch wheel for your backend first (see REPRODUCING.md)
 python scripts/train_arcface.py --scale 16 --seed 42 --quick   # sanity run
 
 # Optional speedup: pre-convert H5 -> NumPy (opt-in locally)

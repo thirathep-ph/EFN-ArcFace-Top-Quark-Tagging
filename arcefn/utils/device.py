@@ -13,8 +13,8 @@ Usage:
     from arcefn.utils.device import get_device, empty_cache, amp_available, get_amp_scaler
     device, backend = get_device()
 
-NOTE: the pinned environment (requirements-locked.txt) uses
-``torch==2.3.1`` + ``torch-directml``.  torch-directml is
+NOTE: the DirectML install pins ``torch==2.3.1`` +
+``torch-directml``.  torch-directml is
 version-locked to the torch 2.3.x series: upgrading torch beyond 2.3.x
 breaks the DML plugin and silently falls back to CPU.  Also,
 ``torch.__version__`` reporting ``2.3.1+cpu`` is expected and correct

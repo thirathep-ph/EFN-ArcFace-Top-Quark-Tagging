@@ -24,7 +24,7 @@
         {"@id": "CITATION.cff"},
         {"@id": "codemeta.json"},
         {"@id": "LICENSE"},
-        {"@id": "requirements-locked.txt"},
+        {"@id": "requirements.txt"},
         {"@id": "Dockerfile"},
         {"@id": "reana.yaml"},
         {"@id": "arcefn/"},

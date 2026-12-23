@@ -1,7 +1,14 @@
+# Install PyTorch first, choosing the wheel for your backend:
+#   CUDA:         pip install torch --index-url https://download.pytorch.org/whl/cu121
+#   Windows GPU:  pip install torch==2.3.1 torch-directml "numpy<2"
+#   CPU only:     pip install torch --index-url https://download.pytorch.org/whl/cpu
+# Then:           pip install -r requirements.txt
+#
+# Backend notes: torch-directml is version-locked to torch 2.3.x — upgrading
+# torch beyond 2.3.x breaks the DirectML plugin (silent CPU fallback), and
+# numpy must stay <2 for it. The torch line below is a floor only; a backend
+# wheel installed as above satisfies it.
 torch>=2.1.0
-# Optional backends:
-#   Windows GPU: pip install torch-directml "numpy<2"  (see arcefn/utils/device.py)
-#   CUDA GPU: pip install torch --index-url https://download.pytorch.org/whl/cu121
 numpy>=1.24.0,<2
 awkward>=2.0.0
 vector>=1.0.0

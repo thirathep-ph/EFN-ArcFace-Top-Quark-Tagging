@@ -7,7 +7,7 @@ to reproduce it.
 ## Environment
 
 - Python 3.12 venv: `.\\.venv\\Scripts\\python.exe` (Windows; equivalent on Linux/macOS).
-- Install: `pip install -r requirements.txt`, then install the torch wheel for your backend — CUDA (`pip install torch --index-url https://download.pytorch.org/whl/cu121`), DirectML on Windows (`pip install torch-directml "numpy<2"`), or CPU-only. `requirements-locked.txt` is optional: it pins the exact environment that produced the archived artifacts. Backend selection is automatic (`arcefn/utils/device.py`); `ARCEFN_DEVICE=cuda|dml|cpu` forces one.
+- Install: install the torch wheel for your backend first (CUDA: `pip install torch --index-url https://download.pytorch.org/whl/cu121`; DirectML on Windows: `pip install torch==2.3.1 torch-directml "numpy<2"`; or CPU-only), then `pip install -r requirements.txt`. Backend selection is automatic (`arcefn/utils/device.py`); `ARCEFN_DEVICE=cuda|dml|cpu` forces one.
 - All analysis scripts are run **from the repository root** as modules:
   ```
   .\\.venv\\Scripts\\python.exe -m scripts.analysis.<name> [args]
@@ -147,7 +147,7 @@ top level because the paper or this document references them:
 ## Docker (alternative environment)
 
 The repo-root `Dockerfile` builds a Linux CPU image (Python 3.12,
-dependencies pinned in `requirements-docker.txt`, CPU-resident
+dependencies from `requirements.txt`, CPU-resident
 `checkpoint_cpu.pt` included):
 
 ```bash

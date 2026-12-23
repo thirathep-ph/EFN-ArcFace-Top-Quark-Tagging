@@ -28,7 +28,7 @@ OUT = ROOT / "dist" / "efn-arcface-zenodo.zip"
 ROOT_FILES = {
     "README.md", "REPRODUCING.md", "CITATION.cff", "codemeta.json",
     "ro-crate-metadata.json", ".zenodo.json", "reana.yaml", "LICENSE",
-    "requirements.txt", "requirements-locked.txt", "requirements-docker.txt",
+    "requirements.txt",
     "Dockerfile", "docker-compose.yml", "setup.py", "pyproject.toml",
 }
 EXCLUDE_BASENAMES = {
