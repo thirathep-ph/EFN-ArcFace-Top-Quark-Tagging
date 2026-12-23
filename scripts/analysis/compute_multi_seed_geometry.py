@@ -58,6 +58,9 @@ def main():
 
     results = {}
     for name, mdir in CKPTS:
+        if not mdir.exists():
+            print(f"skip {name}: {mdir} not present (seeds 67/404 are local-only)", flush=True)
+            continue
         model = load_model_from_dir(mdir, device)
         model.eval()
         embs, preds = [], []
