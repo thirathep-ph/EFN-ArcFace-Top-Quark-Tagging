@@ -57,8 +57,12 @@ MASS_WINDOW = (70.0, 95.0)        # W/Z cores, where the gluon tail also lives
 
 
 # ── kinematics ────────────────────────────────────────────────────────────────
-def girth(px, py, pz, w):
-    """Sum_i w_i dR_i / sum_i w_i about the momentum-sum jet axis (per jet)."""
+def girth(px, py, pz, w, avg_w=None):
+    """Weighted mean dR about the w-momentum-sum jet axis (per jet).
+
+    Axis weights are w; averaging weights are avg_w if given, else pT*w
+    (the pT-weighted convention). Pass avg_w=E for the E-weighted variant.
+    """
     sx, sy, sz = (px * w).sum(1), (py * w).sum(1), (pz * w).sum(1)
     pta = np.hypot(sx, sy)
     eta_ax = np.arcsinh(np.divide(sz, pta, out=np.zeros_like(sz), where=pta > 0))
@@ -68,7 +72,8 @@ def girth(px, py, pz, w):
     phi = np.arctan2(py, px)
     dphi = np.remainder(phi - phi_ax[:, None] + np.pi, 2 * np.pi) - np.pi
     dr = np.hypot(eta - eta_ax[:, None], dphi)
-    return (pt * w * dr).sum(1) / np.maximum((pt * w).sum(1), 1e-9)
+    aw = pt * w if avg_w is None else avg_w
+    return (aw * dr).sum(1) / np.maximum(aw.sum(1), 1e-9)
 
 
 def fastjet_observables(px, py, pz, E, w):
@@ -180,7 +185,7 @@ for jtype, cname in CLASSES:
     # E-weighted z = E/sum(E) variant is reported alongside.
     obs["Girth"] = girth(px, py, pz, w)
     Ew = np.where(w > 0, E, 0.0)
-    obs["Girth_E"] = girth(px, py, pz, Ew / np.maximum(Ew.sum(1, keepdims=True), 1e-9))
+    obs["Girth_E"] = girth(px, py, pz, Ew / np.maximum(Ew.sum(1, keepdims=True), 1e-9), avg_w=Ew)
     ok = np.isfinite(obs["Mass"]) & np.isfinite(obs["Tau32"]) & np.isfinite(obs["theta_g"])
     if ok.sum() < 0.99 * len(ok):
         raise RuntimeError(f"{cname}: fastjet observables unusable "
@@ -218,7 +223,7 @@ for i in range(0, n_ind, CH):
     real = (E_i > 0).astype(np.float64)
     g_ind[i:j] = girth(px_i, py_i, pz_i, real)
     Ew = np.where(real > 0, E_i, 0.0)
-    g_ind_E[i:j] = girth(px_i, py_i, pz_i, Ew / np.maximum(Ew.sum(1, keepdims=True), 1e-9))
+    g_ind_E[i:j] = girth(px_i, py_i, pz_i, Ew / np.maximum(Ew.sum(1, keepdims=True), 1e-9), avg_w=Ew)
 ind["Girth"] = g_ind
 ind["Girth_E"] = g_ind_E
 
@@ -236,7 +241,8 @@ gbm = HistGradientBoostingRegressor(max_iter=400, learning_rate=0.05,
 lin_all = LinearRegression().fit((X - mu) / sd, M)
 gbm_all = HistGradientBoostingRegressor(max_iter=400, learning_rate=0.05,
                                         max_leaf_nodes=31, random_state=SEED).fit(X, M)
-perm = permutation_importance(gbm_all, X[te], M[te], n_repeats=5,
+# holdout-fitted gbm on held-out events (gbm_all would be training-contaminated here)
+perm = permutation_importance(gbm, X[te], M[te], n_repeats=5,
                               random_state=SEED, scoring="r2")
 iso = IsotonicRegression(out_of_bounds="clip").fit(ind["Mass"], M)
 
@@ -419,8 +425,12 @@ verdict = (
     f"high-mass jets top-like - yet high-mass JetNet gluons provably stay QCD-like. Mass explains "
     f"why W/Z are QCD-like; shape is what keeps high-mass gluons from becoming top-like, and the "
     f"five scalars only partly capture it. WHY JETNET TOP IS FAR FROM OUR TOP PROTOTYPE: its "
-    f"tracked observables are only marginally top-like (mass 131 GeV, girth 0.125, tau32 0.53 vs "
-    f"in-distribution top 174 GeV, 0.248, 0.55). The map places it at "
+    f"tracked observables are only marginally top-like "
+    f"(mass {np.median(ood['top']['Mass']):.0f} GeV, girth {np.median(ood['top']['Girth']):.3f}, "
+    f"tau32 {np.median(ood['top']['Tau32']):.2f} vs in-distribution top "
+    f"{np.median(ind['Mass'][d['labels'] == 1]):.0f} GeV, "
+    f"{np.median(ind['Girth'][d['labels'] == 1]):.3f}, "
+    f"{np.median(ind['Tau32'][d['labels'] == 1]):.2f}). The map places it at "
     f"M={top['predicted_margin']:+.2f} - near the decision boundary and {top_gap:+.2f} above the "
     f"network's measured {top['measured_margin']:+.2f}. Here the network is MORE QCD-like than the "
     f"measured observables justify, the mirror image of the gluon-tail discrepancy: JetNet top's "

@@ -43,12 +43,11 @@ def main() -> int:
 
     # prototypes from the checkpoint
     import torch
-    try:
-        import torch_directml
-        _map, _path = torch_directml.device(), EXP / "checkpoint.pt"
-    except ImportError:
-        _map, _path = "cpu", EXP / "checkpoint_cpu.pt"
-    ck = torch.load(_path, map_location=_map, weights_only=True)
+    # Prefer the CPU-resident copy: checkpoint.pt saved from DirectML cannot
+    # be unpickled by CPU-only torch builds.
+    _cpu = EXP / "checkpoint_cpu.pt"
+    _path = _cpu if _cpu.exists() else EXP / "checkpoint.pt"
+    ck = torch.load(_path, map_location="cpu", weights_only=True)
     W = ck["arcface_head.class_centers"].detach().cpu().numpy().astype(np.float64)
     W = W / np.linalg.norm(W, axis=1, keepdims=True)
 
@@ -159,7 +158,7 @@ def main() -> int:
 
     OUT_JSON.write_text(json.dumps({
         "protocol": "unit-normalised test embeddings projected onto the orthonormal 2-plane basis {e1 = w_Top, e2 = w_QCD - (w_QCD.e1)e1}; "
-                    "points are drawn on the unit sphere at their in-plane angle; the off-plane residual is the distance from span{w_QCD,w_Top}, reported numerically in the panel title; axes locked to +-1 so no auto-scaled z-axis can exaggerate it",
+                    "points are drawn on the unit sphere at their in-plane angle; the off-plane residual is the distance from span{w_QCD,w_Top}, reported numerically in this JSON (off_plane_abs_mean/max); axes locked to +-1 so no auto-scaled z-axis can exaggerate it",
         "n_events": int(len(labels)),
         "n_sampled": int(len(sample)),
         "prototype_angle_deg": float(np.degrees(np.arccos(np.clip(W[0] @ W[1], -1, 1)))),

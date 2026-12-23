@@ -64,10 +64,12 @@ def bin_stats(pred: np.ndarray, y: np.ndarray, score: np.ndarray) -> dict:
     acc = (tp + tn) / n if n else None
     precision = tp / (tp + fp) if (tp + fp) else None
     recall = tp / (tp + fn) if (tp + fn) else None
-    if precision and recall and (precision + recall):
-        f1 = 2 * precision * recall / (precision + recall)
-    else:
+    if precision is None or recall is None:
         f1 = None
+    elif precision + recall == 0:
+        f1 = 0.0
+    else:
+        f1 = 2 * precision * recall / (precision + recall)
     specificity = tn / (tn + fp) if (tn + fp) else None
     if recall is not None and specificity is not None:
         bal = (recall + specificity) / 2
@@ -132,8 +134,10 @@ def main() -> None:
         row.update(bin_stats(pred[m], y[m], score[m]))
         row["accuracy_ci_lo"], row["accuracy_ci_hi"] = bootstrap_acc_ci(pred[m], y[m])
         bins.append(row)
-        print(f"bin{b}: n={row['n']} acc={row['accuracy']:.4f} "
-              f"auc={row['roc_auc']:.4f} mcc={row['mcc']:.4f}")
+        def _fmt(v):
+            return f"{v:.4f}" if v is not None else "n/a"
+        print(f"bin{b}: n={row['n']} acc={_fmt(row['accuracy'])} "
+              f"auc={_fmt(row['roc_auc'])} mcc={_fmt(row['mcc'])}")
 
     out = {"protocol": {"n_bins": N_BINS,
                         "binning": "equal-frequency of arccos distance to the model's "

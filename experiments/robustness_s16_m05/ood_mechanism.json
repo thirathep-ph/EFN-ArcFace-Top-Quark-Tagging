@@ -28,9 +28,9 @@
         "p84": 0.08495838482015329
       },
       "Girth_E": {
-        "p16": 0.005525743141770363,
-        "median": 0.01619109231978655,
-        "p84": 0.05754673779010772
+        "p16": 0.015413065552711486,
+        "median": 0.032200735062360764,
+        "p84": 0.07666200697422026
       },
       "measured_margin": {
         "p16": -0.7375180792808532,
@@ -96,9 +96,9 @@
         "p84": 0.05800481307926947
       },
       "Girth_E": {
-        "p16": 0.0019748057518154385,
-        "median": 0.0052461165469139814,
-        "p84": 0.026481227651238438
+        "p16": 0.008600825071334839,
+        "median": 0.016830780543386936,
+        "p84": 0.04870570853352546
       },
       "measured_margin": {
         "p16": -0.7376274108886719,
@@ -164,9 +164,9 @@
         "p84": 0.07447457418796713
       },
       "Girth_E": {
-        "p16": 0.0071369498409330845,
-        "median": 0.03277049586176872,
-        "p84": 0.06880921304225922
+        "p16": 0.031538164466619494,
+        "median": 0.05519791319966316,
+        "p84": 0.07345648854970932
       },
       "measured_margin": {
         "p16": -0.7380222773551941,
@@ -232,9 +232,9 @@
         "p84": 0.0844585345747219
       },
       "Girth_E": {
-        "p16": 0.008342192508280279,
-        "median": 0.03761643171310425,
-        "p84": 0.07800807207822799
+        "p16": 0.03593379348516464,
+        "median": 0.0629066452383995,
+        "p84": 0.08329627126455307
       },
       "measured_margin": {
         "p16": -0.7396071350574493,
@@ -300,9 +300,9 @@
         "p84": 0.1563297191950525
       },
       "Girth_E": {
-        "p16": 0.03542740285396576,
-        "median": 0.08906849473714828,
-        "p84": 0.14122192323207855
+        "p16": 0.06952485233545304,
+        "median": 0.11899520829319954,
+        "p84": 0.15565436482429504
       },
       "measured_margin": {
         "p16": -0.7287782669067383,
@@ -364,9 +364,9 @@
       "p84": 0.27417286290550985
     },
     "Girth_E": {
-      "p16": 0.021658325162514504,
-      "median": 0.09084316506853307,
-      "p84": 0.2195925884245044
+      "p16": 0.059272265069557135,
+      "median": 0.18760857095142494,
+      "p84": 0.2722203835823065
     },
     "theta_g": {
       "p16": 0.08264378726482391,
@@ -575,11 +575,11 @@
       "theta_g": 0.06517121813702587
     },
     "gbm_permutation_importance": {
-      "Mass": 0.4562325405102886,
-      "Tau32": 0.1596387011328685,
-      "Mult": 0.018675413304364973,
-      "Girth": 0.23126384688757023,
-      "theta_g": 0.04342154470309836
+      "Mass": 0.44811303531386637,
+      "Tau32": 0.1583821948247893,
+      "Mult": 0.017943407913084575,
+      "Girth": 0.23544703890599833,
+      "theta_g": 0.04354739642138563
     },
     "pearson_margin_vs_feature": {
       "Mass": 0.8335502767997187,
@@ -826,5 +826,5 @@
       "top"
     ]
   },
-  "verdict": "In-distribution the margin is a smooth, almost one-dimensional function of the tracked observables (GBM R2 0.96, linear 0.82; mass alone already gives R2 0.86) and mass is its strongest driver (permutation importance 0.46 vs girth 0.23, tau32 0.16, theta_g 0.04, mult 0.02). Applied to the measured OOD observables, that same map keeps a positive per-jet rank correlation with the network's own margin inside every OOD class (within-class Spearman gluon=+0.54, light_quark=+0.55, W_boson=+0.41, Z_boson=+0.21, top=+0.81), so the model is reading the same observables on OOD jets as in-distribution. The embedding is effectively 1-D for every class: the median off-plane residual about the QCD-top axis is at most 0.006 for all five OOD classes, so OOD behaviour is a single coordinate along that axis, not a new direction. WHY W/Z LAND DEEPER THAN GLUONS: at 77-87 GeV W/Z are a narrow spike inside the in-distribution QCD mass bulk - 80% and 87% of them sit in 70-95 GeV and are placed at M=-0.70/-0.70, the QCD end of the axis. The JetNet gluon sample has a hard mass tail: 19% of gluons exceed 95 GeV and are placed at M=-0.56 rather than at the QCD value, which lifts the gluon class mean. That ordering is mass physics, and mass alone reproduces its sign. WHAT MASS DOES NOT EXPLAIN: it over-states the size. The map stretches the gluon-vs-W gap to +0.10 where the network's own gap is +0.01, and it puts the high-mass gluon tail at M=-0.21 where the network leaves it at -0.56; predicted fracTop for gluons is 0.058 against a measured 0.0038. The reason is in-distribution: above 130 GeV the sample is 82% top jets at M=+0.35, so any mass-dominated map must call high-mass jets top-like - yet high-mass JetNet gluons provably stay QCD-like. Mass explains why W/Z are QCD-like; shape is what keeps high-mass gluons from becoming top-like, and the five scalars only partly capture it. WHY JETNET TOP IS FAR FROM OUR TOP PROTOTYPE: its tracked observables are only marginally top-like (mass 131 GeV, girth 0.125, tau32 0.53 vs in-distribution top 174 GeV, 0.248, 0.55). The map places it at M=-0.03 - near the decision boundary and +0.40 above the network's measured -0.43. Here the network is MORE QCD-like than the measured observables justify, the mirror image of the gluon-tail discrepancy: JetNet top's observable vector sits in a region the in-distribution fit does not cover, so its position is an extrapolation rather than a physics quantity the trackers certify. Bottom line: the W/Z placement is physics - mass, plus the compact QCD-like shape that pins them to the QCD end of a 1-D axis - while the magnitude of the gluon-vs-W gap and JetNet top's distance from our top prototype are only partly explained, with the model reading less top-likeness and more QCD-likeness on high-mass jets than these five observables can account for."
+  "verdict": "In-distribution the margin is a smooth, almost one-dimensional function of the tracked observables (GBM R2 0.96, linear 0.82; mass alone already gives R2 0.86) and mass is its strongest driver (permutation importance 0.45 vs girth 0.24, tau32 0.16, theta_g 0.04, mult 0.02). Applied to the measured OOD observables, that same map keeps a positive per-jet rank correlation with the network's own margin inside every OOD class (within-class Spearman gluon=+0.54, light_quark=+0.55, W_boson=+0.41, Z_boson=+0.21, top=+0.81), so the model is reading the same observables on OOD jets as in-distribution. The embedding is effectively 1-D for every class: the median off-plane residual about the QCD-top axis is at most 0.006 for all five OOD classes, so OOD behaviour is a single coordinate along that axis, not a new direction. WHY W/Z LAND DEEPER THAN GLUONS: at 77-87 GeV W/Z are a narrow spike inside the in-distribution QCD mass bulk - 80% and 87% of them sit in 70-95 GeV and are placed at M=-0.70/-0.70, the QCD end of the axis. The JetNet gluon sample has a hard mass tail: 19% of gluons exceed 95 GeV and are placed at M=-0.56 rather than at the QCD value, which lifts the gluon class mean. That ordering is mass physics, and mass alone reproduces its sign. WHAT MASS DOES NOT EXPLAIN: it over-states the size. The map stretches the gluon-vs-W gap to +0.10 where the network's own gap is +0.01, and it puts the high-mass gluon tail at M=-0.21 where the network leaves it at -0.56; predicted fracTop for gluons is 0.058 against a measured 0.0038. The reason is in-distribution: above 130 GeV the sample is 82% top jets at M=+0.35, so any mass-dominated map must call high-mass jets top-like - yet high-mass JetNet gluons provably stay QCD-like. Mass explains why W/Z are QCD-like; shape is what keeps high-mass gluons from becoming top-like, and the five scalars only partly capture it. WHY JETNET TOP IS FAR FROM OUR TOP PROTOTYPE: its tracked observables are only marginally top-like (mass 131 GeV, girth 0.125, tau32 0.53 vs in-distribution top 174 GeV, 0.248, 0.55). The map places it at M=-0.03 - near the decision boundary and +0.40 above the network's measured -0.43. Here the network is MORE QCD-like than the measured observables justify, the mirror image of the gluon-tail discrepancy: JetNet top's observable vector sits in a region the in-distribution fit does not cover, so its position is an extrapolation rather than a physics quantity the trackers certify. Bottom line: the W/Z placement is physics - mass, plus the compact QCD-like shape that pins them to the QCD end of a 1-D axis - while the magnitude of the gluon-vs-W gap and JetNet top's distance from our top prototype are only partly explained, with the model reading less top-likeness and more QCD-likeness on high-mass jets than these five observables can account for."
 }

@@ -48,17 +48,24 @@ class ArcHead(nn.Module):
 
 
 def load_backbone():
-    sd=torch.load(ROOT/'experiments/baselines_linear_seed_42/checkpoint.pt',
-                  map_location=DEV,weights_only=False)
+    # Prefer the CPU-resident copy: checkpoint.pt saved from DirectML cannot
+    # be unpickled by CPU-only torch builds.
+    _ckpt=ROOT/'experiments/baselines_linear_seed_42/checkpoint.pt'
+    _cpu=_ckpt.with_name('checkpoint_cpu.pt')
+    if _cpu.exists(): _ckpt=_cpu
+    sd=torch.load(_ckpt,map_location=DEV,weights_only=False)
     net=EFN(input_dim=2,particle_dim=128,jet_dim=64)
     base={}
     for k,v in sd.items():
         if k.startswith('efn.'): base[k[4:]]=v
         elif k.startswith('embedding.'): base[k[10:]]=v
-    net.load_state_dict(base,strict=False)
+    _res=net.load_state_dict(base,strict=False)
+    print('backbone from', _ckpt.name, 'missing=', _res.missing_keys,
+          'unexpected=', _res.unexpected_keys, flush=True)
+    if _res.missing_keys:
+        raise SystemExit(f'backbone checkpoint missing keys {_res.missing_keys}; refusing partial load')
     net.eval()
     for p in net.parameters(): p.requires_grad_(False)
-    print('backbone keys', list(base.keys())[:4], flush=True)
     return net
 
 
@@ -121,7 +128,7 @@ def main():
         m=yte==cls
         d=np.arccos(np.clip(np.sum(Xn[m]*w[cls],axis=1),-1,1))
         q=np.quantile(d,[0,.5,1])
-        print(f'class{cls} dist{m} q{q}',flush=True)
+        print(f'class{cls} n={int(m.sum())} q{q}',flush=True)
     np.savez_compressed(OUT/'efn_ce_plus_arcface.npz',emb=Ete,labels=yte,pca=v)
     print('saved in',round(time.time()-t0),'s',flush=True)
 

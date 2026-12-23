@@ -359,7 +359,7 @@
       "mass_deficit_fraction_vs_full": 0.247122577396803,
       "mass_deficit_fraction_vs_30const": 0.1718654133641666,
       "jetnet_top_const_pt_mean_GeV": 907.8144237706709,
-      "in_distribution_top_const_pt_mean_GeV": 604.6661424031994,
+      "in_distribution_all_const_pt_mean_GeV": 604.6661424031994,
       "note": "The reconstruction does not recover a 172 GeV top: 131 GeV as stored, 149 GeV after renormalising pT fractions (they sum to ~0.925) to sum pT = jet pT, 159 GeV in the file's own jet_features mass column, vs 173.8 GeV full and 158.0 GeV at 30-constituent multiplicity in distribution. Part of the deficit is the 30-constituent truncation acting on the dataset itself, not on our model, so the JetNet 'top' label cannot be taken as a resolved 172 GeV top in this reconstruction. The verdict tests the 15% band against the multiplicity-matched 30-constituent in-distribution reference (158.0 GeV).",
       "claim_test": "reconstructed JetNet top mass within 15% of 30-constituent in-distribution tops (158.0 GeV)"
     }

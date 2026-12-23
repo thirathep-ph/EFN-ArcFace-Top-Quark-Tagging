@@ -6,7 +6,9 @@ Missing artifacts and how each is recovered:
   experiments/physics_sr/logits.npz <- P_top in paired_scores_cache.npz
                                       (logitdiff = log(P/(1-P)) exactly)
 
-Verification: labels must match across all source artifacts.
+Verification: source lengths asserted equal; geometry-cache mass/tau32
+asserted against the parquet features and parquet labels asserted equal
+to the scores-cache labels before any pairing.
 """
 from __future__ import annotations
 
@@ -26,12 +28,13 @@ SR.mkdir(parents=True, exist_ok=True)
 
 # ── sources ────────────────────────────────────────────────────────────────
 feat_tbl = pq.read_table(EXP / "robustness_s16_m05" / "test_features.parquet",
-                         columns=["event_idx"] + FEATS)
+                         columns=["event_idx", "label"] + FEATS)
 features = np.column_stack([feat_tbl.column(c).to_numpy(zero_copy_only=False)
                             for c in FEATS]).astype(np.float32)
 ev_idx = feat_tbl.column("event_idx").to_numpy(zero_copy_only=False)
 order = np.argsort(ev_idx, kind="stable")
 features = features[order]
+parquet_labels = feat_tbl.column("label").to_numpy(zero_copy_only=False)[order]
 
 geo = np.load(EXP / "robustness_s16_m05" / "jet_pt_mpt_cache.npz")
 jet_pt, mass_cache, tau32 = geo["jet_pt"], geo["mass"], geo["tau32"]
@@ -44,6 +47,7 @@ n = len(features)
 assert len(jet_pt) == n == len(P_top) == len(labels), "source length mismatch"
 assert np.allclose(mass_cache, features[:, 0], atol=1e-3), "mass misaligned"
 assert np.allclose(tau32, features[:, 7], atol=1e-4), "tau32 misaligned"
+assert np.array_equal(parquet_labels.astype(np.int32), labels), "parquet/scores label mismatch"
 print(f"sources aligned on {n:,} events")
 
 # ── 1. rf_cache_test.npz ──────────────────────────────────────────────────
@@ -61,7 +65,7 @@ P = np.clip(P_top, EPS, 1.0 - EPS)
 logitdiff = np.log(P / (1.0 - P)).astype(np.float32)
 np.savez_compressed(
     SR / "logits.npz",
-    logit_top=logitdiff.astype(np.float32),   # half of the diff is enough for sign
+    logit_top=logitdiff.astype(np.float32),   # reconstructed: only the log-odds difference is recoverable from P_top; logit_top - logit_qcd is exact
     logit_qcd=np.zeros(n, dtype=np.float32),
     logitdiff=logitdiff,
     P_top=P_top.astype(np.float32),

@@ -1632,7 +1632,7 @@
     {
       "name": "ood_in_dist_const_pt",
       "artifact": "experiments/robustness_s16_m05/ood_kinematics.json",
-      "pointer": "links.D_jetnet_top_is_toplike.in_distribution_top_const_pt_mean_GeV",
+      "pointer": "links.D_jetnet_top_is_toplike.in_distribution_all_const_pt_mean_GeV",
       "scale": 1,
       "tol": 0.5,
       "expect": 604.666142,
@@ -1996,7 +1996,7 @@
       "scale": 1,
       "tol": 0.001,
       "expect": 0.887469,
-      "paper_text": "0.888"
+      "paper_text": "0.887"
     },
     {
       "name": "massdec_slab172_n_top",
@@ -2027,12 +2027,12 @@
     },
     {
       "name": "massdec_slab5gev_auc_max",
-      "artifact": "experiments/robustness_s16_m05/mass_decorrelation.json",
-      "pointer": "max:mass_dependence_shape.slab_sweep.0.auc_s,mass_dependence_shape.slab_sweep.1.auc_s,mass_dependence_shape.slab_sweep.2.auc_s,mass_dependence_shape.slab_sweep.3.auc_s,mass_dependence_shape.slab_sweep.4.auc_s,mass_dependence_shape.slab_sweep.5.auc_s,mass_dependence_shape.slab_sweep.6.auc_s,mass_dependence_shape.slab_sweep.7.auc_s,mass_dependence_shape.slab_sweep.8.auc_s,mass_dependence_shape.slab_sweep.9.auc_s,mass_dependence_shape.slab_sweep.10.auc_s,mass_dependence_shape.slab_sweep.11.auc_s,mass_dependence_shape.slab_sweep.12.auc_s,mass_dependence_shape.slab_sweep.13.auc_s,mass_dependence_shape.slab_sweep.14.auc_s,mass_dependence_shape.slab_sweep.15.auc_s",
+      "artifact": "experiments/seed_replication_physics.json",
+      "pointer": "max:models.arcface_seed42.slab_auc_max,models.arcface_seed7.slab_auc_max,models.arcface_seed123.slab_auc_max",
       "scale": 1,
       "tol": 0.001,
-      "expect": 0.889511,
-      "paper_text": "0.890"
+      "expect": 0.891136,
+      "paper_text": "0.891"
     },
     {
       "name": "massdec_slab5gev_auc_median",

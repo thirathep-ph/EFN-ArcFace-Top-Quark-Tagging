@@ -12,7 +12,8 @@
       "n_nan": 0,
       "n_inf": 0,
       "n_negative": 2,
-      "at_failures_unique": [
+      "at_failures_n_unique": 1943,
+      "at_failures_unique_head": [
         -0.44355812668800354,
         -0.2564584016799927,
         0.11104662716388702,
@@ -26,7 +27,8 @@
       "n_nan": 0,
       "n_inf": 0,
       "n_negative": 1185,
-      "at_failures_unique": [
+      "at_failures_n_unique": 1943,
+      "at_failures_unique_head": [
         -0.6022666692733765,
         -0.5791716575622559,
         -0.5721403956413269,
@@ -40,7 +42,8 @@
       "n_nan": 0,
       "n_inf": 0,
       "n_negative": 0,
-      "at_failures_unique": [
+      "at_failures_n_unique": 62,
+      "at_failures_unique_head": [
         1.0,
         2.0,
         3.0,
@@ -54,7 +57,8 @@
       "n_nan": 0,
       "n_inf": 0,
       "n_negative": 0,
-      "at_failures_unique": [
+      "at_failures_n_unique": 1,
+      "at_failures_unique_head": [
         1.0
       ]
     },
@@ -64,7 +68,8 @@
       "n_nan": 0,
       "n_inf": 0,
       "n_negative": 0,
-      "at_failures_unique": [
+      "at_failures_n_unique": 1941,
+      "at_failures_unique_head": [
         0.0,
         0.0333656445145607,
         0.04864673689007759,
@@ -78,7 +83,8 @@
       "n_nan": 0,
       "n_inf": 0,
       "n_negative": 0,
-      "at_failures_unique": [
+      "at_failures_n_unique": 1936,
+      "at_failures_unique_head": [
         0.0,
         0.02083538845181465,
         0.021669480949640274,
@@ -92,7 +98,8 @@
       "n_nan": 0,
       "n_inf": 0,
       "n_negative": 0,
-      "at_failures_unique": [
+      "at_failures_n_unique": 1937,
+      "at_failures_unique_head": [
         0.0,
         0.07100562006235123,
         0.1554001420736313,
@@ -106,7 +113,8 @@
       "n_nan": 0,
       "n_inf": 0,
       "n_negative": 0,
-      "at_failures_unique": [
+      "at_failures_n_unique": 1935,
+      "at_failures_unique_head": [
         0.0,
         4.425698563181868e-08,
         0.10141754150390625,
@@ -120,7 +128,8 @@
       "n_nan": 0,
       "n_inf": 0,
       "n_negative": 1945,
-      "at_failures_unique": [
+      "at_failures_n_unique": 1,
+      "at_failures_unique_head": [
         -1.0
       ]
     },
@@ -130,7 +139,8 @@
       "n_nan": 0,
       "n_inf": 0,
       "n_negative": 1945,
-      "at_failures_unique": [
+      "at_failures_n_unique": 1,
+      "at_failures_unique_head": [
         -1.0
       ]
     }

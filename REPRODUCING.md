@@ -13,6 +13,7 @@ to reproduce it.
   .\\.venv\\Scripts\\python.exe -m scripts.analysis.<name> [args]
   ```
   (plain `python scripts/...` fails because the `arcefn` package needs the repo root on `sys.path`).
+- Backends exercised while producing the shipped artifacts: DirectML (Windows) and CPU. The CUDA backend goes through the same device-selection code but was not exercised on the author's machine.
 - Data: `data/top_tagging/test.h5` (404,000 test events) — download instructions in README.
 - Required caches (regenerable, not tracked): `experiments/robustness_s16_m05/embeddings.npz`
   via `scripts/analysis/compute_test_logits.py`,

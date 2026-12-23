@@ -439,7 +439,7 @@ ENTRIES = [
     ("ood_in_dist_top_mass", "experiments/robustness_s16_m05/ood_kinematics.json", "links.D_jetnet_top_is_toplike.in_distribution_top_mass_median_GeV", 1, 0.5, "173.8"),
     ("ood_in_dist_top_mass_30", "experiments/robustness_s16_m05/ood_kinematics.json", "links.D_jetnet_top_is_toplike.in_distribution_top_mass_median_30const_GeV", 1, 0.5, "158.0"),
     ("ood_jetnet_const_pt", "experiments/robustness_s16_m05/ood_kinematics.json", "links.D_jetnet_top_is_toplike.jetnet_top_const_pt_mean_GeV", 1, 0.5, "908"),
-    ("ood_in_dist_const_pt", "experiments/robustness_s16_m05/ood_kinematics.json", "links.D_jetnet_top_is_toplike.in_distribution_top_const_pt_mean_GeV", 1, 0.5, "605"),
+    ("ood_in_dist_const_pt", "experiments/robustness_s16_m05/ood_kinematics.json", "links.D_jetnet_top_is_toplike.in_distribution_all_const_pt_mean_GeV", 1, 0.5, "605"),
     ("embnorm_linear_mean", "experiments/robustness_s16_m05/embedding_norm_by_backbone.json", "backbones.linear.norm_mean", 1, 0.006, "4.06"),
     ("embnorm_linear_disp", "experiments/robustness_s16_m05/embedding_norm_by_backbone.json", "backbones.linear.frac_of_max_norm", 1, 0.0006, "0.588"),
     ("embnorm_linear_corr", "experiments/robustness_s16_m05/embedding_norm_by_backbone.json", "backbones.linear.corr_norm_confidence", 1, 0.0006, "+0.714"),

@@ -41,7 +41,9 @@ for c in feat.columns:
     x = feat[c].to_numpy(float)
     s = col_stats(x)
     s["n_negative"] = int((x < 0).sum())
-    s["at_failures_unique"] = sorted(set(float(v) for v in np.unique(x[fail])))[:5]
+    _u = sorted(set(float(v) for v in np.unique(x[fail])))
+    s["at_failures_n_unique"] = len(_u)
+    s["at_failures_unique_head"] = _u[:5]
     out["columns"][c] = s
 
 # tau fallbacks (physics.py sets ratio=1.0 when denominator ~0):
@@ -75,5 +77,6 @@ print(f"tau32 fallback(==1): {out['tau32_fallback_eq_1']} "
 print("caches agree; sentinel iff holds")
 for c, s in out["columns"].items():
     print(f"{c:10s} min={s['min']:.4g} max={s['max']:.4g} neg={s['n_negative']} "
-          f"nan={s['n_nan']} at_failures={s['at_failures_unique']}")
+          f"nan={s['n_nan']} at_failures_head={s['at_failures_unique_head']} "
+          f"of {s['at_failures_n_unique']} unique")
 print("saved", dst)

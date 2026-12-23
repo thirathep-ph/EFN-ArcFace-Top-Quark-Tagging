@@ -16,7 +16,7 @@ discrete clusters.
 Usage:
     python scripts/analysis/compute_tpfp_dglap.py [--max-events N]
 
-Default max-events=50000 (loads first N events from embeddings + test.h5).
+Default: all events in embeddings.npz (404k); --max-events N loads the first N.
 Full 404k test set takes ~15 min due to FastJet feature computation.
 
 Outputs:
@@ -95,10 +95,13 @@ def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     parser = argparse.ArgumentParser()
-    parser.add_argument("--max-events", type=int, default=50000,
-                        help="Max events to load from embeddings + test.h5 (default: 50000)")
+    parser.add_argument("--max-events", type=int, default=None,
+                        help="Max events to load from embeddings + test.h5 (default: all)")
     args = parser.parse_args()
     max_events = args.max_events
+    if max_events is not None:
+        print(f"WARNING: --max-events={max_events} overwrites the canonical "
+              f"full-set outputs in {OUT_DIR} with subset numbers")
 
     # 1. Load embeddings + labels (subset)
     d = np.load(EMBEDDINGS)
@@ -173,8 +176,9 @@ def main() -> None:
         results[name] = {
             "n": counts[name],
             "fraction": float(counts[name] / total),
-            "zg_mean": float(zg_sub.mean()),
-            "zg_median": float(np.median(zg_sub)),
+            # zg stats exclude the -1 SoftDrop-failure sentinel, as the fit does
+            "zg_mean": float(zg_sub[zg_sub >= 0].mean()),
+            "zg_median": float(np.median(zg_sub[zg_sub >= 0])),
             "mass_mean": float(mass_sub.mean()),
             "mass_median": float(np.median(mass_sub)),
             "dglap": fit,

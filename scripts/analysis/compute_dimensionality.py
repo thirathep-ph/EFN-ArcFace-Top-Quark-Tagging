@@ -92,6 +92,10 @@ def compute_twonn_dimension(embeddings, n_neighbors=3, random_state=42):
     .. math::
         d = \\frac{n}{\\sum_i \\log\\left(r_{i,2} / r_{i,1}\\right)}
 
+    Distances are cosine distances (1 - cos angle) between the
+    L2-normalised embeddings: the cosine-distance variant of TwoNN used
+    throughout this codebase, not Facco et al.'s Euclidean original.
+
     Parameters
     ----------
     embeddings : ndarray, shape (N, D)

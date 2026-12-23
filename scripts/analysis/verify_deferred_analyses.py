@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import sys
 import time
@@ -40,7 +41,10 @@ from scripts.analysis.compute_tpfp_dglap import fit_bounded  # noqa: E402
 EXP = ROOT / "experiments" / "robustness_s16_m05"
 PDE_NPZ = EXP / "prototype_distance_evolution.npz"
 TPFP_NPZ = EXP / "tpfp_dglap.npz"
-PART_NPZ = Path(r"D:\research\ParT-latent-geometry\outputs\part_arcface_head_cos.npz")
+# Frozen-ParT head-cosine input is not redistributed; point ARCEFN_PART_NPZ
+# at a local part_arcface_head_cos.npz to rerun the frozen_part task.
+PART_NPZ = Path(os.environ.get(
+    "ARCEFN_PART_NPZ", ROOT / "experiments" / "part_arcface_head_cos.npz"))
 ARCHIVE = ROOT / "archive" / "deferred_verification"
 
 SEED = 42
@@ -246,7 +250,8 @@ def task_mass_matched():
                 "experiments/robustness_s16_m05/prototype_distance_evolution.npz",
             ],
             "matching": "for each FP event, draw one reservoir event from its k=200 nearest "
-                        "in jet mass; tau32 variant draws among the 5 closest in tau32 inside "
+                        "in jet mass (window shrinks below k at reservoir mass edges); "
+                        "tau32 variant draws among the 5 closest in tau32 inside "
                         "that mass window",
             "n_boot": N_BOOT,
             "seed": SEED,
@@ -267,7 +272,8 @@ def task_mass_matched():
         for tau_mode in (False, True):
             label = f"{res_name}_{'mass_tau32' if tau_mode else 'mass'}"
             a_fp_draws, a_qcd_draws = [], []
-            mass_means, tau_means, uniq, ks_mass, ks_tau = [], [], [], [], []
+            mass_means, tau_means, uniq = [], [], []
+            ks_mass = ks_tau = None  # set on the first successful draw below
             for b in range(N_BOOT):
                 idx = match_reservoir(fp_mass, fp_tau, res_idx, mass, tau, rng,
                                       use_tau=tau_mode)
@@ -280,7 +286,7 @@ def task_mass_matched():
                 mass_means.append(float(mass[idx].mean()))
                 tau_means.append(float(tau[idx].mean()))
                 uniq.append(int(np.unique(idx).size))
-                if b == 0:
+                if ks_mass is None:
                     ks_mass = float(ks_2samp(mass[idx], fp_mass).statistic)
                     ks_tau = float(ks_2samp(tau[idx], fp_tau).statistic)
             aq = np.asarray(a_qcd_draws)
@@ -493,6 +499,10 @@ def equal_freq_bins(x, n_bins=10):
 
 
 def task_frozen_part():
+    if not PART_NPZ.exists():
+        raise SystemExit(
+            f"frozen-ParT input not found: {PART_NPZ} (set ARCEFN_PART_NPZ to a "
+            "local part_arcface_head_cos.npz; it is not redistributed)")
     part = np.load(PART_NPZ)
     pde = load_pde()
     cos = part["cos"].astype(float)
@@ -550,7 +560,7 @@ def task_frozen_part():
     out = {
         "meta": {
             "description": "Ordering metrics for the frozen-ParT post-hoc ArcFace head",
-            "artifact_input": str(PART_NPZ),
+            "artifact_input": PART_NPZ.name,
             "feature_input": "experiments/robustness_s16_m05/prototype_distance_evolution.npz",
             "prototype_distance": "arccos(cos to the ParT-predicted prototype), 10 equal-frequency bins",
             "matching": matching,

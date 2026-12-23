@@ -8,7 +8,8 @@ tail, and report risk-coverage.
 Scores compared (all computed from cached arrays, no training):
   distance  : d_own = arccos(cos to the predicted prototype)   (smaller = more confident)
   margin    : |cos_Top - cos_QCD|                                (larger  = more confident)
-  massonly  : |mass - 172|  (a physics-only naive baseline; larger = more confident)
+  massonly  : |mass - 172|  (class-blind physics-only baseline: larger = farther
+              from the top mass, retained first regardless of predicted class)
   random    : uniform
 
 Metric: at each coverage level c, retain the most-confident c fraction and report error
@@ -98,9 +99,9 @@ def main():
         json.dump(out, f, indent=2)
 
     print(json.dumps({k: {"rc_auc": v["rc_auc"],
-                          "err@50": v["risk"]["0.5"]["error_rate"],
-                          "err@80": v["risk"]["0.8"]["error_rate"],
-                          "err@90": v["risk"]["0.9"]["error_rate"],
+                          "err@50": v["risk"]["cov50"]["error_rate"],
+                          "err@80": v["risk"]["cov80"]["error_rate"],
+                          "err@90": v["risk"]["cov90"]["error_rate"],
                           "capture20": v["err_capture_lowconf20"]}
                       for k, v in out["scores"].items()}, indent=2))
     print(f"baseline_error={out['baseline_error']:.4f}")
