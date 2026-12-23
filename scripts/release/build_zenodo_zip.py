@@ -38,12 +38,12 @@ EXCLUDE_BASENAMES = {
     "rf_baseline_results.json",
     # Not used by any included producer and not part of the paper:
     # LorentzNet variant model (no included import), the retired
-    # bin-prong-stats producer (figure no longer annotates it), the
-    # jet-pt cache helper (only consumer is an excluded OOD script),
-    # and the docs-gallery angular-collimation figure generator.
+    # bin-prong-stats producer (figure no longer annotates it), and
+    # the docs-gallery angular-collimation figure generator.
+    # (cache_jetpt.py IS included: it produces the jet-pt/mass cache
+    # that create_ssot.py reads.)
     "lorentznet_arcface.py",
     "compute_bin_prong_stats.py",
-    "cache_jetpt.py",
     "generate_angular_collimation.py",
 }
 EXTRA_SCRIPTS = {

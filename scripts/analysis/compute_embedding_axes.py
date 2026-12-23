@@ -3,8 +3,10 @@
 Projects the L2-normalized 64-d embeddings onto their two principal components
 (the same PCA reported by ``compute_interpretation.py``, which explains 99.99%
 of variance) and correlates each axis with the ten FastJet observables to name
-what each axis encodes. CPU-only: reads cached ``embeddings.npz`` +
-``rf_cache_test.npz``, no model forward pass, no GPU.
+what each axis encodes. CPU-only: reads cached ``embeddings.npz`` and the
+physics-feature cache in ``robustness_s16_m05/test_features.parquet``
+(rebuildable with ``cache_physics_features.py``, computed on the fly when
+absent via ``load_cached_features``), no model forward pass, no GPU.
 
 Output: ``experiments/embedding_axes.json``.
 """
@@ -32,10 +34,14 @@ def _r2(y, X):
 
 def main():
     t0 = time.time()
+    from arcefn.data.loader import load_awkward
+    from arcefn.utils.paths import DATA_DIR
+    from arcefn.utils.physics import load_cached_features
+
     emb = np.load(MODEL_DIR / "embeddings.npz")
     X = emb["embeddings"].astype(np.float64)
-    feat = np.load(EXPERIMENTS / "rf_cache_test.npz")
-    F = feat["features"].astype(np.float64)
+    events, _, _ = load_awkward(str(DATA_DIR / "test.h5"), lazy=True)
+    F = load_cached_features(events).astype(np.float64)
     assert F.shape[0] == X.shape[0], (F.shape, X.shape)
 
     Xn = X / (np.linalg.norm(X, axis=1, keepdims=True) + 1e-10)

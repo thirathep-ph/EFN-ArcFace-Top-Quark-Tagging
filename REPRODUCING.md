@@ -82,12 +82,12 @@ to reproduce it.
 | Embedding norms by head (means ArcFace 8.91 / CosLinear 6.42 / Linear 4.06; dispersion 0.550/0.600/0.588; r(norm,conf) -0.180/-0.285/+0.714) | `compute_embedding_norm_by_backbone.py` (20000 events) | `experiments/robustness_s16_m05/embedding_norm_by_backbone.json` | per-backbone norm_mean/frac_of_max_norm/corr (paper Table, Appendix) |
 | EDA table (train 1,211,000 / val 403,000 / test 404,000; means) | `compute_eda.py` | `experiments/eda/eda_stats.json` | per-split stats |
 | EDA supplement sigma(pT)=29, sigma(M)=56, corr 0.94/0.62, tau32 0.55/0.73, mult diff ~11 | `compute_eda_supplement.py` (n=100k, seed 42) | `experiments/eda_supplement_results.json` | pT std 28.738; M std 56.432; corr 0.9436/0.6244; tau32 0.548/0.733; mult 54.70/43.37 |
-| Mass-cut 83.8% @ 160 GeV / 88.9% @ 140 GeV (optimal) | `compute_mass_cut.py` (reads `experiments/rf_cache_test.npz`) | `experiments/mass_cut_results.json` | acc per cut: 100->0.8165, 120->0.8682, 140->0.8891, 150->0.8775, 160->0.8379, 172->0.7283 |
+| Mass-cut 83.8% @ 160 GeV / 88.9% @ 140 GeV (optimal) | `compute_mass_cut.py` (jet masses from summed constituent four-momenta) | `experiments/mass_cut_results.json` | acc per cut: 100->0.8165, 120->0.8682, 140->0.8891, 150->0.8775, 160->0.8379, 172->0.7283 |
 | Mass-only null comparison (fig:poc right: mass-only AUC 0.70 [140,170), 0.55 [150,200) vs model 0.89/0.88) | `compute_mass_window_null.py` | `experiments/mass_window_null.json` | mass_only_auc 0.6963 [140,170) / 0.5484 [150,200) (mass-only ranker + prevalence baseline) |
 | pT smear 5\% per-constituent Gaussian (404k, seed 42) | `compute_pt_smear.py [--sigma 0.05]` | `experiments/pt_smear_results.json` | clean 0.91840 smeared 0.91833 $\Delta=-0.007$~pp (IRC-safe averaging) |
 | IRC injection (200 jets): mean cos > 0.999 at all levels | `compute_irc_injection.py` (N_EVENTS=200) | `experiments/irc_injection_results.json` | soft e0.01 mean 0.99988 / min 0.99523; e0.001 mean 0.999999; collinear mean 0.9999999; masking 1.0 |
 | Figures (ROC, rejection rates) | `compute_bootstrap_ci.py --max-events 404000` | `experiments/final_roc_curves.png`, `final_rejection_rates.png` | copied into `paper/figures/` |
-| Angular collimation | `generate_angular_collimation.py` (404000) | `experiments/robustness_s16_m05/angular_collimation.png` | scaling exponents |
+| Angular collimation | `generate_angular_collimation.py` (404000; repo-only, not in the Zenodo release) | `experiments/robustness_s16_m05/angular_collimation.png` | scaling exponents |
 | Embedding axes correlation (PC1 vs mass pearson -0.887, r2 0.79) | `compute_embedding_axes.py` | `experiments/embedding_axes.json` | pca_variance_ratio + per-feature pearson/r2 |
 
 ## Statistical claims (Section "Statistical Considerations")
