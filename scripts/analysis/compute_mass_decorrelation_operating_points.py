@@ -11,13 +11,15 @@ No retraining, no new data: cached 404k test events only.
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import arcefn  # noqa: F401  must precede pandas/sklearn/pyarrow
 import awkward  # noqa: F401
 import numpy as np
 
-from compute_mass_decorrelation import (
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from compute_mass_decorrelation import (  # noqa: E402
     EXP,
     MASS_BIN_EDGES,
     NPZ,

@@ -7,6 +7,7 @@ angular-distance deciles as compute_herwig_pair_eval.py; additionally records
 per-bin n, mean and SEM of jet mass and constituent count per arm.
 """
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -14,7 +15,8 @@ import torch
 from scipy.stats import spearmanr
 from torch.utils.data import DataLoader, TensorDataset
 
-from compute_herwig_pair_eval import DATA, N_PER_CLASS, convert
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from compute_herwig_pair_eval import DATA, N_PER_CLASS, convert  # noqa: E402
 
 from arcefn.utils.device import get_device
 from arcefn.utils.model_loading import load_model_from_dir
