@@ -21,9 +21,9 @@ rotated by delta-phi in the plane spanned by the two learned prototypes,
 re-classified by argmin angular distance, and Spearman rho between the bin
 index (10 equal-frequency bins of distance to the rotated prototype) and each
 observable is recomputed. A random-direction null with the same norm is sampled
-for reference (non-identifiable for selectivity; reported as a caveat only).
+for reference (non-identifiable for selectivity; reported for reference only).
 
-Caveat: with two prototypes the magnitude of the margin and the distance are
+Scope: with two prototypes the magnitude of the margin and the distance are
 monotone transforms of one another, so this test measures the *axis direction*,
 not a distance-vs-margin advantage. The selectivity null is degenerate: a random
 direction at fixed gamma cannot be balanced in fracTop, so the p-values from that
