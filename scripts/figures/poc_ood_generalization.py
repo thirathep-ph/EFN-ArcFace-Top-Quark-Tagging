@@ -16,14 +16,15 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import torch
 
+import io
+if hasattr(sys.stdout, "buffer"):
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+
 from arcefn.utils.figure_style import (apply_style, panel_label, add_grid, save_fig,
                                      fig_size, LEGEND_KWARGS, COLORS, LEGEND_SIZE,
                                      TITLE_SIZE, SUPTITLE_SIZE)
-
-import io
-sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
-
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from arcefn.utils.paths import EXPERIMENTS, CHECKPOINT, DATA_DIR, get_project_root
 from arcefn.utils.device import get_device
 from arcefn.models.efn_arcface import TopTaggingModel
@@ -33,10 +34,17 @@ device = dev
 print(f"Device: {device} ({backend})")
 
 model = TopTaggingModel(s=16.0, m=0.5, embedding_dim=64, particle_dim=128).to(device)
-sd = torch.load(CHECKPOINT, map_location="cpu", weights_only=False)
+# Prefer the CPU-resident copy: checkpoint.pt saved from DirectML cannot
+# be unpickled by CPU-only torch builds.
+from pathlib import Path as _Path
+_ckpt = _Path(CHECKPOINT)
+_cpu = _ckpt.with_name("checkpoint_cpu.pt")
+if _ckpt.name == "checkpoint.pt" and _cpu.exists():
+    _ckpt = _cpu
+sd = torch.load(_ckpt, map_location="cpu", weights_only=False)
 model.load_state_dict(sd, strict=True)
 model.eval()
-print(f"Model loaded from {CHECKPOINT}")
+print(f"Model loaded from {_ckpt}")
 
 apply_style()
 
@@ -124,6 +132,13 @@ for jtype, cname in class_config:
 
 print(f"\nTotal: {sum(len(v) for v in all_cos_qcd.values())} jets in {total_time:.0f}s")
 
+_missing = [c for _, c in class_config if c not in all_cos_qcd]
+if _missing:
+    raise SystemExit(
+        f"missing JetNet30 inputs for classes {_missing}; expected "
+        f"{JETNET_DIR}/<g|q|w|z|t>.hdf5 (JetNet is not fetched by "
+        "scripts/download_data.py, which only provides the Top Tagging dataset)")
+
 # ── Figure: 2-panel violin plot ──
 # Printed at \textwidth (16.5 cm = 6.5 in): author at 6.5*4/3 in so the
 # native 11/12/13.5 pt fonts print at 8.25/9.0/10.1 pt (universal contract).
@@ -173,7 +188,7 @@ fig.legend(handles=[mean_handle], loc='lower center', ncol=1, frameon=False,
            fontsize=LEGEND_SIZE)
 fig.tight_layout(rect=[0, 0.06, 1, 0.97])
 # dpi raised from 200 so the smaller authored canvas keeps >= 3280x1368 px.
-save_fig(fig, 'poc_ood_similarity.png', dpi=400)
+save_fig(fig, str(EXPERIMENTS / 'poc_ood_similarity.png'), dpi=400)
 
 # Summary table
 print(f"\n{'='*80}")

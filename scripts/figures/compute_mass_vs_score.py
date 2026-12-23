@@ -63,7 +63,13 @@ def main():
     device, _ = get_device()
 
     model = TopTaggingModel(s=16.0, m=0.5, embedding_dim=64, particle_dim=128).to(device)
-    sd = torch.load(CHECKPOINT, map_location=device, weights_only=False)
+    # Prefer the CPU-resident copy: checkpoint.pt saved from DirectML cannot
+    # be unpickled by CPU-only torch builds.
+    _ckpt = Path(CHECKPOINT)
+    _cpu = _ckpt.with_name("checkpoint_cpu.pt")
+    if _ckpt.name == "checkpoint.pt" and _cpu.exists():
+        _ckpt = _cpu
+    sd = torch.load(_ckpt, map_location=device, weights_only=False)
     model.load_state_dict(sd, strict=True)
     model.eval()
 
@@ -136,7 +142,10 @@ def main():
     fig.subplots_adjust(bottom=0.20, top=0.96)
     save_path = os.path.join(str(EXPERIMENTS), 'mass_vs_score_scatter.png')
     save_fig(fig, save_path, dpi=301)  # dpi chosen to keep the saved width above 2500 px
-    shutil.copy2(save_path, os.path.join(PAPER_FIGURES, 'mass_vs_score_scatter.png'))
+    if os.path.isdir(PAPER_FIGURES):
+        shutil.copy2(save_path, os.path.join(PAPER_FIGURES, 'mass_vs_score_scatter.png'))
+    else:
+        print(f"  (paper figures dir {PAPER_FIGURES} not present; skipping copy)")
     print(f"\n  Saved: {save_path}")
 
     print(f"\n{'='*60}\nDIAGNOSTIC\n{'='*60}")
@@ -145,8 +154,8 @@ def main():
         high = jet_mass >= mass_cut
         qcd_like = (top_scores[low] < 0.5).mean() * 100
         top_like = (top_scores[high] >= 0.5).mean() * 100
-        print(f"  Mass<{mass_cut:3d}GeV: {qcd_like:5.1f}% QCD | "
-              f"Mass>={mass_cut:3d}GeV: {top_like:5.1f}% Top | "
+        print(f"  Mass<{mass_cut:3d}GeV: {qcd_like:5.1f}% pred. QCD | "
+              f"Mass>={mass_cut:3d}GeV: {top_like:5.1f}% pred. Top | "
               f"{high.mean()*100:.0f}% of data")
     print("\n[COMPLETE]")
 

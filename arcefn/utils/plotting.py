@@ -16,6 +16,38 @@ import awkward as ak
 import fastjet
 
 
+def _ensure_parent(path):
+    parent = os.path.dirname(os.path.abspath(path))
+    os.makedirs(parent, exist_ok=True)
+
+
+_SMALL_STYLE = {
+    "font.family": "DejaVu Serif",
+    "font.size": 2,
+    "axes.labelsize": 3,
+    "axes.titlesize": 4.5,
+    "xtick.labelsize": 1.5,
+    "ytick.labelsize": 1.5,
+    "legend.fontsize": 2,
+    "axes.linewidth": 0.6,
+    "lines.linewidth": 1.2,
+    "lines.markersize": 4,
+}
+
+
+def _push_small_style():
+    """Apply the small-figure style; returns previous values for restore."""
+    import matplotlib as _mpl
+    old = {k: _mpl.rcParams[k] for k in _SMALL_STYLE}
+    _mpl.rcParams.update(_SMALL_STYLE)
+    return old
+
+
+def _pop_small_style(old):
+    import matplotlib as _mpl
+    _mpl.rcParams.update(old)
+
+
 def plot_latent_space(embeddings, labels, class_centers=None, save_path='results/latent_space.png'):
     """Plot t-SNE of the latent space including class centers."""
     print("Computing t-SNE for latent space and class centers...")
@@ -33,19 +65,22 @@ def plot_latent_space(embeddings, labels, class_centers=None, save_path='results
     else:
         combined = embeddings_norm
 
-    # Filter out any NaNs
+    # Filter out any NaNs (tracking kept rows so embeddings/labels/centers
+    # stay aligned with the filtered combined array)
     mask = ~np.any(np.isnan(combined), axis=1)
     combined = combined[mask]
-    
+    n_kept_emb = int(mask[:n_emb].sum())
+    kept_labels = np.asarray(labels)[mask[:n_emb]]
+
     tsne = TSNE(n_components=2, random_state=42)
     combined_2d = tsne.fit_transform(combined)
-    
-    latent_2d = combined_2d[:n_emb]
-    centers_2d = combined_2d[n_emb:] if class_centers is not None else None
-    
+
+    latent_2d = combined_2d[:n_kept_emb]
+    centers_2d = combined_2d[n_kept_emb:] if class_centers is not None else None
+
     plt.figure(figsize=(11, 9))
     # Plot jet embeddings
-    sns.scatterplot(x=latent_2d[:, 0], y=latent_2d[:, 1], hue=labels, 
+    sns.scatterplot(x=latent_2d[:, 0], y=latent_2d[:, 1], hue=kept_labels,
                     palette='viridis', alpha=0.4, s=15)
     
     # Plot class centers as distinct markers
@@ -61,6 +96,7 @@ def plot_latent_space(embeddings, labels, class_centers=None, save_path='results
     plt.ylabel("t-SNE 2")
     plt.legend(bbox_to_anchor=(1.05, 1), loc='upper left')
     plt.grid(True, alpha=0.2)
+    _ensure_parent(save_path)
     plt.savefig(save_path, dpi=200, bbox_inches='tight')
     plt.close()
     print(f"Saved updated latent space plot to {save_path}")
@@ -103,6 +139,7 @@ def plot_performance(labels, sims, save_path='results/performance.png'):
     ax2.legend()
     
     plt.tight_layout()
+    _ensure_parent(save_path)
     plt.savefig(save_path, dpi=200, bbox_inches='tight')
     plt.close()
     print(f"Saved performance plots to {save_path}")
@@ -110,18 +147,7 @@ def plot_performance(labels, sims, save_path='results/performance.png'):
 def plot_representative_jet(event_p4, title="Representative Jet", save_path=None):
     """Plot jet constituents in eta-phi plane with energy weighting."""
     import matplotlib as _mpl
-    _mpl.rcParams.update({
-        "font.family": "DejaVu Serif",
-        "font.size": 2,
-        "axes.labelsize": 3,
-        "axes.titlesize": 4.5,
-        "xtick.labelsize": 1.5,
-        "ytick.labelsize": 1.5,
-        "legend.fontsize": 2,
-        "axes.linewidth": 0.6,
-        "lines.linewidth": 1.2,
-        "lines.markersize": 4,
-    })
+    _old_style = _push_small_style()
     px = ak.to_numpy(event_p4.px)
     py = ak.to_numpy(event_p4.py)
     pz = ak.to_numpy(event_p4.pz)
@@ -148,27 +174,18 @@ def plot_representative_jet(event_p4, title="Representative Jet", save_path=None
     plt.grid(True, alpha=0.2)
     
     if save_path:
+        _ensure_parent(save_path)
         plt.savefig(save_path, dpi=150, bbox_inches='tight')
         plt.close()
     else:
         plt.show()
+    _pop_small_style(_old_style)
 
 
 def plot_deta_dphi_plane(events, label="Jets", save_path='results/deta_dphi.png'):
     """Δη-Δφ plane: 2D histogram of constituents relative to jet axis."""
     import matplotlib as _mpl
-    _mpl.rcParams.update({
-        "font.family": "DejaVu Serif",
-        "font.size": 2,
-        "axes.labelsize": 3,
-        "axes.titlesize": 4.5,
-        "xtick.labelsize": 1.5,
-        "ytick.labelsize": 1.5,
-        "legend.fontsize": 2,
-        "axes.linewidth": 0.6,
-        "lines.linewidth": 1.2,
-        "lines.markersize": 4,
-    })
+    _old_style = _push_small_style()
     # vectorized Δη, Δφ per constituent
     px = ak.to_numpy(ak.flatten(events.px))
     py = ak.to_numpy(ak.flatten(events.py))
@@ -192,6 +209,7 @@ def plot_deta_dphi_plane(events, label="Jets", save_path='results/deta_dphi.png'
     deta, dphi, e = deta[mask], dphi[mask], e[mask]
     if len(deta) == 0:
         print(f"Warning: No constituents for {label}")
+        _pop_small_style(_old_style)
         return
     z = e / (np.sum(e) + 1e-10) if False else None  # unweighted for density
     plt.figure(figsize=(3.07, 2.39))
@@ -201,9 +219,11 @@ def plot_deta_dphi_plane(events, label="Jets", save_path='results/deta_dphi.png'
     plt.ylabel(r'$\Delta\phi$')
     plt.title(f"$\\Delta\\eta$-$\\Delta\\phi$ plane ({label})")
     plt.grid(True, alpha=0.1)
+    _ensure_parent(save_path)
     plt.savefig(save_path, dpi=200, bbox_inches='tight')
     plt.close()
     print(f"Saved deta-dphi plane to {save_path}")
+    _pop_small_style(_old_style)
 
 def plot_lund_plane(events, label="Jets", save_path='results/lund_plane.png'):
     """
@@ -211,18 +231,7 @@ def plot_lund_plane(events, label="Jets", save_path='results/lund_plane.png'):
     x = ln(1/Delta), y = ln(kt)
     """
     import matplotlib as _mpl
-    _mpl.rcParams.update({
-        "font.family": "DejaVu Serif",
-        "font.size": 2,
-        "axes.labelsize": 3,
-        "axes.titlesize": 4.5,
-        "xtick.labelsize": 1.5,
-        "ytick.labelsize": 1.5,
-        "legend.fontsize": 2,
-        "axes.linewidth": 0.6,
-        "lines.linewidth": 1.2,
-        "lines.markersize": 4,
-    })
+    _old_style = _push_small_style()
     from arcefn.utils.physics import get_lund_coordinates
     
     print(f"Computing Lund Plane for {label}...")
@@ -230,6 +239,7 @@ def plot_lund_plane(events, label="Jets", save_path='results/lund_plane.png'):
     
     if len(ln_inv_delta) == 0:
         print(f"Warning: No Lund coordinates found for {label}")
+        _pop_small_style(_old_style)
         return
 
     plt.figure(figsize=(3.07, 2.39))
@@ -239,9 +249,11 @@ def plot_lund_plane(events, label="Jets", save_path='results/lund_plane.png'):
     plt.ylabel(r'$\ln(k_t)$')
     plt.title(f"Lund Plane ({label})")
     plt.grid(True, alpha=0.1)
+    _ensure_parent(save_path)
     plt.savefig(save_path, dpi=200, bbox_inches='tight')
     plt.close()
     print(f"Saved physical Lund Plane plot to {save_path}")
+    _pop_small_style(_old_style)
 
 def plot_training_results(history, cm, save_path='results/training_results_efn.png'):
     """Plot Loss, Accuracy, Prototype Separation, and Confusion Matrix."""
@@ -285,6 +297,7 @@ def plot_training_results(history, cm, save_path='results/training_results_efn.p
     plt.ylabel("True")
     
     plt.tight_layout()
+    _ensure_parent(save_path)
     plt.savefig(save_path, dpi=150)
     
     # Save standalone CM for better visibility
@@ -314,6 +327,7 @@ def plot_decision_boundary(labels, class_scores, save_path='results/decision_bou
     plt.title("ArcFace Decision Boundary & Cluster Separation")
     plt.legend()
     plt.grid(True, alpha=0.2)
+    _ensure_parent(save_path)
     plt.savefig(save_path, dpi=150, bbox_inches='tight')
     plt.close()
 
@@ -339,6 +353,7 @@ def plot_feature_distributions(labels, features, feature_names, save_path='resul
         plt.grid(True, alpha=0.1)
     
     plt.tight_layout()
+    _ensure_parent(save_path)
     plt.savefig(save_path, dpi=150, bbox_inches='tight')
     plt.close()
     print(f"Saved feature distribution analysis to {save_path}")
@@ -360,7 +375,8 @@ def plot_physics_correlations(labels, scores, features, feature_names, save_path
     plt.figure(figsize=(12, 10))
     sns.heatmap(corr, annot=True, cmap='coolwarm', fmt=".2f", linewidths=0.5)
     plt.title("Correlation: Model Decision vs. Physical Observables", fontsize=15)
-    
+
+    _ensure_parent(save_path)
     plt.savefig(save_path, dpi=200, bbox_inches='tight')
     plt.close()
     
