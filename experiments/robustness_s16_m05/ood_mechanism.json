@@ -790,6 +790,7 @@
     "spearman_mass_only_p_value": 0.1881204043741873,
     "spearman_predicted_vs_measured_frac_top": 0.8999999999999998,
     "spearman_predicted_vs_measured_frac_top_p": 0.03738607346849874,
+    "spearman_predicted_vs_measured_frac_top_p_exact_permutation": 0.08333333333333333,
     "measured_margin_order": [
       "light_quark",
       "W_boson",

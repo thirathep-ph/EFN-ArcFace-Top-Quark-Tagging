@@ -352,6 +352,8 @@ def main():
                 print(f"  [resume] training_state load failed: {e!r}; starting fresh")
         else:
             print("  [resume] no training_state.pt; warm-starting weights only")
+    elif args.resume:
+        print(f"  [resume] no checkpoint at {ckpt_path}; starting fresh")
 
     cached_train_data = None
     cached_val_data = None

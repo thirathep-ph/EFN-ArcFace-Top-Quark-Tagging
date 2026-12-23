@@ -44,14 +44,14 @@ All 404k test events are binned by `arccos` distance to the prototype the **mode
 **QCD arm:** mass rises 57 → 166 GeV (ρ=+0.88), multiplicity ρ=+0.96.
 Purity of the predicted class falls to 0.615 (Top) / 0.606 (QCD) in the outermost bin.
 
-**Classifier metrics on the same bins:** accuracy 1.000 → 0.610, precision 1.000 → 0.623, recall 0.877 → 0.668, F1 0.934 → 0.645, ROC AUC 0.957 → 0.642, PR AUC 0.878 → 0.646. Full table, bootstrap CIs and confusion counts: `experiments/robustness_s16_m05/ds_metrics_by_bin.json`.
+**Classifier metrics on the same bins:** accuracy 1.000 → 0.610, precision 1.000 → 0.623, recall 0.877 → 0.668, F1 0.934 → 0.645, ROC AUC 0.957 → 0.642, PR AUC 0.878 → 0.646. Full table, accuracy bootstrap CIs and confusion counts: `experiments/robustness_s16_m05/ds_metrics_by_bin.json`.
 
 ![Lund TP](figures/lund_status_tp.png)
 ![Lund FN](figures/lund_status_fn.png)
 
 ## 4. Geometry and controls
 
-Two PCA components carry 83.7% + 16.3% of the variance (>99.99% together in every seed); TwoNN 1.76–2.21 across three seeds, participation ratio 1.37–1.40; prototypes 43.6° apart. Off-plane residual relative to the 2-D manifold is ≈0.003 (60k subsample, unit sphere).
+Two PCA components carry 83.6% + 16.4% of the variance (>99.99% together in every seed); TwoNN 1.76–2.21 across three seeds, participation ratio 1.37–1.40; prototypes 43.6° apart. Off-plane residual relative to the 2-D manifold is ≈0.003 (60k subsample, unit sphere).
 
 ![Dimensionality](figures/dimensionality_3way.png)
 ![PCA scatter](figures/pca_scatter_3way.png)
@@ -63,6 +63,8 @@ The two-PC concentration is associated with joint margin training (the frozen co
 | EFN + ArcFace, joint | 0.9184 | 1.000 |
 | Frozen EFN-CE + ArcFace head | 0.9182 | 0.9005 |
 | Frozen JetClass-ParT + head | 0.8664 | 0.8337 |
+
+Frozen-control rows: the EFN-CE head was fit on a 20k draw and evaluated on a 10k draw from the test embeddings (overlap stated in the paper); the ParT row uses an external checkpoint that is not redistributed here, evaluated on the matched 404k test labels.
 
 ## 5. Physics checks and robustness
 
@@ -94,7 +96,7 @@ something the five observables do not capture pulls these jets QCD-ward.
 
 ## 7. Discussion
 
-The embedding is continuously ordered by prototype distance; no discrete-substructure claim is made. Clustering / Dense–Dilute and PySR symbolic distillation were removed from this report because they did not add to this claim; those exploratory analyses are not part of this release. Limits: simulation-only Pythia 8 (single generator), binary task, narrow pT window, exploratory p-values, collapse associated with the joint margin training package.
+The embedding is continuously ordered by prototype distance; no discrete-substructure claim is made. Clustering / Dense–Dilute and PySR symbolic distillation were removed from this report because they did not add to this claim; those exploratory analyses are not part of the Zenodo archive (they remain in this repository). Limits: simulation-only Pythia 8 (single generator), binary task, narrow pT window, exploratory p-values, collapse associated with the joint margin training package.
 
 ## Reproduce
 

@@ -40,6 +40,7 @@ from arcefn.utils.paths import DATA_DIR
 from arcefn.models.efn_arcface import TopTaggingModel
 from arcefn.data.loader import load_awkward, JetTaggingDataset
 from arcefn.utils.device import get_device
+from arcefn.utils.model_loading import _load_checkpoint_sd
 from arcefn.utils.figure_style import (
     apply_style, panel_label, add_grid, save_fig,
     COLORS, SUBCLASS_COLORS, LEGEND_KWARGS, PAPER_FIGURES, TICK_SIZE, LEGEND_SIZE, TITLE_SIZE,
@@ -157,6 +158,8 @@ def main():
     then ~15 k sampling for FastJet physics and Lund-plane visualisation.
     """
     args = parse_args()
+    global BATCH_SIZE, UMAP_SAMPLE, PHYS_SAMPLE
+    BATCH_SIZE, UMAP_SAMPLE, PHYS_SAMPLE = args.batch_size, args.umap_sample, args.phys_sample
 
     # ------------------------------------------------------------------
     # 1. Setup
@@ -197,9 +200,8 @@ def main():
     print("Loading model")
     print("=" * 60)
 
-    checkpoint_path = os.path.join(model_dir, 'checkpoint.pt')
     model = TopTaggingModel(s=scale, m=0.0, embedding_dim=embedding_dim, particle_dim=particle_dim)
-    sd = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
+    sd, _used = _load_checkpoint_sd(model_dir)
     model.load_state_dict(sd, strict=True)
     model.to(device)
     model.eval()
@@ -360,7 +362,7 @@ def main():
     y_pad = (umap_coords[:, 1].max() - umap_coords[:, 1].min()) * 0.05
     ax.set_xlim(umap_coords[:, 0].min() - x_pad, umap_coords[:, 0].max() + x_pad)
     ax.set_ylim(umap_coords[:, 1].min() - y_pad, umap_coords[:, 1].max() + y_pad)
-    save_fig(fig, "umap_prediction_status.png", to_paper=True)
+    save_fig(fig, os.path.join(model_dir, "umap_prediction_status.png"), to_paper=True)
 
     # ------------------------------------------------------------------
     # 8. Plot 2: UMAP subclasses (2-D)
@@ -397,7 +399,7 @@ def main():
     add_grid(ax)
     ax.set_xlim(umap_coords[:, 0].min() - x_pad, umap_coords[:, 0].max() + x_pad)
     ax.set_ylim(umap_coords[:, 1].min() - y_pad, umap_coords[:, 1].max() + y_pad)
-    save_fig(fig, "umap_subclasses.png", to_paper=True)
+    save_fig(fig, os.path.join(model_dir, "umap_subclasses.png"), to_paper=True)
 
     # ------------------------------------------------------------------
     # 9. Stratified ~15 k sample for physics + Lund planes
@@ -462,23 +464,22 @@ def main():
     panel_labels_grid = ["(a)", "(b)", "(c)", "(d)", "(e)", "(f)", "(g)", "(h)", "(i)"]
     feature_labels = ["Jet mass (GeV)", r"$\tau_{32}$", r"$\sqrt{d_{12}}$ (GeV)"]
     row_labels_grid = ["Jet mass", r"$\tau_{32}$", r"$\sqrt{d_{12}}$ (GeV)"]
-    sc_qcd_colors = [COLORS["qcd"], COLORS["qcd_dilute"]]
     sc_top_colors = [COLORS["top"], COLORS["top_dense"]]
-    tp_color = COLORS["qcd"]
+    tp_color = COLORS["top"]
     fn_color = COLORS["orange"]
     tn_color = COLORS["green"]
-    fp_color = COLORS["top"]
+    fp_color = COLORS["qcd"]
 
     for i in range(len(active_top)):
         sc = len(active_qcd) + i
         mask = phys_subclass == sc
         if mask.sum() > 5:
             sns.kdeplot(mass_all[mask], ax=axes[0, 0], fill=True, alpha=0.35,
-                        color=sc_top_colors[i], label=f"Top subclass {i}")
+                        color=sc_top_colors[i % len(sc_top_colors)], label=f"Top subclass {i}")
             sns.kdeplot(tau32_all[mask], ax=axes[1, 0], fill=True, alpha=0.35,
-                        color=sc_top_colors[i], label=f"Top subclass {i}")
+                        color=sc_top_colors[i % len(sc_top_colors)], label=f"Top subclass {i}")
             sns.kdeplot(d12_all[mask], ax=axes[2, 0], fill=True, alpha=0.35,
-                        color=sc_top_colors[i], label=f"Top subclass {i}")
+                        color=sc_top_colors[i % len(sc_top_colors)], label=f"Top subclass {i}")
 
     tn_sub = phys_status == 'True Negative'
     fp_sub = phys_status == 'False Positive'
@@ -514,7 +515,7 @@ def main():
             add_grid(axes[i, j])
 
     plt.tight_layout(w_pad=1.0, h_pad=0.8)
-    save_fig(fig, "subclass_physics_distributions.png", to_paper=True)
+    save_fig(fig, os.path.join(model_dir, "subclass_physics_distributions.png"), to_paper=True)
 
     # ------------------------------------------------------------------
     # 11. Plot 4: Subclass composition heatmap
@@ -533,7 +534,8 @@ def main():
                 cat_count = ((phys_status == cat) & sc_mask).sum()
                 row_counts.append(cat_count / n_tot * 100.0)
             composition_matrix.append(row_counts)
-            label = f"{'Top' if sc >= len(active_qcd) else 'QCD'} Subclass {sc % max(len(active_qcd), 1) if len(active_qcd) > 0 else sc} (N={n_tot})"
+            k = sc - len(active_qcd) if sc >= len(active_qcd) else sc
+            label = f"{'Top' if sc >= len(active_qcd) else 'QCD'} Subclass {k} (N={n_tot})"
             row_labels.append(label)
 
     if len(composition_matrix) > 0:
@@ -545,7 +547,7 @@ def main():
         ax.set_xlabel("Prediction status")
         ax.set_ylabel("Discovered subclasses")
         plt.tight_layout()
-        save_fig(fig, "subclass_composition_heatmap.png", to_paper=True)
+        save_fig(fig, os.path.join(model_dir, "subclass_composition_heatmap.png"), to_paper=True)
 
     # ------------------------------------------------------------------
     # 12. Plot 5: Lund planes (TP / TN / FP / FN)
@@ -559,7 +561,9 @@ def main():
         if mask.sum() > 5:
             plot_lund_plane(phys_events[mask], label=f"{cat} Jets",
                             save_path=os.path.join(lund_dir, fname))
-            print(f"  Saved: lund_planes/{fname}")
+            _p = os.path.join(lund_dir, fname)
+            print(f"  Saved: lund_planes/{fname}" if os.path.exists(_p)
+                  else f"  [skip] no Lund coordinates written for {cat}")
 
     # ------------------------------------------------------------------
     # Done

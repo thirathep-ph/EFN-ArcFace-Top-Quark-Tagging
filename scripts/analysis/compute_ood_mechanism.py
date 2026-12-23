@@ -306,6 +306,11 @@ r_full, p_full = rho("predicted_margin")
 r_mass, p_mass = rho("mass_only_predicted_margin")
 r_frac, p_frac = spearmanr([pvm[c]["predicted_frac_top"] for c in cls],
                            [pvm[c]["measured_frac_top"] for c in cls])
+from itertools import permutations as _perms
+_pf = np.array([pvm[c]["predicted_frac_top"] for c in cls])
+_mf = np.array([pvm[c]["measured_frac_top"] for c in cls])
+p_frac_exact = float(np.mean([abs(spearmanr(_pf[list(pp)], _mf)[0]) >= abs(r_frac) - 1e-12
+                              for pp in _perms(range(len(cls)))]))
 
 ordering = {
     "classes": cls,
@@ -315,6 +320,7 @@ ordering = {
     "spearman_mass_only_p_value": p_mass,
     "spearman_predicted_vs_measured_frac_top": float(r_frac),
     "spearman_predicted_vs_measured_frac_top_p": float(p_frac),
+    "spearman_predicted_vs_measured_frac_top_p_exact_permutation": p_frac_exact,
     "measured_margin_order": [c for c in sorted(cls, key=lambda c: pvm[c]["measured_margin"])],
     "predicted_margin_order": [c for c in sorted(cls, key=lambda c: pvm[c]["predicted_margin"])],
     "mass_only_margin_order": [c for c in sorted(cls, key=lambda c: pvm[c]["mass_only_predicted_margin"])],
