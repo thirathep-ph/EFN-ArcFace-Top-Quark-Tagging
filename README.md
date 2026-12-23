@@ -4,9 +4,7 @@
 [![Python 3.10–3.12](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)](https://www.python.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-![Architecture](docs/figures/architecture_schematic.png)
-
-**[🖼️ Results Gallery — experiment figures with captions](docs/RESULTS.md)**
+**Result map — every number below traced to its artifact and producer:** see [`REPRODUCING.md`](REPRODUCING.md).
 
 ## Citation
 
@@ -29,7 +27,7 @@ Top-quark vs QCD jet classification is a core LHC task where deep taggers are ac
 ## What was done
 
 - **Primary — Tagger (class prototypes)**: EFN Φ [2→128→128→128] + ρ [128→128→64], 59,072 params, ArcFace margin m=0.5, scale s=16, seed 42. Trained on 1.2M jets, tested on 404k (Top Tagging Reference Dataset).
-- **Baselines**: EFN+Linear and EFN+CosLinear (3 seeds each) to isolate the effect of the hypersphere vs the margin; random forest on 10 hand-crafted substructure observables.
+- **Baselines**: EFN+Linear and EFN+CosLinear (3 seeds each) to isolate the effect of the hypersphere vs the margin.
 - **Model-view distance bins**: all 404k test events are binned by arccos distance to the prototype the model chose, within each predicted class arm. Ten equal-frequency bins back the physics-evolution and DS-metrics tables below; produced by `scripts/analysis/prototype_distance_evolution_10bin.py`, `compute_dglap_by_distance.py`, `compute_ds_metrics_by_bin.py` (girth/$n_{SD}$ extras are tracked in `experiments/robustness_s16_m05/table3_extras.json`).
 - **Validation battery**: SoftDrop z_g power-law fits, angular collimation, Lund planes, mass-decoupled AUC, 3-head geometry comparison (TwoNN/PR/PCA), JetNet30 out-of-distribution scan, frozen-backbone controls (EFN-CE and JetClass-pretrained ParT with post-hoc ArcFace heads).
 - **Verification**: every reported number is tracked to an artifact under `experiments/`. This repo's SSOT gate (`scripts/analysis/verify_ssot.py`, 265 entries, 0 problems) checks the code-side claims; the companion paper repository carries the frozen 349-entry gate for the manuscript numbers.
@@ -41,7 +39,6 @@ Top-quark vs QCD jet classification is a core LHC task where deep taggers are ac
 | EFN + ArcFace (s=16, m=0.5; 3-seed mean) | **91.85% ±0.03** | 0.974 | **124×** |
 | EFN + Linear (3-seed mean) | 91.94% ±0.01 | 0.974 | 122× |
 | EFN + CosLinear (3-seed mean) | 92.00% ±0.03 | 0.975 | 132× |
-| RF (10 substructure features) | 92.37% | 0.977 | 150× |
 
 - **Distance-ordered physics** (model-view bins, 10 deciles): QCD arm mass 57 → 166 GeV (ρ=+0.88, multiplicity ρ=+0.96), Top arm τ32 0.374 → 0.701 (ρ=+1.00). Correct-classification purity falls to 0.615/0.606 in the outermost decile.
 - **DS metrics along the same coordinate**: accuracy 1.000 → 0.610, ROC AUC 0.957 → 0.642, over 10 equal-frequency bins.
@@ -49,7 +46,7 @@ Top-quark vs QCD jet classification is a core LHC task where deep taggers are ac
 
 ## Discussion
 
-- The random forest wins on accuracy: on this dataset, engineered features beat raw-kinematics EFN. The contribution is the readable class-prototype representation, not SOTA accuracy.
+- The margin-free heads are slightly more accurate than EFN+ArcFace on this dataset. The contribution is the readable class-prototype representation, not SOTA accuracy.
 - The embedding manifold is continuous and ordered by prototype distance; no discrete-cluster claim is made. Clustering/Dense–Dilute and PySR distillation were removed from this report because they did not add to this claim; those exploratory analyses are not part of this release.
 - Known limits, stated openly: simulation-only (Pythia 8 + Delphes detector simulation, single generator), binary task, narrow pT window, exploratory p-values, and dependence on the margin training package for the 2-D collapse.
 
@@ -61,7 +58,8 @@ A 59k-parameter tagger whose decision rule is exactly nearest-class-prototype on
 
 ```bash
 python scripts/download_data.py   # ~1.7 GB dataset (Zenodo record 2603256)
-pip install -r requirements-locked.txt   # pinned environment (see REPRODUCING.md)
+pip install -r requirements-locked.txt   # pinned environment, AMD/Windows (see REPRODUCING.md)
+# NVIDIA/Linux/Mac: pip install -r requirements.txt + CUDA torch wheel instead
 python scripts/train_arcface.py --scale 16 --seed 42 --quick   # sanity run
 
 # Optional speedup: pre-convert H5 -> NumPy (opt-in locally)
@@ -69,7 +67,7 @@ python scripts/train_arcface.py --scale 16 --seed 42 --quick   # sanity run
 # Or manual: python -m scripts.convert_h5_to_npy
 ```
 
-Layout: `arcefn/` (models, data, utils), `scripts/` (training, evaluation, `analysis/`, `figures/`), `experiments/*.json` (tracked results backing this report; the canonical ArcFace checkpoint is tracked at `experiments/robustness_s16_m05/checkpoint.pt`), `data/` (gitignored), `archive/` (gitignored local scratch, not versioned), `docs/` (overview figure + results gallery). Live producers stay in `scripts/`.
+Layout: `arcefn/` (models, data, utils), `scripts/` (training, evaluation, `analysis/`, `figures/`), `experiments/*.json` (tracked results backing this report; the canonical ArcFace checkpoint is tracked at `experiments/robustness_s16_m05/checkpoint.pt`), `data/` (gitignored), `archive/` (gitignored local scratch, not versioned), `docs/` (GitHub only; not in the Zenodo archive). Live producers stay in `scripts/`.
 
 ## License
 

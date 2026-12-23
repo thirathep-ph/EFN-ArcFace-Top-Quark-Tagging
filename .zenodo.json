@@ -7,7 +7,7 @@
     }
   ],
   "title": "EFN-ArcFace top tagging: code and artifacts",
-  "description": "<p>Code and result artifacts accompanying the paper \"Hyperspherical Class Representatives for Top Tagging with EFN--ArcFace\". An Energy Flow Network is trained with an ArcFace hyperspherical prototype loss on the Top Tagging Reference Dataset; this record archives the training and analysis code, the seed-42 ArcFace checkpoint, and the frozen artifacts behind every number and figure in the paper. See REPRODUCING.md in the archive for the number-to-command-to-artifact map.</p>",
+  "description": "<p>Code and result artifacts accompanying the paper \"Hyperspherical Class Representatives for Top Tagging with EFN--ArcFace\". An Energy Flow Network is trained with an ArcFace hyperspherical prototype loss on the Top Tagging Reference Dataset; this record archives the training and analysis code, the ArcFace checkpoints for seeds 42, 7 and 123 (plus seed-42 baseline checkpoints), and the frozen artifacts behind every number and figure in the paper. See REPRODUCING.md in the archive for the number-to-command-to-artifact map.</p>",
   "license": "MIT",
   "keywords": [
     "jet tagging",
@@ -26,5 +26,6 @@
   ],
   "upload_type": "software",
   "communities": [],
-  "access_right": "open"
+  "access_right": "open",
+  "version": "1.0.0"
 }

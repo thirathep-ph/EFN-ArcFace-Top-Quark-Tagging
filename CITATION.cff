@@ -6,7 +6,7 @@ abstract: >-
   Representatives for Top Tagging with EFN--ArcFace". An Energy Flow
   Network is trained with an ArcFace hyperspherical prototype loss on the
   Top Tagging Reference Dataset; the repository contains the training and
-  analysis scripts, the seed-42 ArcFace checkpoint, and the frozen
+  analysis scripts, the ArcFace checkpoints (seeds 42/7/123) and seed-42 baseline checkpoints, and the frozen
   artifacts behind every number and figure in the paper. See
   REPRODUCING.md for the number -> command -> artifact -> expected-value
   map.

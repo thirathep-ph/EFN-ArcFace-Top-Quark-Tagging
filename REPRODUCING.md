@@ -47,7 +47,8 @@ to reproduce it.
 - Hyperparameters (what was tuned vs fixed): $s=16.0$, $m=0.5$ from face literature (tested 0.3/0.5/0.7 on val, $m=0.5$ stable); $\Phi$ 128-d, $\rho$ 64-d fixed (Komiske et al.); embedding 64-d primary + 2-d ablation ($\Delta+0.05$~pp $p=0.125$)---no 4/8/16-d sweep (resource ceiling, $\sim$18h/train); Adam $10^{-3}$, OneCycleLR, 50 epochs, batch 128$\to$1024 accum, seed 42 (123/7 stability). No extensive swapping: keeps G4 falsifiable without conflating tuning; full config in each `config.json`.
 - Main-run provenance (`experiments/robustness_s16_m05/`): `checkpoint.pt` (2026-06-24) and
   `embeddings.npz` (2026-07-03) are the authoritative model + embedding artifacts behind every
-  test-set number. `history.json` (2026-08-15) is the training/validation curve (regenerable);
+  test-set number (the `.npz` itself is regenerated via `compute_test_logits.py` per the
+  caches note above and is not redistributed). `history.json` (2026-08-15) is the training/validation curve (regenerable);
   its final val_acc is 0.9175, and the paper's 0.9184 is the disjoint test-set accuracy.
   `arcefn/config.json` was previously populated from the superseded 100-epoch run
   (`arcface_100ep/metrics.json`, 0.91745 acc / 46,592 params) — corrected 2026-08-15 to the
@@ -70,7 +71,7 @@ to reproduce it.
 | DGLAP α sensitivity (TP +0.32, CI [0.28, 0.36], α∈[-2,2]) | `compute_deferred_additions.py` | `experiments/robustness_s16_m05/dglap_alpha_sensitivity.json` | published-bounds refit reproduces artifact α; widened fit per status |
 | Per-stratum Spearman table (Table in Appendix) | `compute_deferred_additions.py` | `experiments/robustness_s16_m05/stratified_spearman_table.json` | ρ per TP/TN/FP/FN × observable |
 | Slab AUC Hanley–McNeil SEs (median 0.0038) | `compute_deferred_additions.py` | `experiments/robustness_s16_m05/slab_auc_se.json` | 16 slabs + [172,177] GeV slab SE 0.0027 |
-| Swap + DGLAP seed replication | `compute_seed_replication.py` | `experiments/robustness_s16_m05/{swap,dglap}_seed_replication.json` | swap baselines seeds 7/123 identical at printed precision; DGLAP ordering all 3 seeds (42/123/7 subset used in the paper) |
+| Swap + DGLAP seed replication | `compute_seed_replication.py` | `experiments/robustness_s16_m05/swap_seed_replication.json`, `experiments/robustness_s16_m05/dglap_seed_replication.json` | swap baselines seeds 7/123 identical at printed precision; DGLAP ordering all 3 seeds (42/123/7 subset used in the paper) |
 | Per-stratum correlations + slab AUC seed replication | `compute_seed_replication_physics.py` | `experiments/seed_replication_physics.json` | TN mass $\rho$ +0.86..+0.87, TP $\tau_{32}$ +0.715..+0.718 across seeds 42/7/123; CosLinear seed-42 control weaker |
 | Baseline seed accuracies (full 404k, seeds 42/123/7) | `compute_baseline_seed_accs.py` | `experiments/robustness_s16_m05/baseline_seed_accs.json` | CosLinear 0.9198/0.9203/0.9198; Linear 0.9195/0.9195/0.9193 (archived metrics predate the per-chunk scheduler fix; retraining now drifts slightly) |
 | SoftDrop failure fractions (QCD 1.0%, top 0.01%: zg≤0.1) | `compute_softdrop_failures.py` | `experiments/robustness_s16_m05/softdrop_failures.json` | per-class and per-status fractions |
@@ -79,18 +80,42 @@ to reproduce it.
 | MI top-5 dims > 0.92 with Mass; effect sizes (d=1.73 QCD, 1.11 Top tau32) | `compute_interpretation.py` | same | top_mi_pairs; effect_sizes |
 | Mass-decorrelation AUC 0.89 [140,170), 90.2% [150,200) | `poc_mass_decoupled_accuracy.py` (50000) | `experiments/poc_mass_decoupled_results.json` | 0.8873 / 0.9024 |
 | ~8% of jets > 160 GeV misclassified as QCD | `compute_mass_vs_score.py` (50000) | `experiments/misc_verify.json` | frac_pred_qcd at mass>160 GeV = 0.0758 |
-| Injection scan 0.416+-0.003 / -0.520+-0.005 / predicted-fraction deviation 0.042 (19 interior points) | `poc_injection_scan.py` | `experiments/poc_injection_scan_results.json` | margins per 5% step, 20k/step |
+| Injection scan 0.416+-0.003 / -0.520+-0.005 / mean predicted-fraction deviation 0.042 (max 0.095; 19 interior points) | `poc_injection_scan.py` | `experiments/poc_injection_scan_results.json` | margins per 5% step, 20k/step |
 | OOD JetNet30 cos values (W/Z 0.58, gluon 0.39, quark 0.45; top < -0.2 / < -0.6) | `poc_ood_generalization.py` (JETS_PER_CLASS=50000) | `experiments/poc_ood_results.json` | per-class cosine similarities |
 | Embedding norms by head (means ArcFace 8.91 / CosLinear 6.42 / Linear 4.06; dispersion 0.550/0.600/0.588; r(norm,conf) -0.180/-0.285/+0.714) | `compute_embedding_norm_by_backbone.py` (20000 events) | `experiments/robustness_s16_m05/embedding_norm_by_backbone.json` | per-backbone norm_mean/frac_of_max_norm/corr (paper Table, Appendix) |
 | EDA table (train 1,211,000 / val 403,000 / test 404,000; means) | `compute_eda.py` | `experiments/eda/eda_stats.json` | per-split stats |
 | EDA supplement sigma(pT)=29, sigma(M)=56, corr 0.94/0.62, tau32 0.55/0.73, mult diff ~11 | `compute_eda_supplement.py` (n=100k, seed 42) | `experiments/eda_supplement_results.json` | pT std 28.738; M std 56.432; corr 0.9436/0.6244; tau32 0.548/0.733; mult 54.70/43.37 |
 | Mass-cut 83.8% @ 160 GeV / 88.9% @ 140 GeV (optimal) | `compute_mass_cut.py` (jet masses from summed constituent four-momenta) | `experiments/mass_cut_results.json` | acc per cut: 100->0.8165, 120->0.8682, 140->0.8891, 150->0.8775, 160->0.8379, 172->0.7283 |
 | Mass-only null comparison (fig:poc right: mass-only AUC 0.70 [140,170), 0.55 [150,200) vs model 0.89/0.88) | `compute_mass_window_null.py` | `experiments/mass_window_null.json` | mass_only_auc 0.6963 [140,170) / 0.5484 [150,200) (mass-only ranker + prevalence baseline) |
-| pT smear 5\% per-constituent Gaussian (404k, seed 42) | `compute_pt_smear.py [--sigma 0.05]` | `experiments/pt_smear_results.json` | clean 0.91840 smeared 0.91833 $\Delta=-0.007$~pp (IRC-safe averaging) |
+| pT smear 5\% per-constituent Gaussian (404k, seed 42) | `compute_pt_smear.py [--sigma 0.05]` | `experiments/pt_smear_results.json`, `experiments/robustness_s16_m05/pt_smear_results.json` | clean 0.91840 smeared 0.91833 $\Delta=-0.007$~pp (IRC-safe averaging) |
 | IRC injection (200 jets): mean cos > 0.999 at all levels | `compute_irc_injection.py` (N_EVENTS=200) | `experiments/irc_injection_results.json` | soft e0.01 mean 0.99988 / min 0.99524; e0.001 mean 0.999999; collinear mean 1.000000; masking 1.0 |
-| Figures (ROC, rejection rates) | `compute_bootstrap_ci.py --max-events 404000` | `experiments/final_roc_curves.png`, `final_rejection_rates.png` | copied into `paper/figures/` |
+| Figures (ROC, rejection rates) | `compute_bootstrap_ci.py --max-events 404000` | `experiments/final_roc_curves.png`, `final_rejection_rates.png` | copied into `paper/figures/` (PNGs are not in this archive; the command regenerates them) |
 | Angular collimation | `generate_angular_collimation.py` (404000; repo-only, not in the Zenodo release) | `experiments/robustness_s16_m05/angular_collimation.png` | scaling exponents |
 | Embedding axes correlation (PC1 vs mass pearson -0.887, r2 0.79) | `compute_embedding_axes.py` | `experiments/embedding_axes.json` | pca_variance_ratio + per-feature pearson/r2 |
+| Code-side SSOT gate (265 entries) | `create_ssot.py`, then `verify_ssot.py` | `experiments/ssot_paper_numbers.json` | regenerate + verify: 265 entries, 0 problems; every gated paper number resolves from its artifact pointer here |
+| Prototype-distance 10-bin evolution (paper phys-evol table) | `prototype_distance_evolution_10bin.py` | `experiments/robustness_s16_m05/prototype_distance_evolution_10bin.json` | per-arm 10-bin purity/mass/tau32 vs distance; values gated in SSOT |
+| Bin figure statistics + medoid representatives | `compute_bin_figure_stats.py`, then `compute_bin_rep_jets.py` | `experiments/robustness_s16_m05/bin_figure_stats.json` | per-bin girth/purity/mass/tau32 + rep medoid fields (rep_* keys added by the second script) |
+| Canonical representative jets | `compute_canonical_pair_reps.py` | `experiments/robustness_s16_m05/canonical_pair_reps.json` | most-confident correct/wrong picks by signed margin |
+| Four extreme jets + margin-degeneracy ceiling | `compute_four_extremes.py` | `experiments/robustness_s16_m05/four_extremes.json` | TP/TN/FP/FN extremes; unsigned-margin ceiling 2sin(gamma/2) cross-checked |
+| Distance-dilute quadrant means | `compute_distance_dilute.py` | `experiments/distance_dilute.json` | quadrant signed-margin means used as the four-extremes cross-check |
+| Causal rotation sweep + nulls (needs the PDE cache above) | `compute_causal_sweep.py` | `experiments/robustness_s16_m05/causal_null_2param.json`, `experiments/robustness_s16_m05/causal_null_fracmatched.json`, `experiments/robustness_s16_m05/causal_test_explore.json` | rotation-null summaries vs prototype distance |
+| DGLAP by distance bin (paper Table) | `compute_dglap_by_distance.py` | `experiments/robustness_s16_m05/dglap_by_distance.json` | per-bin bounded-fit alpha/beta/R2 per arm |
+| TP/FP/TN/FN DGLAP fits | `compute_tpfp_dglap.py` | `experiments/robustness_s16_m05/tpfp_dglap.json` | per-status alpha/beta/R2 (SSOT dglap_tf_*) |
+| DGLAP bin-agreement check | `compute_dglap_bin_agreement.py` | `experiments/robustness_s16_m05/dglap_bin_agreement.json` | binned vs per-status fit agreement |
+| DS metrics by distance bin | `compute_ds_metrics_by_bin.py` | `experiments/robustness_s16_m05/ds_metrics_by_bin.json` | per-bin accuracy/AUC along the distance coordinate |
+| Herwig paired check + ordering bins | `compute_herwig_pair_eval.py`; `compute_herwig_ordering_bins.py` | `experiments/robustness_s16_m05/herwig_pair_eval.json`, `experiments/robustness_s16_m05/herwig_ordering_bins.json` | paired-set accuracy/PCA/off-plane; ordering deciles (tau32 ordering on Herwig is NOT measured) |
+| Mass decorrelation + operating points | `compute_mass_decorrelation.py`; `compute_mass_decorrelation_operating_points.py` | `experiments/robustness_s16_m05/mass_decorrelation.json`, `experiments/robustness_s16_m05/mass_decorrelation_operating_points.json` | slab AUCs, predeclared verdict rule, matched-efficiency mass cut |
+| Observable-stratified summaries | `compute_observable_stratified.py` | `experiments/robustness_s16_m05/observable_stratified.json` | per-stratum observable summaries |
+| OOD kinematics / mechanism scans | `compute_ood_kinematics.py`; `compute_ood_mechanism.py` | `experiments/robustness_s16_m05/ood_kinematics.json`, `experiments/robustness_s16_m05/ood_mechanism.json` | out-of-distribution diagnostics |
+| Frozen-backbone controls | `efn_ce_arcface.py` (EFN-CE head); `verify_deferred_analyses.py` (frozen-ParT ordering) | `experiments/robustness_s16_m05/frozen_efn_ce_arcface.json`, `experiments/robustness_s16_m05/frozen_part_ordering.json`, `experiments/controls/frozen_part_arcface.json`, `experiments/robustness_s16_m05/part_control_source.json` | frozen-backbone ArcFace-head controls; the last two artifacts' producer was archived before this release (artifacts frozen, SSOT-gated) |
+| Deferred-analysis checks | `verify_deferred_analyses.py` | `experiments/robustness_s16_m05/quadrant_scan.json`, `experiments/ordered_vs_grouped.json` | quadrant threshold scan; ordered-vs-grouped density (second artifact's producer archived before this release, artifact SSOT-gated) |
+| Dimensionality suite | `compute_dim_3way_50k.py`; `compute_dim_seed_sweep.py`; `compute_dimensionality.py` | `experiments/dim_3way_50k.json`, `experiments/dim_seed_sweep.json`, `experiments/dimensionality_results.json` | TwoNN/PR/PCA per head and seed |
+| Laplacian eigenmaps of the embedding arc | producer archived before this release (not redistributed) | `experiments/robustness_s16_m05/laplacian_eigenmaps.json` | eigenvalues/gaps gated in SSOT (lap_*) |
+| Risk-coverage (selective prediction) | `compute_risk_coverage.py` | `experiments/robustness_s16_m05/risk_coverage.json` | coverage-risk curves |
+| Wrong-quadrant anatomy | `compute_wrong_quadrants.py` | `experiments/robustness_s16_m05/wrong_quadrants.json` | FP/FN quadrant summaries |
+| Status-hypersphere 3D projection data | `plot_status_hypersphere_3d.py` | `experiments/robustness_s16_m05/status_hypersphere_3d.json` | top-3 singular-direction coordinates for the 3D status figure |
+| Feature sentinel audit | `audit_feature_sentinels.py` (needs `rebuild_derived_caches.py` outputs incl. rf_cache_test.npz) | `experiments/feature_sentinel_audit.json` | SoftDrop/tau-fallback sentinel census across caches |
+| Seed accuracies (all heads) | `eval_seed_accs.py` | `experiments/seed_accs.json` | per-seed accuracies feeding the 3-seed means |
 
 ## Statistical claims (Section "Statistical Considerations")
 
@@ -102,7 +127,9 @@ to reproduce it.
 
 The following artifacts predate the final analysis and contain outdated or
 incorrect numbers. They are tracked for completeness only and must not be
-cited. Superseded/exploratory result files have been **moved to
+cited. In this Zenodo archive only `experiments/archive/final_analysis_results.json`
+of the superseded set is included; the files listed below remain in the
+GitHub repository only. Superseded/exploratory result files have been **moved to
 `experiments/archive/`** (2026-08-18 cleanup); a handful are still listed at the
 top level because the paper or this document references them:
 
