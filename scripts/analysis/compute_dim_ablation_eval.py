@@ -33,6 +33,14 @@ def main():
     events, labels, weights = events[:N], labels[:N], weights[:N]
     ds = JetTaggingDataset(events, labels, weights)
     dl = DataLoader(ds, batch_size=1024, shuffle=False)
+    missing = [str(d) for d in DIRS.values() if not (d / "checkpoint.pt").exists()]
+    if missing:
+        raise SystemExit(
+            "missing 2-D ablation checkpoints (legacy tree, not in the release):\n  "
+            + "\n  ".join(missing)
+            + "\npoint ARCEFN_LEGACY_EXPERIMENTS at the tree or retrain with "
+              "scripts/train_arcface.py --embedding-dim 2 (seeds 42/7/123)."
+        )
     results = {}
     for seed, d in DIRS.items():
         cfg = {}
