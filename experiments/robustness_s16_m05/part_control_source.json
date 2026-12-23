@@ -6,7 +6,7 @@
   "loss_epoch4": 0.9495,
   "loss_epoch20": 0.9497,
   "note": "values quoted from the training log; the head-fitting code lives in the companion repo",
-  "source_script": "D:/research/ParT-latent-geometry/scripts/part_arcface_full.py",
+  "source_script": "scripts/part_arcface_full.py (external ParT-latent-geometry repository, not redistributed)",
   "n_epochs": 20,
   "head_scale": 16.0,
   "head_margin": 0.5
