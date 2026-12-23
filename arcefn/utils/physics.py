@@ -154,7 +154,7 @@ def load_cached_features(events=None, max_events: int | None = None) -> np.ndarr
     from arcefn.utils.paths import EXPERIMENTS
 
     parquet_path = EXPERIMENTS / "robustness_s16_m05" / "test_features.parquet"
-    if parquet_path.exists() and max_events is None:
+    if parquet_path.exists():
         t = pq.read_table(parquet_path, columns=["event_idx"] + FEATURE_COLUMN_NAMES)
         idx = t.column("event_idx").to_numpy(zero_copy_only=False)
         features = np.column_stack(
@@ -162,9 +162,15 @@ def load_cached_features(events=None, max_events: int | None = None) -> np.ndarr
         # Order by event_idx to match load_awkward row order
         order = np.argsort(idx, kind="stable")
         features = features[order]
-        n = len(events) if events is not None else None
+        n = max_events if max_events is not None else (
+            len(events) if events is not None else None)
         if n is not None and n <= len(features):
             features = features[:n]
         return features
+    if events is None:
+        raise ValueError(
+            "load_cached_features: no parquet feature cache found and no "
+            "events supplied to compute features from; build the cache with "
+            "scripts/analysis/cache_physics_features.py or pass events.")
     return compute_features(events)
 

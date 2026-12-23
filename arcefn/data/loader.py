@@ -277,7 +277,7 @@ def load_awkward(
         raise ValueError(f"Invalid range: start_event={start_event}, max_events={max_events} for dataset of length {total_len}")
 
     # Layout check: values_block_0 (804 cols) vs values_block_1 (2 cols)
-    if 'values_block_0' in tbl.dtype.names:
+    if 'values_block_0' in (tbl.dtype.names or ()):
         v0 = tbl['values_block_0'][start:end]
         v1 = tbl['values_block_1'][start:end]
         
@@ -375,7 +375,7 @@ def load_all_labels(path: str, max_events: int | None = None) -> np.ndarray:
             tbl = f[list(f.keys())[0]]
         total_len = tbl.shape[0]
         n = min(total_len, max_events) if max_events is not None else total_len
-        if 'values_block_0' in tbl.dtype.names:
+        if 'values_block_0' in (tbl.dtype.names or ()):
             return tbl['values_block_1'][:n, 1].astype(np.int8)
         raw = tbl[:n]
         if raw.shape[1] > 800:
@@ -401,7 +401,7 @@ def load_events_by_indices(path, indices, trim_padding=True):
         else:
             tbl = f[list(f.keys())[0]]
             
-        if 'values_block_0' in tbl.dtype.names:
+        if 'values_block_0' in (tbl.dtype.names or ()):
             v0 = tbl['values_block_0'][unique_indices]
         else:
             v0 = tbl[unique_indices].astype(np.float32)
