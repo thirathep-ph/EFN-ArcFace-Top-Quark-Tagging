@@ -265,7 +265,17 @@ def load_awkward(
 
     # Original H5 path
     f = h5py.File(path, "r")
-    
+    if 'table' in f:
+        tbl = f['table']['table']
+    else:
+        tbl = f[list(f.keys())[0]]
+    total_len = tbl.shape[0]
+    start = start_event
+    end = min(total_len, start + max_events) if max_events is not None else total_len
+    n = end - start
+    if n <= 0:
+        raise ValueError(f"Invalid range: start_event={start_event}, max_events={max_events} for dataset of length {total_len}")
+
     # Layout check: values_block_0 (804 cols) vs values_block_1 (2 cols)
     if 'values_block_0' in tbl.dtype.names:
         v0 = tbl['values_block_0'][start:end]
