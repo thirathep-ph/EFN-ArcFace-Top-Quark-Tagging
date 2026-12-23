@@ -1,4 +1,4 @@
-"""pT smear 5% per-jet Gaussian — detector-like resolution proxy (404k)."""
+"""pT smear 5% per-constituent Gaussian (each constituent 4-momentum scaled independently) — detector-like resolution proxy (404k)."""
 import json, time
 import numpy as np, torch
 from torch.utils.data import DataLoader
