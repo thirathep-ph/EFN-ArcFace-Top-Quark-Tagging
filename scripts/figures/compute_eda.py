@@ -46,7 +46,7 @@ def compute_split_stats(path: str, label: str) -> dict:
     total_pz = pzs.sum(axis=1)
 
     jet_pt = np.sqrt(total_px**2 + total_py**2)
-    jet_eta = 0.5 * np.log(np.clip((total_E + total_pz) / (total_E - total_pz + 1e-10), 1e-10, 1e10))
+    jet_eta = np.arcsinh(total_pz / np.maximum(jet_pt, 1e-10))  # pseudorapidity of the summed jet axis
     jet_mass = np.sqrt(np.clip(total_E**2 - total_px**2 - total_py**2 - total_pz**2, 0, None))
 
     stats = {
