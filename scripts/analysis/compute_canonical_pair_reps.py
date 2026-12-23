@@ -25,7 +25,7 @@ import arcefn  # noqa: F401
 import numpy as np
 import pandas as pd
 
-EXP = Path(r"D:\research\ArcEFN\experiments\robustness_s16_m05")
+EXP = Path(__file__).resolve().parents[2] / "experiments" / "robustness_s16_m05"
 
 
 def girth_from_features(mass, tau32):

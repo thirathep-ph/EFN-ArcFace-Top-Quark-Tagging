@@ -21,7 +21,7 @@ from arcefn.utils.model_loading import load_model_from_dir
 from arcefn.utils.paths import DATA_DIR
 
 LEGACY = Path(os.environ.get(
-    "ARCEFN_LEGACY_EXPERIMENTS", r"D:\research\jet_tagging\experiments"))
+    "ARCEFN_LEGACY_EXPERIMENTS", "legacy_experiments"))
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "experiments" / "robustness_s16_m05" / "baseline_seed_accs.json"
 

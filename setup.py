@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="arcefn",
-    version="0.1.0",
+    version="1.0.0",
     python_requires=">=3.10, <3.13",
     packages=find_packages(include=["arcefn", "arcefn.*"]),
     package_data={'arcefn': ['config.json']},
@@ -18,6 +18,9 @@ setup(
         "matplotlib",
         "seaborn",
         "umap-learn",
+        "pandas",
+        "pyarrow",
+        "tables",
     ],
     author="Thirathep N. Phiankham",
     description="EFN-ArcFace Top Quark Tagging and Jet Substructure via Hyperspherical Prototypes",

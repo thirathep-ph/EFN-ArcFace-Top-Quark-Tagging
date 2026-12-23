@@ -40,6 +40,8 @@ EXCLUDE_BASENAMES = {
 }
 EXTRA_SCRIPTS = {
     "scripts/analysis/create_ssot.py",
+    "scripts/analysis/compute_prototype_distance_evolution.py",
+    "scripts/docker_smoke.py",
     "scripts/analysis/compute_causal_sweep.py",
     "scripts/analysis/compute_seed_replication_physics.py",
     "scripts/analysis/compute_dglap_by_distance.py",
@@ -93,6 +95,14 @@ EXTRA_ARTIFACTS = {
     "experiments/robustness_s16_m05/swap_seed_replication.json",
     "experiments/robustness_s16_m05/dglap_seed_replication.json",
     "experiments/robustness_s16_m05/prototype_distance_evolution_10bin.json",
+    "experiments/baselines_linear_seed_42/checkpoint.pt",
+    "experiments/baselines_linear_seed_42/checkpoint_cpu.pt",
+    "experiments/baselines_coslinear_seed_42/checkpoint.pt",
+    "experiments/baselines_coslinear_seed_42/checkpoint_cpu.pt",
+    "experiments/arcface_seed_7/checkpoint.pt",
+    "experiments/arcface_seed_7/checkpoint_cpu.pt",
+    "experiments/arcface_seed_123/checkpoint.pt",
+    "experiments/arcface_seed_123/checkpoint_cpu.pt",
 }
 
 

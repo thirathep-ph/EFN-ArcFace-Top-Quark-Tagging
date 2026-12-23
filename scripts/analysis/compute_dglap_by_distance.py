@@ -1,4 +1,4 @@
-﻿"""DGLAP exponent as a function of the model's own coordinate (arccos prototype distance).
+"""DGLAP exponent as a function of the model's own coordinate (arccos prototype distance).
 
 The existing T/F DGLAP fit groups jets by prediction status (TP/TN/FP/FN) --
 that grouping would exist for any classifier. This script instead bins jets by

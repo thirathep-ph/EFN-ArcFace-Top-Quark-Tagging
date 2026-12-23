@@ -15,12 +15,16 @@ to reproduce it.
   (plain `python scripts/...` fails because the `arcefn` package needs the repo root on `sys.path`).
 - Data: `data/top_tagging/test.h5` (404,000 test events) — download instructions in README.
 - Required caches (regenerable, not tracked): `experiments/robustness_s16_m05/embeddings.npz`
-  via `scripts/analysis/compute_test_logits.py`, and
+  via `scripts/analysis/compute_test_logits.py`,
   `experiments/robustness_s16_m05/test_features.parquet` via
-  `scripts/analysis/cache_physics_features.py`. Several analysis producers
+  `scripts/analysis/cache_physics_features.py`, and
+  `experiments/robustness_s16_m05/prototype_distance_evolution.npz` via
+  `scripts/analysis/compute_prototype_distance_evolution.py` (needed by the
+  causal sweep, the 10-bin evolution producer, and the bin-evolution figure
+  plotter). Several analysis producers
   (margin grid, baseline-seed accuracies, dim ablation) additionally read
   legacy checkpoints from `ARCEFN_LEGACY_EXPERIMENTS` (default
-  `D:\research\jet_tagging\experiments`, not redistributed); for those
+  `legacy_experiments`, not redistributed); for those
   artifacts the frozen JSONs in the companion paper repository are canonical.
 - CPU-only environments: create `checkpoint_cpu.pt` next to a DirectML-saved
   `checkpoint.pt` with `scripts/make_cpu_checkpoint.py`; loaders fall back to
@@ -34,9 +38,12 @@ to reproduce it.
   `data/herwig_top/*` from Zenodo 16986897 (see the producer docstring).
 - Unless stated otherwise: **seed 42**, **no replacement**, and **full 404k test set**.
 - The canonical ArcFace checkpoint is tracked in git at
-  `experiments/robustness_s16_m05/checkpoint.pt` (force-added, 364 KB). Other
-  checkpoints are not tracked; regenerate with `scripts/train_arcface.py`,
-  `scripts/train_baselines.py`. All result JSONs ARE tracked.
+  `experiments/robustness_s16_m05/checkpoint.pt` (force-added, 364 KB). Baseline
+  seed-42 and ArcFace seed-7/123 checkpoints are also tracked in this release
+  (each with a CPU-resident `checkpoint_cpu.pt` copy); baseline checkpoints for
+  seeds 123/7 live in the legacy tree and are not redistributed — regenerate
+  with `scripts/train_arcface.py`, `scripts/train_baselines.py`.
+  All result JSONs (paper-relevant subset) ARE tracked.
 - Hyperparameters (what was tuned vs fixed): $s=16.0$, $m=0.5$ from face literature (tested 0.3/0.5/0.7 on val, $m=0.5$ stable); $\Phi$ 128-d, $\rho$ 64-d fixed (Komiske et al.); embedding 64-d primary + 2-d ablation ($\Delta+0.05$~pp $p=0.125$)---no 4/8/16-d sweep (resource ceiling, $\sim$18h/train); Adam $10^{-3}$, OneCycleLR, 50 epochs, batch 128$\to$1024 accum, seed 42 (123/7 stability). No extensive swapping: keeps G4 falsifiable without conflating tuning; full config in each `config.json`.
 - Main-run provenance (`experiments/robustness_s16_m05/`): `checkpoint.pt` (2026-06-24) and
   `embeddings.npz` (2026-07-03) are the authoritative model + embedding artifacts behind every
@@ -52,7 +59,6 @@ to reproduce it.
 |---|---|---|---|
 | Accuracy 91.84% [91.76, 91.92] | `compute_paired_stats.py` | `experiments/paired_model_stats.json` | acc=0.9184; 95% binomial CI [0.9176, 0.9192] |
 | Table 1 AUC / Rejection@50%TPR (0.974/0.974/0.975; 124/122/132) | `compute_bootstrap_ci.py --max-events 404000` | `experiments/archive/final_analysis_results.json` | arcface AUC 0.9739, rej50 123.6; linear 0.9743/121.6; coslinear 0.9748/131.7 (the archived copy holds the paper numbers; WARNING: a full run rewrites the top-level `experiments/final_analysis_results.json` — restore the canonical 404k copy afterwards, or use `--replot` to regenerate figures only) |
-| Table 1 RF baseline (92.37% / 0.977 / 150) | `compute_rf_baseline.py --max-train-events 403000 --max-events 404000 --n-estimators 500` | `experiments/rf_baseline_results.json` | acc 0.92368, AUC 0.97655, rej50 150.01 (train val.h5 -> test.h5, seed 42; features cached in `experiments/rf_cache_{val,test}.npz`) |
 | McNemar p-values (4.3e-05 / 1.3e-08 / 0.16) | `compute_paired_stats.py` | `experiments/paired_model_stats.json` | pairwise discordants + continuity-corrected chi2 |
 | ArcFace seed variability (91.84 / 91.88 / 91.83% for seeds 42/123/7) | `compute_arcface_seed_metrics.py` | `experiments/arcface_seed_metrics.json` | test acc + confusion matrix + best/final val_acc per seed (full 404k forward pass) |
 | Robustness 4-momentum (JES) rescaling 91.84% all scales | `compute_robustness_tests.py` (N_EVENTS=404000) | `experiments/robustness_tests_results.json` | 0.9184 at 0.5/0.8/1.0/1.5/2.0x (full E,px,py,pz scaling) |
@@ -63,6 +69,7 @@ to reproduce it.
 | Per-stratum Spearman table (Table in Appendix) | `compute_deferred_additions.py` | `experiments/robustness_s16_m05/stratified_spearman_table.json` | ρ per TP/TN/FP/FN × observable |
 | Slab AUC Hanley–McNeil SEs (median 0.0038) | `compute_deferred_additions.py` | `experiments/robustness_s16_m05/slab_auc_se.json` | 16 slabs + [172,177] GeV slab SE 0.0027 |
 | Swap + DGLAP seed replication | `compute_seed_replication.py` | `experiments/robustness_s16_m05/{swap,dglap}_seed_replication.json` | swap baselines seeds 7/123 identical at printed precision; DGLAP ordering all 3 seeds (42/123/7 subset used in the paper) |
+| Per-stratum correlations + slab AUC seed replication | `compute_seed_replication_physics.py` | `experiments/seed_replication_physics.json` | TN mass $\rho$ +0.86..+0.87, TP $\tau_{32}$ +0.715..+0.718 across seeds 42/7/123; CosLinear seed-42 control weaker |
 | Baseline seed accuracies (full 404k, seeds 42/123/7) | `compute_baseline_seed_accs.py` | `experiments/robustness_s16_m05/baseline_seed_accs.json` | CosLinear 0.9198/0.9203/0.9198; Linear 0.9195/0.9195/0.9193 (archived metrics predate the per-chunk scheduler fix; retraining now drifts slightly) |
 | SoftDrop failure fractions (QCD 1.0%, top 0.01%: zg≤0.1) | `compute_softdrop_failures.py` | `experiments/robustness_s16_m05/softdrop_failures.json` | per-class and per-status fractions |
 | Table 4 PCA 2 comps > 99.9% (83.7/16.3) | `compute_interpretation.py` | `experiments/interpretation_full_results.json` | pca_variance [0.837078, 0.162916, ...] |

@@ -1,4 +1,4 @@
-﻿"""Fig 8: most-confident correct QCD / most-confident wrong / most-confident correct Top, AFTER alignment to leading kt subjet.
+"""Fig 8: most-confident correct QCD / most-confident wrong / most-confident correct Top, AFTER alignment to leading kt subjet.
 
 Both constituents and the three subjet circles use the SAME rotation
 (previous version plotted unrotated constituents with rotated circles -> mismatch).

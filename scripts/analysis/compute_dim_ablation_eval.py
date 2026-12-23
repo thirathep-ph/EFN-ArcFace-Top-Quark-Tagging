@@ -18,7 +18,7 @@ from arcefn.utils.device import get_device
 from arcefn.utils.paths import DATA_DIR, EXPERIMENTS
 
 LEGACY = Path(os.environ.get(
-    "ARCEFN_LEGACY_EXPERIMENTS", r"D:\research\jet_tagging\experiments"))
+    "ARCEFN_LEGACY_EXPERIMENTS", "legacy_experiments"))
 OUT = EXPERIMENTS / "robustness_s16_m05" / "dim_ablation_3seed_eval.json"
 DIRS = {42: LEGACY / "ablation_dim_2",
         7: LEGACY / "ablation_dim_2_seed_7",

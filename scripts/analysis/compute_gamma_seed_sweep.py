@@ -22,8 +22,8 @@ try:
 except ImportError:
     _MAP = "cpu"
 
-CODE = Path(r"D:\research\ArcEFN")
-PAPER = Path(r"D:\research\ArcEFN-paper")
+CODE = Path(__file__).resolve().parents[2]
+PAPER = CODE.parent / "ArcEFN-paper"
 
 CKPTS = {
     42: CODE / "experiments/robustness_s16_m05/checkpoint.pt",

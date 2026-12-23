@@ -21,7 +21,7 @@ import numpy as np
 from arcefn.data.loader import load_awkward
 from arcefn.utils.paths import DATA_DIR
 
-EXP = Path(r"D:\research\ArcEFN\experiments\robustness_s16_m05")
+EXP = Path(__file__).resolve().parents[2] / "experiments" / "robustness_s16_m05"
 
 
 def per_jet(ev: ak.Array) -> dict[str, float]:

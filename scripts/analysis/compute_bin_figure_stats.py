@@ -33,7 +33,7 @@ from arcefn.data.loader import load_awkward
 from arcefn.utils.paths import DATA_DIR
 from arcefn.utils.physics import get_lund_coordinates
 
-ROOT = Path(r"D:\research\ArcEFN")
+ROOT = Path(__file__).resolve().parents[2]
 EXP = ROOT / "experiments" / "robustness_s16_m05"
 N_BINS = 10
 KT_CUT = 1.0  # GeV, the n(kT>1) threshold used in Table 3

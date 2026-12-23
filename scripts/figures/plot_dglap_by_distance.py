@@ -1,4 +1,4 @@
-﻿"""DGLAP exponents and fit quality versus prototype-distance bin.
+"""DGLAP exponents and fit quality versus prototype-distance bin.
 
 Three stacked panels (one per coefficient: alpha, beta, R^2) sharing the
 bin axis. Lines: QCD arm (blue), Top arm (red). Open markers denote a

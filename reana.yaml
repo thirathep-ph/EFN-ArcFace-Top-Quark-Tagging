@@ -4,8 +4,10 @@
 # REANA cluster. Training (scripts/train_arcface.py, ~5 h on GPU) is out of
 # scope here: the seed-42 checkpoint is archived in the repository, and the
 # steps below start from the public Top Tagging Reference Dataset plus the
-# archived checkpoint. See REPRODUCING.md for the number -> command ->
-# artifact -> expected-value map and exact flags for each step.
+# archived checkpoint. All commands use module form from the repository
+# root, as required by REPRODUCING.md (plain-path execution fails because
+# the arcefn package needs the repo root on sys.path). See REPRODUCING.md
+# for the number -> command -> artifact -> expected-value map.
 version: 0.9.0
 
 inputs:
@@ -13,6 +15,10 @@ inputs:
     - data/top_tagging/test.h5
     - experiments/robustness_s16_m05/checkpoint.pt
     - experiments/robustness_s16_m05/checkpoint_cpu.pt
+    - experiments/baselines_linear_seed_42/checkpoint.pt
+    - experiments/baselines_coslinear_seed_42/checkpoint.pt
+    - experiments/arcface_seed_7/checkpoint.pt
+    - experiments/arcface_seed_123/checkpoint.pt
   parameters:
     seed: 42
 
@@ -20,31 +26,36 @@ workflow:
   type: serial
   spec:
     - name: cache-test-logits
-      cmd: python scripts/analysis/compute_test_logits.py
+      cmd: python -m scripts.analysis.compute_test_logits
     - name: cache-physics-features
-      cmd: python scripts/analysis/cache_physics_features.py
+      cmd: python -m scripts.analysis.cache_physics_features
+    - name: prototype-distance-evolution-cache
+      cmd: python -m scripts.analysis.compute_prototype_distance_evolution
     - name: paired-stats
-      cmd: python scripts/analysis/compute_paired_stats.py
+      cmd: python -m scripts.analysis.compute_paired_stats
     - name: bootstrap-ci
-      cmd: python scripts/analysis/compute_bootstrap_ci.py --max-events 404000
+      cmd: python -m scripts.analysis.compute_bootstrap_ci --max-events 404000
     - name: geometry-multiseed
-      cmd: python scripts/analysis/compute_multi_seed_geometry.py
-    - name: prototype-evolution
-      cmd: python scripts/analysis/prototype_distance_evolution_10bin.py
-    - name: dglap-status-fits
-      cmd: python scripts/analysis/compute_dglap_by_distance.py
-    - name: seed-replication
-      cmd: python scripts/analysis/compute_seed_replication_physics.py
+      cmd: python -m scripts.analysis.compute_multi_seed_geometry
+    - name: prototype-evolution-10bin
+      cmd: python -m scripts.analysis.prototype_distance_evolution_10bin
+    - name: dglap-by-distance-fits
+      cmd: python -m scripts.analysis.compute_dglap_by_distance
+    - name: seed-replication-swap-dglap
+      cmd: python -m scripts.analysis.compute_seed_replication
+    - name: seed-replication-physics
+      cmd: python -m scripts.analysis.compute_seed_replication_physics
     - name: mass-decorrelation
-      cmd: python scripts/analysis/compute_mass_decorrelation.py
+      cmd: python -m scripts.analysis.compute_mass_decorrelation
     - name: causal-sweep
-      cmd: python scripts/analysis/compute_causal_sweep.py
+      cmd: python -m scripts.analysis.compute_causal_sweep
     - name: make-figures
-      cmd: python scripts/figures/plot_bin_evolution.py --arm qcd && python scripts/figures/plot_bin_evolution.py --arm top && python scripts/figures/plot_pca_scatter_3way.py && python scripts/figures/plot_dglap_by_distance.py
+      cmd: python -m scripts.figures.plot_bin_evolution --arm qcd && python -m scripts.figures.plot_bin_evolution --arm top && python -m scripts.figures.plot_pca_scatter_3way && python -m scripts.figures.plot_dglap_by_distance
 
 outputs:
   files:
     - experiments/paired_model_stats.json
     - experiments/robustness_s16_m05/prototype_distance_evolution_10bin.json
+    - experiments/robustness_s16_m05/prototype_distance_evolution.npz
     - experiments/robustness_s16_m05/dglap_by_distance.json
     - experiments/seed_replication_physics.json

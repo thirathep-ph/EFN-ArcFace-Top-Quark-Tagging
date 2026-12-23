@@ -20,7 +20,7 @@ from arcefn.utils.model_loading import load_model_from_dir
 from arcefn.utils.paths import DATA_DIR
 
 ROOT = Path(os.environ.get(
-    "ARCEFN_LEGACY_EXPERIMENTS", r"D:\research\jet_tagging\experiments"))
+    "ARCEFN_LEGACY_EXPERIMENTS", "legacy_experiments"))
 OUT = Path("experiments/robustness_s16_m05/margin_scale_geometry.json")
 GRID = [(s, m) for s in (8, 16, 32) for m in (0.0, 0.3, 0.5)]
 
