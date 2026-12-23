@@ -609,19 +609,22 @@ def _derived(pointer):
                 "binom_halfwidth": hw * 100}[pointer]
 
     from sklearn.metrics import roc_auc_score
-    import pyarrow.parquet as pq
 
-    lg = np.load("experiments/physics_sr/logits.npz")
-    y = lg["labels"].astype(int)
-    s = lg["logitdiff"].astype(float)
-    mass = np.load("experiments/robustness_s16_m05/jet_pt_mpt_cache.npz")["mass"]
+    def _load_logits_mass():
+        # Loaded lazily: pointers that do not need these caches (embedding
+        # norms, the linear 3-seed mean) must not fail on their absence.
+        lg = np.load("experiments/physics_sr/logits.npz")
+        return (lg["labels"].astype(int), lg["logitdiff"].astype(float),
+                np.load("experiments/robustness_s16_m05/jet_pt_mpt_cache.npz")["mass"])
 
     if pointer == "qcd_frac_mass160":
+        _, s, mass = _load_logits_mass()
         m = mass > 160
         return float(np.mean(s[m] < 0))
 
     for lo, up, tag in ((140, 170, "140_170"), (150, 200, "150_200")):
         if tag in pointer:
+            y, s, mass = _load_logits_mass()
             m = (mass >= lo) & (mass < up)
             if pointer.startswith("auc_massonly"):
                 return float(roc_auc_score(y[m], mass[m]))
@@ -635,12 +638,20 @@ def _derived(pointer):
 
     if pointer == "linear_3seed_mean":
         import json as _json
-        vals = [_json.load(open(f"experiments/baselines_linear_seed_{s}/"
-                                "metrics.json", encoding="utf-8"))["accuracy"]
-                for s in (42, 7, 123)]
+        import os as _os
+        accs_path = "experiments/robustness_s16_m05/baseline_seed_accs.json"
+        if _os.path.exists(accs_path):
+            with open(accs_path, encoding="utf-8") as fh:
+                accs = _json.load(fh)
+            vals = [accs[f"linear_{s}"]["accuracy"] for s in (42, 7, 123)]
+        else:
+            vals = [_json.load(open(f"experiments/baselines_linear_seed_{s}/"
+                                    "metrics.json", encoding="utf-8"))["accuracy"]
+                    for s in (42, 7, 123)]
         return float(np.mean(vals) * 100)
 
     if pointer in ("tau32_auc", "tau32_auc_neg"):
+        y, _, _ = _load_logits_mass()
         tau = np.load("experiments/robustness_s16_m05/"
                       "jet_pt_mpt_cache.npz")["tau32"]
         return float(roc_auc_score(y, -tau if pointer == "tau32_auc_neg"

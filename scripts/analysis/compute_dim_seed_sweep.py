@@ -39,6 +39,15 @@ def get_emb(model_dir, max_events=50000):
     return np.concatenate(embs)
 
 res={}
+_missing=[f"experiments/baselines_{n}_seed_{s}" for s in (42,123,7)
+          for n in ("coslinear","linear")
+          if not Path(f"experiments/baselines_{n}_seed_{s}").exists()]
+if _missing:
+    raise SystemExit(
+        "Missing baseline checkpoint directories (not redistributed in this "
+        "release): " + ", ".join(_missing)
+        + ". Regenerate with scripts/train_baselines.py --seeds 42 123 7 "
+        "or use the frozen experiments/dim_seed_sweep.json.")
 for seed in [42,123,7]:
     for name,base in [("CosLinear",f"experiments/baselines_coslinear_seed_{seed}"),("Linear",f"experiments/baselines_linear_seed_{seed}")]:
         key=f"{name}_{seed}"

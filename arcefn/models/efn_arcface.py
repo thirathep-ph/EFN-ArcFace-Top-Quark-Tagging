@@ -54,12 +54,12 @@ def get_efn_features(constituents, mask=None):
     # EFN input is JUST geometry
     features = torch.stack([d_eta, d_phi], dim=2) # (B, N, 2)
 
-    # Normalized energy weights for pooling
-    z = E / (E.sum(dim=1, keepdim=True) + 1e-10)
-
+    # Normalized energy weights for pooling (masked constituents excluded
+    # from the normalisation as well as from the features)
     if mask is not None:
         features = features * mask.unsqueeze(-1).float()
-        z = z * mask.float()
+        E = E * mask.float()
+    z = E / (E.sum(dim=1, keepdim=True) + 1e-10)
 
     return features, z
 

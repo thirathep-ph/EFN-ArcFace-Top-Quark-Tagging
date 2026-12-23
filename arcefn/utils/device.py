@@ -47,8 +47,9 @@ def get_device() -> tuple[torch.device, str]:
             try:
                 import torch_directml  # noqa: F401
                 return torch_directml.device(), "dml"
-            except Exception:
-                pass
+            except Exception as exc:
+                print(f"  WARNING: ARCEFN_DEVICE=dml requested but torch-directml "
+                      f"failed ({exc!r}); falling back to auto-detection.")
         if _forced == "cpu":
             return torch.device("cpu"), "cpu"
     # Priority 1: DirectML (AMD GPU on Windows)

@@ -60,9 +60,13 @@ def _load_checkpoint_sd(model_dir_or_path):
             raise
         sd = torch.load(str(alt), map_location='cpu', weights_only=True)
         used = alt
-    except Exception:
+    except Exception as exc:
         # Own inference checkpoints may hold numpy-rebuilt tensors that the
         # weights-only unpickler rejects; fall back for these trusted files.
+        # Other errors (corrupt/truncated file) propagate instead of masking.
+        import pickle
+        if not isinstance(exc, (pickle.UnpicklingError, RuntimeError)):
+            raise
         sd = torch.load(str(primary), map_location='cpu', weights_only=False)
         used = primary
     if isinstance(sd, dict) and isinstance(sd.get('model_state_dict'), dict):
