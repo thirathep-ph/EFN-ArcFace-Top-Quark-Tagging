@@ -1,31 +1,32 @@
 {
   "n_jets": 200,
-  "checkpoint": "legacy/experiments\\robustness_s16_m05\\checkpoint.pt",
+  "checkpoint": "experiments\\robustness_s16_m05\\checkpoint.pt",
   "tests": {
     "soft_e0.01": {
-      "mean_cos_sim": 0.9998842477798462,
-      "min_cos_sim": 0.9952322244644165
+      "mean_cos_sim": 0.9998843669891357,
+      "min_cos_sim": 0.9952354431152344
     },
     "soft_e0.001": {
-      "mean_cos_sim": 0.9999986886978149,
-      "min_cos_sim": 0.999951958656311
+      "mean_cos_sim": 0.9999986290931702,
+      "min_cos_sim": 0.9999517798423767
     },
     "soft_e0.0001": {
       "mean_cos_sim": 1.0,
-      "min_cos_sim": 0.9999995231628418
+      "min_cos_sim": 0.999999463558197
     },
     "soft_e1e-05": {
       "mean_cos_sim": 1.0,
-      "min_cos_sim": 0.9999998807907104
+      "min_cos_sim": 0.9999996423721313
     },
     "collinear_split": {
-      "mean_cos_sim": 0.9999999403953552,
-      "min_cos_sim": 0.9999968409538269
+      "mean_cos_sim": 1.0,
+      "min_cos_sim": 0.9999997019767761,
+      "n_jets_used": 200
     },
     "masking_stability": {
       "mean_cos_sim": 1.0,
-      "min_cos_sim": 0.9999998211860657
+      "min_cos_sim": 0.9999996423721313
     }
   },
-  "summary": "cosine similarity > 0.999 at all levels"
+  "summary": "min mean cosine similarity over tests = 0.999884 (above the 0.999 level)"
 }

@@ -1,7 +1,7 @@
 """IRC injection tests for the ArcFace EFN model.
 
 Verifies embedding stability under three perturbative changes that must
-leave an IRC-safe model output invariant (Table 3 claim: mean cosine
+leave an IRC-safe model output invariant (robustness claim: mean cosine
 similarity > 0.999):
 
 1. Soft radiation injection: a single soft particle with energy
@@ -70,7 +70,11 @@ def main() -> None:
     jdir = jdir / (np.linalg.norm(jdir, axis=-1, keepdims=True) + 1e-12)
 
     base = embed(model, x4, device)
-    results: dict = {"n_jets": N_JETS, "checkpoint": str(CHECKPOINT), "tests": {}}
+    results: dict = {
+        "n_jets": N_JETS,
+        "checkpoint": str(CHECKPOINT.relative_to(EXPERIMENTS.parent)),
+        "tests": {},
+    }
 
     # 1. Soft radiation injection
     for eps in SOFT_LEVELS:
@@ -86,21 +90,27 @@ def main() -> None:
         }
         print(f"soft eps={eps}: mean {s.mean():.6f}, min {s.min():.6f}")
 
-    # 2. Collinear splitting of the hardest constituent
+    # 2. Collinear splitting of the hardest constituent: the hardest keeps
+    # (1-f) of its 4-momentum and a collinear clone carrying f goes into the
+    # first padding slot (same direction, so the pair is a true collinear
+    # split). Rows without a padding slot are excluded from this test.
     xp = x4.copy()
     hardest = np.argmax(xp[:, :, 0], axis=1)
     rows = np.arange(N_JETS)
     f = COLLINEAR_FRACTION
-    xp[rows, hardest, :] *= (1.0 - f)
     clone = x4[rows, hardest, :] * f
-    xp[:, 1, :] += clone
+    xp[rows, hardest, :] *= (1.0 - f)
+    pad_slot = np.argmax(xp[:, :, 0] <= 0, axis=1)
+    has_pad = xp[rows, pad_slot, 0] <= 0
+    xp[rows[has_pad], pad_slot[has_pad], :] = clone[has_pad]
     emb_p = embed(model, xp, device)
-    s = cos_sim(base, emb_p)
+    s = cos_sim(base, emb_p)[has_pad]
     results["tests"]["collinear_split"] = {
         "mean_cos_sim": float(s.mean()),
         "min_cos_sim": float(s.min()),
+        "n_jets_used": int(has_pad.sum()),
     }
-    print(f"collinear split: mean {s.mean():.6f}, min {s.min():.6f}")
+    print(f"collinear split: mean {s.mean():.6f}, min {s.min():.6f}, n={int(has_pad.sum())}")
 
     # 3. Masking stability (padding removed)
     emb_p = embed(model, x4, device, use_mask=False)
@@ -111,7 +121,11 @@ def main() -> None:
     }
     print(f"masking: mean {s.mean():.6f}, min {s.min():.6f}")
 
-    results["summary"] = "mean cosine similarity > 0.999 at all levels"
+    min_mean = min(t["mean_cos_sim"] for t in results["tests"].values())
+    results["summary"] = (
+        f"min mean cosine similarity over tests = {min_mean:.6f} "
+        f"({'above' if min_mean > 0.999 else 'NOT above'} the 0.999 level)"
+    )
     out = EXPERIMENTS / "irc_injection_results.json"
     out.write_text(json.dumps(results, indent=2))
     print(f"Saved {out}")
