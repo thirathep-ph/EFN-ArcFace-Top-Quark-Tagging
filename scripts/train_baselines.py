@@ -348,7 +348,13 @@ def main():
                       f"Val Acc={val_metrics['accuracy']:.4f}"
                       f"{' [NEW BEST]' if is_best else ''}")
 
-            # Final evaluation on full test set (use cached data in no-chunk mode)
+            # Final evaluation on full test set (use cached data in no-chunk mode).
+            # Reload the best-validation checkpoint first so metrics.json
+            # describes the saved checkpoint.pt, not the final-epoch weights.
+            best_path = os.path.join(ckpt_dir_run, 'checkpoint.pt')
+            if os.path.exists(best_path):
+                model.load_state_dict(torch.load(best_path, map_location=device, weights_only=True))
+
             test_metrics = evaluate(
                 model, test_path, device, backend_type=backend_type,
                 chunk_size=args.chunk_size, cached_data=cached_test_data
