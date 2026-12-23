@@ -2,19 +2,20 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "EFN-ArcFace Top Quark Tagging: code and artifacts"
 abstract: >-
-  Code and result artifacts accompanying the preprint "What Does a Top Jet
-  Look Like to a Neural Network? Hyperspherical Class Representatives for
-  Top Tagging with EFN--ArcFace". An Energy Flow Network is trained with an
-  ArcFace hyperspherical prototype loss on the Top Tagging Reference
-  Dataset; the repository contains the training and analysis scripts, the
-  seed-42 ArcFace checkpoint, and the frozen artifacts behind every number
-  and figure in the preprint.
+  Code and result artifacts accompanying "Hyperspherical Class
+  Representatives for Top Tagging with EFN--ArcFace". An Energy Flow
+  Network is trained with an ArcFace hyperspherical prototype loss on the
+  Top Tagging Reference Dataset; the repository contains the training and
+  analysis scripts, the seed-42 ArcFace checkpoint, and the frozen
+  artifacts behind every number and figure in the paper. See
+  REPRODUCING.md for the number -> command -> artifact -> expected-value
+  map.
 authors:
   - family-names: "Phiankham"
     given-names: "Thirathep N."
     affiliation: "Independent researcher"
 version: "1.0.0"
-date-released: "2026-12-18"
+date-released: "2026-12-24"
 license: "MIT"
 repository-code: "https://github.com/thirathep-ph/EFN-ArcFace-Top-Quark-Tagging"
 url: "https://github.com/thirathep-ph/EFN-ArcFace-Top-Quark-Tagging"

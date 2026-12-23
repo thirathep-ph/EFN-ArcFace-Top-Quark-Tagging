@@ -39,7 +39,7 @@ Linear norm would still be visible.
 
 Run
 ---
-    cd D:\\research\\ArcEFN
+    cd <repo-root>
     .\\.venv\\Scripts\\python.exe scripts\\analysis\\compute_embedding_norm_by_backbone.py
 """
 from __future__ import annotations

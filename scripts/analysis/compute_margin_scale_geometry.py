@@ -1,6 +1,6 @@
 """Geometry (PCA/TwoNN/PR/off-plane) for the (s, m) robustness grid checkpoints.
 
-Checkpoints live in the legacy repo D:\\research\\jet_tagging\\experiments (only
+Checkpoints live in the legacy experiments tree (only
 history.json was copied into this repo). Embeddings are taken from the
 network output (out[-1]); accuracy uses the nearest-prototype rule from the
 checkpoint class centers, which is margin-independent at inference.

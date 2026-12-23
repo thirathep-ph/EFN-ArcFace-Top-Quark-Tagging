@@ -1,0 +1,34 @@
+{
+  "creators": [
+    {
+      "name": "Phiankham, Thirathep N.",
+      "affiliation": "Independent researcher",
+      "orcid": "0009-0008-2363-9989"
+    }
+  ],
+  "title": "EFN-ArcFace top tagging: code and artifacts",
+  "description": "<p>Code and result artifacts accompanying the paper \"Hyperspherical Class Representatives for Top Tagging with EFN--ArcFace\". An Energy Flow Network is trained with an ArcFace hyperspherical prototype loss on the Top Tagging Reference Dataset; this record archives the training and analysis code, the seed-42 ArcFace checkpoint, and the frozen artifacts behind every number and figure in the paper. See REPRODUCING.md in the archive for the number-to-command-to-artifact map.</p>",
+  "license": "MIT",
+  "keywords": [
+    "jet tagging",
+    "Energy Flow Network",
+    "ArcFace",
+    "hyperspherical prototypes",
+    "top tagging",
+    "interpretability"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/thirathep-ph/EFN-ArcFace-Top-Quark-Tagging",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://github.com/thirathep-ph/EFN-ArcFace-Top-Quark-Tagging-paper",
+      "relation": "isSupplementedBy",
+      "resource_type": "other"
+    }
+  ],
+  "communities": [],
+  "access_right": "open"
+}

@@ -1,0 +1,173 @@
+"""Build the curated Zenodo release zip for the EFN-ArcFace code repository.
+
+Whitelist rule (a file is included only if at least one holds):
+  * it lives under the importable package (arcefn/);
+  * it is a root-level release document/config (README, REPRODUCING,
+    CITATION, codemeta, RO-Crate, .zenodo.json, reana.yaml, LICENSE,
+    requirements*, Dockerfile/docker-compose, setup.py);
+  * it is a script named in REPRODUCING.md, a training/download/cache
+    producer, or a figure producer for a paper figure;
+  * it is an artifact named in REPRODUCING.md, or a paper-SSOT artifact
+    (basename match against the paper repo SSOT, when available), or an
+    explicitly listed paper artifact (checkpoints and figure inputs).
+Everything else tracked in git (exploratory experiments, probe scripts,
+logs) stays on GitHub main and is excluded from the release archive.
+"""
+from __future__ import annotations
+
+import fnmatch
+import json
+import pathlib
+import re
+import subprocess
+import zipfile
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+OUT = ROOT / "dist" / "efn-arcface-zenodo.zip"
+
+ROOT_FILES = {
+    "README.md", "REPRODUCING.md", "CITATION.cff", "codemeta.json",
+    "ro-crate-metadata.json", ".zenodo.json", "reana.yaml", "LICENSE",
+    "requirements.txt", "requirements-locked.txt", "requirements-docker.txt",
+    "Dockerfile", "docker-compose.yml", "setup.py", "pyproject.toml",
+    "KAGGLE.md",
+}
+EXCLUDE_BASENAMES = {
+    # RF baseline is in REPRODUCING.md's stale map rows but not in the
+    # final paper (Table 1 external rows are ParT/ParticleNet/ResNeXt/P-CNN).
+    "compute_rf_baseline.py",
+    "rf_baseline_results.json",
+}
+EXTRA_SCRIPTS = {
+    "scripts/analysis/create_ssot.py",
+    "scripts/analysis/compute_causal_sweep.py",
+    "scripts/analysis/compute_seed_replication_physics.py",
+    "scripts/analysis/compute_dglap_by_distance.py",
+    "scripts/analysis/compute_mass_decorrelation.py",
+    "scripts/analysis/compute_mass_decorrelation_operating_points.py",
+    "scripts/analysis/compute_herwig_pair_eval.py",
+    "scripts/analysis/compute_herwig_ordering_bins.py",
+    "scripts/analysis/compute_gamma_seed_sweep.py",
+    "scripts/analysis/compute_margin_scale_geometry.py",
+    "scripts/analysis/compute_dim_3way_50k.py",
+    "scripts/analysis/compute_dim_seed_sweep.py",
+    "scripts/release/build_zenodo_zip.py",
+    "scripts/train_arcface.py", "scripts/train_baselines.py",
+    "scripts/download_data.py", "scripts/make_cpu_checkpoint.py",
+    "scripts/(convert_h5_to_npy.py".replace("(", ""),
+    "scripts/provenance/log_run.py",
+    "scripts/analysis/compute_test_logits.py",
+    "scripts/analysis/cache_physics_features.py",
+    "scripts/analysis/cache_jetpt.py",
+    "scripts/analysis/compute_bin_figure_stats.py",
+    "scripts/analysis/compute_bin_rep_jets.py",
+    "scripts/analysis/compute_canonical_pair_reps.py",
+    "scripts/analysis/compute_four_extremes.py",
+    "scripts/analysis/compute_bin_prong_stats.py",
+    "scripts/figures/plot_bin_evolution.py",
+    "scripts/figures/plot_pca_scatter_3way.py",
+    "scripts/figures/plot_dglap_by_distance.py",
+    "scripts/figures/compute_canonical_pair.py",
+}
+EXTRA_ARTIFACTS = {
+    "experiments/ssot_paper_numbers.json",
+    "experiments/RUN_LEDGER.md",
+    "experiments/feature_sentinel_audit.json",
+    "experiments/seed_replication_physics.json",
+    "experiments/dim_seed_sweep.json",
+    "experiments/distance_dilute.json",
+    "experiments/robustness_s16_m05/checkpoint.pt",
+    "experiments/robustness_s16_m05/checkpoint_cpu.pt",
+    "experiments/robustness_s16_m05/history.json",
+    "experiments/robustness_s16_m05/bin_figure_stats.json",
+    "experiments/robustness_s16_m05/canonical_pair_reps.json",
+    "experiments/robustness_s16_m05/four_extremes.json",
+    "experiments/robustness_s16_m05/herwig_pair_eval.json",
+    "experiments/robustness_s16_m05/herwig_ordering_bins.json",
+    "experiments/robustness_s16_m05/frozen_efn_ce_arcface.json",
+    "experiments/robustness_s16_m05/frozen_part_ordering.json",
+    "experiments/robustness_s16_m05/margin_scale_geometry.json",
+    "experiments/robustness_s16_m05/quadrant_scan.json",
+    "experiments/robustness_s16_m05/dglap_by_distance.json",
+    "experiments/robustness_s16_m05/gamma_seed_sweep.json",
+    "experiments/robustness_s16_m05/swap_seed_replication.json",
+    "experiments/robustness_s16_m05/dglap_seed_replication.json",
+    "experiments/robustness_s16_m05/prototype_distance_evolution_10bin.json",
+}
+
+
+def tracked() -> list[str]:
+    out = subprocess.run(
+        ["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True
+    )
+    return out.stdout.splitlines()
+
+
+def repro_refs() -> tuple[set[str], set[str]]:
+    """Parse only the markdown table rows of REPRODUCING.md.
+
+    Directory mentions in prose (cache notes, superseded warnings) must
+    not blanket-include whole trees, so artifacts are matched exactly
+    (with * handled by the caller via fnmatch on the full path).
+    """
+    scripts: set[str] = set()
+    artifacts: set[str] = set()
+    for line in (ROOT / "REPRODUCING.md").read_text(encoding="utf-8").splitlines():
+        if not line.lstrip().startswith("|"):
+            continue
+        scripts.update(re.findall(r"([\w./-]+\.py)", line))
+        scripts.update(s.rsplit("/", 1)[-1] for s in list(scripts))
+        artifacts.update(re.findall(r"(experiments/[\w./*-]+)", line))
+    return scripts, artifacts
+
+
+def ssot_basenames() -> set[str]:
+    paper = ROOT.parent / "ArcEFN-paper" / "experiments_frozen" / "ssot_paper_numbers.json"
+    if not paper.exists():
+        return set()
+    data = json.loads(paper.read_text(encoding="utf-8"))
+    entries = data.get("entries", []) if isinstance(data, dict) else data
+    names = set()
+    for e in entries:
+        if isinstance(e, dict):
+            for k in ("artifact", "file", "path"):
+                v = e.get(k)
+                if isinstance(v, str):
+                    names.add(pathlib.PurePosixPath(v).name)
+    return names
+
+
+def main() -> None:
+    files = tracked()
+    repro_scripts, repro_artifacts = repro_refs()
+    ssot_names = ssot_basenames()
+    include: list[str] = []
+    for f in files:
+        if pathlib.PurePosixPath(f).name in EXCLUDE_BASENAMES:
+            continue
+        if f in ROOT_FILES or f.startswith("arcefn/"):
+            include.append(f)
+        elif f in EXTRA_SCRIPTS or f in repro_scripts or pathlib.PurePosixPath(f).name in repro_scripts:
+            include.append(f)
+        elif f in EXTRA_ARTIFACTS:
+            include.append(f)
+        elif f.startswith("experiments/") and pathlib.PurePosixPath(f).name in ssot_names:
+            include.append(f)
+        elif any(fnmatch.fnmatch(f, a) for a in repro_artifacts):
+            include.append(f)
+    include = sorted(set(include))
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in include:
+            z.write(ROOT / f, f)
+    excluded = [f for f in files if f not in set(include)]
+    print(f"included {len(include)} files -> {OUT} ({OUT.stat().st_size/1e6:.1f} MB)")
+    top = {}
+    for f in excluded:
+        key = f.split("/")[0]
+        top[key] = top.get(key, 0) + 1
+    print("excluded by top-level:", top)
+
+
+if __name__ == "__main__":
+    main()

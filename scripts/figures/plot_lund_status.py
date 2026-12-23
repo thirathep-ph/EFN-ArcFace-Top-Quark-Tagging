@@ -8,7 +8,7 @@ seed 42, cached ArcFace class centers, no forward pass -- and is asserted
 against experiments/lund_status.json, so the embedded figures and the
 artifact agree.
 
-Run from D:\\research\\ArcEFN:
+Run from the repository root:
   .\\.venv\\Scripts\\python.exe scripts/figures/plot_lund_status.py
 """
 from __future__ import annotations

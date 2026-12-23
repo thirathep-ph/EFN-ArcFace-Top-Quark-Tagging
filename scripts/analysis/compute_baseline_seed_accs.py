@@ -1,6 +1,6 @@
 """Full-test accuracies for CosLinear/Linear baselines, seeds 42/123/7.
 
-Checkpoints live in the legacy repo (D:\\research\\jet_tagging\\experiments\\
+Checkpoints live in the legacy experiments tree (
 baselines_{coslinear,linear}_seed_{42,123,7}); the ArcEFN copies only carry
 seed 42. Purpose: symmetric multi-seed headline comparison on the same
 three seeds (42/123/7) used for ArcFace in the paper. Full 404k test set, GPU via

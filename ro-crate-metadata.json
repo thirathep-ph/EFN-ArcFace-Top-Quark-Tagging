@@ -1,0 +1,53 @@
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.1/context",
+    {"@vocab": "https://schema.org/"}
+  ],
+  "@graph": [
+    {
+      "@type": "CreativeWork",
+      "@id": "ro-crate-metadata.json",
+      "conformsTo": {"@id": "https://w3id.org/ro/crate/1.1"},
+      "about": {"@id": "#crate"}
+    },
+    {
+      "@type": "Dataset",
+      "@id": "#crate",
+      "name": "EFN-ArcFace top tagging: code and artifacts",
+      "description": "Code and result artifacts accompanying \"Hyperspherical Class Representatives for Top Tagging with EFN--ArcFace\" (Energy Flow Network trained with ArcFace hyperspherical prototype loss on the Top Tagging Reference Dataset). Frozen artifacts behind every number and figure are in experiments/; the number-to-command-to-artifact map is in REPRODUCING.md.",
+      "author": {"@id": "#person-thirathep"},
+      "license": "MIT",
+      "keywords": ["jet tagging", "Energy Flow Network", "ArcFace", "hyperspherical prototypes", "top tagging"],
+      "hasPart": [
+        {"@id": "README.md"},
+        {"@id": "REPRODUCING.md"},
+        {"@id": "CITATION.cff"},
+        {"@id": "codemeta.json"},
+        {"@id": "LICENSE"},
+        {"@id": "requirements-locked.txt"},
+        {"@id": "Dockerfile"},
+        {"@id": "reana.yaml"},
+        {"@id": "arcefn/"},
+        {"@id": "experiments/ssot_paper_numbers.json"},
+        {"@id": "experiments/robustness_s16_m05/checkpoint.pt"},
+        {"@id": "experiments/robustness_s16_m05/checkpoint_cpu.pt"}
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "#person-thirathep",
+      "name": "Thirathep N. Phiankham",
+      "givenName": "Thirathep N.",
+      "familyName": "Phiankham",
+      "affiliation": "Independent researcher",
+      "identifier": "https://orcid.org/0009-0008-2363-9989"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "arcefn/",
+      "name": "arcefn (EFN-ArcFace training and analysis package)",
+      "programmingLanguage": {"@type": "ComputerLanguage", "name": "Python", "version": "3.12"},
+      "codeRepository": "https://github.com/thirathep-ph/EFN-ArcFace-Top-Quark-Tagging"
+    }
+  ]
+}

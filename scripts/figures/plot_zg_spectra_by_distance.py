@@ -7,7 +7,7 @@ log-log axes, with the DGLAP 1/z_g expectation as a dashed guide.  A spectrum
 parallel to the guide is soft (QCD-like); one rising with z_g is hard
 (top-decay-like).  Read this directly: no fitted exponent is displayed.
 
-Usage (from D:\\research\\ArcEFN):
+Usage (from the repository root):
   .\\.venv\\Scripts\\python.exe scripts/figures/plot_zg_spectra_by_distance.py
 """
 from __future__ import annotations

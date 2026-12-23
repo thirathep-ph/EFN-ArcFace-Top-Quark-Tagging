@@ -1,0 +1,38 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "EFN-ArcFace Top Quark Tagging: code and artifacts",
+  "description": "Code and result artifacts accompanying \"Hyperspherical Class Representatives for Top Tagging with EFN--ArcFace\": an Energy Flow Network trained with an ArcFace hyperspherical prototype loss on the Top Tagging Reference Dataset, with training/analysis scripts, the seed-42 checkpoint, and frozen artifacts behind every number and figure in the paper. See REPRODUCING.md for the number-to-command-to-artifact map.",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Thirathep N.",
+      "familyName": "Phiankham",
+      "affiliation": "Independent researcher",
+      "@id": "https://orcid.org/0009-0008-2363-9989"
+    }
+  ],
+  "codeRepository": "https://github.com/thirathep-ph/EFN-ArcFace-Top-Quark-Tagging",
+  "programmingLanguage": {
+    "@type": "ComputerLanguage",
+    "name": "Python",
+    "version": "3.12"
+  },
+  "runtimePlatform": "Python 3.12 (see requirements-locked.txt; Dockerfile provided)",
+  "license": "https://opensource.org/licenses/MIT",
+  "version": "1.0.0",
+  "datePublished": "2026-12-24",
+  "keywords": [
+    "jet tagging",
+    "Energy Flow Network",
+    "ArcFace",
+    "hyperspherical prototypes",
+    "top tagging",
+    "interpretability"
+  ],
+  "isSupplementTo": {
+    "@type": "WebSite",
+    "name": "EFN-ArcFace-Top-Quark-Tagging-paper (manuscript source)",
+    "url": "https://github.com/thirathep-ph/EFN-ArcFace-Top-Quark-Tagging-paper"
+  }
+}

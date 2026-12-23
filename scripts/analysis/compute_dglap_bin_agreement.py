@@ -8,7 +8,7 @@ reference itself is not interpretable.
 Writes experiments/robustness_s16_m05/dglap_bin_agreement.json and
 experiments/robustness_s16_m05/dglap_agreement.png, and prints LaTeX table rows.
 
-Usage (from D:\\research\\ArcEFN):
+Usage (from the repository root):
   .\\.venv\\Scripts\\python.exe scripts/analysis/compute_dglap_bin_agreement.py
 """
 from __future__ import annotations
