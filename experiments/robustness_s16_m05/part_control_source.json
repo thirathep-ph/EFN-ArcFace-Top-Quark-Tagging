@@ -1,5 +1,5 @@
 {
-  "source_repo": "D:/research/ParT-latent-geometry",
+  "source_repo": "ParT-latent-geometry (external repository, not redistributed)",
   "source_log": "experiments/robustness_s16_m05/part_arcface_head_train_log.txt",
   "source_log_sha256": "8c21dd7fd213b7f0709bbf1509997fce1fa0fa17da155df38c17a0e974aee0b6",
   "n_train_jets": 1211000,

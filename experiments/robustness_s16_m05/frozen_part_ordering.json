@@ -1,7 +1,7 @@
 {
   "meta": {
     "description": "Ordering metrics for the frozen-ParT post-hoc ArcFace head",
-    "artifact_input": "D:\\research\\ParT-latent-geometry\\outputs\\part_arcface_head_cos.npz",
+    "artifact_input": "part_arcface_head_cos.npz",
     "feature_input": "experiments/robustness_s16_m05/prototype_distance_evolution.npz",
     "prototype_distance": "arccos(cos to the ParT-predicted prototype), 10 equal-frequency bins",
     "matching": {

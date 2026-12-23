@@ -5,7 +5,7 @@ Both constituents and the three subjet circles use the SAME rotation
 QCD: single core. Top: three prongs.
 
 Output: experiments/robustness_s16_m05/canonical_pair.png
-        D:/research/ArcEFN-paper/paper/figures/canonical_pair.png (identical copy)
+        paper/figures/canonical_pair.png in the companion paper repository (identical copy)
 """
 import os
 import sys

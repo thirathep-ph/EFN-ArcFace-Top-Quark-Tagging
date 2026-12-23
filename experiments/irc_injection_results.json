@@ -1,6 +1,6 @@
 {
   "n_jets": 200,
-  "checkpoint": "D:\\research\\jet_tagging\\experiments\\robustness_s16_m05\\checkpoint.pt",
+  "checkpoint": "legacy/experiments\\robustness_s16_m05\\checkpoint.pt",
   "tests": {
     "soft_e0.01": {
       "mean_cos_sim": 0.9998842477798462,
