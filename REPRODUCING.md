@@ -34,7 +34,7 @@ to reproduce it.
   (`ARCEFN_PAPER_FIGURES` or the sibling checkout) or to `experiments/` /
   the repo root (`plot_bin_evolution`, `plot_frozen_controls_pca`,
   `plot_status_hypersphere_3d`, `compute_four_extremes`, `compute_eda`,
-  `poc_ood_generalization`, `compute_bootstrap_ci`); copy those PNGs into
+  `jetnet_ood_generalization`, `compute_bootstrap_ci`); copy those PNGs into
   `paper/figures/` after running. The Herwig paired check reads
   `data/herwig_top/*` from Zenodo 16986897 (see the producer docstring).
 - Unless stated otherwise: **seed 42**, **no replacement**, and **full 404k test set**.
@@ -60,7 +60,7 @@ to reproduce it.
 | Paper claim | Command | Artifact | Expected |
 |---|---|---|---|
 | Accuracy 91.84% [91.76, 91.92] | `compute_paired_stats.py` | `experiments/paired_model_stats.json` | acc=0.9184; 95% binomial CI [0.9176, 0.9192] |
-| Table 1 AUC / Rejection@50%TPR (0.974/0.974/0.975; 124/122/132) | `compute_bootstrap_ci.py --max-events 404000` | `experiments/archive/final_analysis_results.json` | arcface AUC 0.9739, rej50 123.6; linear 0.9743/121.6; coslinear 0.9748/131.7 (the archived copy holds the paper numbers; WARNING: a full run rewrites the top-level `experiments/final_analysis_results.json` — restore the canonical 404k copy afterwards, or use `--replot` to regenerate figures only) |
+| Table 1 AUC / Rejection@50%TPR (0.974/0.974/0.975; 124/122/132) | `compute_bootstrap_ci.py --max-events 404000` | `experiments/final_analysis_results.json` | arcface AUC 0.9739, rej50 123.6; linear 0.9743/121.6; coslinear 0.9748/131.7 (WARNING: a full run rewrites this file — restore the canonical 404k copy from git afterwards, or use `--replot` to regenerate figures only) |
 | McNemar p-values (4.3e-05 / 1.3e-08 / 0.16) | `compute_paired_stats.py` | `experiments/paired_model_stats.json` | pairwise discordants + continuity-corrected chi2 |
 | ArcFace seed variability (91.84 / 91.88 / 91.83% for seeds 42/123/7) | `compute_arcface_seed_metrics.py` | `experiments/arcface_seed_metrics.json` | test acc + confusion matrix + best/final val_acc per seed (full 404k forward pass) |
 | Robustness 4-momentum (JES) rescaling 91.84% all scales | `compute_robustness_tests.py` (N_EVENTS=404000) | `experiments/robustness_tests_results.json` | 0.9184 at 0.5/0.8/1.0/1.5/2.0x (full E,px,py,pz scaling) |
@@ -79,10 +79,10 @@ to reproduce it.
 | Table 4 PCA 2 comps > 99.9% (83.7/16.3) | `compute_interpretation.py` | `experiments/interpretation_full_results.json` | pca_variance [0.837078, 0.162916, ...] |
 | Dim-ablation: 2D training parity (91.89% vs 91.84%, Δ=+0.05pp, p=0.125) | `compute_dim_ablation_eval.py` | `experiments/dim_ablation_results.json` | d=2 acc 0.918948 AUC 0.9741 rej50 124.79; d=64 acc 0.918403 AUC 0.9739 rej50 123.65; McNemar chi2=2.359 p=0.125; gate passed (|Δacc|<0.2pp, |ΔAUC|<0.003, |Δrej50|<30) |
 | MI top-5 dims > 0.92 with Mass; effect sizes (d=1.73 QCD, 1.11 Top tau32) | `compute_interpretation.py` | same | top_mi_pairs; effect_sizes |
-| Mass-decorrelation AUC 0.89 [140,170), 90.2% [150,200) | `poc_mass_decoupled_accuracy.py` (50000) | `experiments/poc_mass_decoupled_results.json` | 0.8873 / 0.9024 |
+| Mass-decorrelation AUC 0.89 [140,170), 90.2% [150,200) | `mass_decoupled_accuracy.py` (50000) | `experiments/mass_decoupled_results.json` | 0.8873 / 0.9024 |
 | ~8% of jets > 160 GeV misclassified as QCD | `compute_mass_vs_score.py` (50000) | `experiments/misc_verify.json` | frac_pred_qcd at mass>160 GeV = 0.0758 |
-| Injection scan 0.416+-0.003 / -0.520+-0.005 / mean predicted-fraction deviation 0.042 (max 0.095; 19 interior points) | `poc_injection_scan.py` | `experiments/poc_injection_scan_results.json` | margins per 5% step, 20k/step |
-| OOD JetNet30 cos values (W/Z 0.58, gluon 0.39, quark 0.45; top < -0.2 / < -0.6) | `poc_ood_generalization.py` (JETS_PER_CLASS=50000) | `experiments/poc_ood_results.json` | per-class cosine similarities |
+| Injection scan 0.416+-0.003 / -0.520+-0.005 / mean predicted-fraction deviation 0.042 (max 0.095; 19 interior points) | `injection_scan.py` | `experiments/injection_scan_results.json` | margins per 5% step, 20k/step |
+| OOD JetNet30 cos values (W/Z 0.58, gluon 0.39, quark 0.45; top < -0.2 / < -0.6) | `jetnet_ood_generalization.py` (JETS_PER_CLASS=50000) | `experiments/jetnet_ood_results.json` | per-class cosine similarities |
 | Embedding norms by head (means ArcFace 8.91 / CosLinear 6.42 / Linear 4.06; dispersion 0.550/0.600/0.588; r(norm,conf) -0.180/-0.285/+0.714) | `compute_embedding_norm_by_backbone.py` (20000 events) | `experiments/robustness_s16_m05/embedding_norm_by_backbone.json` | per-backbone norm_mean/frac_of_max_norm/corr (paper Table, Appendix) |
 | EDA table (train 1,211,000 / val 403,000 / test 404,000; means) | `compute_eda.py` | `experiments/eda/eda_stats.json` | per-split stats |
 | EDA supplement sigma(pT)=29, sigma(M)=56, corr 0.94/0.62, tau32 0.55/0.73, mult diff ~11 | `compute_eda_supplement.py` (n=100k, seed 42) | `experiments/eda_supplement_results.json` | pT std 28.738; M std 56.432; corr 0.9436/0.6244; tau32 0.548/0.733; mult 54.70/43.37 |
@@ -128,8 +128,8 @@ to reproduce it.
 
 The following artifacts predate the final analysis and contain outdated or
 incorrect numbers. They are tracked for completeness only and must not be
-cited. In this Zenodo archive only `experiments/archive/final_analysis_results.json`
-of the superseded set is included; the files listed below remain in the
+cited. No file from the superseded set is included in this Zenodo archive;
+the files listed below remain in the
 GitHub repository only. Superseded/exploratory result files have been **moved to
 `experiments/archive/`** (2026-08-18 cleanup); a handful are still listed at the
 top level because the paper or this document references them:

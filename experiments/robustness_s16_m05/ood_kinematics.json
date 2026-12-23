@@ -345,7 +345,7 @@
       "accuracy_truncated_to_30": 0.91945,
       "collapse_to_explain": 0.8342271145615606,
       "jetnet_top_frac_top_measured": 0.10894,
-      "jetnet_top_frac_top_source": "experiments/poc_ood_results.json (class 'top quark')",
+      "jetnet_top_frac_top_source": "experiments/jetnet_ood_results.json (class 'top quark')",
       "shortfall_factor": 79.07056433962256,
       "claim_test": "truncation delta < 25% of the 0.834 frac_top collapse"
     },

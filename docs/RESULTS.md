@@ -71,7 +71,7 @@ Frozen-control rows: the EFN-CE head was fit on a 20k draw and evaluated on a 10
 DGLAP exponent α of bounded z_g fits follows the prototype-distance coordinate (QCD bins: α from ≈0 in bin 0 through −1.256 in bin 6 to −0.034 in bin 9, with β≈0 in bins 0–8; Top bins: α pinned at 0 with β≈3 in bins 0–3, then β→0). Angular collimation tracks θg ≈ 2M/pT. Injection scan shows fixed prototypes (per-class margins +0.416 / −0.520 across signal fractions); mass-window AUC shows the model uses substructure beyond mass. Robustness: rescaling/rotation 91.84% at all tested values, 20% constituent dropout 89.0%.
 
 ![Angular](figures/angular_collimation.png)
-![Injection scan](figures/poc_combined.png)
+![Injection scan](figures/combined_figure.png)
 ![Mass vs score](figures/mass_vs_score_scatter.png)
 
 ## 6. Out-of-distribution (JetNet30, hypothesis-generating)
@@ -92,7 +92,7 @@ runs the *other* way from a simple "cannot cope" reading — the observable map 
 a margin of −0.03 and a 51% top-assignment, while the model measures −0.43 and 10%, so
 something the five observables do not capture pulls these jets QCD-ward.
 
-![OOD](figures/poc_ood_similarity.png)
+![OOD](figures/jetnet_ood_similarity.png)
 
 ## 7. Discussion
 

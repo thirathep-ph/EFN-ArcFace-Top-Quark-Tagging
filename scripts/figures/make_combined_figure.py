@@ -1,15 +1,15 @@
 """Build the combined POC paper figure (five panels) directly from data.
 
 Re-plots every panel from the underlying numbers instead of embedding the
-rasterized panel PNGs produced by ``scripts/analysis/poc_injection_scan.py``
-and ``scripts/analysis/poc_mass_decoupled_accuracy.py``:
+rasterized panel PNGs produced by ``scripts/analysis/injection_scan.py``
+and ``scripts/analysis/mass_decoupled_accuracy.py``:
 
   top row    Calibration, Accuracy vs signal fraction, Margin vs signal
-             fraction  <- experiments/poc_injection_scan_results.json
+             fraction  <- experiments/injection_scan_results.json
   bottom row Accuracy per mass bin (+ N-events strip), AUC per mass bin
              <- per-event margins/labels/jet-mass of the same 50k sample
-             (cached in experiments/poc_mass_per_event_50k.npz), cross-checked
-             against experiments/poc_mass_decoupled_results.json and
+             (cached in experiments/mass_per_event_50k.npz), cross-checked
+             against experiments/mass_decoupled_results.json and
              experiments/mass_window_null.json
 
 Printed at \\textwidth (6.5 in); the canvas is authored at 8.66 in = 6.5*4/3,
@@ -47,7 +47,7 @@ from arcefn.utils.figure_style import COLORS, apply_style, fig_size  # noqa: E40
 
 EXPERIMENTS = ROOT / "experiments"
 PAPER_FIG = ROOT.parent / "ArcEFN-paper" / "paper" / "figures"
-EVENT_CACHE = EXPERIMENTS / "poc_mass_per_event_50k.npz"
+EVENT_CACHE = EXPERIMENTS / "mass_per_event_50k.npz"
 
 PRINTED_W_IN = 6.5
 ASPECT = 1.5                      # wider than tall
@@ -72,7 +72,7 @@ def _build_event_cache(path: Path) -> None:
     """One deterministic pass of the 50k test sample through the checkpoint.
 
     Same data, model, batching and preprocessing as
-    scripts/analysis/poc_mass_decoupled_accuracy.py; cached so the figure
+    scripts/analysis/mass_decoupled_accuracy.py; cached so the figure
     rebuilds without rerunning inference.
     """
     import torch
@@ -142,7 +142,7 @@ def _check(name: str, got: float, expected: float, tol: float = 1e-9) -> None:
 def _cross_check(centers, rows, margins, labels, mass) -> None:
     """Prove the re-plotted numbers are the shipped ones (no refit/resample)."""
     print("data cross-checks (recomputed vs artifacts):")
-    shipped = json.loads((EXPERIMENTS / "poc_mass_decoupled_results.json").read_text())
+    shipped = json.loads((EXPERIMENTS / "mass_decoupled_results.json").read_text())
     for (center, n, acc, auc, _, _), entry in zip(rows, shipped["per_bin_20gev"]):
         if entry["n"] < MIN_COUNT:
             continue
@@ -367,7 +367,7 @@ def main() -> int:
              ax_bin: "accuracy-mass", ax_cnt: "counts", ax_auc: "auc-mass"}
 
     # ---- top row: injection scan -----------------------------------------
-    inj = json.loads((EXPERIMENTS / "poc_injection_scan_results.json").read_text())
+    inj = json.loads((EXPERIMENTS / "injection_scan_results.json").read_text())
     tsf = np.array([r["true_signal_frac"] for r in inj])
     psf = np.array([r["pred_signal_frac"] for r in inj])
     acc_f = np.array([r["accuracy"] for r in inj])
@@ -445,8 +445,8 @@ def main() -> int:
             print("  FAIL", p)
         return 1
 
-    out_code = EXPERIMENTS / "poc_combined.png"
-    out_paper = PAPER_FIG / "poc_combined.png"
+    out_code = EXPERIMENTS / "combined_figure.png"
+    out_paper = PAPER_FIG / "combined_figure.png"
     fig.savefig(out_code, dpi=DPI)
     plt.close(fig)
     out_paper.parent.mkdir(parents=True, exist_ok=True)

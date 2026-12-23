@@ -222,11 +222,11 @@ ENTRIES = [
     ("majority_acc_window_150_200_pct", "experiments/mass_window_null.json",
      "windows.1.majority_acc", 100, 0.05, "88.8"),
     # --- injection scan (prototypes are fixed points) ----------------------
-    ("inject_margin_top", "experiments/poc_injection_scan_results.json",
+    ("inject_margin_top", "experiments/injection_scan_results.json",
      "inject:margin_top", 1, 0.005, "0.416"),
-    ("inject_margin_qcd", "experiments/poc_injection_scan_results.json",
+    ("inject_margin_qcd", "experiments/injection_scan_results.json",
      "inject:margin_qcd", 1, 0.005, "-0.520"),
-    ("inject_calib_err", "experiments/poc_injection_scan_results.json",
+    ("inject_calib_err", "experiments/injection_scan_results.json",
      "inject:calib", 1, 0.005, "0.046"),
     # --- embedding geometry extras -----------------------------------------
     ("proto_angle_deg", "experiments/dimensionality_results.json",

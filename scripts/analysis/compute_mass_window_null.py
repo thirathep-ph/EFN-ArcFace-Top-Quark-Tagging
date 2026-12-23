@@ -6,7 +6,7 @@ not constant, and a majority-class (constant) classifier already achieves
 the window prevalence, so mass-window AUCs are compared against the
 mass-only ranker and the majority-class baseline computed here on the
 same 50k-event subset as
-poc_mass_decoupled_accuracy.py:
+mass_decoupled_accuracy.py:
   1. prevalence       = top fraction in the window
   2. majority accuracy = max(prevalence, 1 - prevalence)   (constant classifier)
   3. mass-only AUC     = AUC of a ranker using jet mass alone, in the same window

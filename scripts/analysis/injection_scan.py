@@ -141,8 +141,8 @@ axes[2].legend(fontsize=11)
 axes[2].grid(True, alpha=0.3)
 
 fig.tight_layout()
-fig.savefig(str(EXPERIMENTS / 'poc_injection_scan.png'), dpi=320, bbox_inches='tight')
-print(f"\nSaved: {EXPERIMENTS / 'poc_injection_scan.png'}")
+fig.savefig(str(EXPERIMENTS / 'injection_scan.png'), dpi=320, bbox_inches='tight')
+print(f"\nSaved: {EXPERIMENTS / 'injection_scan.png'}")
 
 print(f"\n{'TrueFrac':<10} {'PredFrac':<10} {'Accuracy':<10} {'MarginTop':<12} {'MarginQCD':<12}")
 print('-' * 54)
@@ -150,7 +150,7 @@ for r in results:
     print(f"{r['true_signal_frac']:<10.3f} {r['pred_signal_frac']:<10.3f} "
           f"{r['accuracy']:<10.4f} {r['margin_mean_top']:<12.4f} {r['margin_mean_qcd']:<12.4f}")
 
-with open(str(EXPERIMENTS / 'poc_injection_scan_results.json'), 'w') as f:
+with open(str(EXPERIMENTS / 'injection_scan_results.json'), 'w') as f:
     json.dump(results, f, indent=2)
 
 ece = np.mean([abs(r['true_signal_frac'] - r['pred_signal_frac']) for r in results])

@@ -188,7 +188,7 @@ fig.legend(handles=[mean_handle], loc='lower center', ncol=1, frameon=False,
            fontsize=LEGEND_SIZE)
 fig.tight_layout(rect=[0, 0.06, 1, 0.97])
 # dpi raised from 200 so the smaller authored canvas keeps >= 3280x1368 px.
-save_fig(fig, str(EXPERIMENTS / 'poc_ood_similarity.png'), dpi=400)
+save_fig(fig, str(EXPERIMENTS / 'jetnet_ood_similarity.png'), dpi=400)
 
 # Summary table
 print(f"\n{'='*80}")
@@ -220,7 +220,7 @@ for cn in all_cos_qcd:
         'frac_top': float((ct > cq).mean()),
     }
 
-with open(str(EXPERIMENTS / 'poc_ood_results.json'), 'w') as f:
+with open(str(EXPERIMENTS / 'jetnet_ood_results.json'), 'w') as f:
     json.dump(results, f, indent=2)
-print(f"Saved: {EXPERIMENTS / 'poc_ood_results.json'}")
+print(f"Saved: {EXPERIMENTS / 'jetnet_ood_results.json'}")
 print("\n[POC COMPLETE]")

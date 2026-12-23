@@ -134,8 +134,8 @@ for ax, feat, fname in zip(axes, feat_data, feat_names):
 
 fig.suptitle('Physics Features vs ArcFace Decision Margin (15K sampled jets)', fontsize=15, y=1.02)
 fig.tight_layout()
-fig.savefig(str(EXPERIMENTS / 'poc_physics_manifold.png'), dpi=150, bbox_inches='tight')
-print(f"Saved: {EXPERIMENTS / 'poc_physics_manifold.png'}")
+fig.savefig(str(EXPERIMENTS / 'embedding_physics_manifold.png'), dpi=150, bbox_inches='tight')
+print(f"Saved: {EXPERIMENTS / 'embedding_physics_manifold.png'}")
 
 # --- Plot 2: Monotonicity test ---
 # Check: is the relationship monotonic?

@@ -242,7 +242,7 @@ with open(EXP / "jetnet_multiplicity_control.json") as f:
     mult = json.load(f)
 d_frac_full = mult["full_multiplicity"]["frac_top_by_true"]["true_top"]
 d_frac_trunc = mult["truncated_to_30"]["frac_top_by_true"]["true_top"]
-with open(EXP.parent / "poc_ood_results.json") as f:
+with open(EXP.parent / "jetnet_ood_results.json") as f:
     jetnet_top_frac = float(json.load(f)["top quark"]["frac_top"])
 collapse = d_frac_full - jetnet_top_frac  # in-distribution 0.943 -> JetNet top ~0.109
 C = bool(abs(d_frac_trunc - d_frac_full) < 0.25 * collapse)
@@ -338,7 +338,7 @@ result = {
             "accuracy_truncated_to_30": mult["truncated_to_30"]["accuracy"],
             "collapse_to_explain": collapse,
             "jetnet_top_frac_top_measured": jetnet_top_frac,
-            "jetnet_top_frac_top_source": "experiments/poc_ood_results.json (class 'top quark')",
+            "jetnet_top_frac_top_source": "experiments/jetnet_ood_results.json (class 'top quark')",
             "shortfall_factor": float(collapse / max(abs(d_frac_trunc - d_frac_full), 1e-9)),
             "claim_test": "truncation delta < 25% of the 0.834 frac_top collapse",
         },

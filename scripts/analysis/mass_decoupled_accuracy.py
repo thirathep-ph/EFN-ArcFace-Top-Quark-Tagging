@@ -153,8 +153,8 @@ ax.legend(fontsize=11)
 ax.grid(True, alpha=0.3)
 
 fig.tight_layout()
-fig.savefig(str(EXPERIMENTS / 'poc_mass_decoupled.png'), dpi=320, bbox_inches='tight')
-print(f"\nSaved: {EXPERIMENTS / 'poc_mass_decoupled.png'}")
+fig.savefig(str(EXPERIMENTS / 'mass_decoupled.png'), dpi=320, bbox_inches='tight')
+print(f"\nSaved: {EXPERIMENTS / 'mass_decoupled.png'}")
 
 print(f"\n{'MassBin':<15} {'Njets':<8} {'Acc':<10} {'AUC':<10}")
 print('-' * 53)
@@ -191,7 +191,7 @@ for lo, hi in sig_bins:
         })
         print(f"  Mass [{lo:3.0f},{hi:3.0f}): N_top={mask_top.sum():5.0f}, accuracy={acc:.4f}, AUC={auc:.4f}")
 
-out_path = EXPERIMENTS / 'poc_mass_decoupled_results.json'
+out_path = EXPERIMENTS / 'mass_decoupled_results.json'
 with open(out_path, 'w') as f:
     json.dump(results, f, indent=2)
 print(f"Saved: {out_path}")

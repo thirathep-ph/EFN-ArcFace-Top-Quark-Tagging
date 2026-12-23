@@ -722,7 +722,7 @@
     },
     {
       "name": "inject_margin_top",
-      "artifact": "experiments/poc_injection_scan_results.json",
+      "artifact": "experiments/injection_scan_results.json",
       "pointer": "inject:margin_top",
       "scale": 1,
       "tol": 0.005,
@@ -731,7 +731,7 @@
     },
     {
       "name": "inject_margin_qcd",
-      "artifact": "experiments/poc_injection_scan_results.json",
+      "artifact": "experiments/injection_scan_results.json",
       "pointer": "inject:margin_qcd",
       "scale": 1,
       "tol": 0.005,
@@ -740,7 +740,7 @@
     },
     {
       "name": "inject_calib_err",
-      "artifact": "experiments/poc_injection_scan_results.json",
+      "artifact": "experiments/injection_scan_results.json",
       "pointer": "inject:calib",
       "scale": 1,
       "tol": 0.005,

@@ -16,7 +16,7 @@ mass cannot be the discriminator.
 Reads : experiments/robustness_s16_m05/{test_features.parquet,
         prototype_distance_evolution.npz, checkpoint.pt},
         data/top_tagging/test_{px,py,pz,E}.npy,
-        data/jetnet/{g,q,w,z,t}.hdf5, experiments/poc_ood_results.json
+        data/jetnet/{g,q,w,z,t}.hdf5, experiments/jetnet_ood_results.json
 Writes: experiments/robustness_s16_m05/ood_mechanism.json
 Nothing is trained on OOD data and no artifact is modified.
 """
@@ -50,7 +50,7 @@ N_OOD = 5000                      # per class, for the fastjet / forward work
 FEATURES = ["Mass", "Tau32", "Mult", "Girth", "theta_g"]
 CLASSES = [("g", "gluon"), ("q", "light_quark"), ("w", "W_boson"),
            ("z", "Z_boson"), ("t", "top")]
-# poc_ood_results.json uses display names; map onto the CLASSES keys.
+# jetnet_ood_results.json uses display names; map onto the CLASSES keys.
 MEAS_KEY = {"gluon": "gluon", "light_quark": "light quark", "W_boson": "W boson",
             "Z_boson": "Z boson", "top": "top quark"}
 MASS_WINDOW = (70.0, 95.0)        # W/Z cores, where the gluon tail also lives
@@ -113,7 +113,7 @@ def reconstruct_jetnet(jets, parts):
 
 
 def model_margins(px, py, pz, E, mask, batch=2000):
-    """Per-jet measured (cos_qcd, cos_top) from the checkpoint, poc_ood_generalization convention."""
+    """Per-jet measured (cos_qcd, cos_top) from the checkpoint, jetnet_ood_generalization convention."""
     try:
         import torch_directml  # noqa: F401  (registers PrivateUse1 when present)
     except ImportError:
@@ -272,7 +272,7 @@ print(f"fit: linear R2 {in_fit['r2_linear']:.3f} (holdout {in_fit['r2_linear_hol
       f"mass-only R2 {in_fit['r2_mass_only_isotonic']:.3f}")
 
 # ── 4. predicted vs measured margins ───────────────────────────────────────
-meas = json.load(open(ROOT / "experiments" / "poc_ood_results.json"))
+meas = json.load(open(ROOT / "experiments" / "jetnet_ood_results.json"))
 pvm, per_jet = {}, {}
 for _, cname in CLASSES:
     Xo = np.column_stack([ood[cname][k] for k in FEATURES])
@@ -460,11 +460,11 @@ out = {
         "HistGradientBoostingRegressor; R2 in-sample and on a 20% holdout (seed "
         f"{SEED}); mass-only ablation is an isotonic regression of M on Mass. OOD: {N_OOD} jets "
         f"per class subsampled with seed {SEED} from data/jetnet/<c>.hdf5, reconstructed with "
-        "the poc_ood_generalization.py convention (no jet phi in the files -> axis at phi=0, a "
+        "the jetnet_ood_generalization.py convention (no jet phi in the files -> axis at phi=0, a "
         "pure per-jet rotation), then fed to the same FastJet producer as arcefn.utils.physics "
         "(C/A R=2.0, njettiness, SoftDrop beta=0 z_cut=0.1) for Mass/Tau32/theta_g, with Mult = "
         "constituent count. The measured per-jet margin comes from the same checkpoint and "
-        "padding/mask convention as poc_ood_results.json (reproduced within Monte-Carlo error). "
+        "padding/mask convention as jetnet_ood_results.json (reproduced within Monte-Carlo error). "
         "Predicted margins are per-jet model means; predicted_frac_top is the fraction of OOD "
         "jets whose predicted M exceeds 0. The mass-matched control restricts the four "
         f"QCD-like/electroweak classes to {MASS_WINDOW[0]:.0f}-{MASS_WINDOW[1]:.0f} GeV. "
