@@ -22,15 +22,20 @@ Output
 """
 
 import json
+import sys
 import time
 import gc
+from pathlib import Path
+
 import numpy as np
 from scipy import stats as sps
 from sklearn.metrics import roc_auc_score
 
 from arcefn.utils.paths import EXPERIMENTS, DATA_DIR
 from arcefn.utils.device import get_device
-from scripts.analysis.compute_bootstrap_ci import load_model, get_model_output
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from compute_bootstrap_ci import load_model, get_model_output  # noqa: E402
 
 TEST_H5 = str(DATA_DIR / 'test.h5')
 RESULTS_PATH = str(EXPERIMENTS / 'paired_model_stats.json')
