@@ -254,6 +254,28 @@ def main() -> None:
             "tau32": tau32_all[mask],
         }
 
+    # 11b. Combined (pooled) cache read by the downstream bin/causal/decorrelation
+    # analyses: full-length arrays in test-set order, dist_to_own pooled into
+    # 10 equal-frequency bins, norm_dist = min-max scaled dist_to_own.
+    pooled_edges = np.quantile(dist_to_own, np.linspace(0.0, 1.0, 11))
+    pooled_idx = np.clip(np.digitize(dist_to_own, pooled_edges) - 1, 0, 9)
+    norm_dist = (dist_to_own - dist_to_own.min()) / (
+        dist_to_own.max() - dist_to_own.min())
+    np.savez(OUT_NPZ,
+             X_norm=X_norm.astype(np.float32), labels=y_true,
+             preds=preds.astype(np.int64), correct=correct,
+             dist_to_qcd=dist_to_qcd.astype(np.float32),
+             dist_to_top=dist_to_top.astype(np.float32),
+             dist_to_own=dist_to_own.astype(np.float32),
+             dist_to_other=dist_to_other.astype(np.float32),
+             margin=margin.astype(np.float32),
+             norm_dist=norm_dist.astype(np.float32),
+             bin_idx=pooled_idx.astype(np.int64),
+             mass=mass_all, tau32=tau32_all, zg=zg_all,
+             theta_g=theta_g_all, n_constituents=ncons_all,
+             bin_edges=pooled_edges)
+    print(f"Saved: {OUT_NPZ}")
+
     # 12. CERN/HEP-style plots (two panels per class: distance vs mass evolution)
     import matplotlib
     matplotlib.use("Agg")
