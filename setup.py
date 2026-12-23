@@ -21,6 +21,8 @@ setup(
         "pandas",
         "pyarrow",
         "tables",
+        "scipy",
+        "tqdm",
     ],
     author="Thirathep N. Phiankham",
     description="EFN-ArcFace Top Quark Tagging and Jet Substructure via Hyperspherical Prototypes",
