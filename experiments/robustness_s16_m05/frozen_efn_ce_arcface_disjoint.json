@@ -1,0 +1,10 @@
+{
+  "accuracy": 0.9185,
+  "pca_cum2": 0.9005390405654907,
+  "n_test": 10000,
+  "n_train": 20000,
+  "epochs": 10,
+  "fit_split": "train",
+  "eval_draw": "identical 10k test draw as frozen_efn_ce_arcface.json (rng42 sequence reproduced)",
+  "protocol": "head fit on 20k train-split draws (rng42 continuation), disjoint from eval by split"
+}
