@@ -404,8 +404,11 @@ def replot(scores_npz, results_json):
     save_fig(fig, "final_roc_curves.png", to_paper=False)
 
     # --- Panel (b): rejection rates, 50%-TPR values annotated from JSON ---
-    fig, ax = plt.subplots(figsize=canvas)
-    fig.subplots_adjust(left=0.09, right=0.98, bottom=0.14, top=0.97)
+    # Shorter canvas than the shared one: the log-scale diagonal leaves large
+    # empty triangles in a near-square plot; limit axes to the data range.
+    canvas_b = fig_size(16.5 / 2.54, aspect=0.55)
+    fig, ax = plt.subplots(figsize=canvas_b)
+    fig.subplots_adjust(left=0.09, right=0.98, bottom=0.17, top=0.96)
     tpr_labels = ["tpr_30", "tpr_50", "tpr_70", "tpr_80", "tpr_90", "tpr_95"]
     tpr_values = [0.30, 0.50, 0.70, 0.80, 0.90, 0.95]
     for name in MODEL_ORDER:
@@ -430,7 +433,8 @@ def replot(scores_npz, results_json):
     ax.tick_params(labelsize=TICK_SIZE)
     ax.set_xticks(tpr_values)
     ax.set_xticklabels([f'{int(v*100)}%' if v < 0.95 else '' for v in tpr_values])
-    ax.set_xlim(0.27, 1.005)
+    ax.set_xlim(0.28, 0.97)
+    ax.set_ylim(5, 650)
     ax.legend(loc="lower left", fontsize=LEGEND_SIZE,
               **{k: v for k, v in LEGEND_KWARGS.items() if k not in ("ncol", "fontsize")})
     add_grid(ax)
