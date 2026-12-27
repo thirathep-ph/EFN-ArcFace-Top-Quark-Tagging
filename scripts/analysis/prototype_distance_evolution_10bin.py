@@ -36,7 +36,7 @@ VARS = {
     "mSD": feat["mSD"].to_numpy(float),
 }
 
-fail = VARS["zg"] < 0  # SoftDrop failures: zg/theta_g are -1 sentinels
+fail = VARS["zg"] < 0  # SoftDrop failures: zg/theta_g are -1 sentinels; mSD is a single-constituent fallback (~0)
 
 # Alignment guards for the positional npz<->parquet join below.
 assert len(feat) == len(labels), "npz/parquet length mismatch"
@@ -47,7 +47,7 @@ N_BINS = 10
 out = {"protocol": {"n_bins": N_BINS, "binning": "equal-frequency of "
                     "distance to the predicted class prototype, computed "
                     "within each predicted class over all events",
-                    "softdrop_failures_excluded_from_zg_theta_g_n": int(fail.sum()),
+                    "softdrop_failures_excluded_from_zg_theta_g_msd_n": int(fail.sum()),
                     "n_events": int(len(labels))},
        "classes": {}}
 
@@ -71,7 +71,7 @@ for cname, cval in (("top", 1), ("qcd", 0)):
                "frac_correct": float(purity[m].mean())}
         for k, v in VARS.items():
             vv = v[sel]
-            sub = vv[m & ~fail[sel]] if k in ("zg", "theta_g") else vv[m]
+            sub = vv[m & ~fail[sel]] if k in ("zg", "theta_g", "mSD") else vv[m]
             row[k] = float(sub.mean())
         rows.append(row)
 
