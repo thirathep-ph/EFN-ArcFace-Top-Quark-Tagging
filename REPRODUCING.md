@@ -13,6 +13,7 @@ to reproduce it.
   .\\.venv\\Scripts\\python.exe -m scripts.analysis.<name> [args]
   ```
   (plain `python scripts/...` fails because the `arcefn` package needs the repo root on `sys.path`).
+  On Linux/macOS, replace `.\\.venv\\Scripts\\python.exe` below with your virtualenv's `python`.
 - Backends exercised while producing the shipped artifacts: DirectML (Windows) and CPU. The CUDA backend goes through the same device-selection code but was not exercised on the author's machine.
 - Data: `data/top_tagging/test.h5` (404,000 test events) — download instructions in README.
 - Required caches (regenerable, not tracked): `experiments/robustness_s16_m05/embeddings.npz`
@@ -54,6 +55,11 @@ to reproduce it.
   `arcefn/config.json` was previously populated from the superseded 100-epoch run
   (`arcface_100ep/metrics.json`, 0.91745 acc / 46,592 params) — corrected 2026-08-15 to the
   main run (59,072 params).
+
+**Fastest verification path (headline numbers only, no training):**
+1. `python -m scripts.docker_smoke` — loads the shipped canonical checkpoint (CPU copy included) and runs a forward pass.
+2. `python -m scripts.analysis.compute_arcface_seed_metrics` — recomputes the seed accuracies on the full 404k test set from the shipped checkpoints (expect 0.9184 for seed 42; needs the dataset).
+3. Regenerate the caches listed under Environment, then `python -m scripts.analysis.compute_prototype_distance_evolution --max-events 404000` followed by `python -m scripts.analysis.prototype_distance_evolution_10bin` for the physics-evolution table.
 
 ## Number -> command -> artifact -> expected value
 

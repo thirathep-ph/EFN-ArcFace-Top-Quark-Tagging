@@ -13,10 +13,10 @@ If you use this work, please cite the GitHub repository:
 ```bibtex
 @misc{phiankham2026efnarcface,
   author       = {Thirathep N. Phiankham},
-  title        = {EFN–ArcFace Top Quark Tagging and Jet Substructure via Hyperspherical Prototypes},
+  title        = {Hyperspherical Class Representatives for Top Tagging with EFN--ArcFace},
   year         = {2026},
   howpublished = {\url{https://github.com/thirathep-ph/EFN-ArcFace-Top-Quark-Tagging}},
-  note         = {GitHub research report accompanying the arXiv preprint}
+  note         = {Code and artifacts accompanying the paper}
 }
 ```
 
@@ -30,7 +30,7 @@ Top-quark vs QCD jet classification is a core LHC task where deep taggers are ac
 - **Baselines**: EFN+Linear and EFN+CosLinear (3 seeds each) to isolate the effect of the hypersphere vs the margin.
 - **Model-view distance bins**: all 404k test events are binned by arccos distance to the prototype the model chose, within each predicted class arm. Ten equal-frequency bins back the physics-evolution and DS-metrics tables below; produced by `scripts/analysis/prototype_distance_evolution_10bin.py`, `compute_dglap_by_distance.py`, `compute_ds_metrics_by_bin.py` (girth/$n_{SD}$ extras are tracked in `experiments/robustness_s16_m05/table3_extras.json`).
 - **Validation battery**: SoftDrop z_g power-law fits, angular collimation, Lund planes, mass-decoupled AUC, 3-head geometry comparison (TwoNN/PR/PCA), JetNet30 out-of-distribution scan, frozen-backbone controls (EFN-CE and JetClass-pretrained ParT with post-hoc ArcFace heads).
-- **Verification**: every reported number is tracked to an artifact under `experiments/`. This repo's SSOT gate (`scripts/analysis/verify_ssot.py`, 265 entries, 0 problems) checks the code-side claims; the companion paper repository carries the frozen 349-entry gate for the manuscript numbers.
+- **Verification**: every reported number is tracked to an artifact under `experiments/`. This repo's SSOT gate (`scripts/analysis/verify_ssot.py`, 271 entries, 0 problems) checks the code-side claims; the companion paper repository carries the frozen 546-entry gate for the manuscript numbers.
 
 ## Results
 
@@ -57,12 +57,22 @@ A 59k-parameter tagger whose decision rule is exactly nearest-class-prototype on
 ## Reproduce
 
 ```bash
-python scripts/download_data.py   # ~1.7 GB dataset (Zenodo record 2603256)
-pip install -r requirements.txt          # install the torch wheel for your backend first (see REPRODUCING.md)
-python scripts/train_arcface.py --scale 16 --seed 42 --quick   # sanity run
+python -m venv .venv        # recommended; then activate it
+# install the torch wheel for your backend first (CUDA / Windows GPU / CPU commands: see REPRODUCING.md "Environment")
+pip install -r requirements.txt
+pip install .               # makes the arcefn package importable for every command below
+
+python scripts/download_data.py   # ~1.7 GB dataset (Zenodo record 2603256); stdlib-only, order does not matter
+
+# Fastest checks first (no training needed, shipped checkpoint):
+python -m scripts.docker_smoke                              # load checkpoint + forward pass (no dataset needed)
+python -m scripts.analysis.compute_arcface_seed_metrics     # headline accuracies on the full 404k test set
+
+# Training sanity run (small subset, not the paper numbers):
+python -m scripts.train_arcface --scale 16 --seed 42 --quick
 
 # Optional speedup: pre-convert H5 -> NumPy (opt-in locally)
-# ARCEFN_AUTO_CONVERT=1 python scripts/train_arcface.py --scale 16 --seed 42
+# ARCEFN_AUTO_CONVERT=1 python -m scripts.train_arcface --scale 16 --seed 42
 # Or manual: python -m scripts.convert_h5_to_npy
 ```
 

@@ -41,9 +41,11 @@ SEED_DIRS = {
 
 def test_predictions(seed: int, device: torch.device) -> tuple[np.ndarray, np.ndarray]:
     """Return (true labels, predicted labels) for ``seed`` on the full test set."""
-    ckpt = SEED_DIRS[seed] / "checkpoint.pt"
+    ckpt = SEED_DIRS[seed] / "checkpoint_cpu.pt"
     if not ckpt.exists():
-        raise FileNotFoundError(f"no checkpoint for seed {seed}: {ckpt}")
+        ckpt = SEED_DIRS[seed] / "checkpoint.pt"
+    if not ckpt.exists():
+        raise FileNotFoundError(f"no checkpoint for seed {seed}: {SEED_DIRS[seed]}")
 
     model = TopTaggingModel(s=16.0, m=0.5, embedding_dim=64, particle_dim=128).to(device)
     ck = torch.load(ckpt, map_location=device, weights_only=False)
@@ -108,6 +110,16 @@ def main() -> None:
 
     out["elapsed_seconds"] = round(time.time() - t0, 1)
     path = EXPERIMENTS / "arcface_seed_metrics.json"
+    if path.exists():
+        # preserve entries for seeds whose checkpoints are not in this
+        # checkout (67/404 live in the legacy tree): merge, never overwrite
+        existing = json.loads(path.read_text())
+        out = {str(k): v for k, v in out.items()}
+        merged = {**existing, **out}
+        preserved = sorted(set(existing) - set(out), key=str)
+        if preserved:
+            print(f"preserved existing entries for seeds {preserved} (checkpoints not in this checkout)")
+        out = merged
     path.write_text(json.dumps(out, indent=2))
     print(f"\nSaved: {path}  ({out['elapsed_seconds']}s)")
 
