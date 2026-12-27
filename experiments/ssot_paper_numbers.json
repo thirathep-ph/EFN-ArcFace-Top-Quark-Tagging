@@ -901,6 +901,60 @@
       "paper_text": "0.9497"
     },
     {
+      "name": "frozen_efn_ce_acc",
+      "artifact": "experiments/robustness_s16_m05/frozen_efn_ce_arcface_disjoint.json",
+      "pointer": "accuracy",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.9185,
+      "paper_text": "0.9185"
+    },
+    {
+      "name": "frozen_efn_ce_pca",
+      "artifact": "experiments/robustness_s16_m05/frozen_efn_ce_arcface_disjoint.json",
+      "pointer": "pca_cum2",
+      "scale": 1,
+      "tol": 0.0005,
+      "expect": 0.900539,
+      "paper_text": "0.9005"
+    },
+    {
+      "name": "hw_tau32_top_pythia_rho",
+      "artifact": "experiments/robustness_s16_m05/herwig_tau32_ordering.json",
+      "pointer": "pythia.top.rho_event",
+      "scale": 1,
+      "tol": 0.005,
+      "expect": 0.721468,
+      "paper_text": "+0.72"
+    },
+    {
+      "name": "hw_tau32_top_herwig_rho",
+      "artifact": "experiments/robustness_s16_m05/herwig_tau32_ordering.json",
+      "pointer": "herwig.top.rho_event",
+      "scale": 1,
+      "tol": 0.005,
+      "expect": 0.726825,
+      "paper_text": "+0.73"
+    },
+    {
+      "name": "hw_tau32_qcd_pythia_rho",
+      "artifact": "experiments/robustness_s16_m05/herwig_tau32_ordering.json",
+      "pointer": "pythia.qcd.rho_event",
+      "scale": 1,
+      "tol": 0.005,
+      "expect": -0.249328,
+      "paper_text": "-0.25"
+    },
+    {
+      "name": "hw_tau32_qcd_herwig_rho",
+      "artifact": "experiments/robustness_s16_m05/herwig_tau32_ordering.json",
+      "pointer": "herwig.qcd.rho_event",
+      "scale": 1,
+      "tol": 0.005,
+      "expect": -0.24846,
+      "paper_text": "-0.25"
+    },
+    {
       "name": "ds_acc_bin0",
       "artifact": "experiments/robustness_s16_m05/ds_metrics_by_bin.json",
       "pointer": "bins.0.accuracy",

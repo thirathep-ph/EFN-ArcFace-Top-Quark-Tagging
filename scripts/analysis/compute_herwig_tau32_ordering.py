@@ -112,7 +112,10 @@ def main():
     dev = get_device()
     device = dev[0] if isinstance(dev, tuple) else dev
     model = load_model_from_dir(str(CKPT_DIR), device)
-    ck = torch.load(CKPT_DIR / "checkpoint.pt", map_location="cpu", weights_only=False)
+    _ckpt = CKPT_DIR / "checkpoint_cpu.pt"
+    if not _ckpt.exists():
+        _ckpt = CKPT_DIR / "checkpoint.pt"
+    ck = torch.load(_ckpt, map_location="cpu", weights_only=False)
     sd = ck.get("model_state_dict", ck) if isinstance(ck, dict) else ck
     centers = None
     for k, v in sd.items():

@@ -114,7 +114,7 @@ EXTRA_ARTIFACTS = {
     "experiments/robustness_s16_m05/four_extremes.json",
     "experiments/robustness_s16_m05/herwig_pair_eval.json",
     "experiments/robustness_s16_m05/herwig_ordering_bins.json",
-    "experiments/robustness_s16_m05/frozen_efn_ce_arcface.json",
+    "experiments/robustness_s16_m05/frozen_efn_ce_arcface_disjoint.json",
     "experiments/robustness_s16_m05/frozen_part_ordering.json",
     "experiments/robustness_s16_m05/margin_scale_geometry.json",
     "experiments/robustness_s16_m05/quadrant_scan.json",

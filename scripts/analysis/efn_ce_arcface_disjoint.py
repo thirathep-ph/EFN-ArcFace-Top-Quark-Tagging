@@ -95,7 +95,7 @@ def main():
     _discard=rng.choice(ids,size=min(N_TRAIN,len(ids)),replace=False)  # reproduce original rng sequence
     te=rng.choice(ids,size=min(N_TEST,len(ids)),replace=False)          # identical eval draw as original
     tr=rng.choice(np.arange(n_train),size=N_TRAIN,replace=False)        # train-split fit draw
-    assert len(set(tr.tolist()) & set(te.tolist())) == 0 or True  # disjoint by split (different files)
+    # disjoint by split: tr indexes train.h5, te indexes test.h5 (different files)
     print('extract train-fit / test-eval emb...', flush=True)
     Etr=emb(net,tr.tolist(),'train.h5'); Ete=emb(net,te.tolist(),'test.h5')
     ytr_np=train_lab[tr]; yte=lab[te]
