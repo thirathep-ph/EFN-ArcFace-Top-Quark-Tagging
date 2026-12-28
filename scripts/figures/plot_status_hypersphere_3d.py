@@ -130,7 +130,7 @@ def main() -> int:
         rad = c / (np.linalg.norm(c) + 1e-12)
         phi_w = float(np.degrees(np.arctan2(c[1], c[0])))
         deg_w = f"{phi_w:+.0f}\u00b0" if abs(phi_w) > 0.5 else "0\u00b0"
-        _xy = (0.58, -0.16) if wl == "Top" else np.clip(c + 0.13 * rad, -0.84, 0.84)
+        _xy = (0.74, -0.12) if wl == "Top" else (0.66, 0.90)
         ax2.annotate(f"$w_{{{wl}}}$ ({deg_w})", _xy,
                      ha="center", va="center", zorder=9,
                      bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=1.6))
@@ -223,9 +223,10 @@ def main() -> int:
         axlin.axvline(xu, color="k", lw=1.1, alpha=0.8)
         axlin.annotate(lab, (xu, _ymax * 0.97), ha="center", va="top", fontsize=9.5, zorder=10,
                        bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=1.6))
-    _ticks = [60.0, 120.0, 180.0, -120.0, -60.0, 0.0]
+    _ticks = [20.0, 60.0, 120.0, 180.0, -120.0, -60.0, 0.0]
     axlin.set_xticks([_u(t) for t in _ticks])
-    axlin.set_xticklabels(["60°", "120°", "±180°", "-120°", "-60°", "0°"])
+    axlin.set_xticklabels(["+20°", "60°", "120°", "±180°", "-120°", "-60°", "0°"])
+    pass  # zero line + 0.000 tick already mark density=0; edge ticks +20deg/0deg give the symmetry
     axlin.set_xlim(0, 360)
     axlin.set_xlabel("signed in-plane angle from $w_{Top}$ (deg)")
     axlin.set_ylabel("density (per degree)")
