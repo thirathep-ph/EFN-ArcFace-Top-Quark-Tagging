@@ -1,35 +1,35 @@
 {
-  "n_components_2": {
-    "eigenvalues": [
-      1.1920928955078125e-07,
-      0.4489451050758362,
-      0.91904616355896,
-      0.9999991655349731
-    ],
-    "first_gap": 0.44894498586654663,
-    "embedding_shape": [
-      20000,
-      2
-    ],
-    "runtime_seconds": 0.037503719329833984
-  },
+  "protocol": "normalized-Laplacian eigenvalues (global cosine affinity A=(1+cos)/2, ARPACK via estimate_clusters_eigengap, max_k=4) on the full 404,000-event seed-42 test embeddings (robustness_s16_m05/embeddings.npz, row-normalized); recomputed 2026-12-29 to replace the earlier 20,000-event subsample",
+  "subsample": null,
+  "n_events": 404000,
+  "random_state": 42,
+  "runtime_seconds": 1.650268316268921,
   "n_components_4": {
     "eigenvalues": [
-      1.7881393432617188e-07,
-      0.4489450454711914,
-      0.91904616355896,
-      0.9999991655349731,
-      0.999999463558197,
-      0.9999997615814209
+      1.2212453270876722e-15,
+      0.4489916842735644,
+      0.9194900086797317,
+      0.9999991767602039,
+      0.9999994570552442,
+      0.9999997680457856
     ],
-    "first_gap": 0.4489448666572571,
+    "first_gap": 0.4489916842735632,
     "embedding_shape": [
-      20000,
+      404000,
       4
-    ],
-    "runtime_seconds": 0.027548551559448242
+    ]
   },
-  "subsample": 20000,
-  "random_state": 42,
-  "runtime_seconds": 0.21004796028137207
+  "n_components_2": {
+    "eigenvalues": [
+      1.2212453270876722e-15,
+      0.4489916842735644,
+      0.9194900086797317,
+      0.9999991767602039
+    ],
+    "first_gap": 0.4489916842735632,
+    "embedding_shape": [
+      404000,
+      2
+    ]
+  }
 }
