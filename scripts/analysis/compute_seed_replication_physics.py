@@ -44,6 +44,8 @@ MODELS = [
     ("arcface_seed7", "arcface", EXP / "arcface_seed_7" / "checkpoint.pt"),
     ("arcface_seed123", "arcface", EXP / "arcface_seed_123" / "checkpoint.pt"),
     ("coslinear_seed42", "coslinear", EXP / "baselines_coslinear_seed_42" / "checkpoint.pt"),
+    ("coslinear_seed7", "coslinear", EXP / "baselines_coslinear_seed_7" / "checkpoint.pt"),
+    ("coslinear_seed123", "coslinear", EXP / "baselines_coslinear_seed_123" / "checkpoint.pt"),
 ]
 VARS = {"Mass": "Mass", "mSD": "mSD", "Mult": "Mult", "nSD": "nSD",
         "sqrt_d12": "sqrt_d12", "sqrt_d23": "sqrt_d23",
