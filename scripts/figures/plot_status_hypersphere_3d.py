@@ -85,9 +85,12 @@ def main() -> int:
     # The square 3-D/2-D panels trim the tight bbox, so the canvas is widened
     # until the saved content is ~8.6 in: at print width 6.5 in that puts the
     # native sizes at ticks 7.9 / labels 8.3 / title 8.7 pt.
-    fig = plt.figure(figsize=fig_size(7.55, aspect=0.54))
-    ax3 = fig.add_subplot(1, 2, 1, projection="3d")
-    ax2 = fig.add_subplot(1, 2, 2)
+    # Bottom strip: the same signed angle unwrapped on a linear axis.
+    fig = plt.figure(figsize=fig_size(7.55, aspect=0.80))
+    gs = fig.add_gridspec(2, 2, height_ratios=(1.35, 1.0), hspace=0.45, wspace=0.18)
+    ax3 = fig.add_subplot(gs[0, 0], projection="3d")
+    ax2 = fig.add_subplot(gs[0, 1])
+    axlin = fig.add_subplot(gs[1, :])
 
     # sphere wireframe, drawn faint
     u = np.linspace(0, 2 * np.pi, 48)
@@ -190,9 +193,49 @@ def main() -> int:
     ax2.set_ylabel("$a_2$")
     ax2.set_title("face-on: classes separate by angle")
     add_grid(ax2)
-    ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.20), ncol=2,
-               markerscale=2.2, framealpha=0.95,
-               handletextpad=0.3, columnspacing=1.2)
+
+    # ---- bottom panel: signed angle unwrapped (seam in the empty +20 deg region) ----
+    from scipy.ndimage import gaussian_filter1d
+    seam = 20.0
+    phi_deg_s = np.degrees(np.arctan2(a2[sample], a1[sample]))
+    u_s = (phi_deg_s - seam) % 360.0
+    nb = 72
+    u_edges = np.linspace(0.0, 360.0, nb + 1)
+    u_cent = 0.5 * (u_edges[:-1] + u_edges[1:])
+    st_s = status[sample]
+    for name in ("TN", "TP", "FP", "FN"):  # errors last, on top
+        h, _ = np.histogram(u_s[st_s == name], bins=u_edges)
+        dens = h / max(h.sum(), 1) / (u_edges[1] - u_edges[0])
+        dens = gaussian_filter1d(dens, 2.0, mode="wrap")
+        axlin.plot(u_cent, dens, color=STATUS[name]["color"], lw=1.8, label=name)
+        axlin.fill_between(u_cent, dens, color=STATUS[name]["color"], alpha=0.13, linewidth=0)
+    def _u(phi_d):
+        return (phi_d - seam) % 360.0
+    _marks = [(_u(0.0), "$w_{Top}$ 0°"), (_u(43.61), "$w_{QCD}$ +44°"),
+              (_u(float(phi_bnd)), f"boundary {phi_bnd:.0f}°")]
+    _ymax = axlin.get_ylim()[1] * 1.15
+    axlin.set_ylim(0, _ymax)
+    for xu, lab in _marks:
+        axlin.axvline(xu, color="k", lw=1.1, alpha=0.8)
+        axlin.annotate(lab, (xu, _ymax * 0.97), ha="center", va="top", fontsize=9.0, zorder=10,
+                       bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=1.6))
+    _ticks = [60.0, 120.0, 180.0, -120.0, -60.0, 0.0]
+    axlin.set_xticks([_u(t) for t in _ticks])
+    axlin.set_xticklabels(["60°", "120°", "±180°", "-120°", "-60°", "0°"])
+    axlin.set_xlim(0, 360)
+    axlin.set_xlabel("signed in-plane angle from $w_{Top}$ (deg)")
+    axlin.set_ylabel("density (per degree)")
+    axlin.set_title("unwrapped: density by signed angle")
+    add_grid(axlin)
+
+    # one shared status legend under the whole figure (colours are common to all panels)
+    _counts = [int((st_s == k).sum()) for k in ("TN", "TP", "FP", "FN")]
+    _shared = [Line2D([0], [0], marker=STATUS[k]["marker"], color="w",
+                      markerfacecolor=STATUS[k]["color"], markeredgecolor=STATUS[k]["color"],
+                      markersize=6, label=f"{k} ({n:,})")
+               for k, n in zip(("TN", "TP", "FP", "FN"), _counts)]
+    fig.legend(handles=_shared, loc="lower center", ncol=4, markerscale=1.6,
+               framealpha=0.95, handletextpad=0.3, columnspacing=1.2)
     fig.suptitle("Embedding on $S^{63}$ projected onto the plane spanned by the two prototypes",
              fontsize=SUPTITLE_SIZE, fontweight="bold")
     fig.tight_layout(rect=(0.03, 0.05, 1, 0.94))
@@ -218,6 +261,13 @@ def main() -> int:
         "boundary_phi_deg": float((np.degrees(0.5 * (np.arctan2(W[1] @ e2, W[1] @ e1)
                                                     + np.arctan2(W[0] @ e2, W[0] @ e1)))
                                    + 180.0 + 180.0) % 360.0 - 180.0),
+        "unwrapped_panel": {
+            "seam_deg": 20.0,
+            "bin_width_deg": 5.0,
+            "smoothing": "circular Gaussian sigma=2 bins (10 deg), mode=wrap",
+            "normalisation": "per-status density (counts / status sample n / bin width)",
+            "sample": "same 60,000-event plotting subsample as scatter panels",
+        },
     }, indent=2) + "\n", encoding="utf-8")
     print("wrote", OUT_JSON)
     return 0

@@ -18,5 +18,12 @@
     "FP": -146.55270569038964,
     "FN": -162.69929660311686
   },
-  "boundary_phi_deg": -158.1947588234484
+  "boundary_phi_deg": -158.1947588234484,
+  "unwrapped_panel": {
+    "seam_deg": 20.0,
+    "bin_width_deg": 5.0,
+    "smoothing": "circular Gaussian sigma=2 bins (10 deg), mode=wrap",
+    "normalisation": "per-status density (counts / status sample n / bin width)",
+    "sample": "same 60,000-event plotting subsample as scatter panels"
+  }
 }
