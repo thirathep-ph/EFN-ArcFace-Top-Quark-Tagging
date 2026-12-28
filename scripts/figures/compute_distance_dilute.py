@@ -127,8 +127,7 @@ def main() -> None:
                    label=f"median {np.median(m):+.2f}")
         ax.set_xlim(-0.75, 0.75)
         ax.set_title(f"{name} (n={len(m)})")
-        if name in ("FP", "FN"):
-            ax.set_xlabel("margin = cos(Top) - cos(QCD)")
+        ax.set_xlabel("margin = cos(Top) - cos(QCD)")
         # bars are one-sided (TP/FP right, TN/FN left): put the legend in the
         # empty half so it never sits on the histogram
         ax.legend(fontsize=LEGEND_SIZE, loc=LEGEND_LOC[name], frameon=True, framealpha=0.9,
@@ -138,8 +137,8 @@ def main() -> None:
                    f"cosine ceiling $\\pm2\\sin(\\gamma/2)=\\pm{ceiling:.3f}$",
                    transform=axes[0, 0].transAxes, ha="left", va="top", fontsize=TICK_SIZE, zorder=10,
                    bbox=dict(facecolor="white", edgecolor="none", alpha=1.0, pad=1.5))
-    axes[0, 0].set_ylabel("events")
-    axes[1, 0].set_ylabel("events")
+    for ax in axes.flat:
+        ax.set_ylabel("events")
     fig.suptitle("Signed boundary margin per prediction status",
              fontsize=SUPTITLE_SIZE, fontweight="bold")
     fig.tight_layout()
