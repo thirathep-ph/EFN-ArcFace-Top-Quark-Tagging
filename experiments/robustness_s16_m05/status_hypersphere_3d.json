@@ -21,8 +21,8 @@
   "boundary_phi_deg": -158.1947588234484,
   "unwrapped_panel": {
     "seam_deg": 20.0,
-    "bin_width_deg": 5.0,
-    "smoothing": "circular Gaussian sigma=2 bins (10 deg), mode=wrap",
+    "bin_width_deg": 3.0,
+    "smoothing": "circular Gaussian sigma=5 bins (15 deg), mode=wrap, linearly interpolated to a 4x finer grid for display",
     "normalisation": "per-status density (counts / status sample n / bin width)",
     "sample": "same 60,000-event plotting subsample as scatter panels"
   }

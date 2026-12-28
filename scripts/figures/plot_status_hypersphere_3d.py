@@ -130,8 +130,8 @@ def main() -> int:
         rad = c / (np.linalg.norm(c) + 1e-12)
         phi_w = float(np.degrees(np.arctan2(c[1], c[0])))
         deg_w = f"{phi_w:+.0f}\u00b0" if abs(phi_w) > 0.5 else "0\u00b0"
-        ax2.annotate(f"$w_{{{wl}}}$ ({deg_w})",
-                     np.clip(c + 0.10 * rad, -0.80, 0.80),
+        _xy = (0.58, -0.16) if wl == "Top" else np.clip(c + 0.13 * rad, -0.84, 0.84)
+        ax2.annotate(f"$w_{{{wl}}}$ ({deg_w})", _xy,
                      ha="center", va="center", zorder=9,
                      bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=1.6))
 
@@ -150,7 +150,7 @@ def main() -> int:
     ax2.plot([-1.06 * mid_xy[0], 1.06 * mid_xy[0]],
              [-1.06 * mid_xy[1], 1.06 * mid_xy[1]],
              color="black", lw=1.3, zorder=6)
-    _bl = -0.50 * mid_xy + np.array([0.20, 0.14])
+    _bl = -0.55 * mid_xy + np.array([0.12, 0.08])
     ax2.text(_bl[0], _bl[1], f"decision boundary\n({phi_bnd:.0f}\u00b0)",
              ha="center", va="center", fontsize=9.5, zorder=10,
              bbox=dict(facecolor="white", edgecolor="0.35", alpha=0.9, pad=2.5))
@@ -170,7 +170,7 @@ def main() -> int:
                                markerfacecolor=STATUS[name]["color"],
                                markeredgecolor="black", markersize=6,
                                label=f"{name} median {phi_med[name]:+.0f}\u00b0"))
-    _leg_med = ax2.legend(handles=_handles, loc="upper center", bbox_to_anchor=(0.52, 0.80),
+    _leg_med = ax2.legend(handles=_handles, loc="upper center", bbox_to_anchor=(0.50, 0.90),
                           fontsize=9.0, framealpha=0.95, handletextpad=0.3, borderpad=0.4,
                           labelspacing=0.25, title="median angle on circle", title_fontsize=9.0)
     ax2.add_artist(_leg_med)  # keep both legends (counts legend added below)
@@ -199,25 +199,29 @@ def main() -> int:
     seam = 20.0
     phi_deg_s = np.degrees(np.arctan2(a2[sample], a1[sample]))
     u_s = (phi_deg_s - seam) % 360.0
-    nb = 72
+    nb = 120
     u_edges = np.linspace(0.0, 360.0, nb + 1)
     u_cent = 0.5 * (u_edges[:-1] + u_edges[1:])
+    u_fine = np.linspace(0.0, 360.0, 4 * nb, endpoint=False)
     st_s = status[sample]
     for name in ("TN", "TP", "FP", "FN"):  # errors last, on top
         h, _ = np.histogram(u_s[st_s == name], bins=u_edges)
         dens = h / max(h.sum(), 1) / (u_edges[1] - u_edges[0])
-        dens = gaussian_filter1d(dens, 2.0, mode="wrap")
-        axlin.plot(u_cent, dens, color=STATUS[name]["color"], lw=1.8, label=name)
-        axlin.fill_between(u_cent, dens, color=STATUS[name]["color"], alpha=0.13, linewidth=0)
+        dens = gaussian_filter1d(dens, 5.0, mode="wrap")
+        _xs = np.concatenate([u_cent - 360.0, u_cent, u_cent + 360.0])
+        dens = np.interp(u_fine, _xs, np.concatenate([dens, dens, dens]))
+        axlin.plot(u_fine, dens, color=STATUS[name]["color"], lw=1.8, label=name)
+        axlin.fill_between(u_fine, dens, color=STATUS[name]["color"], alpha=0.13, linewidth=0)
     def _u(phi_d):
         return (phi_d - seam) % 360.0
     _marks = [(_u(0.0), "$w_{Top}$ 0°"), (_u(43.61), "$w_{QCD}$ +44°"),
               (_u(float(phi_bnd)), f"boundary {phi_bnd:.0f}°")]
     _ymax = axlin.get_ylim()[1] * 1.15
-    axlin.set_ylim(0, _ymax)
+    axlin.set_ylim(-0.0015, _ymax)
+    axlin.axhline(0.0, color="k", lw=1.2, zorder=5)
     for xu, lab in _marks:
         axlin.axvline(xu, color="k", lw=1.1, alpha=0.8)
-        axlin.annotate(lab, (xu, _ymax * 0.97), ha="center", va="top", fontsize=9.0, zorder=10,
+        axlin.annotate(lab, (xu, _ymax * 0.97), ha="center", va="top", fontsize=9.5, zorder=10,
                        bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=1.6))
     _ticks = [60.0, 120.0, 180.0, -120.0, -60.0, 0.0]
     axlin.set_xticks([_u(t) for t in _ticks])
@@ -263,8 +267,8 @@ def main() -> int:
                                    + 180.0 + 180.0) % 360.0 - 180.0),
         "unwrapped_panel": {
             "seam_deg": 20.0,
-            "bin_width_deg": 5.0,
-            "smoothing": "circular Gaussian sigma=2 bins (10 deg), mode=wrap",
+            "bin_width_deg": 3.0,
+            "smoothing": "circular Gaussian sigma=5 bins (15 deg), mode=wrap, linearly interpolated to a 4x finer grid for display",
             "normalisation": "per-status density (counts / status sample n / bin width)",
             "sample": "same 60,000-event plotting subsample as scatter panels",
         },
