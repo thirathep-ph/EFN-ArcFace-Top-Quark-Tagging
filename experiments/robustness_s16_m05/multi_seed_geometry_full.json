@@ -1,0 +1,72 @@
+{
+  "protocol": "full 404k test set; accuracy by nearest prototype (centers from checkpoint); geometry as compute_multi_seed_geometry.py. Replaces first-50k prefix.",
+  "device": "privateuseone:0",
+  "backend": "dml",
+  "checkpoints": {
+    "canonical_robustness_s16_m05": {
+      "accuracy_full_prototype": 0.9184034653465346,
+      "gamma_deg": 43.610481394727714,
+      "pca_cum2": 0.9999959031743165,
+      "pc1_frac": 0.8370747825811088,
+      "pc2_frac": 0.1629211205932077,
+      "residual_frac_beyond2": 4.096825683489078e-06,
+      "participation_ratio": 1.3750666366076896,
+      "twonn_cosine": null,
+      "off_plane_mean": 0.002898909436778452,
+      "off_plane_max": 0.018700100661028438,
+      "n": 404000
+    },
+    "arcface_seed_123": {
+      "accuracy_full_prototype": 0.9188217821782179,
+      "gamma_deg": 43.26669994210889,
+      "pca_cum2": 0.9999937662250675,
+      "pc1_frac": 0.8411109851537716,
+      "pc2_frac": 0.15888278107129591,
+      "residual_frac_beyond2": 6.2337749326663876e-06,
+      "participation_ratio": 1.3647937816888582,
+      "twonn_cosine": null,
+      "off_plane_mean": 0.0053723895778670615,
+      "off_plane_max": 0.059226805086883175,
+      "n": 404000
+    },
+    "arcface_seed_7": {
+      "accuracy_full_prototype": 0.9183143564356435,
+      "gamma_deg": 43.40073658234897,
+      "pca_cum2": 0.999997946625265,
+      "pc1_frac": 0.8299351453329804,
+      "pc2_frac": 0.1700628012922846,
+      "residual_frac_beyond2": 2.0533747349497142e-06,
+      "participation_ratio": 1.39331323539131,
+      "twonn_cosine": null,
+      "off_plane_mean": 0.0015277847945533991,
+      "off_plane_max": 0.023640165062545182,
+      "n": 404000
+    },
+    "arcface_seed_404": {
+      "accuracy_full_prototype": 0.9186534653465347,
+      "gamma_deg": 43.40110438514275,
+      "pca_cum2": 0.9999978967431006,
+      "pc1_frac": 0.8329842310605035,
+      "pc2_frac": 0.16701366568259715,
+      "residual_frac_beyond2": 2.103256899401152e-06,
+      "participation_ratio": 1.3855092206314217,
+      "twonn_cosine": null,
+      "off_plane_mean": 0.0017075270057979838,
+      "off_plane_max": 0.01920757967532162,
+      "n": 404000
+    },
+    "arcface_seed_67": {
+      "accuracy_full_prototype": 0.9185420792079207,
+      "gamma_deg": 43.57456848494954,
+      "pca_cum2": 0.9999980752577906,
+      "pc1_frac": 0.8357629500224538,
+      "pc2_frac": 0.16423512523533673,
+      "residual_frac_beyond2": 1.9247422096221314e-06,
+      "participation_ratio": 1.378411268962867,
+      "twonn_cosine": null,
+      "off_plane_mean": 0.001138875893206491,
+      "off_plane_max": 0.016910446053864513,
+      "n": 404000
+    }
+  }
+}

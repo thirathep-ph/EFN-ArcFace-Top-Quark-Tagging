@@ -1,0 +1,122 @@
+{
+  "protocol": "full 404k test events; embeddings out[-1] L2-normalised; accuracy by nearest checkpoint class center. Replaces first-50k prefix.",
+  "checkpoints": {
+    "s8_m0.00": {
+      "accuracy_prototype_full": 0.9196212871287128,
+      "gamma_deg": 89.47378287581341,
+      "pca_cum2": 0.493260506735181,
+      "pc1_frac": 0.3833819611296557,
+      "pc2_frac": 0.10987854560552528,
+      "residual_frac_beyond2": 0.5067394932648192,
+      "participation_ratio": 5.57971049744737,
+      "twonn_cosine": null,
+      "off_plane_mean": 0.863266897485881,
+      "off_plane_max": 0.9999991387339714,
+      "n": 404000
+    },
+    "s8_m0.30": {
+      "accuracy_prototype_full": 0.9193514851485148,
+      "gamma_deg": 49.855121274240794,
+      "pca_cum2": 0.999996191876838,
+      "pc1_frac": 0.867219649972465,
+      "pc2_frac": 0.13277654190437294,
+      "residual_frac_beyond2": 3.8081231622871475e-06,
+      "participation_ratio": 1.2992082744354245,
+      "twonn_cosine": null,
+      "off_plane_mean": 0.0019094951976151896,
+      "off_plane_max": 0.02692429356603532,
+      "n": 404000
+    },
+    "s8_m0.50": {
+      "accuracy_prototype_full": 0.8974554455445545,
+      "gamma_deg": 45.2855501561329,
+      "pca_cum2": 0.9927455665568965,
+      "pc1_frac": 0.9052720630264742,
+      "pc2_frac": 0.08747350353042233,
+      "residual_frac_beyond2": 0.007254433443103466,
+      "participation_ratio": 1.2089390996115126,
+      "twonn_cosine": null,
+      "off_plane_mean": 0.06966846343662296,
+      "off_plane_max": 0.3132542224245445,
+      "n": 404000
+    },
+    "s16_m0.00": {
+      "accuracy_prototype_full": 0.9198465346534653,
+      "gamma_deg": 43.83046569478477,
+      "pca_cum2": 0.48977602015517435,
+      "pc1_frac": 0.3854991366991319,
+      "pc2_frac": 0.10427688345604247,
+      "residual_frac_beyond2": 0.5102239798448257,
+      "participation_ratio": 5.528175268885463,
+      "twonn_cosine": null,
+      "off_plane_mean": 0.8586274268184317,
+      "off_plane_max": 0.9999999058672101,
+      "n": 404000
+    },
+    "s16_m0.30": {
+      "accuracy_prototype_full": 0.9191980198019802,
+      "gamma_deg": 36.05497879565336,
+      "pca_cum2": 0.9999969360967825,
+      "pc1_frac": 0.8760301961497343,
+      "pc2_frac": 0.12396673994704818,
+      "residual_frac_beyond2": 3.063903217180121e-06,
+      "participation_ratio": 1.2774709636615202,
+      "twonn_cosine": null,
+      "off_plane_mean": 0.001370312326377785,
+      "off_plane_max": 0.010664028073677086,
+      "n": 404000
+    },
+    "s16_m0.50": {
+      "accuracy_prototype_full": 0.9184034653465346,
+      "gamma_deg": 43.610481394727714,
+      "pca_cum2": 0.9999959031743165,
+      "pc1_frac": 0.8370747825811088,
+      "pc2_frac": 0.1629211205932077,
+      "residual_frac_beyond2": 4.096825683489078e-06,
+      "participation_ratio": 1.3750666366076896,
+      "twonn_cosine": null,
+      "off_plane_mean": 0.002898909436778452,
+      "off_plane_max": 0.018700100661028438,
+      "n": 404000
+    },
+    "s32_m0.00": {
+      "accuracy_prototype_full": 0.9201435643564356,
+      "gamma_deg": 22.266489826929217,
+      "pca_cum2": 0.6304459186722802,
+      "pc1_frac": 0.48940293414867314,
+      "pc2_frac": 0.141042984523607,
+      "residual_frac_beyond2": 0.3695540813277201,
+      "participation_ratio": 3.652170368306421,
+      "twonn_cosine": null,
+      "off_plane_mean": 0.8425571221406677,
+      "off_plane_max": 0.9999993585222067,
+      "n": 404000
+    },
+    "s32_m0.30": {
+      "accuracy_prototype_full": 0.9182747524752475,
+      "gamma_deg": 27.566418672197766,
+      "pca_cum2": 0.99999643750733,
+      "pc1_frac": 0.8724200133745387,
+      "pc2_frac": 0.12757642413279138,
+      "residual_frac_beyond2": 3.562492669998822e-06,
+      "participation_ratio": 1.2863516153108823,
+      "twonn_cosine": null,
+      "off_plane_mean": 0.0029683841223862237,
+      "off_plane_max": 0.016582139131001487,
+      "n": 404000
+    },
+    "s32_m0.50": {
+      "accuracy_prototype_full": 0.917480198019802,
+      "gamma_deg": 35.7578085091596,
+      "pca_cum2": 0.9999978207809676,
+      "pc1_frac": 0.8299080888778998,
+      "pc2_frac": 0.17008973190306778,
+      "residual_frac_beyond2": 2.1792190321803353e-06,
+      "participation_ratio": 1.3933826390803288,
+      "twonn_cosine": null,
+      "off_plane_mean": 0.0014518976641715853,
+      "off_plane_max": 0.010764925605791646,
+      "n": 404000
+    }
+  }
+}

@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from arcefn.utils.figure_style import apply_style, add_grid, fig_size, COLORS
 
-inp = pathlib.Path("experiments/dim_3way_50k.json")
+inp = pathlib.Path("experiments/dim_3way_full.json")
 dat = json.loads(inp.read_text())
 
 heads = ["ArcFace", "CosLinear", "Linear"]

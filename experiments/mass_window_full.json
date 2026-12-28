@@ -1,0 +1,45 @@
+{
+  "protocol": "full 404k test set; margin = cosTop-cosQCD from canonical embeddings; Mass from canonical cached features. Replaces first-50k prefix.",
+  "n_events": 404000,
+  "windows": [
+    {
+      "lo": 140,
+      "hi": 170,
+      "n": 87412,
+      "n_top": 71497,
+      "prevalence": 0.817931176497506,
+      "majority_acc": 0.817931176497506,
+      "mass_only_auc": 0.689584525056099,
+      "mass_only_best_acc": 0.817931176497506,
+      "model_auc": 0.8907542385892899,
+      "model_acc": 0.8645952500800805,
+      "auc_gain_over_mass": 0.2011697135331909
+    },
+    {
+      "lo": 150,
+      "hi": 200,
+      "n": 178740,
+      "n_top": 159197,
+      "prevalence": 0.8906624146805415,
+      "majority_acc": 0.8906624146805415,
+      "mass_only_auc": 0.5554669276094754,
+      "mass_only_best_acc": 0.8906624146805415,
+      "model_auc": 0.8818447710065318,
+      "model_acc": 0.9041680653463131,
+      "auc_gain_over_mass": 0.32637784339705644
+    },
+    {
+      "lo": 100,
+      "hi": 200,
+      "n": 243029,
+      "n_top": 179012,
+      "prevalence": 0.7365869916758905,
+      "majority_acc": 0.7365869916758905,
+      "mass_only_auc": 0.8315709513760328,
+      "mass_only_best_acc": 0.857399734188101,
+      "model_auc": 0.9394932283214253,
+      "model_acc": 0.8896592587715869,
+      "auc_gain_over_mass": 0.10792227694539258
+    }
+  ]
+}
