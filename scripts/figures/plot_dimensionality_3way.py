@@ -22,8 +22,9 @@ apply_style()
 fig, axes = plt.subplots(1, 3, figsize=fig_size(6.5, aspect=2.45 / 6.65), sharey=True)
 fig.subplots_adjust(wspace=0.14, left=0.075, right=0.99, top=0.91, bottom=0.16)
 
-# low end of the contract type scale, x0.80 (effective at print: tick 6.1, label 6.4, title 6.6)
-TICK_PT, LABEL_PT, TITLE_PT, ANNOT_PT = 8.2, 8.5, 8.8, 8.2
+# contract type scale raised ~40% from the x0.80 low end (effective at print
+# (x3/4): tick 8.6, label 8.9, title 9.2 -- inside tick <=10 / label <=11 bands)
+TICK_PT, LABEL_PT, TITLE_PT, ANNOT_PT = 11.5, 11.9, 12.3, 11.5
 x = np.arange(1, 7)
 for i, (ax, h, lab) in enumerate(zip(axes, heads, labels)):
     cum = np.cumsum(dat[h]["pca_top6"]) * 100

@@ -60,9 +60,16 @@ _centres_half = [_bbox_half(p) for _, p, _ in panels]
 _lims = [np.ceil(h.max() * 1.05 * 20) / 20 for _, h in _centres_half]
 
 apply_style()
+# type scale raised ~35% over the shared contract sizes (effective at print
+# (x3/4): tick 8.9, label 9.7 -- inside tick <=10 / label <=11 bands)
+TICK_PT = round(TICK_SIZE * 1.35, 1)      # 11.9
+LABEL_PT = round(LABEL_SIZE * 1.35, 1)    # 13.0
+TITLE_PT = round(TITLE_SIZE * 1.35, 1)    # 14.6
+ANNOT_PT = round(FONT_SIZE * 1.35, 1)     # 11.9
+LEGEND_PT = round(LEGEND_SIZE * 1.35, 1)  # 11.9
 # authored canvas = printed width * 4/3 (universal figure contract)
 fig, axes = plt.subplots(1, 3, figsize=fig_size(6.5, aspect=2.75 / 7.1))
-fig.subplots_adjust(wspace=0.32, left=0.09, right=0.985, top=0.90, bottom=0.22)
+fig.subplots_adjust(wspace=0.32, left=0.09, right=0.985, top=0.90, bottom=0.24)
 
 for col, (name, proj, var2) in enumerate(panels):
     ax = axes[col]
@@ -70,11 +77,11 @@ for col, (name, proj, var2) in enumerate(panels):
     m_top = labels_np == 1
     ax.scatter(proj[m_qcd, 0], proj[m_qcd, 1], s=7, alpha=0.45, c=COLORS["qcd"], edgecolors="none", rasterized=True)
     ax.scatter(proj[m_top, 0], proj[m_top, 1], s=7, alpha=0.45, c=COLORS["top"], edgecolors="none", rasterized=True)
-    ax.set_xlabel("PC1", fontsize=LABEL_SIZE)
+    ax.set_xlabel("PC1", fontsize=LABEL_PT)
     if col == 0:
-        ax.set_ylabel("PC2", fontsize=LABEL_SIZE, labelpad=1)
+        ax.set_ylabel("PC2", fontsize=LABEL_PT, labelpad=1)
     add_grid(ax)
-    ax.tick_params(labelsize=TICK_SIZE)
+    ax.tick_params(labelsize=TICK_PT)
     if col > 0:
         ax.tick_params(labelleft=False)
     (cx, cy), _ = _centres_half[col]
@@ -82,16 +89,16 @@ for col, (name, proj, var2) in enumerate(panels):
     ax.set_xlim(cx - lim, cx + lim)
     ax.set_ylim(cy - lim, cy + lim)
     ax.set_aspect("equal", adjustable="box")
-    ax.set_title(f"({chr(97+col)}) {LABELS[col]}", fontsize=TITLE_SIZE, pad=3)
+    ax.set_title(f"({chr(97+col)}) {LABELS[col]}", fontsize=TITLE_PT, pad=3)
     bb = (dict(facecolor="white", edgecolor="none", alpha=1.0, pad=2)
           if col == 0 else dict(facecolor="white", edgecolor="none", alpha=0.8, pad=1.2))
     ax.text(0.03, 0.97, f"2-PC var: {var2*100:.1f}%", transform=ax.transAxes,
-            ha="left", va="top", fontsize=FONT_SIZE, bbox=bb)
+            ha="left", va="top", fontsize=ANNOT_PT, bbox=bb)
 
 # single compact legend just under the panels
 handles = [Line2D([0], [0], marker='o', color='w', markerfacecolor=COLORS["qcd"], markersize=3, alpha=0.8),
            Line2D([0], [0], marker='o', color='w', markerfacecolor=COLORS["top"], markersize=3, alpha=0.8)]
-fig.legend(handles, ["QCD", "Top"], loc="lower center", ncol=2, fontsize=LEGEND_SIZE,
+fig.legend(handles, ["QCD", "Top"], loc="lower center", ncol=2, fontsize=LEGEND_PT,
            frameon=True, handlelength=0.8, handletextpad=0.25, borderpad=0.2,
            columnspacing=0.6, bbox_to_anchor=(0.5, 0.005))
 

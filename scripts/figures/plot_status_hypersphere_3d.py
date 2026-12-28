@@ -20,6 +20,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from matplotlib.lines import Line2D
+
 from arcefn.utils.figure_style import (apply_style, add_grid, save_fig, fig_size,
                                       STATUS_COLORS, TICK_SIZE, SUPTITLE_SIZE)
 
@@ -123,10 +125,52 @@ def main() -> int:
             else:
                 a.scatter([c[0]], [c[1]], marker="*", s=190, color="k", zorder=6, clip_on=False)
         rad = c / (np.linalg.norm(c) + 1e-12)
-        ax2.annotate(f"$w_{{{wl}}}$",
+        phi_w = float(np.degrees(np.arctan2(c[1], c[0])))
+        deg_w = f"{phi_w:+.0f}\u00b0" if abs(phi_w) > 0.5 else "0\u00b0"
+        ax2.annotate(f"$w_{{{wl}}}$ ({deg_w})",
                      np.clip(c + 0.10 * rad, -0.80, 0.80),
                      ha="center", va="center", zorder=9,
                      bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=1.6))
+
+    # ---- face-on angular annotations (right panel only) ----
+    # signed in-plane angle from w_Top (e1), atan2 convention of the JSON above:
+    # w_Top = 0 deg, w_QCD = +43.61 deg (prototype separation gamma).
+    wtop_xy = np.array([W[1] @ e1, W[1] @ e2])
+    wqcd_xy = np.array([W[0] @ e1, W[0] @ e2])
+    mid_xy = wtop_xy + wqcd_xy
+    mid_xy = mid_xy / np.linalg.norm(mid_xy)
+    phi_mid = float(np.degrees(np.arctan2(mid_xy[1], mid_xy[0])))  # +21.8 deg
+    phi_bnd = phi_mid - 180.0                                       # -158.2 deg branch
+    # decision boundary: line through origin along the midpoint direction
+    # (both rays equidistant from the two prototypes; -158 deg ray is the
+    # branch the populated arc straddles)
+    ax2.plot([-1.06 * mid_xy[0], 1.06 * mid_xy[0]],
+             [-1.06 * mid_xy[1], 1.06 * mid_xy[1]],
+             color="black", lw=1.3, zorder=6)
+    _bl = -0.50 * mid_xy + np.array([0.20, 0.14])
+    ax2.text(_bl[0], _bl[1], f"decision boundary\n({phi_bnd:.0f}\u00b0)",
+             ha="center", va="center", fontsize=9.5, zorder=10,
+             bbox=dict(facecolor="white", edgecolor="0.35", alpha=0.9, pad=2.5))
+    # median-angle markers: radial tick + ring on the circle per status,
+    # keyed by a compact interior legend (FP/FN/boundary crowd on the arc)
+    phi_med = {k: float(np.degrees(np.median(np.arctan2(a2[status == k], a1[status == k]))))
+               for k in STATUS}
+    _handles = []
+    for name in ("TP", "TN", "FP", "FN"):
+        th_m = np.radians(phi_med[name])
+        u = np.array([np.cos(th_m), np.sin(th_m)])
+        ax2.plot([0.88 * u[0], 1.05 * u[0]], [0.88 * u[1], 1.05 * u[1]],
+                 color=STATUS[name]["color"], lw=2.6, zorder=7, solid_capstyle="round")
+        ax2.scatter([u[0]], [u[1]], s=48, marker="o", facecolor=STATUS[name]["color"],
+                    edgecolor="black", linewidth=0.8, zorder=8)
+        _handles.append(Line2D([0], [0], marker="o", color="w",
+                               markerfacecolor=STATUS[name]["color"],
+                               markeredgecolor="black", markersize=6,
+                               label=f"{name} median {phi_med[name]:+.0f}\u00b0"))
+    _leg_med = ax2.legend(handles=_handles, loc="upper center", bbox_to_anchor=(0.52, 0.80),
+                          fontsize=9.0, framealpha=0.95, handletextpad=0.3, borderpad=0.4,
+                          labelspacing=0.25, title="median angle on circle", title_fontsize=9.0)
+    ax2.add_artist(_leg_med)  # keep both legends (counts legend added below)
 
     lim = 1.06
     ax3.set_xlim(-lim, lim); ax3.set_ylim(-lim, lim); ax3.set_zlim(-lim, lim)
