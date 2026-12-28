@@ -234,11 +234,12 @@ def main() -> int:
     add_grid(axlin)
 
     # one shared status legend under the whole figure (colours are common to all panels)
-    _counts = [int((st_s == k).sum()) for k in ("TN", "TP", "FP", "FN")]
+    _order = ("TP", "TN", "FP", "FN")  # same order as face-on median legend and other figures
+    _counts = [int((st_s == k).sum()) for k in _order]
     _shared = [Line2D([0], [0], marker=STATUS[k]["marker"], color="w",
                       markerfacecolor=STATUS[k]["color"], markeredgecolor=STATUS[k]["color"],
                       markersize=6, label=f"{k} ({n:,})")
-               for k, n in zip(("TN", "TP", "FP", "FN"), _counts)]
+               for k, n in zip(_order, _counts)]
     fig.legend(handles=_shared, loc="lower center", ncol=4, markerscale=1.6,
                framealpha=0.95, handletextpad=0.3, columnspacing=1.2)
     fig.suptitle("Embedding on $S^{63}$ projected onto the plane spanned by the two prototypes",
