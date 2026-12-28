@@ -79,7 +79,7 @@ def main() -> int:
         status[(labels == t) & (preds == p)] = name
 
     rng = np.random.default_rng(42)
-    sample = rng.choice(len(Xn), size=min(60000, len(Xn)), replace=False)
+    sample = rng.choice(len(Xn), size=len(Xn), replace=False)  # full test set, seed 42 (no subsample)
 
     apply_style()
     # The square 3-D/2-D panels trim the tight bbox, so the canvas is widened
@@ -272,7 +272,7 @@ def main() -> int:
             "bin_width_deg": 3.0,
             "smoothing": "circular Gaussian sigma=5 bins (15 deg), mode=wrap, linearly interpolated to a 4x finer grid for display",
             "normalisation": "per-status density (counts / status sample n / bin width)",
-            "sample": "same 60,000-event plotting subsample as scatter panels",
+            "sample": "all 404,000 test events (seed 42); no subsample",
         },
     }, indent=2) + "\n", encoding="utf-8")
     print("wrote", OUT_JSON)
