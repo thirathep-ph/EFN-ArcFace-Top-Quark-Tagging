@@ -104,7 +104,7 @@ The embedding is continuously ordered by prototype distance; no discrete-substru
 python scripts/download_data.py
 pip install -r requirements.txt   # install your backend's torch wheel first (see REPRODUCING.md)
 python scripts/train_arcface.py --scale 16 --seed 42 --quick
-.\.venv\Scripts\python.exe -m scripts.analysis.verify_ssot   # code SSOT gate: 265 entries, 0 problems
+.\.venv\Scripts\python.exe -m scripts.analysis.verify_ssot   # code SSOT gate: 271 entries, 0 problems
 ```
 
 All numbers are traceable to artifacts under `experiments/`; manuscript numbers are additionally frozen by the companion paper repository's gate (349 entries).

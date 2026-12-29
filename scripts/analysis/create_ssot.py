@@ -58,24 +58,24 @@ ENTRIES = [
      "mean:robustness_s22_m05.accuracy,robustness_s22_seed_123.accuracy,"
      "robustness_s22_seed_7.accuracy", 100, 0.005, None),
     # --- embedding geometry -------------------------------------------------
-    ("pca_pc1_pct", "experiments/dim_3way_50k.json",
-     "ArcFace.pca_top6.0", 100, 0.05, "83.6"),
-    ("pca_pc2_pct", "experiments/dim_3way_50k.json",
-     "ArcFace.pca_top6.1", 100, 0.05, "16.4"),
+    ("pca_pc1_pct", "experiments/dim_3way_full.json",
+     "ArcFace.pca_top6.0", 100, 0.05, "83.7"),
+    ("pca_pc2_pct", "experiments/dim_3way_full.json",
+     "ArcFace.pca_top6.1", 100, 0.05, "16.3"),
     ("twonn_arcface", "experiments/dim_3way_50k.json", "ArcFace.twonn",
      1, 0.005, "2.21"),
-    ("pr_arcface", "experiments/dim_3way_50k.json", "ArcFace.pr", 1, 0.005,
+    ("pr_arcface", "experiments/dim_3way_full.json", "ArcFace.pr", 1, 0.005,
      "1.38"),
     ("twonn_coslinear", "experiments/dim_3way_50k.json",
      "CosLinear.twonn", 1, 0.005, "4.98"),
-    ("pr_coslinear", "experiments/dim_3way_50k.json", "CosLinear.pr", 1,
-     0.005, "5.63"),
+    ("pr_coslinear", "experiments/dim_3way_full.json", "CosLinear.pr", 1,
+     0.005, "5.59"),
     ("twonn_linear", "experiments/dim_3way_50k.json", "Linear.twonn", 1,
      0.005, "5.19"),
-    ("pca_cum2_coslinear_pct", "experiments/dim_3way_50k.json",
-     "CosLinear.pca_cum2", 100, 0.05, "48.8"),
-    ("pca_cum2_linear_pct", "experiments/dim_3way_50k.json",
-     "Linear.pca_cum2", 100, 0.05, "89.9"),
+    ("pca_cum2_coslinear_pct", "experiments/dim_3way_full.json",
+     "CosLinear.pca_cum2", 100, 0.05, "48.9"),
+    ("pca_cum2_linear_pct", "experiments/dim_3way_full.json",
+     "Linear.pca_cum2", 100, 0.05, "90.0"),
     # --- DGLAP by T/F status ------------------------------------------------
     ("dglap_tf_TP_alpha", "experiments/robustness_s16_m05/tpfp_dglap.json",
      "TP.dglap.alpha", 1, 0.001, "-0.0000"),
@@ -209,25 +209,25 @@ ENTRIES = [
     # --- physics paragraphs (50k mass-decoupled subset) ---------------------
     ("qcd_frac_at_mass_gt160_pct", "DERIVED", "qcd_frac_mass160", 100, 0.05,
      "7.6"),
-    ("auc_mass_window_140_170", "experiments/mass_window_null.json",
+    ("auc_mass_window_140_170", "experiments/mass_window_full.json",
      "windows.0.model_auc", 1, 0.005, "0.89"),
-    ("auc_massonly_window_140_170", "experiments/mass_window_null.json",
-     "windows.0.mass_only_auc", 1, 0.005, "0.70"),
-    ("auc_mass_window_150_200", "experiments/mass_window_null.json",
+    ("auc_massonly_window_140_170", "experiments/mass_window_full.json",
+     "windows.0.mass_only_auc", 1, 0.005, "0.69"),
+    ("auc_mass_window_150_200", "experiments/mass_window_full.json",
      "windows.1.model_auc", 1, 0.005, "0.88"),
-    ("auc_massonly_window_150_200", "experiments/mass_window_null.json",
-     "windows.1.mass_only_auc", 1, 0.005, "0.55"),
-    ("acc_mass_window_150_200_pct", "experiments/mass_window_null.json",
-     "windows.1.model_acc", 100, 0.05, "90.2"),
-    ("majority_acc_window_150_200_pct", "experiments/mass_window_null.json",
-     "windows.1.majority_acc", 100, 0.05, "88.8"),
+    ("auc_massonly_window_150_200", "experiments/mass_window_full.json",
+     "windows.1.mass_only_auc", 1, 0.005, "0.56"),
+    ("acc_mass_window_150_200_pct", "experiments/mass_window_full.json",
+     "windows.1.model_acc", 100, 0.05, "90.4"),
+    ("majority_acc_window_150_200_pct", "experiments/mass_window_full.json",
+     "windows.1.majority_acc", 100, 0.05, "89.1"),
     # --- injection scan (prototypes are fixed points) ----------------------
     ("inject_margin_top", "experiments/injection_scan_results.json",
      "inject:margin_top", 1, 0.005, "0.416"),
     ("inject_margin_qcd", "experiments/injection_scan_results.json",
      "inject:margin_qcd", 1, 0.005, "-0.520"),
     ("inject_calib_err", "experiments/injection_scan_results.json",
-     "inject:calib", 1, 0.005, "0.046"),
+     "inject:calib", 1, 0.005, "0.042"),
     # --- embedding geometry extras -----------------------------------------
     ("proto_angle_deg", "experiments/dimensionality_results.json",
      "class_center_angular_distance_deg", 1, 0.05, "43.6"),
@@ -433,15 +433,11 @@ ENTRIES = [
      "p_sel", 1, 0.0005, None),
     # --- gamma stability across ArcFace seeds ---------------------------------
     # Supports 'the axis held fixed by the sweep is a data property, not one run'.
-    ("gamma_seed_mean_deg", "experiments/robustness_s16_m05/gamma_seed_sweep.json",
-     "mean_deg", 1, 0.005, None),
-    ("gamma_seed_std_deg", "experiments/robustness_s16_m05/gamma_seed_sweep.json",
-     "std_deg", 1, 0.005, None),
-    ("gamma_seed_min_deg", "experiments/robustness_s16_m05/gamma_seed_sweep.json",
-     "min_deg", 1, 0.005, None),
-    ("gamma_seed_max_deg", "experiments/robustness_s16_m05/gamma_seed_sweep.json",
-     "max_deg", 1, 0.005, None),
-    ("ood_train_pt_median", "experiments/robustness_s16_m05/ood_kinematics.json", "training.true_top.jet_pt.median", 1, 0.5, "593.6"),
+    ("gamma_seed_mean_deg", "DERIVED", "gamma3:mean_deg", 1, 0.005, None),
+    ("gamma_seed_std_deg", "DERIVED", "gamma3:std_deg", 1, 0.005, None),
+    ("gamma_seed_min_deg", "DERIVED", "gamma3:min_deg", 1, 0.005, None),
+    ("gamma_seed_max_deg", "DERIVED", "gamma3:max_deg", 1, 0.005, None),
+    ("ood_train_pt_median", "experiments/robustness_s16_m05/ood_kinematics.json", "training.all.jet_pt.median", 1, 0.5, "593.6"),
     ("ood_jetnet_top_pt", "experiments/robustness_s16_m05/ood_kinematics.json", "links.A_boost_confirmed.jetnet_top_pt_median_GeV", 1, 0.5, "991"),
     ("ood_pt_ratio", "experiments/robustness_s16_m05/ood_kinematics.json", "links.A_boost_confirmed.pt_ratio_jetnet_over_training", 1, 0.005, "1.67"),
     ("ood_girth_in_dist", "experiments/robustness_s16_m05/ood_kinematics.json", "links.B_angle_shrinks_as_predicted.girth_in_distribution_top", 1, 0.0005, "0.250"),
@@ -457,7 +453,7 @@ ENTRIES = [
     ("ood_in_dist_top_mass", "experiments/robustness_s16_m05/ood_kinematics.json", "links.D_jetnet_top_is_toplike.in_distribution_top_mass_median_GeV", 1, 0.5, "173.8"),
     ("ood_in_dist_top_mass_30", "experiments/robustness_s16_m05/ood_kinematics.json", "links.D_jetnet_top_is_toplike.in_distribution_top_mass_median_30const_GeV", 1, 0.5, "158.0"),
     ("ood_jetnet_const_pt", "experiments/robustness_s16_m05/ood_kinematics.json", "links.D_jetnet_top_is_toplike.jetnet_top_const_pt_mean_GeV", 1, 0.5, "908"),
-    ("ood_in_dist_const_pt", "experiments/robustness_s16_m05/ood_kinematics.json", "links.D_jetnet_top_is_toplike.in_distribution_all_const_pt_mean_GeV", 1, 0.5, "605"),
+    ("ood_in_dist_const_pt", "experiments/robustness_s16_m05/ood_kinematics.json", "links.D_jetnet_top_is_toplike.in_distribution_top_const_pt_mean_GeV", 1, 0.5, "605"),
     ("embnorm_linear_mean", "experiments/robustness_s16_m05/embedding_norm_by_backbone.json", "backbones.linear.norm_mean", 1, 0.006, "4.06"),
     ("embnorm_linear_disp", "experiments/robustness_s16_m05/embedding_norm_by_backbone.json", "backbones.linear.frac_of_max_norm", 1, 0.0006, "0.588"),
     ("embnorm_linear_corr", "experiments/robustness_s16_m05/embedding_norm_by_backbone.json", "backbones.linear.corr_norm_confidence", 1, 0.0006, "+0.714"),
@@ -479,7 +475,7 @@ ENTRIES = [
     ("oodmap_rho_top", "experiments/robustness_s16_m05/ood_mechanism.json", "per_jet_agreement.top.spearman_predicted_vs_measured", 1, 0.02, "+0.81"),
     ("oodmap_rho_margin", "experiments/robustness_s16_m05/ood_mechanism.json", "ordering_agreement.spearman_predicted_vs_measured_margin", 1, 0.02, "0.70"),
     ("oodmap_rho_frac_top", "experiments/robustness_s16_m05/ood_mechanism.json", "ordering_agreement.spearman_predicted_vs_measured_frac_top", 1, 0.02, "0.90"),
-    ("oodmap_p_frac_top", "experiments/robustness_s16_m05/ood_mechanism.json", "ordering_agreement.spearman_predicted_vs_measured_frac_top_p", 1, 0.005, "0.037"),
+    ("oodmap_p_frac_top", "DERIVED", "permp:0.9", 1, 0.005, None),
     ("oodmap_w_mass_lo", "experiments/robustness_s16_m05/ood_mechanism.json", "ood_observables.W_boson.Mass.p16", 1, 0.5, "68"),
     ("oodmap_z_mass_hi", "experiments/robustness_s16_m05/ood_mechanism.json", "ood_observables.Z_boson.Mass.p84", 1, 0.5, "91"),
     ("oodmap_mm_gluon", "experiments/robustness_s16_m05/ood_mechanism.json", "mass_matched_control.classes.gluon.measured_margin", 1, 0.003, "-0.719"),
@@ -543,8 +539,7 @@ ENTRIES = [
     ('lap_lambda2', 'experiments/robustness_s16_m05/laplacian_eigenmaps.json', 'n_components_4.eigenvalues.1', 1, 0.0005, '0.449'),
     ('lap_lambda3', 'experiments/robustness_s16_m05/laplacian_eigenmaps.json', 'n_components_4.eigenvalues.2', 1, 0.0005, '0.919'),
     ('lap_first_gap', 'experiments/robustness_s16_m05/laplacian_eigenmaps.json', 'n_components_4.first_gap', 1, 0.0005, '0.449'),
-    ("gamma_seed_n", "experiments/robustness_s16_m05/gamma_seed_sweep.json",
-     "n_seeds", 1, 0.5, None),
+    ("gamma_seed_n", "DERIVED", "gamma3:n_seeds", 1, 0.5, None),
     # --- why symbolic distillation has no unique form ------------------------
     # Supports 'the data constrain the ordering, not a functional form'.
     ("pysr_ident_top_r2", "experiments/robustness_s16_m05/pysr_identifiability.json",
@@ -614,9 +609,8 @@ def _derived(pointer):
 
         with open("experiments/arcface_seed_metrics.json", encoding="utf-8") as fh:
             mm = _json.load(fh)
-        vals = [v["accuracy"] for k, v in sorted(mm.items())
-                if isinstance(v, dict) and "accuracy" in v]
-        assert len(vals) == 5, f"expected 5 seeds, found {len(vals)}"
+        vals = [mm[s]["accuracy"] for s in ("42", "123", "7")]
+        assert len(vals) == 3, f"expected 3 seeds, found {len(vals)}"
         return {"arcface_seed_mean": float(np.mean(vals)),
                 "arcface_seed_std": float(np.std(vals, ddof=1))}[pointer]
 
@@ -675,6 +669,27 @@ def _derived(pointer):
         return float(roc_auc_score(y, -tau if pointer == "tau32_auc_neg"
                                    else tau))
 
+    if pointer.startswith("gamma3:"):
+        import json as _json
+        _, what = pointer.split(":", 1)
+        gd = _json.load(open("experiments/robustness_s16_m05/"
+                             "gamma_seed_sweep.json", encoding="utf-8"))["gamma_deg"]
+        vals = [gd[s] for s in ("42", "123", "7")]
+        return {"mean_deg": float(np.mean(vals)),
+                "std_deg": float(np.std(vals, ddof=1)),
+                "min_deg": float(min(vals)),
+                "max_deg": float(max(vals)),
+                "n_seeds": float(len(vals))}[what]
+
+    if pointer.startswith("permp:"):
+        import itertools
+        thr = float(pointer.split(":")[1])
+        x = np.arange(1, 6, dtype=float)
+        cnt = sum(abs(np.corrcoef(x, np.array(p, dtype=float))[0, 1])
+                  >= thr - 1e-12
+                  for p in itertools.permutations(x))
+        return cnt / 120
+
     raise KeyError(pointer)
 
 
@@ -717,7 +732,7 @@ def resolve(art, pointer, root):
             return mean_sd([r["margin_mean_qcd"] for r in rows])[0]
         if which == "calib":
             return sum(abs(r["true_signal_frac"] - r["pred_signal_frac"])
-                       for r in obj) / len(obj)
+                       for r in rows) / len(rows)
         raise KeyError(which)
     head, _, rest = pointer.partition(":")
     if rest:

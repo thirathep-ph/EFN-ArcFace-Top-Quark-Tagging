@@ -352,7 +352,7 @@ result = {
             "mass_deficit_fraction_vs_full": float(1 - m_top / m_ind),
             "mass_deficit_fraction_vs_30const": float(1 - m_top / m_ind30),
             "jetnet_top_const_pt_mean_GeV": top["const_pt_mean"],
-            "in_distribution_all_const_pt_mean_GeV": float(
+            "in_distribution_top_const_pt_mean_GeV": float(
                 (np.hypot(ind_px, ind_py) * ind_w).sum(1).mean()),
             "note": (
                 "The reconstruction does not recover a 172 GeV top: 131 GeV as stored, "

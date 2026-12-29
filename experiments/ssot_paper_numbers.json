@@ -33,7 +33,7 @@
       "pointer": "arcface_seed_mean",
       "scale": 100,
       "tol": 0.005,
-      "expect": 91.85468,
+      "expect": 91.8513,
       "paper_text": "91.85\\%"
     },
     {
@@ -42,7 +42,7 @@
       "pointer": "arcface_seed_std",
       "scale": 100,
       "tol": 0.005,
-      "expect": 0.020119,
+      "expect": 0.027128,
       "paper_text": null
     },
     {
@@ -173,21 +173,21 @@
     },
     {
       "name": "pca_pc1_pct",
-      "artifact": "experiments/dim_3way_50k.json",
+      "artifact": "experiments/dim_3way_full.json",
       "pointer": "ArcFace.pca_top6.0",
       "scale": 100,
       "tol": 0.05,
-      "expect": 83.61,
-      "paper_text": "83.6"
+      "expect": 83.707478,
+      "paper_text": "83.7"
     },
     {
       "name": "pca_pc2_pct",
-      "artifact": "experiments/dim_3way_50k.json",
+      "artifact": "experiments/dim_3way_full.json",
       "pointer": "ArcFace.pca_top6.1",
       "scale": 100,
       "tol": 0.05,
-      "expect": 16.39,
-      "paper_text": "16.4"
+      "expect": 16.292112,
+      "paper_text": "16.3"
     },
     {
       "name": "twonn_arcface",
@@ -200,11 +200,11 @@
     },
     {
       "name": "pr_arcface",
-      "artifact": "experiments/dim_3way_50k.json",
+      "artifact": "experiments/dim_3way_full.json",
       "pointer": "ArcFace.pr",
       "scale": 1,
       "tol": 0.005,
-      "expect": 1.38,
+      "expect": 1.375067,
       "paper_text": "1.38"
     },
     {
@@ -218,12 +218,12 @@
     },
     {
       "name": "pr_coslinear",
-      "artifact": "experiments/dim_3way_50k.json",
+      "artifact": "experiments/dim_3way_full.json",
       "pointer": "CosLinear.pr",
       "scale": 1,
       "tol": 0.005,
-      "expect": 5.63,
-      "paper_text": "5.63"
+      "expect": 5.590776,
+      "paper_text": "5.59"
     },
     {
       "name": "twonn_linear",
@@ -236,21 +236,21 @@
     },
     {
       "name": "pca_cum2_coslinear_pct",
-      "artifact": "experiments/dim_3way_50k.json",
+      "artifact": "experiments/dim_3way_full.json",
       "pointer": "CosLinear.pca_cum2",
       "scale": 100,
       "tol": 0.05,
-      "expect": 48.83,
-      "paper_text": "48.8"
+      "expect": 48.900068,
+      "paper_text": "48.9"
     },
     {
       "name": "pca_cum2_linear_pct",
-      "artifact": "experiments/dim_3way_50k.json",
+      "artifact": "experiments/dim_3way_full.json",
       "pointer": "Linear.pca_cum2",
       "scale": 100,
       "tol": 0.05,
-      "expect": 89.94,
-      "paper_text": "89.9"
+      "expect": 90.044848,
+      "paper_text": "90.0"
     },
     {
       "name": "dglap_tf_TP_alpha",
@@ -668,57 +668,57 @@
     },
     {
       "name": "auc_mass_window_140_170",
-      "artifact": "experiments/mass_window_null.json",
+      "artifact": "experiments/mass_window_full.json",
       "pointer": "windows.0.model_auc",
       "scale": 1,
       "tol": 0.005,
-      "expect": 0.887345,
+      "expect": 0.890754,
       "paper_text": "0.89"
     },
     {
       "name": "auc_massonly_window_140_170",
-      "artifact": "experiments/mass_window_null.json",
+      "artifact": "experiments/mass_window_full.json",
       "pointer": "windows.0.mass_only_auc",
       "scale": 1,
       "tol": 0.005,
-      "expect": 0.696262,
-      "paper_text": "0.70"
+      "expect": 0.689585,
+      "paper_text": "0.69"
     },
     {
       "name": "auc_mass_window_150_200",
-      "artifact": "experiments/mass_window_null.json",
+      "artifact": "experiments/mass_window_full.json",
       "pointer": "windows.1.model_auc",
       "scale": 1,
       "tol": 0.005,
-      "expect": 0.878804,
+      "expect": 0.881845,
       "paper_text": "0.88"
     },
     {
       "name": "auc_massonly_window_150_200",
-      "artifact": "experiments/mass_window_null.json",
+      "artifact": "experiments/mass_window_full.json",
       "pointer": "windows.1.mass_only_auc",
       "scale": 1,
       "tol": 0.005,
-      "expect": 0.548422,
-      "paper_text": "0.55"
+      "expect": 0.555467,
+      "paper_text": "0.56"
     },
     {
       "name": "acc_mass_window_150_200_pct",
-      "artifact": "experiments/mass_window_null.json",
+      "artifact": "experiments/mass_window_full.json",
       "pointer": "windows.1.model_acc",
       "scale": 100,
       "tol": 0.05,
-      "expect": 90.235675,
-      "paper_text": "90.2"
+      "expect": 90.416807,
+      "paper_text": "90.4"
     },
     {
       "name": "majority_acc_window_150_200_pct",
-      "artifact": "experiments/mass_window_null.json",
+      "artifact": "experiments/mass_window_full.json",
       "pointer": "windows.1.majority_acc",
       "scale": 100,
       "tol": 0.05,
-      "expect": 88.817979,
-      "paper_text": "88.8"
+      "expect": 89.066241,
+      "paper_text": "89.1"
     },
     {
       "name": "inject_margin_top",
@@ -744,8 +744,8 @@
       "pointer": "inject:calib",
       "scale": 1,
       "tol": 0.005,
-      "expect": 0.04591,
-      "paper_text": "0.046"
+      "expect": 0.042037,
+      "paper_text": "0.042"
     },
     {
       "name": "proto_angle_deg",
@@ -1505,26 +1505,26 @@
     },
     {
       "name": "gamma_seed_mean_deg",
-      "artifact": "experiments/robustness_s16_m05/gamma_seed_sweep.json",
-      "pointer": "mean_deg",
+      "artifact": "DERIVED",
+      "pointer": "gamma3:mean_deg",
       "scale": 1,
       "tol": 0.005,
-      "expect": 43.450718,
+      "expect": 43.425971,
       "paper_text": null
     },
     {
       "name": "gamma_seed_std_deg",
-      "artifact": "experiments/robustness_s16_m05/gamma_seed_sweep.json",
-      "pointer": "std_deg",
+      "artifact": "DERIVED",
+      "pointer": "gamma3:std_deg",
       "scale": 1,
       "tol": 0.005,
-      "expect": 0.141145,
+      "expect": 0.173276,
       "paper_text": null
     },
     {
       "name": "gamma_seed_min_deg",
-      "artifact": "experiments/robustness_s16_m05/gamma_seed_sweep.json",
-      "pointer": "min_deg",
+      "artifact": "DERIVED",
+      "pointer": "gamma3:min_deg",
       "scale": 1,
       "tol": 0.005,
       "expect": 43.266698,
@@ -1532,8 +1532,8 @@
     },
     {
       "name": "gamma_seed_max_deg",
-      "artifact": "experiments/robustness_s16_m05/gamma_seed_sweep.json",
-      "pointer": "max_deg",
+      "artifact": "DERIVED",
+      "pointer": "gamma3:max_deg",
       "scale": 1,
       "tol": 0.005,
       "expect": 43.610482,
@@ -1542,10 +1542,10 @@
     {
       "name": "ood_train_pt_median",
       "artifact": "experiments/robustness_s16_m05/ood_kinematics.json",
-      "pointer": "training.true_top.jet_pt.median",
+      "pointer": "training.all.jet_pt.median",
       "scale": 1,
       "tol": 0.5,
-      "expect": 593.992553,
+      "expect": 593.617027,
       "paper_text": "593.6"
     },
     {
@@ -1686,7 +1686,7 @@
     {
       "name": "ood_in_dist_const_pt",
       "artifact": "experiments/robustness_s16_m05/ood_kinematics.json",
-      "pointer": "links.D_jetnet_top_is_toplike.in_distribution_all_const_pt_mean_GeV",
+      "pointer": "links.D_jetnet_top_is_toplike.in_distribution_top_const_pt_mean_GeV",
       "scale": 1,
       "tol": 0.5,
       "expect": 604.666142,
@@ -1883,12 +1883,12 @@
     },
     {
       "name": "oodmap_p_frac_top",
-      "artifact": "experiments/robustness_s16_m05/ood_mechanism.json",
-      "pointer": "ordering_agreement.spearman_predicted_vs_measured_frac_top_p",
+      "artifact": "DERIVED",
+      "pointer": "permp:0.9",
       "scale": 1,
       "tol": 0.005,
-      "expect": 0.037386,
-      "paper_text": "0.037"
+      "expect": 0.083333,
+      "paper_text": null
     },
     {
       "name": "oodmap_w_mass_lo",
@@ -2175,7 +2175,7 @@
       "pointer": "n_components_4.eigenvalues.1",
       "scale": 1,
       "tol": 0.0005,
-      "expect": 0.448945,
+      "expect": 0.448992,
       "paper_text": "0.449"
     },
     {
@@ -2184,7 +2184,7 @@
       "pointer": "n_components_4.eigenvalues.2",
       "scale": 1,
       "tol": 0.0005,
-      "expect": 0.919046,
+      "expect": 0.91949,
       "paper_text": "0.919"
     },
     {
@@ -2193,16 +2193,16 @@
       "pointer": "n_components_4.first_gap",
       "scale": 1,
       "tol": 0.0005,
-      "expect": 0.448945,
+      "expect": 0.448992,
       "paper_text": "0.449"
     },
     {
       "name": "gamma_seed_n",
-      "artifact": "experiments/robustness_s16_m05/gamma_seed_sweep.json",
-      "pointer": "n_seeds",
+      "artifact": "DERIVED",
+      "pointer": "gamma3:n_seeds",
       "scale": 1,
       "tol": 0.5,
-      "expect": 5.0,
+      "expect": 3.0,
       "paper_text": null
     },
     {
