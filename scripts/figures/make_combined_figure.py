@@ -7,10 +7,10 @@ and ``scripts/analysis/mass_decoupled_accuracy.py``:
   top row    Calibration, Accuracy vs signal fraction, Margin vs signal
              fraction  <- experiments/injection_scan_results.json
   bottom row Accuracy per mass bin (+ N-events strip), AUC per mass bin
-             <- per-event margins/labels/jet-mass of the same 50k sample
-             (cached in experiments/mass_per_event_50k.npz), cross-checked
-             against experiments/mass_decoupled_results.json and
-             experiments/mass_window_null.json
+             <- per-event margins/labels/jet-mass of the full 404k test set
+             (cached in experiments/mass_per_event_full.npz, built from the
+             canonical embeddings), cross-checked against
+             experiments/mass_window_full.json
 
 Printed at \\textwidth (6.5 in); the canvas is authored at 8.66 in = 6.5*4/3,
 so the native 11/12/13.5 pt fonts print at 8.25/9.0/10.1 pt exactly
@@ -47,7 +47,7 @@ from arcefn.utils.figure_style import COLORS, apply_style, fig_size  # noqa: E40
 
 EXPERIMENTS = ROOT / "experiments"
 PAPER_FIG = ROOT.parent / "ArcEFN-paper" / "paper" / "figures"
-EVENT_CACHE = EXPERIMENTS / "mass_per_event_50k.npz"
+EVENT_CACHE = EXPERIMENTS / "mass_per_event_full.npz"
 
 PRINTED_W_IN = 6.5
 ASPECT = 1.5                      # wider than tall
@@ -69,40 +69,41 @@ NATIVE_TITLE = 11.8
 # Per-event arrays for the mass-decoupled panels
 # --------------------------------------------------------------------------
 def _build_event_cache(path: Path) -> None:
-    """One deterministic pass of the 50k test sample through the checkpoint.
+    """Per-event margins/labels/jet mass for the full 404k test set.
 
-    Same data, model, batching and preprocessing as
-    scripts/analysis/mass_decoupled_accuracy.py; cached so the figure
-    rebuilds without rerunning inference.
+    Identical computation to job_mass_window in
+    scripts/analysis/compute_fullset_geometry.py: unit-normalized canonical
+    embeddings scored against the checkpoint class centers; labels and jet
+    mass from test_features.parquet (same row order). Cached so the figure
+    rebuilds without recomputing similarities.
     """
+    import pandas as pd
     import torch
-    from torch.utils.data import DataLoader
 
-    from arcefn.data.loader import JetTaggingDataset, load_awkward
-    from arcefn.models.efn_arcface import TopTaggingModel
-    from arcefn.utils.device import get_device
-    from arcefn.utils.paths import DATA_DIR
-    from arcefn.utils.physics import load_cached_features
-
-    device, _ = get_device()
-    model = TopTaggingModel(s=16.0, m=0.5, embedding_dim=64, particle_dim=128).to(device)
-    ckpt = EXPERIMENTS / "robustness_s16_m05" / "checkpoint.pt"
-    sd = torch.load(ckpt, map_location=device, weights_only=False)
-    model.load_state_dict(sd, strict=True)
-    model.eval()
-
-    events, labels, weights = load_awkward(DATA_DIR / "test.h5", max_events=50000, lazy=False)
-    loader = DataLoader(JetTaggingDataset(events, labels, weights),
-                        batch_size=512, shuffle=False, num_workers=0)
-    margins, ys = [], []
-    with torch.no_grad():
-        for x, y, _, mask, _ in loader:
-            _, sim, _ = model(x.to(device), mask=mask.to(device))
-            margins.append((sim[:, 1] - sim[:, 0]).cpu().numpy())
-            ys.append(y.numpy())
-    mass = load_cached_features(events)[:, 0]
-    np.savez_compressed(path, margins=np.concatenate(margins),
-                        labels=np.concatenate(ys).astype(np.int8), mass=mass)
+    z = np.load(EXPERIMENTS / "robustness_s16_m05" / "embeddings.npz")
+    E = z["embeddings"].astype(np.float64)
+    E /= (np.linalg.norm(E, axis=1, keepdims=True) + 1e-12)
+    try:
+        ck = torch.load(EXPERIMENTS / "robustness_s16_m05" / "checkpoint.pt",
+                        map_location="cpu", weights_only=False)
+        sd = ck.get("model_state_dict", ck) if isinstance(ck, dict) else ck
+        W = next(v.detach().cpu().float().numpy() for k, v in sd.items()
+                 if k.endswith("class_centers"))
+    except Exception:
+        from arcefn.utils.device import get_device
+        from arcefn.utils.model_loading import load_model_from_dir
+        device, _ = get_device()
+        model = load_model_from_dir(str(EXPERIMENTS / "robustness_s16_m05"), device)
+        W = next(v.detach().cpu().float().numpy() for k, v in model.state_dict().items()
+                 if k.endswith("class_centers"))
+    W = W / np.linalg.norm(W, axis=1, keepdims=True)
+    sim = E @ W.T
+    df = pd.read_parquet(EXPERIMENTS / "robustness_s16_m05" / "test_features.parquet")
+    labels = df["label"].to_numpy(int)
+    assert (np.asarray(z["labels"]).astype(int) == labels).all(), "label order mismatch"
+    np.savez_compressed(path, margins=sim[:, 1] - sim[:, 0],
+                        labels=labels.astype(np.int8),
+                        mass=df["Mass"].to_numpy(float))
     print(f"cached per-event arrays: {path}")
 
 
@@ -127,8 +128,9 @@ def _bin_metrics(margins, labels, mass):
         n_pos = int((y == 1).sum())
         n_neg = n - n_pos
         acc = float(((s > 0) == y).mean())
-        auc = float((s[y == 1][:, None] > s[y == 0][None, :]).mean()) if n_pos and n_neg else 0.5
-        mass_auc = float((mm[y == 1][:, None] > mm[y == 0][None, :]).mean()) if n_pos and n_neg else 0.5
+        from sklearn.metrics import roc_auc_score
+        auc = float(roc_auc_score(y, s)) if n_pos and n_neg else 0.5
+        mass_auc = float(roc_auc_score(y, mm)) if n_pos and n_neg else 0.5
         rows.append((0.5 * (lo + hi), n, acc, auc, mass_auc, max(n_pos, n_neg) / n))
     return centers, np.array(rows)
 
@@ -142,18 +144,10 @@ def _check(name: str, got: float, expected: float, tol: float = 1e-9) -> None:
 def _cross_check(centers, rows, margins, labels, mass) -> None:
     """Prove the re-plotted numbers are the shipped ones (no refit/resample)."""
     print("data cross-checks (recomputed vs artifacts):")
-    shipped = json.loads((EXPERIMENTS / "mass_decoupled_results.json").read_text())
-    for (center, n, acc, auc, _, _), entry in zip(rows, shipped["per_bin_20gev"]):
-        if entry["n"] < MIN_COUNT:
-            continue
-        _check(f"bin {entry['lo']:.0f}-{entry['hi']:.0f} n", n, entry["n"], 0)
-        _check(f"bin {entry['lo']:.0f}-{entry['hi']:.0f} acc", acc, entry["acc"])
-        _check(f"bin {entry['lo']:.0f}-{entry['hi']:.0f} auc", auc, entry["auc"])
-
     from sklearn.metrics import roc_auc_score
 
-    null = json.loads((EXPERIMENTS / "mass_window_null.json").read_text())
-    _check("50k sample size", len(mass), null["n_events"], 0)
+    null = json.loads((EXPERIMENTS / "mass_window_full.json").read_text())
+    _check("full sample size", len(mass), null["n_events"], 0)
     for w in null["windows"]:
         sel = (mass >= w["lo"]) & (mass < w["hi"])
         y, s, mm = labels[sel], margins[sel], mass[sel]
@@ -418,7 +412,6 @@ def main() -> int:
 
     ax_cnt.bar(x, counts, width=18, color="0.55", alpha=0.5, lw=0)
     ax_cnt.set(xlabel="Jet Mass [GeV]", ylim=(0, counts.max() * 1.25))
-    ax_cnt.set_yticks([0, 10000])
     ax_cnt.xaxis.set_major_locator(MultipleLocator(50))
     ax_cnt.grid(False)
     ax_cnt.text(0.98, 0.85, "N events", color="0.4", transform=ax_cnt.transAxes,

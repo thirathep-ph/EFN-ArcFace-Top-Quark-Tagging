@@ -99,6 +99,7 @@ EXTRA_SCRIPTS = {
     "scripts/figures/compute_distance_dilute.py",
     "scripts/figures/plot_frozen_controls_pca.py",
     "scripts/figures/plot_status_hypersphere_3d.py",
+    "scripts/figures/make_combined_figure.py",
 }
 EXTRA_ARTIFACTS = {
     "experiments/ssot_paper_numbers.json",
