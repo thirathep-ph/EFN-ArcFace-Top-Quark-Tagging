@@ -121,6 +121,7 @@ EXTRA_ARTIFACTS = {
     "experiments/robustness_s16_m05/herwig_ordering_bins.json",
     "experiments/robustness_s16_m05/frozen_efn_ce_arcface_disjoint.json",
     "experiments/robustness_s16_m05/frozen_part_ordering.json",
+    "experiments/robustness_s16_m05/part_arcface_head_train_log.txt",
     "experiments/robustness_s16_m05/margin_scale_geometry.json",
     "experiments/robustness_s16_m05/margin_scale_geometry_full.json",
     "experiments/robustness_s16_m05/multi_seed_geometry_full.json",
