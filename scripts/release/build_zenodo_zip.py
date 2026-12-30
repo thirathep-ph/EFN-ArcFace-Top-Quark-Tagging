@@ -51,6 +51,9 @@ EXTRA_SCRIPTS = {
     "scripts/analysis/compute_prototype_distance_evolution.py",
     "scripts/docker_smoke.py",
     "scripts/analysis/compute_causal_sweep.py",
+    "scripts/analysis/causal_null_2param.py",
+    "scripts/analysis/causal_null_fracmatched.py",
+    "scripts/analysis/verify_misc.py",
     "scripts/analysis/compute_seed_replication_physics.py",
     "scripts/analysis/compute_dglap_by_distance.py",
     "scripts/analysis/compute_mass_decorrelation.py",
@@ -103,6 +106,7 @@ EXTRA_SCRIPTS = {
 }
 EXTRA_ARTIFACTS = {
     "experiments/ssot_paper_numbers.json",
+    "experiments/physics_sr/norm_summary.json",
     "experiments/RUN_LEDGER.md",
     "experiments/feature_sentinel_audit.json",
     "experiments/seed_replication_physics.json",

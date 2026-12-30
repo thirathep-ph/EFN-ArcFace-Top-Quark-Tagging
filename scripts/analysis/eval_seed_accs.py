@@ -29,7 +29,7 @@ BATCH_SIZE = 2048
 def main():
     device, _ = get_device()
     # Skip dirs without a local checkpoint instead of crashing mid-run;
-    # several seed checkpoints exist only on the author's machine.
+    # several seed checkpoints are not present in this archive.
     missing = [n for n in MODEL_DIRS
                if not (EXPERIMENTS / n / 'checkpoint.pt').exists()
                and not (EXPERIMENTS / n / 'checkpoint_cpu.pt').exists()]

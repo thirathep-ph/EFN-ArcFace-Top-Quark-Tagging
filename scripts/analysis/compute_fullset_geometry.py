@@ -1,4 +1,4 @@
-"""Overnight full-test-set recomputation of the prefix-50k geometry analyses.
+"""Full-test-set recomputation of the prefix-50k geometry analyses.
 
 Runs sequentially, each job isolated (failure logged, next job proceeds):
   J1 dim3way      : TwoNN/PR/PCA-cum2 for ArcFace/CosLinear/Linear (seed 42), full 404k
@@ -100,7 +100,7 @@ def pca_stats(E):
 
 
 def twonn_cos(E, filtered=False, tag=""):
-    """TwoNN removed by author decision (2026-12-29): estimator dropped from paper."""
+    """TwoNN estimator not used in the paper; returns None."""
     return None
 
 
@@ -119,14 +119,14 @@ def save(name, obj):
 
 
 def compare_summary(lines):
-    (STAGE / "SUMMARY.md").write_text("# Overnight full-set recomputation\n\n" + "\n".join(lines) + "\n")
+    (STAGE / "SUMMARY.md").write_text("# Full-set recomputation\n\n" + "\n".join(lines) + "\n")
 
 
 # ---------------- J1 dim 3-way ----------------
 def job_dim3way():
     out = {"protocol": "full 404,000-event test set (no subsample); unit-normalized embeddings; "
                        "PCA covariance spectrum. "
-                       "Recomputed 2026-12-29 overnight batch to replace first-50k prefix.",
+                       "Full 404,000-event test set; replaces the first-50k prefix computation.",
            "models": {}}
     E, _ = canonical_E()
     frac, pr = pca_stats(E)

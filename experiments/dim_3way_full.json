@@ -1,5 +1,5 @@
 {
-  "protocol": "full 404,000-event test set (no subsample); unit-normalized embeddings; PCA covariance spectrum. Recomputed 2026-12-29 overnight batch to replace first-50k prefix.",
+  "protocol": "full 404,000-event test set (no subsample); unit-normalized embeddings; PCA covariance spectrum. Full 404,000-event test set; replaces the first-50k prefix computation.",
   "ArcFace": {
     "pr": 1.375066636794889,
     "pca_top6": [

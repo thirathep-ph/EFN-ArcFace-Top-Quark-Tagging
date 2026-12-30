@@ -23,7 +23,7 @@ Constituents → angular coordinates (Δη, Δφ, z) → per-particle Φ MLP →
 
 AUC and rejection are from the seed-42 run, as in the manuscript. Seed-to-seed
 accuracy spread for ArcFace is 0.05 pp (91.83–91.88% over the three seeds 42/123/7). The core
-geometry claims (two-PC fractions, TwoNN/PR ranges, DGLAP status ordering, swap
+geometry claims (two-PC fractions, PR ranges, DGLAP status ordering, swap
 baselines) are replicated across seeds; the remaining single-checkpoint analyses
 (embedding-axis correlations/MI, per-stratum correlations) use seed 42 (91.84%).
 The embedding norm is *not* inflated by plain cross-entropy:
@@ -51,7 +51,7 @@ Purity of the predicted class falls to 0.615 (Top) / 0.606 (QCD) in the outermos
 
 ## 4. Geometry and controls
 
-Two PCA components carry 83.6% + 16.4% of the variance (>99.99% together in every seed); TwoNN 1.76–2.21 across three seeds, participation ratio 1.37–1.40; prototypes 43.6° apart. Off-plane residual relative to the 2-D manifold is ≈0.003 (60k subsample, unit sphere).
+Two PCA components carry 83.7% + 16.3% of the variance on the full 404k test set (>99.99% together in every seed); participation ratio 1.37–1.40; prototypes 43.6° apart. Off-plane residual relative to the 2-D manifold is ≈0.003 (60k subsample, unit sphere).
 
 ![Dimensionality](figures/dimensionality_3way.png)
 ![PCA scatter](figures/pca_scatter_3way.png)
