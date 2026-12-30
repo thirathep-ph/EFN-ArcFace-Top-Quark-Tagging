@@ -49,7 +49,7 @@ print(f"Model loaded from {_ckpt}")
 apply_style()
 
 N_PAD = 200
-JETS_PER_CLASS = 50000
+JETS_PER_CLASS = None  # use all
 BATCH = 2000
 SEED = 42
 
@@ -103,14 +103,14 @@ for jtype, cname in class_config:
         parts = f['particle_features'][:]
 
     n_total = len(jets)
-    indices = np.random.RandomState(SEED).choice(n_total, min(JETS_PER_CLASS, n_total), replace=False)
+    indices = np.arange(n_total) if JETS_PER_CLASS is None else np.random.RandomState(SEED).choice(n_total, min(JETS_PER_CLASS, n_total), replace=False)
     jets_sel = jets[indices]
     parts_sel = parts[indices]
 
     x_np, mask_np = reconstruct_4momenta(jets_sel, parts_sel)
 
     n_parts = parts_sel[:, :, 3].sum(axis=1)
-    print(f"  {jtype} ({cname}): {len(indices)} jets, avg particles={n_parts.mean():.0f}")
+    print(f"  {jtype} ({cname}): {len(indices)} jets (full), avg particles={n_parts.mean():.0f}")
 
     # Chunked forward: a single 404k-event batch exhausts the DirectML allocator
     # (observed as RuntimeError "The parameter is incorrect" inside F.linear).

@@ -22,7 +22,7 @@ from arcefn.utils.paths import EXPERIMENTS
 DATA = Path(__file__).resolve().parents[2] / "data" / "herwig_top"
 OUT = EXPERIMENTS / "robustness_s16_m05" / "herwig_pair_eval.json"
 CKPT_DIR = EXPERIMENTS / "robustness_s16_m05"
-N_PER_CLASS = 25000
+N_PER_CLASS = None  # use all 100k per class
 
 MASS_MEV = {
     22: 0.0, 11: 0.511, -11: 0.511, 13: 105.66, -13: 105.66,
@@ -98,9 +98,8 @@ def arm_ordering(pred, dist_own, mass_jet, ncons):
 def evaluate_file(path, model, centers, device):
     d = np.load(path)
     data, labels = d["data"], d["labels"]
-    idx = np.concatenate([
-        np.where(labels == 0)[0][:N_PER_CLASS],
-        np.where(labels == 1)[0][:N_PER_CLASS]])
+    idx = (np.where(labels == 0)[0] if N_PER_CLASS is None else np.where(labels == 0)[0][:N_PER_CLASS])
+    idx = np.concatenate([idx, (np.where(labels == 1)[0] if N_PER_CLASS is None else np.where(labels == 1)[0][:N_PER_CLASS])])
     idx.sort()
     arr = data[idx]; lab = labels[idx].astype(np.int64)
     x, mask, info = convert(arr)

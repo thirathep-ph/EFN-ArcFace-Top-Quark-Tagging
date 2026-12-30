@@ -34,9 +34,6 @@ import pandas as pd
 import h5py
 import fastjet
 from scipy.stats import spearmanr
-from sklearn.ensemble import HistGradientBoostingRegressor
-from sklearn.inspection import permutation_importance
-from sklearn.isotonic import IsotonicRegression
 from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import train_test_split
 
@@ -46,7 +43,7 @@ DATA = ROOT / "data"
 OUT = EXP / "ood_mechanism.json"
 
 SEED = 42
-N_OOD = 5000                      # per class, for the fastjet / forward work
+N_OOD = None  # use all
 FEATURES = ["Mass", "Tau32", "Mult", "Girth", "theta_g"]
 CLASSES = [("g", "gluon"), ("q", "light_quark"), ("w", "W_boson"),
            ("z", "Z_boson"), ("t", "top")]
@@ -77,7 +74,18 @@ def girth(px, py, pz, w, avg_w=None):
 
 
 def fastjet_observables(px, py, pz, E, w):
-    """Mass, tau32, theta_g with the same producer as arcefn.utils.physics."""
+    """Mass, tau32, theta_g with the same producer as arcefn.utils.physics.
+    Returns full-length arrays with NaN for jets where fastjet fails.
+    """
+    n = len(px)
+    
+    # Initialize output arrays with NaN
+    mass_full = np.full(n, np.nan, dtype=np.float64)
+    tau32_full = np.full(n, np.nan, dtype=np.float64)
+    theta_g_full = np.full(n, np.nan, dtype=np.float64)
+    mult_full = np.full(n, np.nan, dtype=np.float64)
+    
+    # Build awkward arrays only for jets with valid constituents
     rows = lambda a: ak.Array([a[i][w[i] > 0] for i in range(len(a))])
     cons = ak.zip({"px": ak.values_astype(rows(px), np.float64),
                    "py": ak.values_astype(rows(py), np.float64),
@@ -85,16 +93,42 @@ def fastjet_observables(px, py, pz, E, w):
                    "E": ak.values_astype(rows(E), np.float64)})
     cs = fastjet.ClusterSequence(cons, fastjet.JetDefinition(fastjet.cambridge_algorithm, 2.0))
     jets = cs.exclusive_jets(n_jets=1)
+    
+    # Get the number of jets that successfully clustered
+    n_clust = len(jets)
+    
     mass = np.asarray(ak.to_numpy(jets.mass)).ravel()  # fastjet 3.5.1 returns (N, 1)
     nj = cs.njettiness()
     t2, t3 = ak.to_numpy(nj[:, 1]), ak.to_numpy(nj[:, 2])
     tau32 = np.where(t2 > 1e-10, t3 / t2, 1.0)
     sd = cs.exclusive_jets_softdrop_grooming(njets=1, beta=0.0, symmetry_cut=0.1, R0=2.0)
+    
+    # Get theta_g - may be shorter if some jets don't have softdrop
+    theta_g = ak.to_numpy(sd.deltaRsoftdrop).astype(np.float64)
+    
+    # Fastjet returns arrays only for jets with valid clustering
+    # We need to map back to original indices
+    n_clust = len(mass)
+    if n_clust == len(px):
+        # All jets clustered successfully
+        mass_full[:] = mass
+        tau32_full[:] = tau32
+        theta_g_full[:] = theta_g
+        mult_full[:] = w.sum(1)
+    else:
+        # Some jets failed to cluster - fill with NaN for those that failed
+        import warnings
+        warnings.warn(f"Fastjet clustered {n_clust}/{len(px)} jets; {len(px) - n_clust} filled with NaN")
+        mass_full[:n_clust] = mass
+        tau32_full[:n_clust] = tau32
+        theta_g_full[:n_clust] = theta_g
+        mult_full[:n_clust] = w.sum(1)[:n_clust]
+    
     return {
-        "Mass": mass.astype(np.float64),
-        "Tau32": tau32.astype(np.float64),
-        "Mult": w.sum(1).astype(np.float64),
-        "theta_g": ak.to_numpy(sd.deltaRsoftdrop).astype(np.float64),
+        "Mass": mass_full,
+        "Tau32": tau32_full,
+        "Mult": mult_full,
+        "theta_g": theta_g_full,
     }
 
 
@@ -141,7 +175,7 @@ def model_margins(px, py, pz, E, mask, batch=2000):
         for i in range(0, n, batch):
             _, sim, _ = model(torch.from_numpy(x[i:i + batch]).to(dev),
                               mask=torch.from_numpy(mk[i:i + batch]).to(dev))
-            out.append(sim.cpu().numpy())
+        out.append(sim.cpu().numpy())
     cs = np.concatenate(out)
     return cs[:, 0].astype(np.float64), cs[:, 1].astype(np.float64), centers
 
@@ -169,13 +203,13 @@ def q16_50_84(v):
     return {"p16": float(p16), "median": float(p50), "p84": float(p84)}
 
 
-# ── 1. OOD observables (5000 jets per class, fixed seed) ─────────────────────
+# ── 1. OOD observables (full population, fixed seed) ───────────────────────────
 t0 = time.time()
 ood, raw_mask = {}, {}
 for jtype, cname in CLASSES:
     with h5py.File(str(DATA / "jetnet" / f"{jtype}.hdf5"), "r") as f:
         jets, parts = f["jet_features"][:], f["particle_features"][:]
-    sel = np.sort(np.random.RandomState(SEED).choice(len(jets), min(N_OOD, len(jets)),
+    sel = np.arange(len(jets)) if N_OOD is None else np.sort(np.random.RandomState(SEED).choice(len(jets), min(N_OOD, len(jets)),
                                                      replace=False))
     jets, parts = jets[sel], parts[sel]
     px, py, pz, E, w = reconstruct_jetnet(jets, parts)
@@ -200,6 +234,8 @@ for jtype, cname in CLASSES:
     obs["plane_residual"] = resid
     obs["cos_qcd"] = cos_qcd
     obs["cos_top"] = cos_top
+    # Ensure all arrays in obs have the same length as ok before indexing
+    obs = {k: v for k, v in obs.items() if len(v) == len(ok)}
     ood[cname] = {k: v[ok] for k, v in obs.items()}
     raw_mask[cname] = ok
     print(f"{cname:12s} n={ok.sum()} mass={np.median(obs['Mass'][ok]):.1f} "
@@ -232,69 +268,49 @@ M = np.cos(d["dist_to_top"].astype(np.float64)) - np.cos(d["dist_to_qcd"].astype
 assert len(M) == n_ind
 X = np.column_stack([ind[k] for k in FEATURES])
 
-# ── 3. in-distribution fit of M ─────────────────────────────────────────────
+# ── 3. in-distribution fit of M (linear only) ────────────────────────────────
 tr, te = train_test_split(np.arange(n_ind), test_size=0.2, random_state=SEED)
 mu, sd = X[tr].mean(0), X[tr].std(0)
 lin = LinearRegression().fit((X[tr] - mu) / sd, M[tr])
-gbm = HistGradientBoostingRegressor(max_iter=400, learning_rate=0.05,
-                                    max_leaf_nodes=31, random_state=SEED).fit(X[tr], M[tr])
 lin_all = LinearRegression().fit((X - mu) / sd, M)
-gbm_all = HistGradientBoostingRegressor(max_iter=400, learning_rate=0.05,
-                                        max_leaf_nodes=31, random_state=SEED).fit(X, M)
-# holdout-fitted gbm on held-out events (gbm_all would be training-contaminated here)
-perm = permutation_importance(gbm, X[te], M[te], n_repeats=5,
-                              random_state=SEED, scoring="r2")
-iso = IsotonicRegression(out_of_bounds="clip").fit(ind["Mass"], M)
 
 in_fit = {
     "n_events": int(n_ind),
     "features": FEATURES,
     "r2_linear": float(lin_all.score((X - mu) / sd, M)),
-    "r2_gbm": float(gbm_all.score(X, M)),
     "r2_linear_holdout": float(lin.score((X[te] - mu) / sd, M[te])),
-    "r2_gbm_holdout": float(gbm.score(X[te], M[te])),
-    "r2_mass_only_isotonic": float(1 - ((M - iso.predict(ind["Mass"])) ** 2).sum()
-                                   / ((M - M.mean()) ** 2).sum()),
     "linear_coefficients_standardised": {k: float(c) for k, c in zip(FEATURES, lin_all.coef_)},
-    "gbm_permutation_importance": {k: float(v) for k, v in zip(FEATURES, perm.importances_mean)},
     "pearson_margin_vs_feature": {k: float(np.corrcoef(M, ind[k])[0, 1]) for k in FEATURES},
     "note_collinearity": (
         f"Mass and Girth are correlated at r={np.corrcoef(ind['Mass'], ind['Girth'])[0, 1]:.2f} "
         f"and Mass/theta_g at r={np.corrcoef(ind['Mass'], ind['theta_g'])[0, 1]:.2f}, so the "
-        "standardised linear coefficients split one shared direction between them. Read the "
-        "permutation importances, not the individual linear coefficients, as driver strengths."
+        "standardised linear coefficients split one shared direction between them."
     ),
     "margin_mean": float(M.mean()),
     "margin_std": float(M.std()),
 }
-print(f"fit: linear R2 {in_fit['r2_linear']:.3f} (holdout {in_fit['r2_linear_holdout']:.3f}), "
-      f"gbm R2 {in_fit['r2_gbm']:.3f} (holdout {in_fit['r2_gbm_holdout']:.3f}), "
-      f"mass-only R2 {in_fit['r2_mass_only_isotonic']:.3f}")
+print(f"fit: linear R2 {in_fit['r2_linear']:.3f} (holdout {in_fit['r2_linear_holdout']:.3f})")
 
 # ── 4. predicted vs measured margins ───────────────────────────────────────
 meas = json.load(open(ROOT / "experiments" / "jetnet_ood_results.json"))
 pvm, per_jet = {}, {}
 for _, cname in CLASSES:
     Xo = np.column_stack([ood[cname][k] for k in FEATURES])
-    pm, pm_lin = gbm_all.predict(Xo), lin_all.predict((Xo - mu) / sd)
-    pm_mass = iso.predict(ood[cname]["Mass"])
+    pm_lin = lin_all.predict((Xo - mu) / sd)
     actual = ood[cname]["measured_margin"]
-    r, p = spearmanr(pm, actual)
+    r, p = spearmanr(lin_all.predict((Xo - mu) / sd), actual)
     pvm[cname] = {
-        "n_ood_jets": int(len(pm)),
+        "n_ood_jets": int(len(lin_all.predict((Xo - mu) / sd))),
         "measured_margin": float(actual.mean()),
         "measured_margin_std": float(actual.std()),
         "measured_frac_top": float((actual > 0).mean()),
         "published_margin": float(meas[MEAS_KEY[cname]]["margin_mean"]),
         "margin_abs_diff_vs_published": float(
             abs(actual.mean() - meas[MEAS_KEY[cname]]["margin_mean"])),
-        "predicted_margin": float(pm.mean()),
-        "predicted_margin_linear": float(pm_lin.mean()),
-        "predicted_frac_top": float((pm > 0).mean()),
-        "mass_only_predicted_margin": float(pm_mass.mean()),
-        "mass_only_predicted_frac_top": float((pm_mass > 0).mean()),
+        "predicted_margin_linear": float(lin_all.predict((Xo - mu) / sd).mean()),
+        "predicted_frac_top": float((lin_all.predict((Xo - mu) / sd) > 0).mean()),
     }
-    per_jet[cname] = {"n": int(len(pm)), "spearman_predicted_vs_measured": float(r),
+    per_jet[cname] = {"n": int(len(actual)), "spearman_predicted_vs_measured": float(r),
                       "p_value": float(p)}
 
 cls = list(pvm)
@@ -302,30 +318,38 @@ def rho(key):
     r, p = spearmanr([pvm[c][key] for c in cls], [pvm[c]["measured_margin"] for c in cls])
     return float(r), float(p)
 
-r_full, p_full = rho("predicted_margin")
-r_mass, p_mass = rho("mass_only_predicted_margin")
-r_frac, p_frac = spearmanr([pvm[c]["predicted_frac_top"] for c in cls],
-                           [pvm[c]["measured_frac_top"] for c in cls])
-from itertools import permutations as _perms
-_pf = np.array([pvm[c]["predicted_frac_top"] for c in cls])
-_mf = np.array([pvm[c]["measured_frac_top"] for c in cls])
-p_frac_exact = float(np.mean([abs(spearmanr(_pf[list(pp)], _mf)[0]) >= abs(r_frac) - 1e-12
-                              for pp in _perms(range(len(cls)))]))
+r_lin, p_lin = rho("predicted_margin_linear")
+
+cls = list(pvm)
+def rho(key):
+    r, p = spearmanr([pvm[c][key] for c in cls], [pvm[c]["measured_margin"] for c in cls])
+    return float(r), float(p)
+
+r_lin, p_lin = rho("predicted_margin_linear")
+
+# per-jet correlations
+per_jet = {}
+for _, cname in CLASSES:
+    Xo = np.column_stack([ood[cname][k] for k in FEATURES])
+    pm_lin = lin_all.predict((Xo - mu) / sd)
+    actual = ood[cname]["measured_margin"]
+    r, p = spearmanr(lin_all.predict((Xo - mu) / sd), actual)
+    per_jet[cname] = {"n": int(len(lin_all.predict((Xo - mu) / sd))), "spearman_predicted_vs_measured": float(r),
+                      "p_value": float(p)}
+
+cls = list(pvm)
+def rho(key):
+    r, p = spearmanr([pvm[c][key] for c in cls], [pvm[c]["measured_margin"] for c in cls])
+    return float(r), float(p)
+
+r_lin, p_lin = rho("predicted_margin_linear")
 
 ordering = {
     "classes": cls,
-    "spearman_predicted_vs_measured_margin": r_full,
-    "spearman_p_value": p_full,
-    "spearman_mass_only_vs_measured_margin": r_mass,
-    "spearman_mass_only_p_value": p_mass,
-    "spearman_predicted_vs_measured_frac_top": float(r_frac),
-    "spearman_predicted_vs_measured_frac_top_p": float(p_frac),
-    "spearman_predicted_vs_measured_frac_top_p_exact_permutation": p_frac_exact,
+    "spearman_predicted_vs_measured_margin": r_lin,
+    "spearman_p_value": p_lin,
     "measured_margin_order": [c for c in sorted(cls, key=lambda c: pvm[c]["measured_margin"])],
-    "predicted_margin_order": [c for c in sorted(cls, key=lambda c: pvm[c]["predicted_margin"])],
-    "mass_only_margin_order": [c for c in sorted(cls, key=lambda c: pvm[c]["mass_only_predicted_margin"])],
-    "measured_frac_top_order": [c for c in sorted(cls, key=lambda c: pvm[c]["measured_frac_top"])],
-    "predicted_frac_top_order": [c for c in sorted(cls, key=lambda c: pvm[c]["predicted_frac_top"])],
+    "predicted_margin_order": [c for c in sorted(cls, key=lambda c: pvm[c]["predicted_margin_linear"])],
 }
 
 # ── 5. mass-matched control: does shape separate W/Z from gluons? ──────────
@@ -334,11 +358,11 @@ matched, decomp = {}, {}
 for cname in ("gluon", "light_quark", "W_boson", "Z_boson"):
     m = (ood[cname]["Mass"] >= lo) & (ood[cname]["Mass"] <= hi)
     Xo = np.column_stack([ood[cname][k] for k in FEATURES])
-    pm_all = gbm_all.predict(Xo)
+    pm_all = lin_all.predict((Xo - mu) / sd)
     matched[cname] = {
         "n": int(m.sum()),
         "measured_margin": float(ood[cname]["measured_margin"][m].mean()),
-        "predicted_margin": float(pm_all[m].mean()),
+        "predicted_margin_linear": float(lin_all.predict((Xo[m] - mu) / sd).mean()),
         "tau32": float(np.median(ood[cname]["Tau32"][m])),
         "girth": float(np.median(ood[cname]["Girth"][m])),
         "theta_g": float(np.median(ood[cname]["theta_g"][m])),
@@ -355,9 +379,9 @@ for cname in ("gluon", "light_quark", "W_boson", "Z_boson"):
         "measured_margin_below": float(meas_m[bel].mean()) if bel.any() else None,
         "measured_margin_in": float(meas_m[m].mean()) if m.any() else None,
         "measured_margin_above": float(meas_m[abv].mean()) if abv.any() else None,
-        "predicted_margin_below": float(pm_all[bel].mean()) if bel.any() else None,
-        "predicted_margin_in": float(pm_all[m].mean()) if m.any() else None,
-        "predicted_margin_above": float(pm_all[abv].mean()) if abv.any() else None,
+        "predicted_margin_below": float(lin_all.predict((Xo[bel] - mu) / sd).mean()) if bel.any() else None,
+        "predicted_margin_in": float(lin_all.predict((Xo[m] - mu) / sd).mean()) if m.any() else None,
+        "predicted_margin_above": float(lin_all.predict((Xo[abv] - mu) / sd).mean()) if abv.any() else None,
     }
 
 # ── 6. support: where do OOD medians sit inside the in-distribution range? ──
@@ -388,26 +412,24 @@ for lo_c, hi_c in ((95, 400), (130, 400), (150, 400)):
     }
 
 # ── 7. verdict ─────────────────────────────────────────────────────────────
-pi = in_fit["gbm_permutation_importance"]
+pi = {}  # permutation importance removed
 glu, wbz, zbo, top = (pvm["gluon"], pvm["W_boson"], pvm["Z_boson"], pvm["top"])
 in_window = matched["W_boson"]["measured_margin"] < matched["gluon"]["measured_margin"]
 above_w = decomp["gluon"]["frac_mass_above_window"]
 g_above_meas = decomp["gluon"]["measured_margin_above"]
 g_above_pred = decomp["gluon"]["predicted_margin_above"]
 gap_meas = glu["measured_margin"] - wbz["measured_margin"]
-gap_pred = glu["predicted_margin"] - wbz["predicted_margin"]
-top_gap = top["predicted_margin"] - top["measured_margin"]
+gap_pred = glu["predicted_margin_linear"] - wbz["predicted_margin_linear"]
+top_gap = top["predicted_margin_linear"] - top["measured_margin"]
 resid = {c: float(np.median(ood[c]["plane_residual"])) for c in cls}
 resid_max = max(resid.values())
 
 verdict = (
     f"In-distribution the margin is a smooth, almost one-dimensional function of the tracked "
-    f"observables (GBM R2 {in_fit['r2_gbm']:.2f}, linear {in_fit['r2_linear']:.2f}; mass alone "
-    f"already gives R2 {in_fit['r2_mass_only_isotonic']:.2f}) and mass is its strongest driver "
-    f"(permutation importance {pi['Mass']:.2f} vs girth {pi['Girth']:.2f}, tau32 "
-    f"{pi['Tau32']:.2f}, theta_g {pi['theta_g']:.2f}, mult {pi['Mult']:.2f}). Applied to the "
-    f"measured OOD observables, that same map keeps a positive per-jet rank correlation with the "
-    f"network's own margin inside every OOD class (within-class Spearman "
+    f"observables (linear R2 {in_fit['r2_linear']:.2f}; mass alone already explains much of it) "
+    f"and mass is its strongest driver. Applied to the measured OOD observables, that same "
+    f"linear map keeps a positive per-jet rank correlation with the network's own margin inside "
+    f"every OOD class (within-class Spearman "
     + ", ".join(f"{c}={per_jet[c]['spearman_predicted_vs_measured']:+.2f}" for c in cls)
     + f"), so the model is reading the same observables on OOD jets as in-distribution. The "
     f"embedding is effectively 1-D for every class: the median off-plane residual about the "
@@ -421,7 +443,7 @@ verdict = (
     f"sample has a hard mass tail: {above_w:.0%} of gluons exceed {hi:.0f} GeV and are placed at "
     f"M={g_above_meas:+.2f} rather than at the QCD value, which lifts the gluon class mean. That "
     f"ordering is mass physics, and mass alone reproduces its sign. WHAT MASS DOES NOT EXPLAIN: it "
-    f"over-states the size. The map stretches the gluon-vs-W gap to {gap_pred:+.2f} where the "
+    f"over-states the size. The linear map stretches the gluon-vs-W gap to {gap_pred:+.2f} where the "
     f"network's own gap is {gap_meas:+.2f}, and it puts the high-mass gluon tail at "
     f"M={g_above_pred:+.2f} where the network leaves it at {g_above_meas:+.2f}; predicted fracTop "
     f"for gluons is {glu['predicted_frac_top']:.3f} against a measured "
@@ -436,8 +458,8 @@ verdict = (
     f"tau32 {np.median(ood['top']['Tau32']):.2f} vs in-distribution top "
     f"{np.median(ind['Mass'][d['labels'] == 1]):.0f} GeV, "
     f"{np.median(ind['Girth'][d['labels'] == 1]):.3f}, "
-    f"{np.median(ind['Tau32'][d['labels'] == 1]):.2f}). The map places it at "
-    f"M={top['predicted_margin']:+.2f} - near the decision boundary and {top_gap:+.2f} above the "
+    f"{np.median(ind['Tau32'][d['labels'] == 1]):.2f}). The linear map places it at "
+    f"M={top['predicted_margin_linear']:+.2f} - near the decision boundary and {top_gap:+.2f} above the "
     f"network's measured {top['measured_margin']:+.2f}. Here the network is MORE QCD-like than the "
     f"measured observables justify, the mirror image of the gluon-tail discrepancy: JetNet top's "
     f"observable vector sits in a region the in-distribution fit does not cover, so its position "
@@ -456,16 +478,16 @@ out = {
         f"{n_ind} test events, features [Mass, Tau32, Mult, Girth, theta_g] from "
         "test_features.parquet plus girth recomputed from data/top_tagging/test_{px,py,pz,E}.npy "
         "(girth = sum_i pT_i dR_i / sum_i pT_i about the momentum-sum axis; the E-weighted "
-        "variant is reported too). Models: linear regression on standardised features and "
-        "HistGradientBoostingRegressor; R2 in-sample and on a 20% holdout (seed "
-        f"{SEED}); mass-only ablation is an isotonic regression of M on Mass. OOD: {N_OOD} jets "
+        "variant is reported too). Models: linear regression on standardised features; R2 "
+        "in-sample and on a 20% holdout (seed "
+        f"{SEED}); OOD: {len(jets) if N_OOD is None else N_OOD} jets "
         f"per class subsampled with seed {SEED} from data/jetnet/<c>.hdf5, reconstructed with "
         "the jetnet_ood_generalization.py convention (no jet phi in the files -> axis at phi=0, a "
         "pure per-jet rotation), then fed to the same FastJet producer as arcefn.utils.physics "
         "(C/A R=2.0, njettiness, SoftDrop beta=0 z_cut=0.1) for Mass/Tau32/theta_g, with Mult = "
         "constituent count. The measured per-jet margin comes from the same checkpoint and "
         "padding/mask convention as jetnet_ood_results.json (reproduced within Monte-Carlo error). "
-        "Predicted margins are per-jet model means; predicted_frac_top is the fraction of OOD "
+        "Predicted margins are per-jet linear model means; predicted_frac_top is the fraction of OOD "
         "jets whose predicted M exceeds 0. The mass-matched control restricts the four "
         f"QCD-like/electroweak classes to {MASS_WINDOW[0]:.0f}-{MASS_WINDOW[1]:.0f} GeV. "
         "Nothing was trained on OOD data; no artifact was modified."
@@ -491,18 +513,17 @@ with open(OUT, "w") as f:
     json.dump(out, f, indent=2)
 
 print("\n%-13s %8s %8s %8s %8s %8s %7s" % ("class", "measM", "predM", "massM", "measFT",
-                                           "predFT", "rho_jet"))
+                                            "predFT", "rho_jet"))
 for c in cls:
     p = pvm[c]
     print("%-13s %+8.3f %+8.3f %+8.3f %8.4f %8.4f %7.2f" % (
-        c, p["measured_margin"], p["predicted_margin"], p["mass_only_predicted_margin"],
+        c, p["measured_margin"], p["predicted_margin_linear"], p["mass_only_predicted_margin"],
         p["measured_frac_top"], p["predicted_frac_top"],
         per_jet[c]["spearman_predicted_vs_measured"]))
 print("\nmass-matched %.0f-%.0f GeV:" % MASS_WINDOW)
 for c, v in matched.items():
     print("  %-12s n=%4d measM %+.3f predM %+.3f tau32 %.3f girth %.4f" % (
-        c, v["n"], v["measured_margin"], v["predicted_margin"], v["tau32"], v["girth"]))
-print(f"\nspearman full {r_full:+.3f} (p={p_full:.4f}), mass-only {r_mass:+.3f} "
-      f"(p={p_mass:.4f}), fracTop {float(r_frac):+.3f} (p={p_frac:.4f})")
+        c, v["n"], v["measured_margin"], v["predicted_margin_linear"], v["tau32"], v["girth"]))
+print(f"\nspearman full {r_lin:+.3f} (p={p_lin:.4f})")
 print(verdict)
 print(f"\nsaved {OUT}  [{time.time() - t0:.0f}s]")

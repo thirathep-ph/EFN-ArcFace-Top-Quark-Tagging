@@ -27,7 +27,7 @@ EXP = ROOT / "experiments" / "robustness_s16_m05"
 DATA = ROOT / "data"
 SEED = 42
 N_INDIST = 20000
-N_JETNET = 50000
+N_JETNET = None  # use all available jets per class
 FASTJET_R = 1.0
 
 
@@ -157,7 +157,7 @@ for jtype, cname in JETNET_CLASSES:
     with h5py.File(str(DATA / "jetnet" / f"{jtype}.hdf5"), "r") as f:
         jets = f["jet_features"][:]
         parts = f["particle_features"][:]
-    sel = np.sort(np.random.RandomState(SEED).choice(len(jets), min(N_JETNET, len(jets)), replace=False))
+    sel = np.arange(len(jets)) if N_JETNET is None else np.sort(np.random.RandomState(SEED).choice(len(jets), min(N_JETNET, len(jets)), replace=False))
     jets, parts = jets[sel], parts[sel]
 
     jet_pt = jets[:, 0].astype(np.float64)
@@ -272,7 +272,7 @@ result = {
         "no jet phi is stored so the axis is placed at phi=0 (a per-jet rotation). "
         f"In-distribution: {N_INDIST} random test events (seed {SEED}) from "
         "data/top_tagging/test.h5 values_block_0, constituents with E>0, jet pT from the "
-        f"vector sum. JetNet: {N_JETNET} random events per class (seed {SEED}). "
+        f"vector sum. JetNet: {len(jets) if N_JETNET is None else N_JETNET} events per class (seed {SEED}). "
         "girth = sum_i pT_i dR_i / sum_i pT_i about the momentum-sum jet axis. "
         f"subjet_dr = dR between the two kT-exclusive subjets (FastJet kt, R={FASTJET_R}), "
         "first 8000 jets. Mass = invariant mass of the summed constituent four-vectors. "
