@@ -81,7 +81,7 @@ python -m scripts.train_arcface --scale 16 --seed 42 --quick
 # Or manual: python -m scripts.convert_h5_to_npy
 ```
 
-Layout: `arcefn/` (models, data, utils), `scripts/` (training, evaluation, `analysis/`, `figures/`), `experiments/*.json` (tracked results backing this report; the canonical ArcFace checkpoint is tracked at `experiments/robustness_s16_m05/checkpoint.pt`), `data/` (gitignored), `archive/` (gitignored local scratch, not versioned), `docs/` (repository documentation only; not in the Zenodo archive). Live producers stay in `scripts/`.
+Layout: `arcefn/` (models, data, utils), `scripts/` (training, evaluation, `analysis/`, `figures/`), `experiments/*.json` (tracked results backing this report; the canonical ArcFace checkpoint is tracked at `experiments/robustness_s16_m05/checkpoint.pt`), `data/` (gitignored), `archive/` (gitignored local scratch, not versioned), `docs/` (repository documentation only; not in the release archive). Live producers stay in `scripts/`.
 
 ## License
 

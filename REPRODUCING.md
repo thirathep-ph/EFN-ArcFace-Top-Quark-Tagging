@@ -101,7 +101,7 @@ to reproduce it.
 | pT smear 5\% per-constituent Gaussian (404k, seed 42) | `compute_pt_smear.py [--sigma 0.05]` | `experiments/pt_smear_results.json`, `experiments/robustness_s16_m05/pt_smear_results.json` | clean 0.91840 smeared 0.91833 $\Delta=-0.007$~pp (IRC-safe averaging) |
 | IRC injection (full 404k test set): mean cos > 0.999 at all levels | `compute_irc_injection.py` | `experiments/irc_injection_results.json` | n_jets 404000; min mean cosine similarity over tests 0.999908 |
 | Figures (ROC, rejection rates) | `compute_bootstrap_ci.py --max-events 404000` | `experiments/final_roc_curves.png`, `final_rejection_rates.png` | copied into `paper/figures/` (PNGs are not in this archive; the command regenerates them) |
-| Angular collimation | `generate_angular_collimation.py` (404000; repo-only, not in the Zenodo release) | `experiments/robustness_s16_m05/angular_collimation.png` | scaling exponents |
+| Angular collimation | `generate_angular_collimation.py` (404000; repo-only, not in the release archive) | `experiments/robustness_s16_m05/angular_collimation.png` | scaling exponents |
 | Embedding axes correlation (PC1 vs mass pearson -0.887, r2 0.79) | `compute_embedding_axes.py` | `experiments/embedding_axes.json` | pca_variance_ratio + per-feature pearson/r2 |
 | Code-side SSOT gate (254 entries) | `create_ssot.py`, then `verify_ssot.py` | `experiments/ssot_paper_numbers.json` | regenerate + verify: 254 entries, 0 problems; every gated paper number resolves from its artifact pointer here |
 | Prototype-distance 10-bin evolution (paper phys-evol table) | `prototype_distance_evolution_10bin.py` | `experiments/robustness_s16_m05/prototype_distance_evolution_10bin.json` | per-arm 10-bin purity/mass/tau32 vs distance; values gated in SSOT |
@@ -144,7 +144,7 @@ to reproduce it.
 
 The following artifacts predate the final analysis and contain outdated or
 incorrect numbers. They are tracked for completeness only and must not be
-cited. No file from the superseded set is included in this Zenodo archive;
+cited. No file from the superseded set is included in this release archive;
 the files listed below remain in the
 project repository only. Superseded/exploratory result files have been **moved to
 `experiments/archive/`** (2026-08-18 cleanup); a handful are still listed at the
