@@ -34,6 +34,7 @@ order crashes this venv with an access violation.
 """
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
@@ -59,6 +60,11 @@ def nrm(v: np.ndarray) -> np.ndarray:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=None,
+                        help="output JSON (default: canonical "
+                             "experiments/robustness_s16_m05/causal_test_explore.json)")
+    args = parser.parse_args()
     z = np.load(D / "prototype_distance_evolution.npz")
     X = z["X_norm"].astype(np.float64)
     lab = z["labels"].astype(int)
@@ -130,7 +136,11 @@ def main() -> None:
         null_abs_rho_tau32_mean=float(null_a[:, 2].mean()),
         null_abs_rho_tau32_max=float(null_a[:, 2].max()),
     )
-    out_p = D / "causal_test_explore.json"
+    out_p = args.out or (D / "causal_test_explore.json")
+    if out_p == D / "causal_test_explore.json" and out_p.exists():
+        print("WARNING: overwriting the canonical artifact; verify_ssot must "
+              "stay green afterwards (use --out for exploratory variants).",
+              flush=True)
     out_p.write_text(json.dumps(out, indent=2), encoding="utf-8")
     print(f"\nwrote {out_p}")
 
