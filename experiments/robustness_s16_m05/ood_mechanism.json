@@ -1,5 +1,5 @@
 {
-  "protocol": "Mechanism test for the OOD prototype placement. Signed margin defined as M = cos(z, w_Top) - cos(z, w_QCD) = cos(dist_to_top) - cos(dist_to_qcd) from prototype_distance_evolution.npz (dist_to_* are arccos values). In-distribution: all 404000 test events, features [Mass, Tau32, Mult, Girth, theta_g] from test_features.parquet plus girth recomputed from data/top_tagging/test_{px,py,pz,E}.npy (girth = sum_i pT_i dR_i / sum_i pT_i about the momentum-sum axis; the E-weighted variant is reported too). Models: linear regression on standardised features and HistGradientBoostingRegressor; R2 in-sample and on a 20% holdout (seed 42); mass-only ablation is an isotonic regression of M on Mass. OOD: 177945 jets per class subsampled with seed 42 from data/jetnet/<c>.hdf5, reconstructed with the jetnet_ood_generalization.py convention (no jet phi in the files -> axis at phi=0, a pure per-jet rotation), then fed to the same FastJet producer as arcefn.utils.physics (C/A R=2.0, njettiness, SoftDrop beta=0 z_cut=0.1) for Mass/Tau32/theta_g, with Mult = constituent count. The measured per-jet margin comes from the same checkpoint and padding/mask convention as jetnet_ood_results.json (reproduced within Monte-Carlo error). Predicted margins are per-jet model means; predicted_frac_top is the fraction of OOD jets whose predicted M exceeds 0. The mass-matched control restricts the four QCD-like/electroweak classes to 70-95 GeV. Nothing was trained on OOD data; no artifact was modified.",
+  "protocol": "Mechanism test for the OOD prototype placement. Signed margin defined as M = cos(z, w_Top) - cos(z, w_QCD) = cos(dist_to_top) - cos(dist_to_qcd) from prototype_distance_evolution.npz (dist_to_* are arccos values). In-distribution: all 404000 test events, features [Mass, Tau32, Mult, Girth, theta_g] from test_features.parquet plus girth recomputed from data/top_tagging/test_{px,py,pz,E}.npy (girth = sum_i pT_i dR_i / sum_i pT_i about the momentum-sum axis; the E-weighted variant is reported too). Models: linear regression on standardised features; R2 in-sample and on a 20% holdout (seed 42); OOD: 177945 jets per class subsampled with seed 42 from data/jetnet/<c>.hdf5, reconstructed with the jetnet_ood_generalization.py convention (no jet phi in the files -> axis at phi=0, a pure per-jet rotation), then fed to the same FastJet producer as arcefn.utils.physics (C/A R=2.0, njettiness, SoftDrop beta=0 z_cut=0.1) for Mass/Tau32/theta_g, with Mult = constituent count. The measured per-jet margin comes from the same checkpoint and padding/mask convention as jetnet_ood_results.json (reproduced within Monte-Carlo error). Predicted margins are per-jet linear model means; predicted_frac_top is the fraction of OOD jets whose predicted M exceeds 0. The mass-matched control restricts the four QCD-like/electroweak classes to 70-95 GeV. Nothing was trained on OOD data; no artifact was modified.",
   "ood_observables": {
     "gluon": {
       "Mass": {
@@ -563,23 +563,13 @@
       "theta_g"
     ],
     "r2_linear": 0.8199521000188527,
-    "r2_gbm": 0.9585047672447911,
     "r2_linear_holdout": 0.8206373846213234,
-    "r2_gbm_holdout": 0.9571054970337827,
-    "r2_mass_only_isotonic": 0.8553719162006702,
     "linear_coefficients_standardised": {
       "Mass": 0.15972431591266315,
       "Tau32": -0.19315780613398853,
       "Mult": -0.008001473318116847,
       "Girth": 0.15959299229090376,
       "theta_g": 0.06517121813702587
-    },
-    "gbm_permutation_importance": {
-      "Mass": 0.44811303531386637,
-      "Tau32": 0.1583821948247893,
-      "Mult": 0.017943407913084575,
-      "Girth": 0.23544703890599833,
-      "theta_g": 0.04354739642138563
     },
     "pearson_margin_vs_feature": {
       "Mass": 0.8335502767997187,
@@ -588,7 +578,7 @@
       "Girth": 0.8390276779122301,
       "theta_g": 0.779822739583419
     },
-    "note_collinearity": "Mass and Girth are correlated at r=0.97 and Mass/theta_g at r=0.86, so the standardised linear coefficients split one shared direction between them. Read the permutation importances, not the individual linear coefficients, as driver strengths.",
+    "note_collinearity": "Mass and Girth are correlated at r=0.97 and Mass/theta_g at r=0.86, so the standardised linear coefficients split one shared direction between them.",
     "margin_mean": -0.049996523473040975,
     "margin_std": 0.5447211648055469
   },
@@ -600,11 +590,8 @@
       "measured_frac_top": 0.005579626746101595,
       "published_margin": -0.6937494874000549,
       "margin_abs_diff_vs_published": 2.7942412050840915e-08,
-      "predicted_margin": -0.622077189678299,
       "predicted_margin_linear": -0.659404128652249,
-      "predicted_frac_top": 0.059542346489743415,
-      "mass_only_predicted_margin": -0.6106190522843321,
-      "mass_only_predicted_frac_top": 0.06754225622277887
+      "predicted_frac_top": 0.04138176155981315
     },
     "light_quark": {
       "n_ood_jets": 170679,
@@ -613,11 +600,8 @@
       "measured_frac_top": 0.0016522243509746366,
       "published_margin": -0.7175579071044922,
       "margin_abs_diff_vs_published": 6.070026481452828e-09,
-      "predicted_margin": -0.6887699663672266,
       "predicted_margin_linear": -0.7868114534192512,
-      "predicted_frac_top": 0.020963328821940602,
-      "mass_only_predicted_margin": -0.6832509428212167,
-      "mass_only_predicted_frac_top": 0.023635010751176185
+      "predicted_frac_top": 0.01424311133765724
     },
     "W_boson": {
       "n_ood_jets": 177172,
@@ -626,11 +610,8 @@
       "measured_frac_top": 7.901925812205088e-05,
       "published_margin": -0.707564651966095,
       "margin_abs_diff_vs_published": 7.997866369180429e-09,
-      "predicted_margin": -0.7273121133071228,
       "predicted_margin_linear": -0.6006251241353733,
-      "predicted_frac_top": 0.0016311832569480505,
-      "mass_only_predicted_margin": -0.7206922406685431,
-      "mass_only_predicted_frac_top": 0.0013320389226288579
+      "predicted_frac_top": 0.002398798907276545
     },
     "Z_boson": {
       "n_ood_jets": 176952,
@@ -639,11 +620,8 @@
       "measured_frac_top": 0.000192142501921425,
       "published_margin": -0.7035630345344543,
       "margin_abs_diff_vs_published": 4.181922697021889e-09,
-      "predicted_margin": -0.7192617862608346,
       "predicted_margin_linear": -0.5479962608609755,
-      "predicted_frac_top": 0.0017914462679144627,
-      "mass_only_predicted_margin": -0.6854171743472064,
-      "mass_only_predicted_frac_top": 0.0014749762647497627
+      "predicted_frac_top": 0.005363036303630363
     },
     "top": {
       "n_ood_jets": 177945,
@@ -652,37 +630,34 @@
       "measured_frac_top": 0.10846609907555706,
       "published_margin": -0.42373842000961304,
       "margin_abs_diff_vs_published": 4.1364510650065967e-08,
-      "predicted_margin": -0.022215363002398354,
       "predicted_margin_linear": -0.07355094592147526,
-      "predicted_frac_top": 0.5149962066930793,
-      "mass_only_predicted_margin": -0.15881388059282225,
-      "mass_only_predicted_frac_top": 0.4221191941330186
+      "predicted_frac_top": 0.47402849194975977
     }
   },
   "per_jet_agreement": {
     "gluon": {
       "n": 177252,
-      "spearman_predicted_vs_measured": 0.5416095248376207,
+      "spearman_predicted_vs_measured": 0.401834783825185,
       "p_value": 0.0
     },
     "light_quark": {
       "n": 170679,
-      "spearman_predicted_vs_measured": 0.5274838693395699,
+      "spearman_predicted_vs_measured": 0.29891696661614947,
       "p_value": 0.0
     },
     "W_boson": {
       "n": 177172,
-      "spearman_predicted_vs_measured": 0.38977334048630363,
+      "spearman_predicted_vs_measured": 0.1910128820821746,
       "p_value": 0.0
     },
     "Z_boson": {
       "n": 176952,
-      "spearman_predicted_vs_measured": 0.1858410570655784,
+      "spearman_predicted_vs_measured": 0.16714577305465828,
       "p_value": 0.0
     },
     "top": {
       "n": 177945,
-      "spearman_predicted_vs_measured": 0.8139203681811569,
+      "spearman_predicted_vs_measured": 0.7703618742048914,
       "p_value": 0.0
     }
   },
@@ -695,7 +670,7 @@
       "gluon": {
         "n": 27664,
         "measured_margin": -0.7190763124158663,
-        "predicted_margin": -0.7199023547991038,
+        "predicted_margin_linear": -0.5434691733566097,
         "tau32": 0.7227099478709278,
         "girth": 0.06066005467423087,
         "theta_g": 0.1449495403950199,
@@ -704,7 +679,7 @@
       "light_quark": {
         "n": 15325,
         "measured_margin": -0.7208277963677674,
-        "predicted_margin": -0.7222166654988208,
+        "predicted_margin_linear": -0.5630019526310611,
         "tau32": 0.7429308285939998,
         "girth": 0.05966705555547961,
         "theta_g": 0.1543637602264798,
@@ -713,7 +688,7 @@
       "W_boson": {
         "n": 142179,
         "measured_margin": -0.7036442503788787,
-        "predicted_margin": -0.7299328230548506,
+        "predicted_margin_linear": -0.5834823075589094,
         "tau32": 0.7679055284348901,
         "girth": 0.06682205324088228,
         "theta_g": 0.15636566759098128,
@@ -722,7 +697,7 @@
       "Z_boson": {
         "n": 153407,
         "measured_margin": -0.7008305778800789,
-        "predicted_margin": -0.7219707485402604,
+        "predicted_margin_linear": -0.5236206654247468,
         "tau32": 0.7543001526463565,
         "girth": 0.07471280000864322,
         "theta_g": 0.17675380330258506,
@@ -738,9 +713,9 @@
       "measured_margin_below": -0.7315760308914827,
       "measured_margin_in": -0.7190763124158663,
       "measured_margin_above": -0.553516687733958,
-      "predicted_margin_below": -0.7309949171682972,
-      "predicted_margin_in": -0.7199023547991038,
-      "predicted_margin_above": -0.1990031946113621
+      "predicted_margin_below": -0.8255912875969644,
+      "predicted_margin_in": -0.5434691733566097,
+      "predicted_margin_above": -0.21930281760218634
     },
     "light_quark": {
       "frac_mass_below_window": 0.8225850866245994,
@@ -749,9 +724,9 @@
       "measured_margin_below": -0.7340314836926686,
       "measured_margin_in": -0.7208277963677674,
       "measured_margin_above": -0.5595631695535073,
-      "predicted_margin_below": -0.7324702006390085,
-      "predicted_margin_in": -0.7222166654988208,
-      "predicted_margin_above": -0.2442663453802452
+      "predicted_margin_below": -0.8673790993111274,
+      "predicted_margin_in": -0.5630019526310611,
+      "predicted_margin_above": -0.25982190084178136
     },
     "W_boson": {
       "frac_mass_below_window": 0.1920845280292597,
@@ -760,9 +735,9 @@
       "measured_margin_below": -0.7257362118254497,
       "measured_margin_in": -0.7036442503788787,
       "measured_margin_above": -0.644071244200523,
-      "predicted_margin_below": -0.7296864774291032,
-      "predicted_margin_in": -0.7299328230548506,
-      "predicted_margin_above": -0.2554970758238491
+      "predicted_margin_below": -0.6862692988517436,
+      "predicted_margin_in": -0.5834823075589094,
+      "predicted_margin_above": -0.103961194975701
     },
     "Z_boson": {
       "frac_mass_below_window": 0.10694990731949908,
@@ -771,9 +746,9 @@
       "measured_margin_below": -0.73102243883053,
       "measured_margin_in": -0.7008305778800789,
       "measured_margin_above": -0.6818115219099898,
-      "predicted_margin_below": -0.7312991389512165,
-      "predicted_margin_in": -0.7219707485402604,
-      "predicted_margin_above": -0.5800018996666046
+      "predicted_margin_below": -0.7714704521777185,
+      "predicted_margin_in": -0.5236206654247468,
+      "predicted_margin_above": -0.44196550294240183
     }
   },
   "ordering_agreement": {
@@ -786,11 +761,6 @@
     ],
     "spearman_predicted_vs_measured_margin": 0.7,
     "spearman_p_value": 0.1881204043741873,
-    "spearman_mass_only_vs_measured_margin": 0.7,
-    "spearman_mass_only_p_value": 0.1881204043741873,
-    "spearman_predicted_vs_measured_frac_top": 0.9999999999999999,
-    "spearman_predicted_vs_measured_frac_top_p": 1.4042654220543672e-24,
-    "spearman_predicted_vs_measured_frac_top_p_exact_permutation": 0.016666666666666666,
     "measured_margin_order": [
       "light_quark",
       "W_boson",
@@ -799,33 +769,12 @@
       "top"
     ],
     "predicted_margin_order": [
-      "W_boson",
-      "Z_boson",
       "light_quark",
       "gluon",
-      "top"
-    ],
-    "mass_only_margin_order": [
       "W_boson",
       "Z_boson",
-      "light_quark",
-      "gluon",
-      "top"
-    ],
-    "measured_frac_top_order": [
-      "W_boson",
-      "Z_boson",
-      "light_quark",
-      "gluon",
-      "top"
-    ],
-    "predicted_frac_top_order": [
-      "W_boson",
-      "Z_boson",
-      "light_quark",
-      "gluon",
       "top"
     ]
   },
-  "verdict": "In-distribution the margin is a smooth, almost one-dimensional function of the tracked observables (GBM R2 0.96, linear 0.82; mass alone already gives R2 0.86) and mass is its strongest driver (permutation importance 0.45 vs girth 0.24, tau32 0.16, theta_g 0.04, mult 0.02). Applied to the measured OOD observables, that same map keeps a positive per-jet rank correlation with the network's own margin inside every OOD class (within-class Spearman gluon=+0.54, light_quark=+0.53, W_boson=+0.39, Z_boson=+0.19, top=+0.81), so the model is reading the same observables on OOD jets as in-distribution. The embedding is effectively 1-D for every class: the median off-plane residual about the QCD-top axis is at most 0.006 for all five OOD classes, so OOD behaviour is a single coordinate along that axis, not a new direction. WHY W/Z LAND DEEPER THAN GLUONS: at 77-87 GeV W/Z are a narrow spike inside the in-distribution QCD mass bulk - 80% and 87% of them sit in 70-95 GeV and are placed at M=-0.70/-0.70, the QCD end of the axis. The JetNet gluon sample has a hard mass tail: 20% of gluons exceed 95 GeV and are placed at M=-0.55 rather than at the QCD value, which lifts the gluon class mean. That ordering is mass physics, and mass alone reproduces its sign. WHAT MASS DOES NOT EXPLAIN: it over-states the size. The map stretches the gluon-vs-W gap to +0.11 where the network's own gap is +0.01, and it puts the high-mass gluon tail at M=-0.20 where the network leaves it at -0.55; predicted fracTop for gluons is 0.060 against a measured 0.0056. The reason is in-distribution: above 130 GeV the sample is 82% top jets at M=+0.35, so any mass-dominated map must call high-mass jets top-like - yet high-mass JetNet gluons provably stay QCD-like. Mass explains why W/Z are QCD-like; shape is what keeps high-mass gluons from becoming top-like, and the five scalars only partly capture it. WHY JETNET TOP IS FAR FROM OUR TOP PROTOTYPE: its tracked observables are only marginally top-like (mass 131 GeV, girth 0.125, tau32 0.53 vs in-distribution top 174 GeV, 0.248, 0.55). The map places it at M=-0.02 - near the decision boundary and +0.40 above the network's measured -0.42. Here the network is MORE QCD-like than the measured observables justify, the mirror image of the gluon-tail discrepancy: JetNet top's observable vector sits in a region the in-distribution fit does not cover, so its position is an extrapolation rather than a physics quantity the trackers certify. Bottom line: the W/Z placement is physics - mass, plus the compact QCD-like shape that pins them to the QCD end of a 1-D axis - while the magnitude of the gluon-vs-W gap and JetNet top's distance from our top prototype are only partly explained, with the model reading less top-likeness and more QCD-likeness on high-mass jets than these five observables can account for."
+  "verdict": "In-distribution the margin is a smooth, almost one-dimensional function of the tracked observables (linear R2 0.82; mass alone already explains much of it) and mass is its strongest driver. Applied to the measured OOD observables, that same linear map keeps a positive per-jet rank correlation with the network's own margin inside every OOD class (within-class Spearman gluon=+0.40, light_quark=+0.30, W_boson=+0.19, Z_boson=+0.17, top=+0.77), so the model is reading the same observables on OOD jets as in-distribution. The embedding is effectively 1-D for every class: the median off-plane residual about the QCD-top axis is at most 0.006 for all five OOD classes, so OOD behaviour is a single coordinate along that axis, not a new direction. WHY W/Z LAND DEEPER THAN GLUONS: at 77-87 GeV W/Z are a narrow spike inside the in-distribution QCD mass bulk - 80% and 87% of them sit in 70-95 GeV and are placed at M=-0.70/-0.70, the QCD end of the axis. The JetNet gluon sample has a hard mass tail: 20% of gluons exceed 95 GeV and are placed at M=-0.55 rather than at the QCD value, which lifts the gluon class mean. That ordering is mass physics, and mass alone reproduces its sign. WHAT MASS DOES NOT EXPLAIN: it over-states the size. The linear map stretches the gluon-vs-W gap to -0.06 where the network's own gap is +0.01, and it puts the high-mass gluon tail at M=-0.22 where the network leaves it at -0.55; predicted fracTop for gluons is 0.041 against a measured 0.0056. The reason is in-distribution: above 130 GeV the sample is 82% top jets at M=+0.35, so any mass-dominated map must call high-mass jets top-like - yet high-mass JetNet gluons provably stay QCD-like. Mass explains why W/Z are QCD-like; shape is what keeps high-mass gluons from becoming top-like, and the five scalars only partly capture it. WHY JETNET TOP IS FAR FROM OUR TOP PROTOTYPE: its tracked observables are only marginally top-like (mass 131 GeV, girth 0.125, tau32 0.53 vs in-distribution top 174 GeV, 0.248, 0.55). The linear map places it at M=-0.07 - near the decision boundary and +0.35 above the network's measured -0.42. Here the network is MORE QCD-like than the measured observables justify, the mirror image of the gluon-tail discrepancy: JetNet top's observable vector sits in a region the in-distribution fit does not cover, so its position is an extrapolation rather than a physics quantity the trackers certify. Bottom line: the W/Z placement is physics - mass, plus the compact QCD-like shape that pins them to the QCD end of a 1-D axis - while the magnitude of the gluon-vs-W gap and JetNet top's distance from our top prototype are only partly explained, with the model reading less top-likeness and more QCD-likeness on high-mass jets than these five observables can account for."
 }

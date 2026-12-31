@@ -474,12 +474,12 @@ out = {
 with open(OUT, "w") as f:
     json.dump(out, f, indent=2)
 
-print("\n%-13s %8s %8s %8s %8s %8s %7s" % ("class", "measM", "predM", "massM", "measFT",
-                                            "predFT", "rho_jet"))
+print("\n%-13s %8s %8s %8s %8s %7s" % ("class", "measM", "predM", "measFT",
+                                        "predFT", "rho_jet"))
 for c in cls:
     p = pvm[c]
-    print("%-13s %+8.3f %+8.3f %+8.3f %8.4f %8.4f %7.2f" % (
-        c, p["measured_margin"], p["predicted_margin_linear"], p["mass_only_predicted_margin"],
+    print("%-13s %+8.3f %+8.3f %8.4f %8.4f %7.2f" % (
+        c, p["measured_margin"], p["predicted_margin_linear"],
         p["measured_frac_top"], p["predicted_frac_top"],
         per_jet[c]["spearman_predicted_vs_measured"]))
 print("\nmass-matched %.0f-%.0f GeV:" % MASS_WINDOW)
