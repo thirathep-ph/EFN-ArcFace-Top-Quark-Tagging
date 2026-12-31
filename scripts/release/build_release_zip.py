@@ -1,4 +1,4 @@
-"""Build the curated Zenodo release zip for the EFN-ArcFace code repository.
+"""Build the curated release zip for the EFN-ArcFace code repository.
 
 Whitelist rule (a file is included only if at least one holds):
   * it lives under the importable package (arcefn/);
@@ -23,7 +23,7 @@ import subprocess
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-OUT = ROOT / "dist" / "efn-arcface-zenodo.zip"
+OUT = ROOT / "dist" / "efn-arcface-release.zip"
 
 ROOT_FILES = {
     "README.md", "REPRODUCING.md", "CITATION.cff", "codemeta.json",
@@ -66,7 +66,7 @@ EXTRA_SCRIPTS = {
     "scripts/analysis/compute_dim_3way_50k.py",
     "scripts/analysis/compute_dim_seed_sweep.py",
     "scripts/analysis/compute_fullset_geometry.py",
-    "scripts/release/build_zenodo_zip.py",
+    "scripts/release/build_release_zip.py",
     "scripts/release/traceability.md",
     "scripts/train_arcface.py", "scripts/train_baselines.py",
     "scripts/download_data.py", "scripts/make_cpu_checkpoint.py",
@@ -157,7 +157,7 @@ def tracked() -> list[str]:
         )
     except (subprocess.CalledProcessError, FileNotFoundError) as exc:
         raise SystemExit(
-            "build_zenodo_zip must run inside a git checkout of the code repo "
+            "build_release_zip must run inside a git checkout of the code repo "
             "(it archives git-tracked files); an extracted release has no .git"
         ) from exc
     return out.stdout.splitlines()
