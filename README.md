@@ -2,11 +2,13 @@
 
 [![Python 3.10 (tested in CI)](https://img.shields.io/badge/python-3.10%20tested-blue)](https://www.python.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Latest release](https://img.shields.io/github/v/release/thirathep-ph/EFN-ArcFace-Top-Quark-Tagging)](https://github.com/thirathep-ph/EFN-ArcFace-Top-Quark-Tagging/releases/latest)
 
 **Result map — every number below traced to its artifact and producer:** see [`REPRODUCING.md`](REPRODUCING.md).
 
 ## Start here
 
+- **Use the latest stable release** — [Releases](https://github.com/thirathep-ph/EFN-ArcFace-Top-Quark-Tagging/releases/latest) is the canonical download (code + result artifacts as one archive). The `main` branch is the development line.
 - **Read the paper first** — the Results table below is the 30-second summary; the manuscript is the record for every number.
 - **Verify the headline in minutes (no training)** — after `pip install -r requirements.txt && pip install .`: run `python -m scripts.docker_smoke` (loads the shipped checkpoint, no dataset needed), then `python scripts/download_data.py` (~1.7 GB) and `python -m scripts.analysis.compute_arcface_seed_metrics` (full 404k inference; expect the accuracies in the Results table below).
 - **Reproduce a specific table or figure** — [`REPRODUCING.md`](REPRODUCING.md) maps every paper number to its command, artifact, and expected value.
