@@ -924,7 +924,7 @@
       "pointer": "pythia.top.rho_event",
       "scale": 1,
       "tol": 0.005,
-      "expect": 0.721468,
+      "expect": 0.72276,
       "paper_text": "+0.72"
     },
     {
@@ -933,8 +933,8 @@
       "pointer": "herwig.top.rho_event",
       "scale": 1,
       "tol": 0.005,
-      "expect": 0.726825,
-      "paper_text": "+0.73"
+      "expect": 0.722994,
+      "paper_text": "+0.72"
     },
     {
       "name": "hw_tau32_qcd_pythia_rho",
@@ -942,7 +942,7 @@
       "pointer": "pythia.qcd.rho_event",
       "scale": 1,
       "tol": 0.005,
-      "expect": -0.249328,
+      "expect": -0.24597,
       "paper_text": "-0.25"
     },
     {
@@ -951,8 +951,8 @@
       "pointer": "herwig.qcd.rho_event",
       "scale": 1,
       "tol": 0.005,
-      "expect": -0.24846,
-      "paper_text": "-0.25"
+      "expect": -0.243675,
+      "paper_text": "-0.24"
     },
     {
       "name": "ds_acc_bin0",
@@ -1554,7 +1554,7 @@
       "pointer": "links.A_boost_confirmed.jetnet_top_pt_median_GeV",
       "scale": 1,
       "tol": 0.5,
-      "expect": 990.947083,
+      "expect": 991.080017,
       "paper_text": "991"
     },
     {
@@ -1563,7 +1563,7 @@
       "pointer": "links.A_boost_confirmed.pt_ratio_jetnet_over_training",
       "scale": 1,
       "tol": 0.005,
-      "expect": 1.669337,
+      "expect": 1.669561,
       "paper_text": "1.67"
     },
     {
@@ -1581,8 +1581,8 @@
       "pointer": "links.B_angle_shrinks_as_predicted.girth_jetnet_top",
       "scale": 1,
       "tol": 0.0005,
-      "expect": 0.125567,
-      "paper_text": "0.126"
+      "expect": 0.125375,
+      "paper_text": "0.125"
     },
     {
       "name": "ood_girth_ratio",
@@ -1590,7 +1590,7 @@
       "pointer": "links.B_angle_shrinks_as_predicted.girth_ratio_observed",
       "scale": 1,
       "tol": 0.005,
-      "expect": 0.503234,
+      "expect": 0.502464,
       "paper_text": "0.50"
     },
     {
@@ -1608,7 +1608,7 @@
       "pointer": "links.B_angle_shrinks_as_predicted.subjet_dr_jetnet_top",
       "scale": 1,
       "tol": 0.0005,
-      "expect": 0.27143,
+      "expect": 0.271023,
       "paper_text": "0.271"
     },
     {
@@ -1617,7 +1617,7 @@
       "pointer": "links.B_angle_shrinks_as_predicted.subjet_dr_ratio_observed",
       "scale": 1,
       "tol": 0.005,
-      "expect": 0.538045,
+      "expect": 0.537239,
       "paper_text": "0.54"
     },
     {
@@ -1635,7 +1635,7 @@
       "pointer": "links.C_truncation_insufficient.shortfall_factor",
       "scale": 1,
       "tol": 0.5,
-      "expect": 79.070564,
+      "expect": 79.115482,
       "paper_text": "79"
     },
     {
@@ -1644,7 +1644,7 @@
       "pointer": "links.D_jetnet_top_is_toplike.jetnet_top_mass_median_GeV",
       "scale": 1,
       "tol": 0.5,
-      "expect": 130.885305,
+      "expect": 130.921191,
       "paper_text": "131"
     },
     {
@@ -1653,7 +1653,7 @@
       "pointer": "links.D_jetnet_top_is_toplike.jetnet_top_mass_file_median_GeV",
       "scale": 1,
       "tol": 0.5,
-      "expect": 159.367493,
+      "expect": 159.245438,
       "paper_text": "159"
     },
     {
@@ -1680,7 +1680,7 @@
       "pointer": "links.D_jetnet_top_is_toplike.jetnet_top_const_pt_mean_GeV",
       "scale": 1,
       "tol": 0.5,
-      "expect": 907.814424,
+      "expect": 908.342045,
       "paper_text": "908"
     },
     {
@@ -1824,7 +1824,7 @@
       "pointer": "per_jet_agreement.gluon.spearman_predicted_vs_measured",
       "scale": 1,
       "tol": 0.02,
-      "expect": 0.537181,
+      "expect": 0.54161,
       "paper_text": "+0.54"
     },
     {
@@ -1833,8 +1833,8 @@
       "pointer": "per_jet_agreement.light_quark.spearman_predicted_vs_measured",
       "scale": 1,
       "tol": 0.02,
-      "expect": 0.552126,
-      "paper_text": "+0.55"
+      "expect": 0.527484,
+      "paper_text": "0.53"
     },
     {
       "name": "oodmap_rho_w",
@@ -1842,8 +1842,8 @@
       "pointer": "per_jet_agreement.W_boson.spearman_predicted_vs_measured",
       "scale": 1,
       "tol": 0.02,
-      "expect": 0.414416,
-      "paper_text": "+0.41"
+      "expect": 0.389773,
+      "paper_text": "0.39"
     },
     {
       "name": "oodmap_rho_z",
@@ -1851,8 +1851,8 @@
       "pointer": "per_jet_agreement.Z_boson.spearman_predicted_vs_measured",
       "scale": 1,
       "tol": 0.02,
-      "expect": 0.21248,
-      "paper_text": "+0.21"
+      "expect": 0.185841,
+      "paper_text": "0.19"
     },
     {
       "name": "oodmap_rho_top",
@@ -1860,7 +1860,7 @@
       "pointer": "per_jet_agreement.top.spearman_predicted_vs_measured",
       "scale": 1,
       "tol": 0.02,
-      "expect": 0.810919,
+      "expect": 0.81392,
       "paper_text": "+0.81"
     },
     {
@@ -1878,8 +1878,8 @@
       "pointer": "ordering_agreement.spearman_predicted_vs_measured_frac_top",
       "scale": 1,
       "tol": 0.02,
-      "expect": 0.9,
-      "paper_text": "0.90"
+      "expect": 1.0,
+      "paper_text": "1.0"
     },
     {
       "name": "oodmap_p_frac_top",
@@ -1896,7 +1896,7 @@
       "pointer": "ood_observables.W_boson.Mass.p16",
       "scale": 1,
       "tol": 0.5,
-      "expect": 68.118344,
+      "expect": 68.292247,
       "paper_text": "68"
     },
     {
@@ -1905,7 +1905,7 @@
       "pointer": "ood_observables.Z_boson.Mass.p84",
       "scale": 1,
       "tol": 0.5,
-      "expect": 91.106269,
+      "expect": 91.231769,
       "paper_text": "91"
     },
     {
@@ -1914,7 +1914,7 @@
       "pointer": "mass_matched_control.classes.gluon.measured_margin",
       "scale": 1,
       "tol": 0.003,
-      "expect": -0.719387,
+      "expect": -0.719076,
       "paper_text": "-0.719"
     },
     {
@@ -1923,7 +1923,7 @@
       "pointer": "mass_matched_control.classes.W_boson.measured_margin",
       "scale": 1,
       "tol": 0.003,
-      "expect": -0.704203,
+      "expect": -0.703644,
       "paper_text": "-0.704"
     },
     {
@@ -1932,8 +1932,8 @@
       "pointer": "predicted_vs_measured.top.predicted_margin",
       "scale": 1,
       "tol": 0.006,
-      "expect": -0.025894,
-      "paper_text": "-0.03"
+      "expect": -0.022215,
+      "paper_text": "-0.022"
     },
     {
       "name": "oodmap_top_meas_margin",
@@ -1941,8 +1941,8 @@
       "pointer": "predicted_vs_measured.top.measured_margin",
       "scale": 1,
       "tol": 0.006,
-      "expect": -0.42844,
-      "paper_text": "-0.43"
+      "expect": -0.423738,
+      "paper_text": "-0.42"
     },
     {
       "name": "oodmap_top_meas_fractop",
@@ -1950,8 +1950,8 @@
       "pointer": "predicted_vs_measured.top.measured_frac_top",
       "scale": 1,
       "tol": 0.004,
-      "expect": 0.1034,
-      "paper_text": "10"
+      "expect": 0.108466,
+      "paper_text": "0.11"
     },
     {
       "name": "oodmap_top_pred_fractop",
@@ -1959,8 +1959,8 @@
       "pointer": "predicted_vs_measured.top.predicted_frac_top",
       "scale": 1,
       "tol": 0.006,
-      "expect": 0.5118,
-      "paper_text": "51"
+      "expect": 0.514996,
+      "paper_text": "0.51"
     },
     {
       "name": "oodmap_gluon_massonly_fractop",
@@ -1968,8 +1968,8 @@
       "pointer": "predicted_vs_measured.gluon.mass_only_predicted_frac_top",
       "scale": 1,
       "tol": 0.002,
-      "expect": 0.0622,
-      "paper_text": "0.062"
+      "expect": 0.067542,
+      "paper_text": "0.068"
     },
     {
       "name": "oodmap_gluon_meas_fractop",
@@ -1977,8 +1977,8 @@
       "pointer": "predicted_vs_measured.gluon.measured_frac_top",
       "scale": 1,
       "tol": 0.001,
-      "expect": 0.0038,
-      "paper_text": "0.004"
+      "expect": 0.00558,
+      "paper_text": "0.0056"
     },
     {
       "name": "oodmap_gluon_mass_hi",
@@ -1986,8 +1986,8 @@
       "pointer": "ood_observables.gluon.Mass.p84",
       "scale": 1,
       "tol": 0.5,
-      "expect": 102.857636,
-      "paper_text": "103"
+      "expect": 104.683947,
+      "paper_text": "105"
     },
     {
       "name": "massdec_sig_eff_global_pct",

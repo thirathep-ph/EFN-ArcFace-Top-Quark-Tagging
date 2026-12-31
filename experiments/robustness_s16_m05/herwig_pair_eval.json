@@ -1,5 +1,5 @@
 {
- "protocol": "Zenodo 16986897 files 0; first 25k/class/generator; PDG-mass conversion to lab 4-momenta; canonical s16m05 checkpoint (robustness_s16_m05), frozen, no retraining; estimand = Herwig-Pythia paired difference within same protocol",
+ "protocol": "Zenodo 16986897 files 0; 100k events per class per generator; PDG-mass conversion to lab 4-momenta; canonical s16m05 checkpoint (robustness_s16_m05), frozen, no retraining; estimand = Herwig-Pythia paired difference within same protocol",
  "checkpoint": "experiments/robustness_s16_m05/checkpoint.pt",
  "pair": {
   "delta_accuracy_herwig_minus_pythia": 0.0005849999999999467,

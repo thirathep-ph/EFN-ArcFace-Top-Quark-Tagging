@@ -79,8 +79,8 @@ DGLAP exponent α of bounded z_g fits follows the prototype-distance coordinate 
 W/Z bosons fall deeper toward the QCD prototype than gluons, and that placement is
 mass-driven: fitting an in-distribution map from five observables to the signed margin
 and applying it to each JetNet class reproduces the per-jet margin inside every class
-(within-class Spearman +0.21 to +0.81) and the class ordering (ρ = 0.70 on margin;
-ρ = 0.90 (exact permutation p = 0.083 two-sided at n=5) on the top-assignment fraction). W/Z sit at 77–87 GeV, a narrow
+(within-class Spearman +0.19 to +0.81) and the class ordering (ρ = 0.70 on margin;
+ρ = 1.00 (exact permutation p = 0.0167 two-sided at n=5) on the top-assignment fraction). W/Z sit at 77–87 GeV, a narrow
 spike inside the QCD mass bulk, while the gluon sample has a wide mass tail.
 
 JetNet tops land near neither prototype (cos ≈ −0.26 QCD / −0.68 Top). The sample is
