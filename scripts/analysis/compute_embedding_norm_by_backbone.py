@@ -3,7 +3,7 @@ Embedding-norm statistics by classification head (Linear / CosLinear / ArcFace).
 
 Question under test
 -------------------
-A reviewer-style critique claims that plain Euclidean cross-entropy lets the
+A common criticism is that plain Euclidean cross-entropy lets the
 model inflate ||z|| to manufacture confidence, and that only the
 hyperspherical variants (cosine / ArcFace) constrain ||z||. This script
 measures whether that difference is present in our checkpoints.

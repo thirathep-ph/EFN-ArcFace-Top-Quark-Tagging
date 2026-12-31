@@ -12,7 +12,7 @@ and ``scripts/analysis/mass_decoupled_accuracy.py``:
              canonical embeddings), cross-checked against
              experiments/mass_window_full.json
 
-Printed at \\textwidth (6.5 in); the canvas is authored at 8.66 in = 6.5*4/3,
+Printed at \\textwidth (6.5 in); the canvas is set at 8.66 in = 6.5*4/3,
 so the native 11/12/13.5 pt fonts print at 8.25/9.0/10.1 pt exactly
 (figure_style universal contract).
 

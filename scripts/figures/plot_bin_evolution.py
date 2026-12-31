@@ -17,8 +17,8 @@ purity and prong density are bin-level.  Girth and <n_cons> are bin means from
 bin_figure_stats.json.  The loader exposes the 200 constituent slots only; the
 trailing truth-level record of test.h5 is never used.
 
-Typography is authored at 7.5 in wide and the paper prints the figure at 6.5 in
-(textwidth), so effective pt = authored pt * 6.5 / 7.5.
+Typography is set at 7.5 in wide and the paper prints the figure at 6.5 in
+(textwidth), so effective pt = native pt * 6.5 / 7.5.
 
 Usage
   .\\.venv\\Scripts\\python.exe scripts/figures/plot_bin_evolution.py --arm top
@@ -55,8 +55,8 @@ N_SAMPLE = 1500
 # kT-exclusive R=1 subjet mapped onto +dEta (0 deg), handedness preserved.
 FIXED_ANGLE = 0.0
 
-# Authored at AUTHOR_W in, printed at PRINTED_W in.
-AUTHOR_W, PRINTED_W, FIG_H = 7.5, 6.5, 8.0
+# Canvas width CANVAS_W in, printed at PRINTED_W in.
+CANVAS_W, PRINTED_W, FIG_H = 7.5, 6.5, 8.0
 TICK_PT, LABEL_PT, TITLE_PT, ANNOT_PT, SUPTITLE_PT = 7.6, 8.4, 9.2, 7.6, 10.8
 DPI = 240
 CBARS: list = []
@@ -310,7 +310,7 @@ def plot_arm(arm: str) -> None:
     assert ak.max(ak.num(events, axis=1)) <= 200, "loader exposed a record past slot 199"
     rng = np.random.RandomState(42)
 
-    fig = plt.figure(figsize=(AUTHOR_W, FIG_H))
+    fig = plt.figure(figsize=(CANVAS_W, FIG_H))
     # Old 3x3 composition, opened up so the nine per-panel colourbars fit at 7.5 in.
     gs = gridspec.GridSpec(3, 3, figure=fig, hspace=0.8, wspace=0.9,
                            top=0.88, bottom=0.05, left=0.06, right=0.92)

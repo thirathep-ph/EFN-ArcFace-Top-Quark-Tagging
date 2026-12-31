@@ -30,7 +30,7 @@ PAPER_FIGURES = Path(os.environ.get(
 DPI = 530  # resolution chosen so markers/fonts keep print size after bbox trimming
 
 # Canvas and native fonts follow the universal figure contract
-# (figure_style): authored = printed * 4/3, so text keeps its print size.
+# (figure_style): canvas = printed * 4/3, so text keeps its print size.
 
 
 def load_prototypes(checkpoint):

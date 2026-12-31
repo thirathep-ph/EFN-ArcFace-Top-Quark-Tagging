@@ -1,6 +1,6 @@
 """Regenerate the four status-only Lund planes at the paper's print size.
 
-Each panel is authored 3.3 in wide, its final print size being 0.48\\textwidth
+Each panel is made 3.3 in wide, its final print size being 0.48\\textwidth
 (3.12 in), so ticks stay >= 7.5 pt on the page.  The four panels share axis
 limits and one log colour norm so colours are comparable across panels.
 The event selection is the archived one -- 2000 events per prediction status,
@@ -41,7 +41,7 @@ STATUS = [
     ("fn", "FN"),
 ]
 
-# Universal figure contract: authored = printed (3.12 in = 0.48\textwidth) * 4/3,
+# Universal figure contract: canvas = printed (3.12 in = 0.48\textwidth) * 4/3,
 # native 8.8/9.6/10.8 pt fonts print at 6.6/7.2/8.1 pt. 400 dpi keeps
 # 1664x1387 px, above the previous 1518x1265 px -- resolution never shrinks.
 PRINT_W = 3.12

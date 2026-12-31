@@ -72,7 +72,7 @@ def panel(ax, pts: np.ndarray, y: np.ndarray, label: str, title: str,
 
 def main() -> None:
     apply_style()
-    # authored canvas = printed width * 4/3 (universal figure contract)
+    # canvas = printed width * 4/3 (universal figure contract)
     fig, axes = plt.subplots(2, 2, figsize=fig_size(6.5, aspect=1.0))
     e_efn, y_efn = load(EFN / "efn_ce_plus_arcface.npz")
     e_par, y_par = load(PAR / "part_arcface_full_test_emb.npz")

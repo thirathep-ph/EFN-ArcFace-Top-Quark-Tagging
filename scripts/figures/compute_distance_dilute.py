@@ -114,7 +114,7 @@ def main() -> None:
     print(f"wrote {OUT_JSON} in {time.time() - t0:.1f}s")
 
     apply_style()
-    # authored canvas = printed width * 4/3 (universal figure contract)
+    # canvas = printed width * 4/3 (universal figure contract)
     fig, axes = plt.subplots(2, 2, figsize=fig_size(6.5, aspect=7.1 / 10.3), sharex=True)
     bins = np.linspace(-0.75, 0.75, 81)
     for ax, name in zip(axes.flat, ("TP", "TN", "FP", "FN")):

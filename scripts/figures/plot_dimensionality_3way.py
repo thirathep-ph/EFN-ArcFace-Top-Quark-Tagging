@@ -18,7 +18,7 @@ styles = [dict(color=COLORS["top"], ls="-", marker="o"),
           dict(color=COLORS["green"], ls=":", marker="^")]
 
 apply_style()
-# authored canvas = printed width * 4/3 (universal figure contract)
+# canvas = printed width * 4/3 (universal figure contract)
 fig, axes = plt.subplots(1, 3, figsize=fig_size(6.5, aspect=2.45 / 6.65), sharey=True)
 fig.subplots_adjust(wspace=0.14, left=0.075, right=0.99, top=0.91, bottom=0.16)
 

@@ -5,11 +5,11 @@ for visual consistency (font, color, legend, panel labels, grid).
 
 UNIVERSAL FIGURE CONTRACT (the one rule for every paper figure)
 ---------------------------------------------------------------
-Authored canvas width = printed width * AUTHOR_FACTOR (4/3), and the
+Canvas width = printed width * CANVAS_FACTOR (4/3), and the
 native font sizes below are fixed.  Then EVERY figure prints its text at
 the SAME physical size, whatever width the paper gives it:
 
-    effective_pt = native_pt * printed_in / authored_in
+    effective_pt = native_pt * printed_in / canvas_in
                 = native_pt * 3/4
     ->  ticks 6.6pt, labels 7.2pt, titles 8.1pt, suptitle 9.6pt bold
 
@@ -48,7 +48,7 @@ TITLE_SIZE = 10.8
 SUPTITLE_SIZE = 12.8
 TICK_SIZE = 8.8
 LEGEND_SIZE = 8.8
-AUTHOR_FACTOR = 4.0 / 3.0
+CANVAS_FACTOR = 4.0 / 3.0
 
 # ── Color Palette (CERN/HEP official) ──────────────────────────────────────
 # CERN blue (#0053a6) for QCD/signal, CERN red (#c8171f) for Top/background.
@@ -205,7 +205,7 @@ def style_legend(ax, **kwargs):
 
 
 def fig_size(printed_w_in, aspect=1.0):
-    """Return authored canvas size for a given printed width."""
-    authored_w = printed_w_in * AUTHOR_FACTOR
-    authored_h = authored_w * aspect
-    return (authored_w, authored_h)
+    """Return canvas size for a given printed width."""
+    canvas_w = printed_w_in * CANVAS_FACTOR
+    canvas_h = canvas_w * aspect
+    return (canvas_w, canvas_h)

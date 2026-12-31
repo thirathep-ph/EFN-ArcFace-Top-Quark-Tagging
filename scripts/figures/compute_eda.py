@@ -242,7 +242,7 @@ def plot_fig4_correlation(sub: dict, outdir: Path):
     corr = np.corrcoef(feats.T)
     mask = np.triu(np.ones_like(corr, dtype=bool), k=1)
 
-    # authored canvas = printed width * 4/3 (universal figure contract)
+    # canvas = printed width * 4/3 (universal figure contract)
     fig, ax = plt.subplots(figsize=fig_size(6.5, aspect=4.47 / 5.11))
     cmap = plt.cm.RdBu_r
     im = ax.imshow(corr, cmap=cmap, vmin=-1, vmax=1)

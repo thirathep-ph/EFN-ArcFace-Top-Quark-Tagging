@@ -187,7 +187,7 @@ mean_handle = Line2D([0], [0], color='black', lw=0.9, label='Mean')
 fig.legend(handles=[mean_handle], loc='lower center', ncol=1, frameon=False,
            fontsize=LEGEND_SIZE)
 fig.tight_layout(rect=[0, 0.06, 1, 0.97])
-# dpi raised from 200 so the smaller authored canvas keeps >= 3280x1368 px.
+# dpi raised from 200 so the smaller canvas keeps >= 3280x1368 px.
 save_fig(fig, str(EXPERIMENTS / 'jetnet_ood_similarity.png'), dpi=400)
 
 # Summary table

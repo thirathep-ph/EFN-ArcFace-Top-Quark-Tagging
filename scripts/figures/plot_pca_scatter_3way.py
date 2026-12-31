@@ -60,7 +60,7 @@ _centres_half = [_bbox_half(p) for _, p, _ in panels]
 _lims = [np.ceil(h.max() * 1.05 * 20) / 20 for _, h in _centres_half]
 
 apply_style()
-# authored canvas = printed width * 4/3 (universal figure contract)
+# canvas = printed width * 4/3 (universal figure contract)
 fig, axes = plt.subplots(1, 3, figsize=fig_size(6.5, aspect=2.75 / 7.1))
 fig.subplots_adjust(wspace=0.32, left=0.09, right=0.985, top=0.90, bottom=0.22)
 
