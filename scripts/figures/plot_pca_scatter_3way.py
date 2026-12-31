@@ -62,7 +62,7 @@ _lims = [np.ceil(h.max() * 1.05 * 20) / 20 for _, h in _centres_half]
 apply_style()
 # canvas = printed width * 4/3 (universal figure contract)
 fig, axes = plt.subplots(1, 3, figsize=fig_size(6.5, aspect=2.75 / 7.1))
-fig.subplots_adjust(wspace=0.32, left=0.09, right=0.985, top=0.90, bottom=0.22)
+fig.subplots_adjust(wspace=0.48, left=0.09, right=0.985, top=0.90, bottom=0.22)
 
 for col, (name, proj, var2) in enumerate(panels):
     ax = axes[col]
@@ -71,12 +71,9 @@ for col, (name, proj, var2) in enumerate(panels):
     ax.scatter(proj[m_qcd, 0], proj[m_qcd, 1], s=7, alpha=0.45, c=COLORS["qcd"], edgecolors="none", rasterized=True)
     ax.scatter(proj[m_top, 0], proj[m_top, 1], s=7, alpha=0.45, c=COLORS["top"], edgecolors="none", rasterized=True)
     ax.set_xlabel("PC1", fontsize=LABEL_SIZE)
-    if col == 0:
-        ax.set_ylabel("PC2", fontsize=LABEL_SIZE, labelpad=1)
+    ax.set_ylabel("PC2", fontsize=LABEL_SIZE, labelpad=1)
     add_grid(ax)
-    ax.tick_params(labelsize=TICK_SIZE)
-    if col > 0:
-        ax.tick_params(labelleft=False)
+    ax.tick_params(labelsize=TICK_SIZE, labelleft=True)
     (cx, cy), _ = _centres_half[col]
     lim = _lims[col]
     ax.set_xlim(cx - lim, cx + lim)

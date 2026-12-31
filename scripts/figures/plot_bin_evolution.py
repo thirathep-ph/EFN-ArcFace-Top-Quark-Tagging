@@ -185,7 +185,7 @@ def draw_rep(ax, deta, dphi, pt, z, title, axes_xy=None):
     ax.set_xticks([-1, 0, 1])
     ax.set_yticks([-1, 0, 1])
     ax.set_aspect("equal")
-    ax.set_xlabel(r"$\Delta\eta$ from jet axis (rad)", labelpad=1)
+    ax.set_xlabel(r"$\Delta\eta$", labelpad=1)
     ax.set_ylabel(r"$\Delta\phi$", labelpad=1)
     ax.set_title(title, fontsize=TITLE_PT, linespacing=1.35)
     ax.tick_params(labelsize=TICK_PT, pad=1.5)

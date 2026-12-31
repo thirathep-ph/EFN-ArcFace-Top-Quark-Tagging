@@ -20,7 +20,7 @@ styles = [dict(color=COLORS["top"], ls="-", marker="o"),
 apply_style()
 # canvas = printed width * 4/3 (universal figure contract)
 fig, axes = plt.subplots(1, 3, figsize=fig_size(6.5, aspect=2.45 / 6.65), sharey=True)
-fig.subplots_adjust(wspace=0.14, left=0.075, right=0.99, top=0.91, bottom=0.16)
+fig.subplots_adjust(wspace=0.38, left=0.075, right=0.99, top=0.91, bottom=0.16)
 
 # contract type scale raised ~40% from the x0.80 low end (effective at print
 # (x3/4): tick 8.6, label 8.9, title 9.2 -- inside tick <=10 / label <=11 bands)
@@ -46,7 +46,9 @@ for i, (ax, h, lab) in enumerate(zip(axes, heads, labels)):
     ax.set_title(f"({chr(97+i)}) {lab}", fontsize=TITLE_PT, pad=4)
 
 axes[1].set_xlabel("Principal component rank", fontsize=LABEL_PT)
-axes[0].set_ylabel("Cumulative variance (%)", fontsize=LABEL_PT)
+for ax in axes:
+    ax.set_ylabel("Cumulative variance (%)", fontsize=LABEL_PT)
+    ax.tick_params(labelleft=True)
 # no legend: every panel is titled with its head; ArcFace is the solid red subject curve
 
 PAPER_FIGURES = pathlib.Path(os.environ.get(
