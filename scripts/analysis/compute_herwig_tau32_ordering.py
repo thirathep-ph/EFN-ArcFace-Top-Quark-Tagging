@@ -128,7 +128,7 @@ def main():
         print(tag, flush=True)
         res[tag] = evaluate(DATA / fname, model, centers, device)
     out = {
-        "protocol": "Zenodo 16986897 files 0; first 25k/class/generator (identical subset and "
+        "protocol": "Zenodo 16986897 files 0; 100k events per class per generator (identical subset and "
                     "PDG-mass conversion as compute_herwig_pair_eval.py); canonical s16m05 "
                     "checkpoint frozen; tau32 from arcefn.utils.physics.compute_features "
                     "(FastJet OnePass_KT axes, beta=1, R0=0.8) applied identically to both "

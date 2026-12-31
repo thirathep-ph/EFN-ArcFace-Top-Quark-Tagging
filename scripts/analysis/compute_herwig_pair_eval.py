@@ -5,7 +5,7 @@ file protocol (Zenodo 16986897, files 0), NOT absolute comparison with the
 reference-dataset numbers. Conversion: (pt, rapidity, phi, PDG) -> lab-frame
 (E, px, py, pz) with PDG masses; unknown codes get pion mass if charged
 hadron-like (|pdg| in 100..999 and odd) else 0; coverage recorded.
-Subset: first 25k jets of each class per file (50k per generator).
+Subset: Subset: all 100k jets of each class per file (200k per generator)..
 """
 import json
 from pathlib import Path
@@ -167,7 +167,7 @@ def main():
         "delta_offplane_herwig_minus_pythia": res["herwig"]["off_plane_mean"] - res["pythia"]["off_plane_mean"],
     }
     out = {
-        "protocol": "Zenodo 16986897 files 0; first 25k/class/generator; "
+        "protocol": "Zenodo 16986897 files 0; 100k events per class per generator; "
                     "PDG-mass conversion to lab 4-momenta; canonical s16m05 "
                     "checkpoint (robustness_s16_m05), frozen, no retraining; "
                     "estimand = Herwig-Pythia paired difference within same protocol",
