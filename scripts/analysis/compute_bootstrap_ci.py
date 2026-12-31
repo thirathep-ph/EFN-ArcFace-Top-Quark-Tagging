@@ -451,8 +451,8 @@ def main():
     subclass stability matrices, then saves figures and results JSON.
     """
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--max-events', type=int, default=100000,
-                        help='Number of test events (seeded random subsample if < total; default 100000).')
+    parser.add_argument('--max-events', type=int, default=None,
+                        help='Number of test events (seeded random subsample if < total; default None = all events).')
     parser.add_argument('--seed', type=int, default=42,
                         help='Random seed for the subsample (default 42).')
     parser.add_argument('--model_dir', type=str, default="experiments/robustness_s16_m05",
@@ -667,6 +667,10 @@ def main():
         "nmi_matrix": {"model_names": model_names, "matrix": nmi_matrix.tolist()},
         "ari_matrix": {"model_names": model_names, "matrix": ari_matrix.tolist()},
     }
+
+    if args.max_events is not None and args.max_events < len(all_labels_map[model_names[0]]):
+        print(f"WARNING: --max-events {args.max_events} < total {len(all_labels_map[model_names[0]])}; "
+              f"results will NOT match the paper's canonical 404k values.", flush=True)
 
     with open(RESULTS_PATH, 'w') as f:
         json.dump(results, f, indent=2)
