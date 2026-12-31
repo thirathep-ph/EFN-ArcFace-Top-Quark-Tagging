@@ -93,7 +93,6 @@ EXTRA_SCRIPTS = {
     "scripts/analysis/compute_dglap_bin_agreement.py",
     "scripts/analysis/compute_observable_stratified.py",
     "scripts/analysis/compute_ood_kinematics.py",
-    "scripts/analysis/compute_ood_mechanism.py",
     "scripts/analysis/compute_risk_coverage.py",
     "scripts/analysis/compute_wrong_quadrants.py",
     "scripts/analysis/verify_deferred_analyses.py",
