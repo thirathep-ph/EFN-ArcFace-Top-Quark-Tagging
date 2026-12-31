@@ -29,7 +29,7 @@ def main() -> None:
     apply_style()
     data = json.loads((EXP / "dglap_by_distance.json").read_text())
     fig, axes = plt.subplots(3, 1, figsize=(7.5, 6.2), sharex=True)
-    fig.subplots_adjust(left=0.11, right=0.97, top=0.94, bottom=0.09, hspace=0.12)
+    fig.subplots_adjust(left=0.11, right=0.97, top=0.94, bottom=0.09, hspace=0.65)
 
     for arm in ("qcd", "top"):
         rows = sorted(data[arm], key=lambda r: r["bin"])
@@ -73,6 +73,10 @@ def main() -> None:
     axes[2].axhline(1.0, color="gray", lw=0.9, ls="--")
     axes[2].set_xlabel("prototype-distance bin (0 = near, 9 = far)")
     axes[2].set_xticks(range(10))
+    for ax in axes:
+        ax.set_xlabel("prototype-distance bin (0 = near, 9 = far)")
+        ax.set_xticks(range(10))
+        ax.tick_params(labelbottom=True)
 
     fig.suptitle("Bounded DGLAP exponents and fit quality by distance bin", fontsize=12, fontweight="bold")
     out = EXP / "dglap_by_distance.png"
