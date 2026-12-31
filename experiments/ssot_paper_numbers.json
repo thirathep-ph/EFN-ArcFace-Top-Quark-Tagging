@@ -568,6 +568,42 @@
       "paper_text": null
     },
     {
+      "name": "coslin_ladder_top_mass_rho",
+      "artifact": "experiments/robustness_s16_m05/coslinear_distance_evolution_10bin.json",
+      "pointer": "classes.top.spearman_across_bins.mass",
+      "scale": 1,
+      "tol": 0.005,
+      "expect": -0.781818,
+      "paper_text": "-0.78"
+    },
+    {
+      "name": "coslin_ladder_top_tau32_rho",
+      "artifact": "experiments/robustness_s16_m05/coslinear_distance_evolution_10bin.json",
+      "pointer": "classes.top.spearman_across_bins.tau32",
+      "scale": 1,
+      "tol": 0.001,
+      "expect": 1.0,
+      "paper_text": "+1.00"
+    },
+    {
+      "name": "coslin_ladder_qcd_mass_rho",
+      "artifact": "experiments/robustness_s16_m05/coslinear_distance_evolution_10bin.json",
+      "pointer": "classes.qcd.spearman_across_bins.mass",
+      "scale": 1,
+      "tol": 0.005,
+      "expect": 0.733333,
+      "paper_text": "+0.73"
+    },
+    {
+      "name": "coslin_ladder_qcd_tau32_rho",
+      "artifact": "experiments/robustness_s16_m05/coslinear_distance_evolution_10bin.json",
+      "pointer": "classes.qcd.spearman_across_bins.tau32",
+      "scale": 1,
+      "tol": 0.005,
+      "expect": -0.406061,
+      "paper_text": "-0.41"
+    },
+    {
       "name": "norm_raw_mean_auc",
       "artifact": "experiments/physics_sr/norm_summary.json",
       "pointer": "mean:cells.norm_raw_s42.auc,cells.norm_raw_s123.auc,cells.norm_raw_s7.auc",

@@ -67,6 +67,7 @@ EXTRA_SCRIPTS = {
     "scripts/analysis/compute_dim_seed_sweep.py",
     "scripts/analysis/compute_fullset_geometry.py",
     "scripts/release/build_zenodo_zip.py",
+    "scripts/release/traceability.md",
     "scripts/train_arcface.py", "scripts/train_baselines.py",
     "scripts/download_data.py", "scripts/make_cpu_checkpoint.py",
     "scripts/(convert_h5_to_npy.py".replace("(", ""),

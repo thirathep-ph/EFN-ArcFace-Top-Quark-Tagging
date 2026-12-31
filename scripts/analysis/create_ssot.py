@@ -172,6 +172,19 @@ ENTRIES = [
     ("proto_evol_qcd_dist_std",
      "experiments/robustness_s16_m05/prototype_distance_evolution_10bin.json",
      "classes.qcd.dist_own_std", 1, 0.001, None),
+    # --- CosLinear prototype-distance evolution (10 bins, seed 42) -----------
+    ("coslin_ladder_top_mass_rho",
+     "experiments/robustness_s16_m05/coslinear_distance_evolution_10bin.json",
+     "classes.top.spearman_across_bins.mass", 1, 0.005, "-0.78"),
+    ("coslin_ladder_top_tau32_rho",
+     "experiments/robustness_s16_m05/coslinear_distance_evolution_10bin.json",
+     "classes.top.spearman_across_bins.tau32", 1, 0.001, "+1.00"),
+    ("coslin_ladder_qcd_mass_rho",
+     "experiments/robustness_s16_m05/coslinear_distance_evolution_10bin.json",
+     "classes.qcd.spearman_across_bins.mass", 1, 0.005, "+0.73"),
+    ("coslin_ladder_qcd_tau32_rho",
+     "experiments/robustness_s16_m05/coslinear_distance_evolution_10bin.json",
+     "classes.qcd.spearman_across_bins.tau32", 1, 0.005, "-0.41"),
     # --- symbolic regression -------------------------------------------------
     ("norm_raw_mean_auc", "experiments/physics_sr/norm_summary.json",
      "mean:cells.norm_raw_s42.auc,cells.norm_raw_s123.auc,"
