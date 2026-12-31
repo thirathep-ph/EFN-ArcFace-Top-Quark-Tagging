@@ -74,18 +74,7 @@ def girth(px, py, pz, w, avg_w=None):
 
 
 def fastjet_observables(px, py, pz, E, w):
-    """Mass, tau32, theta_g with the same producer as arcefn.utils.physics.
-    Returns full-length arrays with NaN for jets where fastjet fails.
-    """
-    n = len(px)
-    
-    # Initialize output arrays with NaN
-    mass_full = np.full(n, np.nan, dtype=np.float64)
-    tau32_full = np.full(n, np.nan, dtype=np.float64)
-    theta_g_full = np.full(n, np.nan, dtype=np.float64)
-    mult_full = np.full(n, np.nan, dtype=np.float64)
-    
-    # Build awkward arrays only for jets with valid constituents
+    """Mass, tau32, theta_g with the same producer as arcefn.utils.physics."""
     rows = lambda a: ak.Array([a[i][w[i] > 0] for i in range(len(a))])
     cons = ak.zip({"px": ak.values_astype(rows(px), np.float64),
                    "py": ak.values_astype(rows(py), np.float64),
@@ -93,44 +82,17 @@ def fastjet_observables(px, py, pz, E, w):
                    "E": ak.values_astype(rows(E), np.float64)})
     cs = fastjet.ClusterSequence(cons, fastjet.JetDefinition(fastjet.cambridge_algorithm, 2.0))
     jets = cs.exclusive_jets(n_jets=1)
-    
-    # Get the number of jets that successfully clustered
-    n_clust = len(jets)
-    
     mass = np.asarray(ak.to_numpy(jets.mass)).ravel()  # fastjet 3.5.1 returns (N, 1)
     nj = cs.njettiness()
     t2, t3 = ak.to_numpy(nj[:, 1]), ak.to_numpy(nj[:, 2])
     tau32 = np.where(t2 > 1e-10, t3 / t2, 1.0)
     sd = cs.exclusive_jets_softdrop_grooming(njets=1, beta=0.0, symmetry_cut=0.1, R0=2.0)
-    
-    # Get theta_g - may be shorter if some jets don't have softdrop
-    theta_g = ak.to_numpy(sd.deltaRsoftdrop).astype(np.float64)
-    
-    # Fastjet returns arrays only for jets with valid clustering
-    # We need to map back to original indices
-    n_clust = len(mass)
-    if n_clust == len(px):
-        # All jets clustered successfully
-        mass_full[:] = mass
-        tau32_full[:] = tau32
-        theta_g_full[:] = theta_g
-        mult_full[:] = w.sum(1)
-    else:
-        # Some jets failed to cluster - fill with NaN for those that failed
-        import warnings
-        warnings.warn(f"Fastjet clustered {n_clust}/{len(px)} jets; {len(px) - n_clust} filled with NaN")
-        mass_full[:n_clust] = mass
-        tau32_full[:n_clust] = tau32
-        theta_g_full[:n_clust] = theta_g
-        mult_full[:n_clust] = w.sum(1)[:n_clust]
-    
     return {
-        "Mass": mass_full,
-        "Tau32": tau32_full,
-        "Mult": mult_full,
-        "theta_g": theta_g_full,
+        "Mass": mass.astype(np.float64),
+        "Tau32": tau32.astype(np.float64),
+        "Mult": w.sum(1).astype(np.float64),
+        "theta_g": ak.to_numpy(sd.deltaRsoftdrop).astype(np.float64),
     }
-
 
 def reconstruct_jetnet(jets, parts):
     """JetNet 30 convention: [pt,eta,mass,n_particles] / [d_eta,d_phi,pt_fraction,mask].
@@ -175,7 +137,7 @@ def model_margins(px, py, pz, E, mask, batch=2000):
         for i in range(0, n, batch):
             _, sim, _ = model(torch.from_numpy(x[i:i + batch]).to(dev),
                               mask=torch.from_numpy(mk[i:i + batch]).to(dev))
-        out.append(sim.cpu().numpy())
+            out.append(sim.cpu().numpy())
     cs = np.concatenate(out)
     return cs[:, 0].astype(np.float64), cs[:, 1].astype(np.float64), centers
 
