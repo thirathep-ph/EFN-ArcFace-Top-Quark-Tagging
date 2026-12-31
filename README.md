@@ -1,9 +1,16 @@
 # EFN–ArcFace Top Quark Tagging — code and artifacts
 
-[![Python 3.10–3.12](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)](https://www.python.org)
+[![Python 3.10 (tested in CI)](https://img.shields.io/badge/python-3.10%20tested-blue)](https://www.python.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 **Result map — every number below traced to its artifact and producer:** see [`REPRODUCING.md`](REPRODUCING.md).
+
+## Start here
+
+- **Read the paper first** — the Results table below is the 30-second summary; the manuscript is the record for every number.
+- **Verify the headline in minutes (no training)** — after `pip install -r requirements.txt && pip install .`: run `python -m scripts.docker_smoke` (loads the shipped checkpoint, no dataset needed), then `python scripts/download_data.py` (~1.7 GB) and `python -m scripts.analysis.compute_arcface_seed_metrics` (full 404k inference; expect the accuracies in the Results table below).
+- **Reproduce a specific table or figure** — [`REPRODUCING.md`](REPRODUCING.md) maps every paper number to its command, artifact, and expected value.
+- **Retrain from scratch** — `python -m scripts.train_arcface --scale 16 --seed 42 --quick` for a sanity run; drop `--quick` for the full run (hours on GPU; see REPRODUCING.md for backends and timings).
 
 ## Citation
 
@@ -28,7 +35,7 @@ Top-quark vs QCD jet classification is a core LHC task where deep taggers are ac
 - **Baselines**: EFN+Linear and EFN+CosLinear (3 seeds each) to isolate the effect of the hypersphere vs the margin.
 - **Model-view distance bins**: all 404k test events are binned by arccos distance to the prototype the model chose, within each predicted class arm. Ten equal-frequency bins back the physics-evolution and DS-metrics tables below; produced by `scripts/analysis/prototype_distance_evolution_10bin.py`, `compute_dglap_by_distance.py`, `compute_ds_metrics_by_bin.py` (girth/$n_{SD}$ extras are tracked in `experiments/robustness_s16_m05/table3_extras.json`).
 - **Validation battery**: SoftDrop z_g power-law fits, angular collimation, Lund planes, mass-decoupled AUC, 3-head geometry comparison (PR/PCA), JetNet30 out-of-distribution scan, frozen-backbone controls (EFN-CE and JetClass-pretrained ParT with post-hoc ArcFace heads).
-- **Verification**: every reported number is tracked to an artifact under `experiments/`. This repo's SSOT gate (`scripts/analysis/verify_ssot.py`, 271 entries, 0 problems) checks the code-side claims; the companion paper repository carries the frozen 556-entry gate for the manuscript numbers.
+- **Verification**: every reported number is tracked to an artifact under `experiments/`. This repo's SSOT gate (`scripts/analysis/verify_ssot.py`, 254 entries, 0 problems) checks the code-side claims; the companion paper repository carries the frozen 542-entry gate for the manuscript numbers.
 
 ## Results
 
