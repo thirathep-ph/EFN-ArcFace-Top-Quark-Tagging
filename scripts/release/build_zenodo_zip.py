@@ -11,7 +11,7 @@ Whitelist rule (a file is included only if at least one holds):
     (basename match against the paper repo SSOT, when available), or an
     explicitly listed paper artifact (checkpoints and figure inputs).
 Everything else tracked in git (exploratory experiments, probe scripts,
-logs) stays on GitHub main and is excluded from the release archive.
+logs) stays in the development repository and is excluded from the release archive.
 """
 from __future__ import annotations
 

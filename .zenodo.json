@@ -17,13 +17,6 @@
     "top tagging",
     "interpretability"
   ],
-  "related_identifiers": [
-    {
-      "identifier": "https://github.com/thirathep-ph/EFN-ArcFace-Top-Quark-Tagging-paper",
-      "relation": "isSupplementTo",
-      "resource_type": "other"
-    }
-  ],
   "upload_type": "software",
   "communities": [],
   "access_right": "open",

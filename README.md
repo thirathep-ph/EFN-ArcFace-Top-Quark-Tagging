@@ -1,6 +1,5 @@
-# EFN–ArcFace Top Quark Tagging — GitHub Research Report
+# EFN–ArcFace Top Quark Tagging — code and artifacts
 
-[![CI](https://github.com/thirathep-ph/EFN-ArcFace-Top-Quark-Tagging/actions/workflows/ci.yml/badge.svg)](https://github.com/thirathep-ph/EFN-ArcFace-Top-Quark-Tagging/actions/workflows/ci.yml)
 [![Python 3.10–3.12](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)](https://www.python.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -8,14 +7,13 @@
 
 ## Citation
 
-If you use this work, please cite the GitHub repository:
+If you use this work, please cite the paper:
 
 ```bibtex
 @misc{phiankham2026efnarcface,
   author       = {Thirathep N. Phiankham},
   title        = {Hyperspherical Class Representatives for Top Tagging with EFN--ArcFace},
   year         = {2026},
-  howpublished = {\url{https://github.com/thirathep-ph/EFN-ArcFace-Top-Quark-Tagging}},
   note         = {Code and artifacts accompanying the paper}
 }
 ```
@@ -76,7 +74,7 @@ python -m scripts.train_arcface --scale 16 --seed 42 --quick
 # Or manual: python -m scripts.convert_h5_to_npy
 ```
 
-Layout: `arcefn/` (models, data, utils), `scripts/` (training, evaluation, `analysis/`, `figures/`), `experiments/*.json` (tracked results backing this report; the canonical ArcFace checkpoint is tracked at `experiments/robustness_s16_m05/checkpoint.pt`), `data/` (gitignored), `archive/` (gitignored local scratch, not versioned), `docs/` (GitHub only; not in the Zenodo archive). Live producers stay in `scripts/`.
+Layout: `arcefn/` (models, data, utils), `scripts/` (training, evaluation, `analysis/`, `figures/`), `experiments/*.json` (tracked results backing this report; the canonical ArcFace checkpoint is tracked at `experiments/robustness_s16_m05/checkpoint.pt`), `data/` (gitignored), `archive/` (gitignored local scratch, not versioned), `docs/` (repository documentation only; not in the Zenodo archive). Live producers stay in `scripts/`.
 
 ## License
 

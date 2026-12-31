@@ -12,7 +12,6 @@
       "@id": "https://orcid.org/0009-0008-2363-9989"
     }
   ],
-  "codeRepository": "https://github.com/thirathep-ph/EFN-ArcFace-Top-Quark-Tagging",
   "programmingLanguage": {
     "@type": "ComputerLanguage",
     "name": "Python",
@@ -29,10 +28,5 @@
     "hyperspherical prototypes",
     "top tagging",
     "interpretability"
-  ],
-  "isSupplementTo": {
-    "@type": "WebSite",
-    "name": "EFN-ArcFace-Top-Quark-Tagging-paper (manuscript source)",
-    "url": "https://github.com/thirathep-ph/EFN-ArcFace-Top-Quark-Tagging-paper"
-  }
+  ]
 }

@@ -46,8 +46,7 @@
       "@type": "SoftwareApplication",
       "@id": "arcefn/",
       "name": "arcefn (EFN-ArcFace training and analysis package)",
-      "programmingLanguage": {"@type": "ComputerLanguage", "name": "Python", "version": "3.12"},
-      "codeRepository": "https://github.com/thirathep-ph/EFN-ArcFace-Top-Quark-Tagging"
+      "programmingLanguage": {"@type": "ComputerLanguage", "name": "Python", "version": "3.12"}
     }
   ]
 }

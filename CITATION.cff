@@ -17,8 +17,6 @@ authors:
 version: "1.0.0"
 date-released: "2026-12-24"
 license: "MIT"
-repository-code: "https://github.com/thirathep-ph/EFN-ArcFace-Top-Quark-Tagging"
-url: "https://github.com/thirathep-ph/EFN-ArcFace-Top-Quark-Tagging"
 keywords:
   - jet tagging
   - Energy Flow Network

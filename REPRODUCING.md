@@ -145,7 +145,7 @@ The following artifacts predate the final analysis and contain outdated or
 incorrect numbers. They are tracked for completeness only and must not be
 cited. No file from the superseded set is included in this Zenodo archive;
 the files listed below remain in the
-GitHub repository only. Superseded/exploratory result files have been **moved to
+project repository only. Superseded/exploratory result files have been **moved to
 `experiments/archive/`** (2026-08-18 cleanup); a handful are still listed at the
 top level because the paper or this document references them:
 
@@ -190,4 +190,3 @@ See the "Use of Generative AI Tools" section at the end of the preprint.
   `experiments/robustness_s16_m05/checkpoint.pt` and its CPU-resident copy
   `checkpoint_cpu.pt` are tracked (force-added exceptions);
   other checkpoints, `.npz`, `.png`, `.onnx` are ignored (regenerable).
-- Repo: https://github.com/thirathep-ph/EFN-ArcFace-Top-Quark-Tagging (branch `main`).
