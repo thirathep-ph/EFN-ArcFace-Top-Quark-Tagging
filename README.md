@@ -6,7 +6,7 @@
 
 ## Manuscript
 
-> 📄 **Paper (PDF): [*Hyperspherical Class Representatives for Top Tagging with EFN–ArcFace*](ArcEFN_preprint_2026-12-31.pdf)** — 30 pages, 31 December 2026. This repository is the code and artifact record for that manuscript: every number and figure in the paper is produced by the code here and mapped in [`REPRODUCING.md`](REPRODUCING.md).
+> 📄 **Paper (PDF): [*Hyperspherical Class Representatives for Top Tagging with EFN–ArcFace*](ArcEFN_preprint_2026-12-31.pdf)** — 30 pages. This repository is the code and artifact record for that manuscript: every number and figure in the paper is produced by the code here and mapped in [`REPRODUCING.md`](REPRODUCING.md).
 
 **Result map — every number below traced to its artifact and producer:** see [`REPRODUCING.md`](REPRODUCING.md).
 
@@ -39,7 +39,7 @@ Top-quark vs QCD jet classification is a core LHC task where deep taggers are ac
 
 - **Primary — Tagger (class prototypes)**: EFN Φ [2→128→128→128] + ρ [128→128→64], 59,072 params, ArcFace margin m=0.5, scale s=16, seed 42. Trained on 1.2M jets, tested on 404k (Top Tagging Reference Dataset).
 - **Baselines**: EFN+Linear and EFN+CosLinear (3 seeds each) to isolate the effect of the hypersphere vs the margin.
-- **Model-view distance bins**: all 404k test events are binned by arccos distance to the prototype the model chose, within each predicted class arm. Ten equal-frequency bins back the physics-evolution and DS-metrics tables below; produced by `scripts/analysis/prototype_distance_evolution_10bin.py`, `compute_dglap_by_distance.py`, `compute_ds_metrics_by_bin.py` (girth/$n_{SD}$ extras are tracked in `experiments/robustness_s16_m05/table3_extras.json`).
+- **Model-view distance bins**: all 404k test events are binned by arccos distance to the prototype the model chose, within each predicted class arm. Ten equal-frequency bins back the physics-evolution table in the manuscript; produced by `scripts/analysis/prototype_distance_evolution_10bin.py`, `compute_dglap_by_distance.py`, `compute_ds_metrics_by_bin.py` (girth/$n_{SD}$ extras are tracked in `experiments/robustness_s16_m05/table3_extras.json`).
 - **Validation battery**: SoftDrop z_g power-law fits, angular collimation, Lund planes, mass-decoupled AUC, 3-head geometry comparison (PR/PCA), JetNet30 out-of-distribution scan, frozen-backbone controls (EFN-CE and JetClass-pretrained ParT with post-hoc ArcFace heads).
 - **Verification**: every reported number is tracked to an artifact under `experiments/`. This repo's SSOT gate (`scripts/analysis/verify_ssot.py`, 254 entries, 0 problems) checks the code-side claims; the companion paper repository carries the frozen 575-entry gate for the manuscript numbers.
 
@@ -52,14 +52,14 @@ Top-quark vs QCD jet classification is a core LHC task where deep taggers are ac
 | EFN + CosLinear (3-seed mean) | 92.00% ±0.03 | 0.975 | 132× |
 
 - **Distance-ordered physics** (model-view bins, 10 deciles): QCD arm mass 57 → 166 GeV (ρ=+0.88, multiplicity ρ=+0.96), Top arm τ32 0.374 → 0.701 (ρ=+1.00). Correct-classification purity falls to 0.615/0.606 in the outermost decile.
-- **DS metrics along the same coordinate**: accuracy 1.000 → 0.610, ROC AUC 0.957 → 0.642, over 10 equal-frequency bins.
-- **Geometry**: joint ArcFace training concentrates embeddings in two PCA directions (>99.99% of variance, all three seeds; participation ratio 1.37–1.40); frozen-backbone controls reach only 0.90/0.83 two-PC variance. Prototypes 43.6° apart.
+- **Prototype distance as an uncertainty score**: keeping the 50% of test jets closest to their assigned prototype cuts the error rate from 0.0816 to 0.0048 (17× lower; Appendix B of the manuscript).
+- **Geometry**: joint ArcFace training concentrates embeddings in two PCA directions (>99.99% of variance, all three seeds; participation ratio 1.36–1.39); frozen-backbone controls reach only 0.90/0.83 two-PC variance. Prototypes 43.6° apart.
 
 ## Discussion
 
 - The margin-free heads are slightly more accurate than EFN+ArcFace on this dataset. The contribution is the readable class-prototype representation, not SOTA accuracy.
 - The embedding manifold is continuous and ordered by prototype distance; no discrete-cluster claim is made. Clustering/Dense–Dilute and PySR distillation were removed from this report because they did not add to this claim; those exploratory analyses are not part of this release.
-- Known limits, stated openly: simulation-only (Pythia 8 + Delphes detector simulation, single generator), binary task, narrow pT window, exploratory p-values, and dependence on the margin training package for the 2-D collapse.
+- Known limits, stated openly: simulation-only (Pythia 8 + Delphes detector simulation, single generator), binary task, narrow pT window, exploratory p-values, and the collapse is demonstrated for joint margin training on this backbone (frozen-backbone controls do not reproduce it).
 
 ## Conclusion
 
