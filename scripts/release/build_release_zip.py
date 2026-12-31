@@ -27,9 +27,10 @@ OUT = ROOT / "dist" / "efn-arcface-release.zip"
 
 ROOT_FILES = {
     "README.md", "REPRODUCING.md", "CITATION.cff", "codemeta.json",
-    "ro-crate-metadata.json", ".zenodo.json", "reana.yaml", "LICENSE",
+    "ro-crate-metadata.json", "reana.yaml", "LICENSE",
     "requirements.txt",
     "Dockerfile", "docker-compose.yml", "setup.py",
+    "ArcEFN_preprint_2026-12-31.pdf",
 }
 EXCLUDE_BASENAMES = {
     # RF baseline is in REPRODUCING.md's stale map rows but not in the
